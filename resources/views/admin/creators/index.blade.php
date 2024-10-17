@@ -1,0 +1,141 @@
+@extends('layouts.admin')
+@section('content')
+    <div class="col-12 p-3">
+        <!-- breadcrumb -->
+        @php
+            $breads = [
+                ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
+                ['url' => route('admin.creators.index'), 'title' => 'صناع المحتوى', 'isactive' => true],
+            ];
+        @endphp
+
+        <x-bread-crumb :breads="$breads"></x-bread-crumb>
+        <!-- /breadcrumb -->
+        <div class="col-12 col-lg-12 p-0 main-box">
+            <div class="col-12 px-0">
+                <div class="col-12 p-0 row">
+                    <div class="col-12 col-lg-4 py-3 px-3">
+                        <span class="fas fa-users"></span> صناع المحتوى
+                    </div>
+                    <div class="col-12 col-lg-4 p-0">
+                    </div>
+                    <div class="col-12 col-lg-4 p-2 text-lg-end">
+                        @can('creators-create')
+                            <a href="{{route('admin.creators.create')}}">
+                                <span class="btn btn-primary"><span class="fas fa-plus"></span> إضافة جديد</span>
+                            </a>
+                        @endcan
+                    </div>
+                </div>
+                <div class="col-12 divider" style="min-height: 2px;"></div>
+            </div>
+
+            <div class="col-12 py-2 px-2 row">
+                <div class="col-12 col-lg-4 p-2">
+                    <form method="GET">
+                        <input type="text" name="q" class="form-control" placeholder="بحث ... "
+                               value="{{request()->get('q')}}">
+                    </form>
+                </div>
+            </div>
+            <div class="col-12 p-3" style="overflow:auto">
+                <div class="col-12 p-0">
+
+
+                    <table class="table table-bordered  table-hover">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>الاسم</th>
+                            <th>البريد الالكتروني</th>
+                            <th>الجوال</th>
+                            <th>النوع</th>
+                            <th>تاريخ الميلاد</th>
+                            <th>الدوله</th>
+                            <th>المدينه</th>
+                            <th>الحاله</th>
+                            <th>تحكم</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($creators as $creator)
+                            <tr>
+                                <td>{{$creator->id}}</td>
+                                <td>{{$creator->f_name}} {{$creator->l_name}}</td>
+                                <td>{{$creator->email}}</td>
+                                <td>{{$creator->phone}}</td>
+                                <td>
+                                    @if($creator->gender == 'female')
+                                        انثى
+                                    @else
+                                        ذكر
+                                    @endif
+                                </td>
+                                <td>{{$creator->birth_of_date}}</td>
+                                <td>{{$creator->country->name}}</td>
+                                <td>{{$creator->city->name}}</td>
+                                <td>
+                                    @if($creator->is_active == true)
+
+                                        <span class="btn btn-success"> مفعل</span>
+                                    @else
+                                        <span class="btn btn-danger"> غير مفعل</span>
+
+                                    @endif
+                                </td>
+                                <td>
+                                    @can('admin-creators-read')
+                                        <a href="{{route('admin.creators.show',$creator)}}">
+							<span class="btn  btn-outline-primary btn-sm font-small mx-1">
+								<span class="fas fa-search "></span> عرض
+							</span>
+                                        </a>
+                                    @endcan
+
+                                    {{--							@can('notifications-create')--}}
+                                    {{--							<a href="{{route('admin.notifications.index',['user_id'=>$user->id])}}">--}}
+                                    {{--							<span class="btn  btn-outline-primary btn-sm font-small mx-1">--}}
+                                    {{--								<span class="far fa-bells"></span> الاشعارات--}}
+                                    {{--							</span>--}}
+                                    {{--							</a>--}}
+                                    {{--							<a href="{{route('admin.notifications.create',['user_id'=>$user->id])}}">--}}
+                                    {{--							<span class="btn  btn-outline-primary btn-sm font-small mx-1">--}}
+                                    {{--								<span class="far fa-bell"></span>--}}
+                                    {{--							</span>--}}
+                                    {{--							</a>--}}
+                                    {{--							@endcan--}}
+
+
+                                    @can('admin-creators-update')
+                                        <a href="{{route('admin.creators.edit',$creator)}}">
+							<span class="btn  btn-outline-success btn-sm font-small mx-1">
+								<span class="fas fa-wrench "></span> تعديل
+							</span>
+                                        </a>
+                                    @endcan
+
+
+                                    @can('admin-creators-delete')
+                                        <form method="POST" action="{{route('admin.creators.destroy',$creator)}}"
+                                              class="d-inline-block">@csrf @method("DELETE")
+                                            <button class="btn  btn-outline-danger btn-sm font-small mx-1"
+                                                    onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
+                                                <span class="fas fa-trash "></span> حذف
+                                            </button>
+                                        </form>
+                                    @endcan
+
+
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-12 p-3">
+                {{$creators->appends(request()->query())->render()}}
+            </div>
+        </div>
+    </div>
+@endsection
