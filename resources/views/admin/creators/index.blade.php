@@ -74,17 +74,32 @@
                                 <td>{{$creator->birth_of_date}}</td>
                                 <td>{{$creator->country->name}}</td>
                                 <td>{{$creator->city->name}}</td>
+
                                 <td>
-                                    @if($creator->is_active == true)
-                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-success">
-                                            مفعل
-                                        </a>
-                                    @else
-                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-danger">
-                                            غير مفعل
-                                        </a>
+                                    @if($creator)
+                                        <div class="form-switch">
+                                            <input name="id" class="form-check-input change_creator_status"
+                                                   type="checkbox"
+                                                   id="flexSwitchCheckDefault"
+                                                   {{old('is_active',$creator??0)=="1"?"checked":""}} style="width: 50px;height:25px"
+                                                   value="1" data-id="{{$creator->id}}">
+                                        </div>
                                     @endif
                                 </td>
+
+
+{{--                                <td>--}}
+
+{{--                                    @if($creator->is_active == true)--}}
+{{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-success">--}}
+{{--                                            مفعل--}}
+{{--                                        </a>--}}
+{{--                                    @else--}}
+{{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-danger">--}}
+{{--                                            غير مفعل--}}
+{{--                                        </a>--}}
+{{--                                    @endif--}}
+{{--                                </td>--}}
                                 <td>
                                     @can('creators-read')
                                         <a href="{{route('admin.creators.show',$creator)}}">
@@ -141,3 +156,18 @@
         </div>
     </div>
 @endsection
+
+
+@push('scripts')
+    <script type="module">
+        $('.change_creator_status').on('change', function () {
+            $.ajax({
+                url: "{{route('admin.creators.change_status')}}",
+                method: "POST",
+                data: {_token: "{{csrf_token()}}", id: $(this).attr('data-id')}
+            }).done(function (res) {
+                toastr.success('تم التعديل بنجاح');
+            });
+        });
+    </script>
+@endpush

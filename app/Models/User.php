@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\MainHelper;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -23,6 +24,7 @@ class User extends Authenticatable implements HasMedia
     use HasFactory;
     use Notifiable;
     use InteractsWithMedia;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -64,54 +66,78 @@ class User extends Authenticatable implements HasMedia
     const CLIENT = 'client';   // new order
     const CREATOR = 'creator';  // content creator is creating the order
     const EDITOR = 'editor';  // content creator is creating the order
-    const ADMIN='admin';
+    const ADMIN = 'admin';
 
-    const TYPES = [self::CLIENT, self::CREATOR,self::EDITOR, self::ADMIN];
+    const TYPES = [self::CLIENT, self::CREATOR, self::EDITOR, self::ADMIN];
 
-    public function country(){
+    public function country()
+    {
         return $this->belongsTo(Country::class);
     }
 
-    public function city(){
+    public function city()
+    {
         return $this->belongsTo(City::class);
     }
+
     public function creator()
     {
         return $this->hasOne(Creator::class);
     }
 
-    public function orders(){
+    public function orders()
+    {
         return $this->hasMany(Order::class);
     }
 
-    public function getUserAvatar($type="thumb"){
-        if($this->avatar==null)
+    public function getUserAvatar($type = "thumb")
+    {
+        if ($this->avatar == null)
             return env('DEFAULT_IMAGE_AVATAR');
         else
-            return env("STORAGE_URL").'/'.\MainHelper::get_conversion($this->avatar,$type);
+            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->avatar, $type);
     }
+
+
+    public function getCreatorAvatar()
+    {
+        $this->getFirstMediaUrl('avatar');
+    }
+
 
     public function scopeWithoutTimestamps()
     {
         $this->timestamps = false;
         return $this;
     }
-    public function contacts(){
+
+    public function contacts()
+    {
         return $this->hasMany(\App\Models\Contact::class);
     }
-    public function articles(){
+
+    public function articles()
+    {
         return $this->hasMany(\App\Models\Article::class);
     }
-    public function comments(){
+
+    public function comments()
+    {
         return $this->hasMany(\App\Models\ArticleComment::class);
     }
-    public function traffics(){
+
+    public function traffics()
+    {
         return $this->hasMany(\App\Models\RateLimit::class);
     }
-    public function logs(){
-        return $this->hasMany(\App\Models\RateLimitDetail::class,'user_id');
+
+    public function logs()
+    {
+        return $this->hasMany(\App\Models\RateLimitDetail::class, 'user_id');
     }
-    public function report_errors(){
+
+    public function report_errors()
+    {
         return $this->hasMany(\App\Models\ReportError::class);
     }
 
@@ -140,16 +166,18 @@ class User extends Authenticatable implements HasMedia
 
     }
 
-    public function is_online(){
-        if($this->last_activity<\Carbon::now()->subMinutes(10)->format('Y-m-d H:i:s'))
-            return 0;return 1;
+    public function is_online()
+    {
+        if ($this->last_activity < \Carbon::now()->subMinutes(10)->format('Y-m-d H:i:s'))
+            return 0;
+        return 1;
         //return $this->last_activity;
     }
 
 
     public function item_seens()
     {
-        return $this->hasMany(\App\Models\ItemSeen::class,'type_id','id')->where('type',"USER");
+        return $this->hasMany(\App\Models\ItemSeen::class, 'type_id', 'id')->where('type', "USER");
     }
 
 

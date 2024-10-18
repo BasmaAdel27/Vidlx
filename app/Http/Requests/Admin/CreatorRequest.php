@@ -41,8 +41,6 @@ class CreatorRequest extends FormRequest
             $rules['email']="required|unique:users,email";
             $rules['avatar'] = 'nullable|image|max:10000';
             $rules['password'] = 'required|min:8|max:25';
-
-
         }else{
             $rules['email']="required|unique:users,email,".$this->creator?->id;
             $rules['avatar'] = 'nullable|image|max:10000';

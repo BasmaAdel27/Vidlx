@@ -102,7 +102,7 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         // creators
         Route::resource('creators', BackendCreatorController::class);
         Route::get('get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('get.cities');
-        Route::get('creators/status/{creator}',[BackendCreatorController::class,'changeStatus'])->name('creators.status');
+        Route::post('creators/change_status', [BackendCreatorController::class, 'changeStatus'])->name('creators.change_status');
     });
     Route::prefix('data')->name('data.')->group(function(){
         Route::post('/',[BackendHelperController::class,'get_data'])->name('index');

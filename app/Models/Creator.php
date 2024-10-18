@@ -22,7 +22,14 @@ class Creator extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function getUserAvatar($type = "thumb")
+    {
 
+        if ($this->avatar == null)
+            return env('DEFAULT_IMAGE_AVATAR');
+        else
+            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->avatar, $type);
+    }
 
 
 }
