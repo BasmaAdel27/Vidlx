@@ -3,7 +3,7 @@
     <div class=" p-3">
         @php
             $breads = [
-                ['url' => url('/admin/dashboard'), 'title' => 'لوحة التحكم', 'isactive' => false],
+                ['url' => url('/dashboard'), 'title' => 'لوحة التحكم', 'isactive' => false],
                 ['url' => route('admin.creators.index'), 'title' => 'صناع المحتوى', 'isactive' => false],
                 ['url' => '#', 'title' => $creator->f_name . ' ' . $creator->l_name, 'isactive' => true],
             ];
@@ -14,13 +14,15 @@
     </div>
     <div class="col-12 py-5 rounded-2" style="text-align: center;background: var(--background-1);margin-top: -5px;">
         <div class="col-12" style="display:flex;justify-content: center;">
-            <img src="{{ $creator->getUserAvatar() }}" style="width:130px;height: 130px;border-radius: 50%;">
+            @if ($creator->getFirstMedia('avatar'))
+                <img src="{{ $creator->getFirstMediaUrl('avatar') }}" alt="Avatar" style="width:130px;height: 130px;border-radius: 50%;">
+            @endif
         </div>
         <div class="col-12 p-2 text-center" style="overflow:auto;">
-            {{$creator->f_name}} {{$creator->l_name}}<br>
+            {{$creator->name}}<br>
             {{$creator->birth_of_date}}<br>
             {{$creator->email}}<br>
-            {{$creator->phone}}<br>
+           {{$creator->phone_code}}{{$creator->phone}}<br>
             {{ __('lang.'.$creator->gender) }}
             <br>
             {{$creator->country->name}}<br>

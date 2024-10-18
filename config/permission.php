@@ -235,6 +235,12 @@ return [
             'notifications'=>"r",
             'contacts'=>"c"
         ],
+        'creator'=>[
+
+        ],
+        'client'=>[
+
+        ]
     ],
 
     'permissions_map' => [

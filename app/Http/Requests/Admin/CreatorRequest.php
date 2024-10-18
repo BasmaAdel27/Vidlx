@@ -16,7 +16,8 @@ class CreatorRequest extends FormRequest
     public function rules(): array
     {
         $rules= [
-            'name'=>"required|string|min:2",
+            'f_name'=>"required|string|min:2",
+            'l_name'=>"required|string|min:2",
             'phone'=>"required|numeric|min:6",
             'phone_code'=>"required",
             'country_id'=>"required",
@@ -39,11 +40,16 @@ class CreatorRequest extends FormRequest
         if (!$this->isMethod('PUT')) {
             $rules['email']="required|unique:users,email";
             $rules['avatar'] = 'nullable|image|max:10000';
+            $rules['password'] = 'required|min:8|max:25';
+
 
         }else{
-            $rules['email']="required|unique:users,email,".$this->user?->id;
+            $rules['email']="required|unique:users,email,".$this->creator?->id;
             $rules['avatar'] = 'nullable|image|max:10000';
+            $rules['password'] = 'nullable|min:8|max:25';
+
         }
+
         return $rules;
 
     }

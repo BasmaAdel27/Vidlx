@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\City\City;
+use App\Models\Country\Country;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -66,6 +68,21 @@ class User extends Authenticatable implements HasMedia
 
     const TYPES = [self::CLIENT, self::CREATOR,self::EDITOR, self::ADMIN];
 
+    public function country(){
+        return $this->belongsTo(Country::class);
+    }
+
+    public function city(){
+        return $this->belongsTo(City::class);
+    }
+    public function creator()
+    {
+        return $this->hasOne(Creator::class);
+    }
+
+    public function orders(){
+        return $this->hasMany(Order::class);
+    }
 
     public function getUserAvatar($type="thumb"){
         if($this->avatar==null)

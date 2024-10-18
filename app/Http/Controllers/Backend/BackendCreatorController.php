@@ -39,7 +39,7 @@ class BackendCreatorController extends Controller
 
     public function create()
     {
-        $countries = Country::get();
+        $countries = Country::whereHas('cities')->get();
         return view('admin.creators.create', compact('countries'));
 
     }
@@ -58,29 +58,42 @@ class BackendCreatorController extends Controller
 
     public function store(CreatorRequest $creatorRequest)
     {
-        $data = $creatorRequest->validated();
-        $password = Str::random(8);
+        $data=$creatorRequest->validated();
+        $password=Str::random(8);
 
-        $user_data = [
-            $data['name'], $data['phone'], $data['email'], $data['country_id'],
-            $data['city_id'], $data['gender'], $data['birth_of_date'], $data['is_active']
-        ];
-        $user = User::create($user_data + [
-                'password' => $password,
-                'type' => 'creator',
-            ]);
+        $user=User::create([
+            'name'=>$data['f_name'].' '.$data['l_name'],
+            'phone_code'=>$data['phone_code'],
+            'phone'=>$data['phone'],
+            'email'=>$data['email'],
+            'country_id'=>$data['country_id'],
+            'city_id'=>$data['city_id'],
+            'gender'=>$data['gender'],
+            'birth_of_date'=>$data['birth_of_date'],
+            'is_active'=>$data['is_active'],
+            'password'=>$password,
+            'type'=>'creator',
+            'email_verified_at' => Carbon::now(),
+            'created_at'=>Carbon::now(),
+        ]);
         $user->assignRole('creator');
-
         if ($creatorRequest->hasFile('avatar')) {
-            $user->addMedia($creatorRequest->avatar)->toMediaCollection('avatar');
+            $user->addMedia($creatorRequest->file('avatar'))->toMediaCollection('avatar');
         }
 
-        $creator_data = ['user_id', 'method_of_filming', 'filming_locations', 'price', 'followers_num', 'specialization', 'instagram', 'twitter', 'snapchat', 'linkedin'];
-        $creator = Creator::create($creator_data + [
-                'user_id' => $user->id,
-                'step' => 3
-            ]);
-        $creator->filming_locations = $creatorRequest->input('filming_locations');
+        $creator=Creator::create([
+            'user_id'=>$user->id,
+            'method_of_filming'=>$data['method_of_filming'],
+            'price'=>$data['price'],
+            'followers_num'=>$data['followers_num'],
+            'specialization'=>$data['specialization'],
+            'instagram'=>$data['instagram'],
+            'twitter'=>$data['twitter'],
+            'snapchat'=>$data['snapchat'],
+            'linkedin'=>$data['linkedin'],
+
+        ]);
+        $creator->filming_locations=$creatorRequest->input('filming_locations');
         $creator->save();
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.index');
@@ -89,35 +102,85 @@ class BackendCreatorController extends Controller
 
     public function show(User $creator)
     {
-        $filming_locations = json_decode($creator->creator->filming_locations, true);
+        $filming_locations =$creator->creator->filming_locations;
         return view('admin.creators.show', compact('creator', 'filming_locations'));
 
     }
 
     public function changeStatus(User $creator)
     {
-        $creator->update(['is_active' => !$creator->is_active]);
+
+        $creator->is_active = !$creator->is_active;
+        $creator->save();
+        toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->back();
     }
 
-    public function edit($id)
+    public function edit(User $creator)
     {
-        //
+        $countries = Country::whereHas('cities')->get();
+        $name=explode(' ',$creator->name);
+        return view('admin.creators.edit', compact('countries','creator','name'));
+
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, $id)
+
+    public function update(CreatorRequest $creatorRequest, User $creator)
     {
-        //
+        $data=$creatorRequest->validated();
+      $creator->update([
+                    'name'=>$data['f_name'].' '.$data['l_name'],
+                    'phone_code'=>$data['phone_code'],
+                    'phone'=>$data['phone'],
+                    'email'=>$data['email'],
+                    'country_id'=>$data['country_id'],
+                    'city_id'=>$data['city_id'],
+                    'gender'=>$data['gender'],
+                    'birth_of_date'=>$data['birth_of_date'],
+                    'is_active'=>$data['is_active'],
+                    'password'=>$data['password'],
+                    'type'=>'creator',
+                    'updated_at'=>Carbon::now()
+                ]);
+        if ($creatorRequest->hasFile('avatar')) {
+            $file = $creatorRequest->file('avatar');
+            // Check if the temporary file exists
+            if (file_exists($file->getPathname())) {
+                try {
+                    $creator->clearMediaCollection('avatar');
+                    $creator->addMedia($file)->toMediaCollection('avatar');
+                } catch (\Exception $e) {
+                }
+            }
+        }
+
+
+       $creator->creator->update([
+            'method_of_filming'=>$data['method_of_filming'],
+            'price'=>$data['price'],
+            'followers_num'=>$data['followers_num'],
+            'specialization'=>$data['specialization'],
+            'instagram'=>$data['instagram'],
+            'twitter'=>$data['twitter'],
+            'snapchat'=>$data['snapchat'],
+            'linkedin'=>$data['linkedin'],
+        ]);
+        $creator->creator->filming_locations=$creatorRequest->input('filming_locations');
+        $creator->creator->save();
+        toastr()->success(__('utils/toastr.successful_process_message'));
+        return redirect()->route('admin.creators.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(User $creator)
     {
-        //
+        if($creator->getFirstMedia('avatar')){
+            $creator->clearMediaCollection('avatar');
+        }
+        $creator->delete();
+        toastr()->success(__('utils/toastr.successful_process_message'));
+        return redirect()->route('admin.creators.index');
     }
 }

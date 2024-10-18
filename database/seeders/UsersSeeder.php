@@ -16,9 +16,11 @@ class UsersSeeder extends Seeder
         $users = \App\Models\User::count();
         if($users==0)
             \App\Models\User::create([
-                'name'=>"مسؤول",
+                'name'=>"sueradmin",
                 'email'=>env('DEFAULT_EMAIL'),
-                'email_verified_at'=>date("Y-m-d h:i:s"), 
+                'type'=>'admin',
+                'is_active'=>true,
+                'email_verified_at'=>date("Y-m-d h:i:s"),
                 'password'=>bcrypt(env('DEFAULT_PASSWORD'))
             ]);
     }

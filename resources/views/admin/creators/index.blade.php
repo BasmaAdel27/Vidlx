@@ -61,7 +61,7 @@
                         @foreach($creators as $creator)
                             <tr>
                                 <td>{{$creator->id}}</td>
-                                <td>{{$creator->f_name}} {{$creator->l_name}}</td>
+                                <td>{{$creator->name}}</td>
                                 <td>{{$creator->email}}</td>
                                 <td>{{$creator->phone}}</td>
                                 <td>
@@ -76,15 +76,17 @@
                                 <td>{{$creator->city->name}}</td>
                                 <td>
                                     @if($creator->is_active == true)
-
-                                        <span class="btn btn-success"> مفعل</span>
+                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-success">
+                                            مفعل
+                                        </a>
                                     @else
-                                        <span class="btn btn-danger"> غير مفعل</span>
-
+                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-danger">
+                                            غير مفعل
+                                        </a>
                                     @endif
                                 </td>
                                 <td>
-                                    @can('admin-creators-read')
+                                    @can('creators-read')
                                         <a href="{{route('admin.creators.show',$creator)}}">
 							<span class="btn  btn-outline-primary btn-sm font-small mx-1">
 								<span class="fas fa-search "></span> عرض
@@ -106,7 +108,7 @@
                                     {{--							@endcan--}}
 
 
-                                    @can('admin-creators-update')
+                                    @can('creators-update')
                                         <a href="{{route('admin.creators.edit',$creator)}}">
 							<span class="btn  btn-outline-success btn-sm font-small mx-1">
 								<span class="fas fa-wrench "></span> تعديل
@@ -115,7 +117,7 @@
                                     @endcan
 
 
-                                    @can('admin-creators-delete')
+                                    @can('creators-delete')
                                         <form method="POST" action="{{route('admin.creators.destroy',$creator)}}"
                                               class="d-inline-block">@csrf @method("DELETE")
                                             <button class="btn  btn-outline-danger btn-sm font-small mx-1"
