@@ -1,38 +1,38 @@
 <?php
 # Backend Controllers
-use App\Http\Controllers\Backend\BackendCreatorController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Backend\BackendAdminController;
-use App\Http\Controllers\Backend\BackendNotificationsController;
-use App\Http\Controllers\Backend\BackendHelperController;
-use App\Http\Controllers\Backend\BackendTestController;
-use App\Http\Controllers\Backend\BackendProfileController;
-use App\Http\Controllers\Backend\BackendArticleController;
+use App\Http\Controllers\Backend\BackendAnnouncementController;
 use App\Http\Controllers\Backend\BackendArticleCommentController;
-use App\Http\Controllers\Backend\BackendSiteMapController;
-use App\Http\Controllers\Backend\BackendSettingController;
-use App\Http\Controllers\Backend\BackendContactController;
+use App\Http\Controllers\Backend\BackendArticleController;
+use App\Http\Controllers\Backend\BackendBuilderController;
 use App\Http\Controllers\Backend\BackendCategoryController;
-use App\Http\Controllers\Backend\BackendRedirectionController;
-use App\Http\Controllers\Backend\BackendUserController;
-use App\Http\Controllers\Backend\BackendTrafficsController;
-use App\Http\Controllers\Backend\BackendPageController;
+use App\Http\Controllers\Backend\BackendCityController;
+use App\Http\Controllers\Backend\BackendClientController;
+use App\Http\Controllers\Backend\BackendContactController;
+use App\Http\Controllers\Backend\BackendContactReplyController;
+use App\Http\Controllers\Backend\BackendCountryController;
+use App\Http\Controllers\Backend\BackendCreatorController;
+use App\Http\Controllers\Backend\BackendFaqController;
+use App\Http\Controllers\Backend\BackendFileController;
+use App\Http\Controllers\Backend\BackendHelperController;
 use App\Http\Controllers\Backend\BackendMenuController;
 use App\Http\Controllers\Backend\BackendMenuLinkController;
-use App\Http\Controllers\Backend\BackendFileController;
-use App\Http\Controllers\Backend\BackendFaqController;
-use App\Http\Controllers\Backend\BackendContactReplyController;
-use App\Http\Controllers\Backend\BackendAnnouncementController;
-use App\Http\Controllers\Backend\BackendPermissionController;
-use App\Http\Controllers\Backend\BackendUserPermissionController;
-use App\Http\Controllers\Backend\BackendUserRoleController;
+use App\Http\Controllers\Backend\BackendNotificationsController;
+use App\Http\Controllers\Backend\BackendPageController;
+use App\Http\Controllers\Backend\BackendProfileController;
+use App\Http\Controllers\Backend\BackendRedirectionController;
 use App\Http\Controllers\Backend\BackendRoleController;
+use App\Http\Controllers\Backend\BackendSettingController;
+use App\Http\Controllers\Backend\BackendSiteMapController;
 use App\Http\Controllers\Backend\BackendTagController;
-use App\Http\Controllers\Backend\BackendBuilderController;
-
-# Frontend Controllers
+use App\Http\Controllers\Backend\BackendTrafficsController;
+use App\Http\Controllers\Backend\BackendUserController;
+use App\Http\Controllers\Backend\BackendUserRoleController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
+use Illuminate\Support\Facades\Route;
+
+# Frontend Controllers
 
 Auth::routes();
 
@@ -103,6 +103,16 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::resource('creators', BackendCreatorController::class);
         Route::get('get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('get.cities');
         Route::post('creators/change_status', [BackendCreatorController::class, 'changeStatus'])->name('creators.change_status');
+
+        //clients
+        Route::resource('clients', BackendClientController::class);
+
+        //countries
+        Route::resource('countries', BackendCountryController::class);
+        Route::resource('cities', BackendCityController::class)->only(['edit','update','destroy','store']);
+        Route::get('admin/cities/create/{country_id}', [BackendCityController::class, 'create'])->name('cities.create');
+
+
     });
     Route::prefix('data')->name('data.')->group(function(){
         Route::post('/',[BackendHelperController::class,'get_data'])->name('index');

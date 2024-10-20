@@ -15,7 +15,7 @@ class Country extends Model implements TranslatableContract
 
     protected $guarded = ['created_at'];
     public $translatedAttributes = ['name'];
-    protected $fillable = ['code', 'emoji'];
+    protected $fillable = ['code', 'emoji','phone_code'];
 
     public function cities()
     {

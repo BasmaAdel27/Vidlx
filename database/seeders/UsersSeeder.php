@@ -16,7 +16,7 @@ class UsersSeeder extends Seeder
         $users = \App\Models\User::count();
         if($users==0)
             \App\Models\User::create([
-                'name'=>"sueradmin",
+                'name'=>"superadmin",
                 'email'=>env('DEFAULT_EMAIL'),
                 'type'=>'admin',
                 'is_active'=>true,

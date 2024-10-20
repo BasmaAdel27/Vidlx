@@ -183,7 +183,9 @@ return [
             'settings' => 'u',
             'traffics' => 'c,r,u,d',
             'profile' => 'r,u',
-            'creators'=> 'c,r,u,d'
+            'creators'=> 'c,r,u,d',
+            'orders'=> 'r,d',
+            'countries'=> 'c,r,u,d',
         ],
         'admin' => [
             'users' => 'c,r,u,d',
