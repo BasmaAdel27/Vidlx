@@ -17,6 +17,8 @@ class Country extends Model implements TranslatableContract
     public $translatedAttributes = ['name'];
     protected $fillable = ['code', 'emoji','phone_code'];
 
+    public $with = ['translations'];
+
     public function cities()
     {
         return $this->hasMany(City::class);

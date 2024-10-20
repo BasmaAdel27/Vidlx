@@ -147,6 +147,28 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'name' => 'name',
+        'email' => 'email',
+        'password' => 'password',
+        'password_confirmation' => 'password_confirmation',
+        'address' => 'address',
+        'city' => 'city',
+        'country' => 'country',
+        'province' => 'province',
+        'postal_code' => 'postal code',
+        'phone' => 'phone',
+        'gender' => 'gender',
+        'avatar' => 'avatar',
+        'title' => 'title',
+        'content' => 'content',
+        'description' => 'description',
+        'excerpt' => 'excerpt',
+        'date' => 'date',
+        'time' => 'time',
+        'available' => 'available',
+        'size' => 'size',
+        'price' => 'price',
+    ],
 
 ];

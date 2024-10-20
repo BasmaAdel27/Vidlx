@@ -9,12 +9,11 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
-
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\HasMedia;
-use Spatie\Image\Manipulations;
 use Spatie\Image\Enums\Fit;
 
 
@@ -24,6 +23,7 @@ class User extends Authenticatable implements HasMedia
     use HasFactory;
     use Notifiable;
     use InteractsWithMedia;
+    use HasApiTokens;
 
     /**
      * The attributes that are mass assignable.

@@ -6,13 +6,14 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
+use App\Helpers\ApiResponse;
 
 
 class Controller extends BaseController
 {
-    use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+    use AuthorizesRequests, DispatchesJobs, ValidatesRequests, ApiResponse;
     public function store_file($options=[])
-    {   
+    {
         $options = array_merge([
             //'source'=>"",
             'validation'=>"file",
@@ -29,7 +30,7 @@ class Controller extends BaseController
             'used_at'=>NULL,
         ],$options);
         return \App\Helpers\UploadFilesHelper::store_file($options);
- 
+
     }
     public function remove_hub_file($name)
     {
