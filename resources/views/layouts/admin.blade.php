@@ -238,7 +238,7 @@
                         <a href="{{route('admin.creators.index')}}" class="col-12 px-0" >
                             <div class="col-12 item-container px-0 d-flex " >
                                 <div style="width: 50px" class="px-3 text-center">
-                                    <span class="fal fa-key font-2"> </span>
+                                    <span class="fal fa-users font-2"> </span>
                                 </div>
                                 <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
                                     صناع المحتوى
@@ -246,23 +246,40 @@
                             </div>
                         </a>
                     @endcan
+                    @can('users-read')
+                        <a href="{{route('admin.clients.index')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-users font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    المستخدمين
+                                </div>
+                            </div>
+                        </a>
+                    @endcan
+                    @can('countries-read')
+                        <a href="{{route('admin.countries.index')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-plus font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    الدول
+                                </div>
+                            </div>
+                        </a>
+                    @endcan
 
-
-
-
-
-
-
-
-{{--                    <div class="col-12 px-0" style="cursor: pointer;">--}}
+                    {{--                    <div class="col-12 px-0" style="cursor: pointer;">--}}
 {{--                        <div class="col-12 item px-0 d-flex row " >--}}
 {{--                            <div class="col-12 d-flex px-0 item-container">--}}
 {{--                                <div style="width: 50px" class="px-3 text-center">--}}
-{{--                                    <span class="fal fa-newspaper font-2"> </span> --}}
+{{--                                    <span class="fal fa-newspaper font-2"> </span>--}}
 {{--                                </div>--}}
 {{--                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title has-sub-menu">--}}
 {{--                                    المحتوى--}}
-{{--                                </div> --}}
+{{--                                </div>--}}
 {{--                            </div>--}}
 {{--                            <div class="col-12 px-0" >--}}
 {{--                                <ul class="sub-item font-1" style="list-style:none;">--}}
@@ -280,7 +297,7 @@
 {{--                                        @endphp--}}
 {{--                                        @if($article_comments)--}}
 {{--                                        <span style="background: #d34339;border-radius: 2px;color:var(--background-1);display: inline-block;font-size: 11px;text-align: center;padding: 1px 5px;margin: 0px 8px">{{$article_comments}}</span>--}}
-{{--                                        --}}
+
 {{--                                        @endif--}}
 
 {{--                                    </a></li>--}}

@@ -31,11 +31,19 @@
                             <table class="table table-bordered">
                                 <tr>
                                     <th>الجنس</th>
-                                    <td>{{ $creator->gender }}</td>
+                                    <td>{{__('lang.'.$creator->gender) }}</td>
                                 </tr>
                                 <tr>
                                     <th>تاريخ الميلاد</th>
                                     <td>{{ $creator->birth_of_date }}</td>
+                                </tr>
+                                <tr>
+                                    <th>الدوله</th>
+                                    <td>{{ $creator->country->name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>المدينه</th>
+                                    <td>{{ $creator->city->name }}</td>
                                 </tr>
                                 <tr>
                                     <th>السعر</th>
@@ -54,8 +62,67 @@
 
                                 <tr>
                                     <th>طريقة التصوير</th>
-                                    <td>{{$creator->creator->method_of_filming}}</td>
+                                    <td>
+                                        @if($creator->creator->method_of_filming == 'camera')
+                                            كاميرا
+                                        @else
+                                            هاتف
+                                        @endif
+                                    </td>
                                 </tr>
+                                <tr>
+                                    <th>اماكن التصوير</th>
+                                    <td>
+                                        @if(is_array($filming_locations))
+                                            @foreach($filming_locations as $filming_location)
+                                                {{ __('lang.'.$filming_location) }}
+                                            @endforeach
+                                        @endif
+
+                                    </td>
+                                </tr>
+                                @if($creator->creator->instagram)
+                                <tr>
+                                    <th>انستجرام</th>
+                                    <td>
+                                        <a href="{{$creator->creator->instagram}}">{{$creator->creator->instagram}}</a>
+                                    </td>
+                                </tr>
+                                @endif
+                                @if($creator->creator->snapchat)
+                                    <tr>
+                                        <th>سناب شات</th>
+                                        <td>
+                                            <a href="{{$creator->creator->snapchat}}">{{$creator->creator->snapchat}}</a>
+                                        </td>
+                                    </tr>
+                                @endif
+                                @if($creator->creator->linkedin)
+                                    <tr>
+                                        <th>لينكدان</th>
+                                        <td>
+                                            <a href="{{$creator->creator->linkedin}}">{{$creator->creator->linkedin}}</a>
+                                        </td>
+                                    </tr>
+                                @endif
+                                @if($creator->creator->twitter)
+                                    <tr>
+                                        <th>منصه اكس</th>
+                                        <td>
+                                            <a href="{{$creator->creator->twitter}}">{{$creator->creator->twitter}}</a>
+                                        </td>
+                                    </tr>
+                                @endif
+                                    <tr>
+                                        <th>الحاله</th>
+                                        <td>
+                                           @if($creator->is_active)
+                                               مفعل
+                                            @else
+                                               غير مفعل
+                                           @endif
+                                        </td>
+                                    </tr>
                                 <!-- Add more fields as necessary -->
                             </table>
                         @else

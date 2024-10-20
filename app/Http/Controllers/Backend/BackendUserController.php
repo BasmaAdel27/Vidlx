@@ -22,16 +22,19 @@ class BackendUserController extends Controller
 
     public function index(Request $request)
     {
-        
+
         $users =  User::where(function($q)use($request){
             if($request->id!=null)
                 $q->where('id',$request->id);
             if($request->q!=null)
                 $q->where('name','LIKE','%'.$request->q.'%')->orWhere('phone','LIKE','%'.$request->q.'%')->orWhere('email','LIKE','%'.$request->q.'%');
-        })->withCount(['logs','articles','contacts','comments'])->with(['roles'])->orderBy('last_activity','DESC')->orderBy('id','DESC')->paginate();
+        }) ->whereDoesntHave('roles', function($q) {
+            $q->whereIn('name', ['client', 'creator']);
+        })->withCount(['logs','articles','contacts','comments'])
+            ->with(['roles'])->orderBy('last_activity','DESC')->orderBy('id','DESC')->paginate();
 
         return view('admin.users.index',compact('users'));
-        
+
     }
 
     /**
@@ -84,8 +87,8 @@ class BackendUserController extends Controller
 
         toastr()->success('تم إضافة المستخدم بنجاح','عملية ناجحة');
         return redirect()->route('admin.users.index');
-            
-        
+
+
     }
 
     /**
@@ -134,7 +137,7 @@ class BackendUserController extends Controller
             "bio"=>$request->bio,
             "blocked"=>$request->blocked,
             "email"=>$request->email,
-            
+
         ]);
         if(auth()->user()->can('user-roles-update')){
             $request->validate([

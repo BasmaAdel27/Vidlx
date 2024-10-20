@@ -82,6 +82,7 @@ class BackendCreatorController extends Controller
         }
 
         $creator = Creator::create([
+            'step'=>3,
             'user_id' => $user->id,
             'method_of_filming' => $data['method_of_filming'],
             'price' => $data['price'],

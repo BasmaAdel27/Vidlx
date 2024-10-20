@@ -2,7 +2,7 @@
 @section('content')
 <div class="col-12 p-3">
 	<div class="col-12 col-lg-12 p-0 main-box">
-	 
+
 		<div class="col-12 px-0">
 			<div class="col-12 p-0 row">
 				<div class="col-12 col-lg-4 py-3 px-3">
@@ -30,8 +30,8 @@
 		</div>
 		<div class="col-12 p-3" style="overflow:auto">
 			<div class="col-12 p-0" style="min-width:1100px;">
-				
-			
+
+
 			<table class="table table-bordered  table-hover">
 				<thead>
 					<tr>
@@ -45,10 +45,10 @@
 					<tr >
 						<td class="ui-state-default drag-handler" data-role="{{$role->id}}">{{$role->id}}</td>
 						<td>{{$role->name}}</td>
-					 
+
 						<td style="width: 270px;">
 
-					 
+
 							@can('roles-read')
 							<a href="{{route('admin.roles.show',$role)}}">
 								<span class="btn  btn-outline-success btn-sm font-1 mx-1">
@@ -56,6 +56,7 @@
 								</span>
 							</a>
 							@endcan
+                        @if($role->name!='superadmin')
 							@can('roles-update')
 							<a href="{{route('admin.roles.edit',$role)}}">
 								<span class="btn  btn-outline-success btn-sm font-1 mx-1">
@@ -63,6 +64,7 @@
 								</span>
 							</a>
 							@endcan
+
 							@can('roles-delete')
 							<form method="POST" action="{{route('admin.roles.destroy',$role)}}" class="d-inline-block">@csrf @method("DELETE")
 								<button class="btn  btn-outline-danger btn-sm font-1 mx-1" onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
@@ -70,6 +72,7 @@
 								</button>
 							</form>
 							@endcan
+                        @endif
 						</td>
 					</tr>
 					@endforeach

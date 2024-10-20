@@ -4,9 +4,9 @@
 	<!-- breadcrumb -->
     @php
         $breads = [
-            ['url' => url('/dashboard'), 'title' => 'لوحة التحكم', 'isactive' => false],
+            ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
             ['url' => route('admin.creators.index'), 'title' => 'صناع المحتوى', 'isactive' => false],
-            ['url' => '#', 'title' => 'تعديل صانع المحتوى :'.' '.$creator->f_name . ' ' . $creator->l_name, 'isactive' => true],
+            ['url' => '#', 'title' => $creator->name, 'isactive' => true],
         ];
     @endphp
 
