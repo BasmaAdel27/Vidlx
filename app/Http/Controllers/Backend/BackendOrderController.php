@@ -13,57 +13,50 @@ class BackendOrderController extends Controller
         $this->middleware('can:orders-read', ['only' => ['show', 'index']]);
         $this->middleware('can:orders-delete', ['only' => ['delete']]);
     }
+
     public function index(Request $request)
     {
-        $status=$request->status;
-        $query = Order::with(['creator.user', 'user'])
+        $query = Order::with(['creator', 'user'])
             ->where(function ($q) use ($request) {
                 if ($request->q != null) {
                     $q->where(function ($subQuery) use ($request) {
                         $subQuery->whereHas('user', function ($query) use ($request) {
                             $query->where('name', 'LIKE', '%' . $request->q . '%');
-                        })->orWhereHas('creator.user', function ($query) use ($request) {
-                                $query->where('name', 'LIKE', '%' . $request->q . '%');
+                        })->orWhereHas('creator', function ($query) use ($request) {
+                            $query->where('name', 'LIKE', '%' . $request->q . '%');
                         });
                     });
                 }
-            })->orwhere('id','LIKE', '%' . $request->q . '%')
-            ->orwhere('product_name','LIKE', '%' . $request->q . '%');
+            })->orwhere('id', 'LIKE', '%' . $request->q . '%')
+            ->orwhere('product_name', 'LIKE', '%' . $request->q . '%');
 
-        if ($request->status == 'new'){
-            $orders= $query->where('status',Order::NEW)->orderBy('id', 'DESC')->paginate();
-         }
-         elseif ($request->status == 'creating'){
-             $orders=$query->where('status',Order::CREATING)->orderBy('id', 'DESC')->paginate();
-         }
-         elseif ($request->status == 'editing'){
-             $orders=$query->where('status',Order::EDITING)->orderBy('id', 'DESC')->paginate();
+        $statusMap = [
+            'new' => Order::NEW,
+            'creating' => Order::CREATING,
+            'editing' => Order::EDITING,
+            'delivered' => Order::DELIVERED,
+        ];
 
-         }
-         elseif($request->status == 'delivered'){
-             $orders=$query->where('status',Order::DELIVERED)->orderBy('id', 'DESC')->paginate();
+        // Get the appropriate status from the map or default to 'declined'
+        $status = $statusMap[$request->status] ?? Order::DECLINED;
+        // Fetch the orders based on the status
+        $orders = $query->where('status', $status)->latest()->paginate();
 
-         }
-         else{
-             $orders=$query->where('status',Order::DECLINED)->orderBy('id', 'DESC')->paginate();
-         }
-
-        return view('admin.orders.index', compact('orders','status'));
+        return view('admin.orders.index', compact('orders', 'status'));
     }
 
 
-
-    public function show( Request $request ,Order $order)
+    public function show(Request $request, Order $order)
     {
-        $status=$request->status;
-        return view('admin.orders.show',compact('status','order'));
+        $status = $request->status;
+        return view('admin.orders.show', compact('status', 'order'));
     }
 
 
-    public function destroy(Order $order,Request $request)
+    public function destroy(Order $order, Request $request)
     {
         $order->delete();
         toastr()->success(__('utils/toastr.successful_process_message'));
-        return redirect()->route('admin.orders.index',['status',$request->status]);
+        return redirect()->route('admin.orders.index', ['status', $request->status]);
     }
 }

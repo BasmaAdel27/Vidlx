@@ -22,7 +22,7 @@ class Category extends Model implements HasMedia
         return 'slug';
     }
     public function user(){
-        return $this->belongsTo(\App\Models\User::class);
+        return $this->belongsTo(User::class);
     }
     public function getUrlAttribute(){
         return route('category.show',$this);

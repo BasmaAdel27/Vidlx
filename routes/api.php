@@ -1,8 +1,6 @@
 <?php
 
-use App\Http\Controllers\Site\AuthController;
-use App\Http\Controllers\Site\ProfileController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Site\{AuthController, OrderController, ProfileController};
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,8 +17,11 @@ use Illuminate\Support\Facades\Route;
 Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
 
-Route::prefix('site')->middleware(['auth:sanctum', 'ActiveAccount'])
+Route::prefix('site')->middleware(['auth:sanctum'])
     ->name('site.')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('profile', [ProfileController::class, 'show']);
+        // order
+        Route::post('store_order', [OrderController::class, 'store']);
+
     });

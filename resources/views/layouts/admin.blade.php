@@ -225,7 +225,7 @@
                     <a href="{{route('admin.users.index')}}" class="col-12 px-0" >
                         <div class="col-12 item-container px-0 d-flex " >
                             <div style="width: 50px" class="px-3 text-center">
-                                <span class="fal fa-users font-2"> </span>
+                                <span class="fal fa-key font-2"> </span>
                             </div>
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
                                 المشرفين
@@ -233,6 +233,21 @@
                         </div>
                     </a>
                     @endcan
+
+                    @can('countries-read')
+                        <a href="{{route('admin.countries.index')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-cloud font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    الدول
+                                </div>
+                            </div>
+                        </a>
+                    @endcan
+
+
 
                     @can('creators-read')
                         <a href="{{route('admin.creators.index')}}" class="col-12 px-0" >
@@ -258,24 +273,13 @@
                             </div>
                         </a>
                     @endcan
-                    @can('countries-read')
-                        <a href="{{route('admin.countries.index')}}" class="col-12 px-0" >
-                            <div class="col-12 item-container px-0 d-flex " >
-                                <div style="width: 50px" class="px-3 text-center">
-                                    <span class="fal fa-plus font-2"> </span>
-                                </div>
-                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
-                                    الدول
-                                </div>
-                            </div>
-                        </a>
-                    @endcan
+
                     @can('orders-read')
                     <div class="col-12 px-0" style="cursor: pointer;">
                         <div class="col-12 item px-0 d-flex row " >
                             <div class="col-12 d-flex px-0 item-container">
                                 <div style="width: 50px" class="px-3 text-center">
-                                    <span class="fal fa-newspaper font-2"> </span>
+                                    <span class="fal fa-shopping-cart font-2"> </span>
                                 </div>
                                 <div style="width: calc(100% - 50px)" class="px-2 item-container-title has-sub-menu">
                                                         الطلبات

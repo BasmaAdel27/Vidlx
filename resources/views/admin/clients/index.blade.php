@@ -78,7 +78,7 @@
                                             <input name="id" class="form-check-input change_creator_status"
                                                    type="checkbox"
                                                    id="flexSwitchCheckDefault1"
-                                                   {{old('blocked',$client??0)=="1"?"checked":""}} style="width: 50px;height:25px"
+                                                   {{old('blocked',$client??0)=="0"?"checked":""}} style="width: 50px;height:25px"
                                                    value="1" data-id="{{$client->id}}">
                                         </div>
                                     @endif

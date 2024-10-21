@@ -49,11 +49,8 @@
                             <th>الاسم</th>
                             <th>البريد الالكتروني</th>
                             <th>الجوال</th>
-                            <th>النوع</th>
-                            <th>تاريخ الميلاد</th>
-                            <th>الدوله</th>
-                            <th>المدينه</th>
-                            <th>الحاله</th>
+                            <th>الدولة / المدينة</th>
+                            <th>الحالة</th>
                             <th>تحكم</th>
                         </tr>
                         </thead>
@@ -64,42 +61,32 @@
                                 <td>{{$creator->name}}</td>
                                 <td>{{$creator->email}}</td>
                                 <td>{{$creator->phone}}</td>
-                                <td>
-                                    @if($creator->gender == 'female')
-                                        انثى
-                                    @else
-                                        ذكر
-                                    @endif
-                                </td>
-                                <td>{{$creator->birth_of_date}}</td>
-                                <td>{{$creator->country->name}}</td>
-                                <td>{{$creator->city->name}}</td>
-
+                                <td>{{$creator->country->name}} / {{$creator->city->name}}</td>
                                 <td>
                                     @if($creator)
                                         <div class="form-switch">
                                             <input name="id" class="form-check-input change_creator_status"
                                                    type="checkbox"
                                                    id="flexSwitchCheckDefault"
-                                                   {{old('blocked',$creator??0)=="1"?"checked":""}} style="width: 50px;height:25px"
+                                                   {{old('blocked',$creator??0)=="0"?"checked":""}} style="width: 50px;height:25px"
                                                    value="1" data-id="{{$creator->id}}">
                                         </div>
                                     @endif
                                 </td>
 
 
-{{--                                <td>--}}
+                                {{--                                <td>--}}
 
-{{--                                    @if($creator->blocked == true)--}}
-{{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-success">--}}
-{{--                                            مفعل--}}
-{{--                                        </a>--}}
-{{--                                    @else--}}
-{{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-danger">--}}
-{{--                                            غير مفعل--}}
-{{--                                        </a>--}}
-{{--                                    @endif--}}
-{{--                                </td>--}}
+                                {{--                                    @if($creator->blocked == true)--}}
+                                {{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-success">--}}
+                                {{--                                            مفعل--}}
+                                {{--                                        </a>--}}
+                                {{--                                    @else--}}
+                                {{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-danger">--}}
+                                {{--                                            غير مفعل--}}
+                                {{--                                        </a>--}}
+                                {{--                                    @endif--}}
+                                {{--                                </td>--}}
                                 <td>
                                     @can('creators-read')
                                         <a href="{{route('admin.creators.show',$creator)}}">

@@ -11,4 +11,7 @@ return [
     'street' => 'Street',
     'beach' => 'Beach',
     'other' => 'Other',
+
+    'landscape' => 'Landscape',
+    'portrait' => 'Portrait',
 ];

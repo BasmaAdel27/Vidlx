@@ -110,7 +110,7 @@ class BackendCreatorController extends Controller
     public function changeStatus(Request $request)
     {
         $creator = User::where('id', $request->id)->first();
-        $creator->update(['is_active' => !$creator->is_active]);
+        $creator->update(['blocked' => !$creator->blocked]);
         return 1;
     }
 

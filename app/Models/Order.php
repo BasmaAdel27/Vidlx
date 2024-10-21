@@ -5,11 +5,16 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Image\Enums\Fit;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-class Order extends Model
+class Order extends Model implements HasMedia
 {
-    use HasFactory, HasTimestamps;
+    use HasFactory, HasTimestamps, InteractsWithMedia;
 
+    protected $guarded = [];
     const NEW = 'new';   // new order
     const CREATING = 'creating';  // content creator is creating the order
     const EDITING = 'editing';  // video editor is editing the order
@@ -17,12 +22,62 @@ class Order extends Model
     const DECLINED = 'declined';
     const STATUSES = [self::DECLINED, self::NEW, self::CREATING, self::EDITING, self::DELIVERED];
 
+
+    const ANNOUNCEMENT = 'announcement';
+    const REVIEW = 'review';
+    const PRODUCT_SHOW = 'product_show';
+
+    const VIEDO_TYPES = [self::PRODUCT_SHOW, self::REVIEW, self::ANNOUNCEMENT];
+
+
+    public function getProductImage($type = 'thumb')
+    {
+        if ($this->product_img == null)
+            return env('DEFAULT_IMAGE');
+        else
+            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->product_img, $type);
+    }
+
+    public function getProductLogo($type = 'thumb')
+    {
+        if ($this->product_logo == null)
+            return env('DEFAULT_IMAGE');
+        else
+            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->product_logo, $type);
+    }
+
+    public function registerMediaConversions(Media $media = null): void
+    {
+        $this
+            ->addMediaConversion('tiny')
+            ->fit(Fit::Max, 120, 120)
+            ->width(120)
+            ->format('webp')
+            ->nonQueued();
+
+        $this
+            ->addMediaConversion('thumb')
+            ->fit(Fit::Max, 350, 1000)
+            ->width(350)
+            ->format('webp')
+            ->nonQueued();
+
+        $this
+            ->addMediaConversion('original')
+            ->fit(Fit::Max, 1200, 10000)
+            ->width(1200)
+            ->format('webp')
+            ->nonQueued();
+
+    }
+
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
+
     public function creator()
     {
-        return $this->belongsTo(Creator::class,'user_id');
+        return $this->belongsTo(User::class, 'creator_id');
     }
 }

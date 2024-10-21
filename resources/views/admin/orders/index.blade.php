@@ -53,7 +53,7 @@
                             <tr>
                                 <td>{{$order->id}}</td>
                                 <td>{{$order->user->name}}</td>
-                                <td>{{$order->creator->user->name}}</td>
+                                <td>{{$order->creator->name}}</td>
                                 <td>{{$order->product_name}}</td>
                                 <td>
                                     @if($order->video_type)

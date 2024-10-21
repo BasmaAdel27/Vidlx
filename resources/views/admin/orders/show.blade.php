@@ -14,10 +14,10 @@
     </div>
     <div class="col-12 py-5 rounded-2" style="text-align: center;background: var(--background-1);margin-top: -5px;">
         <div class="col-12" style="display:flex;justify-content: center;">
-            <img src="{{$order->creator->user->getUserAvatar()}}" style="width:130px;height: 130px;border-radius: 50%;">
+{{--            <img src="{{$order->creator->user->getUserAvatar()}}" style="width:130px;height: 130px;border-radius: 50%;">--}}
         </div>
         <div class="col-12 p-2 text-center" style="overflow:auto;">
-          <a href="{{route('admin.creators.show',$order->creator_id)}}"> اسم صانع المحتوى  : {{$order->creator->user->name}}</a> <br>
+          <a href="{{route('admin.creators.show',$order->creator_id)}}"> اسم صانع المحتوى  : {{$order->creator->name}}</a> <br>
 
         </div>
     </div>
@@ -50,7 +50,7 @@
                                     <td>{{ $order->user->birth_of_date }}</td>
                                 </tr>
                                 <tr>
-                                    <th>الدوله</th>
+                                    <th>الدولة</th>
                                     <td>{{ $order->user->country->name }}</td>
                                 </tr>
 
@@ -81,12 +81,19 @@
                             </tr>
                             <tr>
                                 <th>وصف المنتج</th>
-                                <td>{{$order->Product_desc  }}</td>
+                                <td>{{$order->product_desc}}</td>
                             </tr>
                             @if($order->product_img)
                                 <tr>
-                                    <th>صوره المنتج</th>
-                                    <td><img src="{{$order->getUserAvatar()}}" style="width:40px"></td>
+                                    <th>صورة المنتج</th>
+                                    <td><img src="{{$order->getProductImage()}}" style="width:40px"></td>
+                                </tr>
+                            @endif
+
+                            @if($order->product_logo)
+                                <tr>
+                                    <th>لوجو المنتج</th>
+                                    <td><img src="{{$order->getProductLogo()}}" style="width:40px"></td>
                                 </tr>
                             @endif
                             @if($order->product_link)
@@ -115,7 +122,7 @@
                             </tr>
                             <tr>
                                 <th> طريقه عرض الفيديو</th>
-                                <td>{{ __('lang.' .$order->video_way )}}</td>
+                                <td>{{ __('lang.' .$order->video_shot )}}</td>
                             </tr>
                             <tr>
                                 <th> طبيعه المشهد المطلوب</th>
