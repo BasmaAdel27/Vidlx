@@ -236,10 +236,10 @@
                         الحاله
                     </div>
                     <div class="col-12 pt-3">
-                        <select class="form-control" name="is_active" required>
+                        <select class="form-control" name="blocked" required>
                             <option>اختر من فضلك</option>
-                            <option @if($creator->is_active=="0") selected @endif value="0">غير مفعل</option>
-                            <option @if($creator->is_active=="1") selected @endif value="1">مفعل</option>
+                            <option @if($creator->blocked=="0") selected @endif value="0">غير مفعل</option>
+                            <option @if($creator->blocked=="1") selected @endif value="1">مفعل</option>
                         </select>
                     </div>
                 </div>

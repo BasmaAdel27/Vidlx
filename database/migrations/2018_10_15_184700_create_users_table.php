@@ -22,7 +22,6 @@ return new class extends Migration {
             $table->foreignId('city_id')->nullable()->constrained('cities')->cascadeOnDelete();
             $table->enum('gender', ['female', 'male'])->nullable();
             $table->date('birth_of_date')->nullable();
-            $table->boolean('is_active')->default(false);
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamp('last_activity')->nullable()->index();
             $table->string('password');

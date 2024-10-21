@@ -69,7 +69,7 @@ class BackendCreatorController extends Controller
             'city_id' => $data['city_id'],
             'gender' => $data['gender'],
             'birth_of_date' => $data['birth_of_date'],
-            'is_active' => $data['is_active'],
+            'blocked' => $data['blocked'],
             'password' => bcrypt($data['password']),
             'type' => 'creator',
             'email_verified_at' => Carbon::now(),
@@ -135,7 +135,7 @@ class BackendCreatorController extends Controller
             'city_id' => $data['city_id'],
             'gender' => $data['gender'],
             'birth_of_date' => $data['birth_of_date'],
-            'is_active' => $data['is_active'],
+            'blocked' => $data['blocked'],
             'password' => bcrypt($data['password']),
             'type' => 'creator',
             'updated_at' => Carbon::now()

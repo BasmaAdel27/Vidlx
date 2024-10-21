@@ -1,0 +1,107 @@
+@extends('layouts.admin')
+@section('content')
+    <div class="col-12 p-3">
+        <!-- breadcrumb -->
+        @php
+            $breads = [
+                ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
+                ['url' => route('admin.orders.index',['status',$status]), 'title' => 'الطلبات ' . '(' . __('lang.' . $status) . ')', 'isactive' => true],
+            ];
+        @endphp
+
+        <x-bread-crumb :breads="$breads"></x-bread-crumb>
+        <!-- /breadcrumb -->
+        <div class="col-12 col-lg-12 p-0 main-box">
+            <div class="col-12 px-0">
+                <div class="col-12 p-0 row">
+                    <div class="col-12 col-lg-4 py-3 px-3">
+                        <span class="fas fa-user-circle"></span>الطلبات
+                    </div>
+                    <div class="col-12 col-lg-4 p-0">
+                    </div>
+                </div>
+                <div class="col-12 divider" style="min-height: 2px;"></div>
+            </div>
+
+            <div class="col-12 py-2 px-2 row">
+                <div class="col-12 col-lg-4 p-2">
+                    <form method="GET">
+                        <input type="hidden" name="status" value="{{ request('status') }}">
+                        <input type="text" name="q" value="{{ request()->get('q') }}"  class="form-control">
+                    </form>
+                </div>
+            </div>
+            <div class="col-12 p-3" style="overflow:auto">
+                <div class="col-12 p-0">
+
+
+                    <table class="table table-bordered  table-hover">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th> المستخدم</th>
+                            <th>صانع المحتوى</th>
+                            <th>اسم المنتج</th>
+                            <th>نوع الفيديو</th>
+                            <th>نشر الفيديو لدى صانع المحتوى</th>
+                            <th>الحاله</th>
+                            <th>تحكم</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($orders as $order)
+                            <tr>
+                                <td>{{$order->id}}</td>
+                                <td>{{$order->user->name}}</td>
+                                <td>{{$order->creator->user->name}}</td>
+                                <td>{{$order->product_name}}</td>
+                                <td>
+                                    @if($order->video_type)
+                                    {{ __('lang.' . $order->video_type)}}</td>
+                                @endif
+                                <td>
+                                    @if($order->add_video_to_creator)
+                                        نعم
+                                    @else
+                                        لا
+                                    @endif
+                                </td>
+                                <td>{{__('lang.'.$order->status)}}</td>
+
+
+                                <td>
+                                    @can('orders-read')
+                                        <a href="{{route('admin.orders.show',[$order,'status'=>$order->status])}}">
+                                            <span class="btn  btn-outline-primary btn-sm font-small mx-1">
+                                                <span class="fas fa-search "></span> التفاصيل
+                                            </span>
+                                        </a>
+                                    @endcan
+
+                      @if($status == 'delivered' || $status== 'declined')
+                                    @can('orders-delete')
+                                        <form method="POST" action="{{route('admin.orders.destroy',$order)}}"
+                                              class="d-inline-block">@csrf @method("DELETE")
+                                            <button class="btn  btn-outline-danger btn-sm font-small mx-1"
+                                                    onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
+                                                <span class="fas fa-trash "></span> حذف
+                                            </button>
+                                        </form>
+                                    @endcan
+                      @endif
+
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-12 p-3">
+                {{$orders->appends(request()->query())->render()}}
+            </div>
+        </div>
+    </div>
+@endsection
+
+

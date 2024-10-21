@@ -116,7 +116,7 @@
                                     <tr>
                                         <th>الحاله</th>
                                         <td>
-                                           @if($creator->is_active)
+                                           @if($creator->blocked)
                                                مفعل
                                             @else
                                                غير مفعل

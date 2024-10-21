@@ -34,7 +34,7 @@ class CreatorRequest extends FormRequest
             'twitter'=>'nullable',
             'snapchat'=>'nullable',
             'linkedin'=>'nullable',
-            'is_active'=>'required|in:0,1',
+            'blocked'=>'required|in:0,1',
 
         ];
         if (!$this->isMethod('PUT')) {

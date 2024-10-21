@@ -18,6 +18,7 @@ use App\Http\Controllers\Backend\BackendHelperController;
 use App\Http\Controllers\Backend\BackendMenuController;
 use App\Http\Controllers\Backend\BackendMenuLinkController;
 use App\Http\Controllers\Backend\BackendNotificationsController;
+use App\Http\Controllers\Backend\BackendOrderController;
 use App\Http\Controllers\Backend\BackendPageController;
 use App\Http\Controllers\Backend\BackendProfileController;
 use App\Http\Controllers\Backend\BackendRedirectionController;
@@ -111,6 +112,9 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::resource('countries', BackendCountryController::class);
         Route::resource('cities', BackendCityController::class)->only(['edit','update','destroy','store']);
         Route::get('admin/cities/create/{country_id}', [BackendCityController::class, 'create'])->name('cities.create');
+
+        //orders
+        Route::resource('orders', BackendOrderController::class)->except(['create','store']);
 
 
     });
