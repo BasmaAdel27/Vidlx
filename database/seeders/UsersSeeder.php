@@ -19,7 +19,7 @@ class UsersSeeder extends Seeder
                 'name'=>"superadmin",
                 'email'=>env('DEFAULT_EMAIL'),
                 'type'=>'admin',
-                'is_active'=>true,
+                'blocked'=>false,
                 'email_verified_at'=>date("Y-m-d h:i:s"),
                 'password'=>bcrypt(env('DEFAULT_PASSWORD'))
             ]);

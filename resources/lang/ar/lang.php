@@ -32,4 +32,17 @@ return [
     'street' => 'الشارع',
     'beach' => 'الشاطئ',
     'other' => 'اخرى',
+
+    //video_type
+    'announcement'=>'إعلان',
+    'review'=>'تجربه منتج',
+    'product_show'=>'عرض منتج',
+
+
+    //order status
+    'new'=>'حديث',
+    'creating'=>'لدى صانع المحتوى',
+    'editing'=>'لدى مصمم الفيديو',
+    'delivered'=>'تم التسليم',
+    'declined'=>'تم الالغاء',
 ];

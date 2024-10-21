@@ -81,7 +81,7 @@
                                             <input name="id" class="form-check-input change_creator_status"
                                                    type="checkbox"
                                                    id="flexSwitchCheckDefault"
-                                                   {{old('is_active',$creator??0)=="1"?"checked":""}} style="width: 50px;height:25px"
+                                                   {{old('blocked',$creator??0)=="1"?"checked":""}} style="width: 50px;height:25px"
                                                    value="1" data-id="{{$creator->id}}">
                                         </div>
                                     @endif
@@ -90,7 +90,7 @@
 
 {{--                                <td>--}}
 
-{{--                                    @if($creator->is_active == true)--}}
+{{--                                    @if($creator->blocked == true)--}}
 {{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-success">--}}
 {{--                                            مفعل--}}
 {{--                                        </a>--}}

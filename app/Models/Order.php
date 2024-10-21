@@ -23,6 +23,6 @@ class Order extends Model
     }
     public function creator()
     {
-        return $this->belongsTo(Creator::class);
+        return $this->belongsTo(Creator::class,'user_id');
     }
 }

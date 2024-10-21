@@ -270,6 +270,41 @@
                             </div>
                         </a>
                     @endcan
+                    @can('orders-read')
+                    <div class="col-12 px-0" style="cursor: pointer;">
+                        <div class="col-12 item px-0 d-flex row " >
+                            <div class="col-12 d-flex px-0 item-container">
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-newspaper font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title has-sub-menu">
+                                                        الطلبات
+                                </div>
+                            </div>
+                            <div class="col-12 px-0" >
+                                <ul class="sub-item font-1" style="list-style:none;">
+
+                                        <li><a href="{{route('admin.orders.index',['status'=>'new'])}}" style="font-size: 14px;">
+                                                <span class="fal fa-plus px-2" style="width: 28px;font-size: 15px;"></span> الطلبات الحديثه</a></li>
+                                        <li><a href="{{route('admin.orders.index',['status'=>'creating'])}}" style="font-size: 14px;">
+                                                <span class="fal fa-newspaper px-2" style="width: 28px;font-size: 15px;"></span> الطلبات لدى صانع المحتوى</a></li>
+                                        <li><a href="{{route('admin.orders.index',['status'=>'editing'])}}" style="font-size: 14px;">
+                                                <span class="fal fa-edit px-2" style="width: 28px;font-size: 15px;"></span> الطلبات لدى مصمم الفيديو</a></li>
+                                        <li><a href="{{route('admin.orders.index',['status'=>'delivered'])}}" style="font-size: 14px;">
+                                                <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات المقبوله</a></li>
+                                        <li><a href="{{route('admin.orders.index',['status'=>'declined'])}}" style="font-size: 14px;">
+                                                <span class="fal fa-dagger px-2" style="width: 28px;font-size: 15px;"></span> الطلبات الملغيه </a></li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    @endcan
+
+
+
+
+
 
                     {{--                    <div class="col-12 px-0" style="cursor: pointer;">--}}
 {{--                        <div class="col-12 item px-0 d-flex row " >--}}

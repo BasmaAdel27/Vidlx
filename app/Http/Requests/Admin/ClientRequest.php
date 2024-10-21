@@ -25,7 +25,7 @@ class ClientRequest extends FormRequest
             'country_id'=>"required",
             'gender'=>"required",
             'birth_of_date'=>"required",
-            'is_active'=>'required|in:0,1',
+            'blocked'=>'required|in:0,1',
 
         ];
         if (!$this->isMethod('PUT')) {

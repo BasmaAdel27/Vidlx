@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->foreignId('creator_id')->after('user_id')->nullable()->constrained('creators')->cascadeOnDelete();
+            $table->foreignId('creator_id')->after('user_id')
+                ->nullable()->constrained('creators')->references('user_id')->cascadeOnDelete();
         });
     }
 
