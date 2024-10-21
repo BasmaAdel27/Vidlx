@@ -17,18 +17,16 @@ class BackendOrderController extends Controller
     public function index(Request $request)
     {
         $query = Order::with(['creator', 'user'])
-            ->where(function ($q) use ($request) {
-                if ($request->q != null) {
-                    $q->where(function ($subQuery) use ($request) {
-                        $subQuery->whereHas('user', function ($query) use ($request) {
-                            $query->where('name', 'LIKE', '%' . $request->q . '%');
-                        })->orWhereHas('creator', function ($query) use ($request) {
-                            $query->where('name', 'LIKE', '%' . $request->q . '%');
-                        });
+            ->when($request->q, function ($q) use ($request) {
+                $q->where(function ($subQuery) use ($request) {
+                    $subQuery->whereHas('user', function ($query) use ($request) {
+                        $query->where('name', 'LIKE', '%' . $request->q . '%');
+                    })->orWhereHas('creator', function ($query) use ($request) {
+                        $query->where('name', 'LIKE', '%' . $request->q . '%');
                     });
-                }
-            })->orwhere('id', 'LIKE', '%' . $request->q . '%')
-            ->orwhere('product_name', 'LIKE', '%' . $request->q . '%');
+                })->orWhere('id', 'LIKE', '%' . $request->q . '%')
+                    ->orWhere('product_name', 'LIKE', '%' . $request->q . '%');
+            });
 
         $statusMap = [
             'new' => Order::NEW,
@@ -37,10 +35,11 @@ class BackendOrderController extends Controller
             'delivered' => Order::DELIVERED,
         ];
 
-        // Get the appropriate status from the map or default to 'declined'
         $status = $statusMap[$request->status] ?? Order::DECLINED;
-        // Fetch the orders based on the status
+
+// Apply status condition and paginate the results
         $orders = $query->where('status', $status)->latest()->paginate();
+
 
         return view('admin.orders.index', compact('orders', 'status'));
     }

@@ -49,7 +49,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($orders as $order)
+                        @forelse ($orders as $order)
                             <tr>
                                 <td>{{$order->id}}</td>
                                 <td>{{$order->user->name}}</td>
@@ -92,7 +92,12 @@
 
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                            </tr>
+                            @endforelse
+
                         </tbody>
                     </table>
                 </div>
