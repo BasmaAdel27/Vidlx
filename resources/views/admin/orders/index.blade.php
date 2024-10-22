@@ -5,8 +5,10 @@
         @php
             $breads = [
                 ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
-                ['url' => route('admin.orders.index',['status',$status]), 'title' => 'الطلبات ' . '(' . __('lang.' . $status) . ')', 'isactive' => true],
-            ];
+                ['url' => route('admin.orders.index', isset($status) ? ['status' => $status] : []),
+                'title' => 'الطلبات ' . (isset($status) ? '(' . __('lang.' . $status) . ')' : ''),
+                'isactive' => true],
+                            ];
         @endphp
 
         <x-bread-crumb :breads="$breads"></x-bread-crumb>
@@ -77,9 +79,9 @@
                                             </span>
                                         </a>
                                     @endcan
-
-                      @if($status == 'delivered' || $status== 'declined')
-                                    @can('orders-delete')
+                                @unlessrole('creator|editor')
+                                        @can('orders-delete')
+                                        @if(in_array($order->status, ['delivered', 'declined']))
                                         <form method="POST" action="{{route('admin.orders.destroy',$order)}}"
                                               class="d-inline-block">@csrf @method("DELETE")
                                             <button class="btn  btn-outline-danger btn-sm font-small mx-1"
@@ -87,8 +89,35 @@
                                                 <span class="fas fa-trash "></span> حذف
                                             </button>
                                         </form>
+                                       @endif
                                     @endcan
-                      @endif
+                                @endunlessrole
+                                @hasrole('creator|editor')
+                                    @can('orders-update')
+                                        @if(in_array($order->status,['new','creating']))
+                                            <a href="{{route('admin.orders.edit',$order)}}">
+                                                <span class="btn  btn-outline-success btn-sm font-small mx-1">
+                                                    <span class="fas fa-wrench "></span> تعديل
+                                                </span>
+                                            </a>
+                                        @else
+                                            @role('editor')
+                                                @if(in_array($order->status,['editing']))
+                                                    <a href="{{route('admin.orders.edit',$order)}}">
+                                                <span class="btn  btn-outline-success btn-sm font-small mx-1">
+                                                    <span class="fas fa-wrench "></span> تعديل
+                                                </span>
+                                                    </a>
+                                                @endif
+                                            @endrole
+                                                <a href="{{$order->getFirstMediaUrl('product_video')}}" download>
+                                            <span class="btn  btn-primary btn-sm font-small mx-1">
+                                                تنزيل الفيديو
+                                            </span>
+                                                </a>
+                                        @endif
+                                    @endcan
+                                @endhasrole
 
                                 </td>
                             </tr>

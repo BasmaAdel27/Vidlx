@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Country\Country;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
@@ -29,37 +30,29 @@ class BackendUserController extends Controller
             if ($request->q != null)
                 $q->where('name', 'LIKE', '%' . $request->q . '%')->orWhere('phone', 'LIKE', '%' . $request->q . '%')->orWhere('email', 'LIKE', '%' . $request->q . '%');
         })->whereDoesntHave('roles', function ($q) {
-            $q->whereIn('name', ['client', 'creator']);
-        })->withCount(['logs', 'articles', 'contacts', 'comments'])
-            ->whereNot('type',User::CLIENT)
+            $q->whereIn('name', ['creator']);
+        })->where('type','admin')->withCount(['logs', 'articles', 'contacts', 'comments'])
             ->orderBy('last_activity', 'DESC')->orderBy('id', 'DESC')->paginate();
 
         return view('admin.users.index', compact('users'));
 
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function create()
     {
-        $roles = Role::get();
-        return view('admin.users.create', compact('roles'));
+        $roles = Role::where('name','!=','creator')->get();
+        $countries = include database_path('init_data/country.php');
+        return view('admin.users.create', compact('roles','countries'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(Request $request)
     {
         $request->validate([
             'name' => "nullable|max:190",
-            'phone' => "nullable|max:190",
+            'phone_code'=>'required',
+            'phone' => "nullable|max:190|unique:users,phone",
             'bio' => "nullable|max:5000",
             'blocked' => "required|in:0,1",
             'email' => "required|unique:users,email",
@@ -67,8 +60,10 @@ class BackendUserController extends Controller
         ]);
         $user = User::create([
             "name" => $request->name,
+            "phone_code" => $request->phone_code,
             "phone" => $request->phone,
             "bio" => $request->bio,
+            "type"=>'admin',
             "blocked" => $request->blocked,
             "email" => $request->email,
             "password" => \Hash::make($request->password),
@@ -111,22 +106,18 @@ class BackendUserController extends Controller
      */
     public function edit(User $user)
     {
-        $roles = Role::get();
-        return view('admin.users.edit', compact('user', 'roles'));
+        $roles = Role::where('name','!=','creator')->get();
+        $countries = include database_path('init_data/country.php');
+        return view('admin.users.edit', compact('countries','user', 'roles'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @param \App\Models\User $user
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(Request $request, User $user)
     {
         $request->validate([
             'name' => "nullable|max:190",
-            'phone' => "nullable|max:190",
+            'phone_code'=>'required',
+            'phone' => "nullable|max:190|unique:users,phone",
             'bio' => "nullable|max:5000",
             'blocked' => "required|in:0,1",
             'email' => "required|unique:users,email," . $user->id,
@@ -134,6 +125,7 @@ class BackendUserController extends Controller
         ]);
         $user->update([
             "name" => $request->name,
+            "phone_code" => $request->phone_code,
             "phone" => $request->phone,
             "bio" => $request->bio,
             "blocked" => $request->blocked,
@@ -145,7 +137,8 @@ class BackendUserController extends Controller
                 'roles' => "required|array",
                 'roles.*' => "required|exists:roles,id",
             ]);
-            $user->syncRoles($request->roles);
+            $roleNames = Role::whereIn('id', $request->roles)->pluck('name')->toArray();
+            $user->syncRoles($roleNames);
         }
 
         if ($request->password != null) {

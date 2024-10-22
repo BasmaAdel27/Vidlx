@@ -275,6 +275,33 @@
                     @endcan
 
                     @can('orders-read')
+                    @hasanyrole('creator|editor')
+                        <a href="{{route('admin.orders.my_orders')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-shopping-cart font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    الطلبات
+                                </div>
+                            </div>
+                        </a>
+
+                    @endhasanyrole
+                    @hasrole('creator')
+                        <a href="{{route('admin.creator.videos')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-list font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    أعمالي
+                                </div>
+                            </div>
+                        </a>
+                    @endhasrole
+
+                @unlessrole('creator|editor')
                     <div class="col-12 px-0" style="cursor: pointer;">
                         <div class="col-12 item px-0 d-flex row " >
                             <div class="col-12 d-flex px-0 item-container">
@@ -297,12 +324,13 @@
                                         <li><a href="{{route('admin.orders.index',['status'=>'delivered'])}}" style="font-size: 14px;">
                                                 <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات المقبوله</a></li>
                                         <li><a href="{{route('admin.orders.index',['status'=>'declined'])}}" style="font-size: 14px;">
-                                                <span class="fal fa-dagger px-2" style="width: 28px;font-size: 15px;"></span> الطلبات الملغيه </a></li>
+                                                <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات الملغيه </a></li>
 
                                 </ul>
                             </div>
                         </div>
                     </div>
+                @endunlessrole
                     @endcan
 
 

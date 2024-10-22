@@ -46,6 +46,8 @@ class Order extends Model implements HasMedia
             return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->product_logo, $type);
     }
 
+
+
     public function registerMediaConversions(Media $media = null): void
     {
         $this
@@ -79,5 +81,10 @@ class Order extends Model implements HasMedia
     public function creator()
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function editor()
+    {
+        return $this->belongsTo(User::class, 'editor_id');
     }
 }

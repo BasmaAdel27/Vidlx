@@ -78,10 +78,10 @@
                                     <select class="form-select form-control" id="countryCode" name="phone_code" required
                                             style="max-width: 100px;">
                                         <option>اختر الكود</option>
-                                        @foreach($countries as $country)
-                                            <option @if(old('phone_code') == $country->phone_code) selected
-                                                    @endif value="{{ $country->phone_code }}">
-                                                {{ $country->emoji }} {{ $country->phone_code }}
+                                        @foreach($data_countries as $data_country)
+                                            <option @if(old('phone_code') == $data_country['phone']) selected
+                                                    @endif value="{{$data_country['phone'] }}">
+                                                {{ $data_country['emoji'] }} {{ $data_country['phone'] }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -132,8 +132,8 @@
                             <div class="col-12 pt-3">
                                 <select class="form-control" name="blocked" required>
                                     <option>اختر من فضلك</option>
-                                    <option @if(old('blocked')=="0") selected @endif value="0">غير مفعل</option>
-                                    <option @if(old('blocked')=="1") selected @endif value="1">مفعل</option>
+                                    <option @if(old('blocked')=="0") selected @endif value="0"> مفعل</option>
+                                    <option @if(old('blocked')=="1") selected @endif value="1"> غير مفعل</option>
                                 </select>
                             </div>
                         </div>

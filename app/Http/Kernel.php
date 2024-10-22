@@ -72,6 +72,8 @@ class Kernel extends HttpKernel
         'ActiveAccount' => \App\Http\Middleware\ActiveAccount::class,
         'RateLimit'=> \App\Http\Middleware\RateLimit::class,
         //'CheckRole' => \App\Http\Middleware\CheckRole::class,
-        
+        'ExcludeRole' => \App\Http\Middleware\ExcludeRole::class,
+        'Role' => \App\Http\Middleware\Role::class,
+
     ];
 }

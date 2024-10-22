@@ -55,7 +55,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($creators as $creator)
+                        @forelse($creators as $creator)
                             <tr>
                                 <td>{{$creator->id}}</td>
                                 <td>{{$creator->name}}</td>
@@ -132,7 +132,11 @@
 
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                 </div>

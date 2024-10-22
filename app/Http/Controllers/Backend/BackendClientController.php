@@ -38,7 +38,9 @@ class BackendClientController extends Controller
     public function create()
     {
         $countries=Country::with('translations')->get();
-        return view('admin.clients.create',compact('countries'));
+        $data_countries = include database_path('init_data/country.php');
+
+        return view('admin.clients.create',compact('countries','data_countries'));
     }
 
 
@@ -51,7 +53,6 @@ class BackendClientController extends Controller
         $client->email_verified_at= Carbon::now();
          $client->created_at= Carbon::now();
         $client->save();
-        $client->assignRole('client');
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.clients.index');
 
@@ -61,9 +62,10 @@ class BackendClientController extends Controller
     public function edit( User $client)
     {
         $countries=Country::with('translations')->get();
+        $data_countries = include database_path('init_data/country.php');
         $name = explode(' ', $client->name);
 
-        return view('admin.clients.edit',compact('countries','client','name'));
+        return view('admin.clients.edit',compact('data_countries','countries','client','name'));
     }
 
 

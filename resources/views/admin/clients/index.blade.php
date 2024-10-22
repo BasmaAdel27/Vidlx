@@ -57,7 +57,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($clients as $client)
+                        @forelse($clients as $client)
                             <tr>
                                 <td>{{$client->id}}</td>
                                 <td>{{$client->name}}</td>
@@ -108,7 +108,11 @@
 
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                 </div>

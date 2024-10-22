@@ -10,8 +10,8 @@
 		</x-bread-crumb>
 	<!-- /breadcrumb -->
 	<div class="col-12 col-lg-12 p-0 ">
-	 
-		
+
+
 		<form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.users.store')}}">
 		@csrf
 
@@ -23,8 +23,8 @@
 				<div class="col-12 divider" style="min-height: 2px;"></div>
 			</div>
 			<div class="col-12 p-3 row">
-				
-			
+
+
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
 					الاسم
@@ -33,13 +33,13 @@
 					<input type="text" name="name" required minlength="3"  maxlength="190" class="form-control" value="{{old('name')}}" >
 				</div>
 			</div>
-			
+
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
-					البريد
+					 البريد الالكتروني
 				</div>
 				<div class="col-12 pt-3">
-					<input type="email" name="email"  class="form-control"  value="{{old('email')}}" >
+					<input type="email" name="email"  class="form-control" required value="{{old('email')}}" >
 				</div>
 			</div>
 			<div class="col-12 col-lg-6 p-2">
@@ -50,7 +50,7 @@
 					<input type="password" name="password"  class="form-control" required minlength="8" >
 				</div>
 			</div>
-			
+
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
 					الصورة الشخصية
@@ -59,18 +59,35 @@
 					<input type="file" name="avatar"  class="filepond"  accept="image/*" >
 				</div>
 				<div class="col-12 p-0">
-					
+
 				</div>
 			</div>
-			<div class="col-12 col-lg-6 p-2">
-				<div class="col-12">
-					الهاتف
-				</div>
-				<div class="col-12 pt-3">
-					<input type="text" name="phone"   maxlength="190" class="form-control"  value="{{old('phone')}}" >
-				</div>
-			</div>
-			@if(auth()->user()->can('user-roles-update'))
+                <div class="col-12 col-lg-6 p-2">
+                    <div class="col-12">
+                        الجوال
+                    </div>
+                <div class="col-12" style="margin-top: 18px;">
+                    <div class="input-group">
+                        <!-- Country Code Dropdown -->
+                        <select class="form-select form-control" id="countryCode" name="phone_code"
+                                style="max-width: 100px;">
+                            <option>اختر الكود</option>
+                            @foreach($countries as $country)
+                                <option @if(old('phone_code') == $country['phone']) selected
+                                        @endif value="{{ $country['phone']}}">
+                                    {{ $country['emoji'] }} {{ $country['phone']}}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <!-- Phone Number Input -->
+                        <input type="tel" class="form-control"  id="phone"   name="phone"
+                               value="{{ old('phone') }}">
+                    </div>
+                </div>
+            </div>
+
+        @if(auth()->user()->can('user-roles-update'))
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
 					الصلاحية
@@ -104,12 +121,12 @@
 				</div>
 			</div>
 			</div>
- 
+
 		</div>
-		 
+
 		<div class="col-12 p-3">
 			<button class="btn btn-success" id="submitEvaluation">حفظ</button>
-		</div> 
+		</div>
 		</form>
 	</div>
 </div>
