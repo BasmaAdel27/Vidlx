@@ -20,7 +20,7 @@ class ClientRequest extends FormRequest
         $rules= [
             'f_name'=>"required|string|min:2",
             'l_name'=>"required|string|min:2",
-            'phone'=>"required|numeric|min:6",
+            'phone'=>"required|unique:users,phone",
             'phone_code'=>"required",
             'country_id'=>"required",
             'gender'=>"required",

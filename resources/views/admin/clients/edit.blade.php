@@ -18,7 +18,7 @@
             <form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.clients.update',$client)}}">
                 @csrf
                 @method("PUT")
-                <div class="col-12 col-lg-8 p-0 main-box">
+                <div class="col-12  p-0 main-box">
                     <div class="col-12 px-0">
                         <div class="col-12 px-3 py-3">
                             <span class="fas fa-info-circle"></span> تعديل  المستخدم
@@ -74,9 +74,9 @@
                                     <!-- Country Code Dropdown -->
                                     <select class="form-select form-control" id="countryCode" name="phone_code" required style="max-width: 100px;">
                                         <option>اختر الكود</option>
-                                        @foreach($countries as $country)
-                                            <option {{$client->phone_code == $country->phone_code ? 'selected' : ''}}  value="{{ $country->phone_code }}">
-                                                {{ $country->emoji }} {{ $country->phone_code }}
+                                        @foreach($data_countries as $data_country)
+                                            <option {{$client->phone_code == $data_country['phone'] ? 'selected' : ''}}  value="{{ $data_country['phone'] }}">
+                                                {{ $data_country['emoji']}} {{ $data_country['phone'] }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -124,8 +124,8 @@
                             <div class="col-12 pt-3">
                                 <select class="form-control" name="blocked" required>
                                     <option>اختر من فضلك</option>
-                                    <option @if($client->blocked=="0") selected @endif value="0">غير مفعل</option>
-                                    <option @if($client->blocked=="1") selected @endif value="1">مفعل</option>
+                                    <option @if($client->blocked=="0") selected @endif value="0"> مفعل</option>
+                                    <option @if($client->blocked=="1") selected @endif value="1"> غير مفعل</option>
                                 </select>
                             </div>
                         </div>

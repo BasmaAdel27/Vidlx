@@ -40,7 +40,9 @@ class BackendCreatorController extends Controller
     public function create()
     {
         $countries = Country::whereHas('cities')->get();
-        return view('admin.creators.create', compact('countries'));
+        $data_countries = include database_path('init_data/country.php');
+
+        return view('admin.creators.create', compact('countries','data_countries'));
 
     }
 
@@ -117,8 +119,9 @@ class BackendCreatorController extends Controller
     public function edit(User $creator)
     {
         $countries = Country::whereHas('cities')->get();
+        $data_countries = include database_path('init_data/country.php');
         $name = explode(' ', $creator->name);
-        return view('admin.creators.edit', compact('countries', 'creator', 'name'));
+        return view('admin.creators.edit', compact('countries', 'data_countries','creator', 'name'));
 
     }
 

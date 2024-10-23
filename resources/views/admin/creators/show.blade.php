@@ -117,9 +117,9 @@
                                         <th>الحاله</th>
                                         <td>
                                            @if($creator->blocked)
-                                               مفعل
+                                                غير مفعل
                                             @else
-                                               غير مفعل
+                                                مفعل
                                            @endif
                                         </td>
                                     </tr>

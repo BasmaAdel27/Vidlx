@@ -48,7 +48,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($countries as $country)
+                        @forelse($countries as $country)
                             <tr>
                                 <td>{{$country->id}}</td>
                                 <td>{{$country->name}}</td>
@@ -79,7 +79,11 @@
                                         @endcan
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                 </div>

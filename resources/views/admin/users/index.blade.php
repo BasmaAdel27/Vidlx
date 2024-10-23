@@ -62,7 +62,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					@foreach($users as $user)
+					@forelse($users as $user)
 					<tr>
 						<td>{{$user->id}}</td>
 						<td>{{\Carbon::parse($user->last_activity)->diffForHumans()}}</td>
@@ -158,7 +158,11 @@
 
 						</td>
 					</tr>
-					@endforeach
+                    @empty
+                        <tr>
+                            <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                        </tr>
+                    @endforelse
 				</tbody>
 			</table>
 			</div>

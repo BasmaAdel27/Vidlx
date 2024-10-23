@@ -132,7 +132,26 @@
                                 <th> الملاحظات</th>
                                 <td>{{ $order->note }}</td>
                             </tr>
-
+                            <tr>
+                                <th> الحاله</th>
+                                <td>{{ __('lang.'.$order->status) }}</td>
+                            </tr>
+                            @if(in_array($order->status,['delivered','declined']))
+                            <tr>
+                                <th> مصمم الفيديو</th>
+                                <td> {{$order->editor->name}}</td>
+                            </tr>
+                                <tr>
+                                <th> الفيديو</th>
+                                <td>
+                                    <a href="{{$order->getFirstMediaUrl('product_video')}}" download>
+                                            <span class="btn  btn-primary btn-sm font-small mx-1">
+                                                تنزيل الفيديو
+                                            </span>
+                                    </a>
+                                </td>
+                            </tr>
+                            @endif
                             <!-- Add more fields as necessary -->
                         </table>
 

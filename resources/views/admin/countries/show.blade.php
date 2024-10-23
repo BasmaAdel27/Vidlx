@@ -47,7 +47,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($cities as $city)
+                        @forelse($cities as $city)
                             <tr>
                                 <td>{{$city->id}}</td>
                                 <td>{{$city->name}}</td>
@@ -67,7 +67,11 @@
                                         </form>
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                            </tr>
+                        @endforelse
                         </tbody>
                     </table>
                 </div>

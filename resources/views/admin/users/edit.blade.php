@@ -11,8 +11,8 @@
 		</x-bread-crumb>
 	<!-- /breadcrumb -->
 	<div class="col-12 col-lg-12 p-0 ">
-	 
-		
+
+
 		<form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.users.update',$user)}}">
 		@csrf
 		@method("PUT")
@@ -24,8 +24,8 @@
 				<div class="col-12 divider" style="min-height: 2px;"></div>
 			</div>
 			<div class="col-12 p-3 row">
-				
-			
+
+
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
 					الاسم
@@ -36,7 +36,7 @@
 			</div>
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
-					البريد
+					البريد الالكتروني
 				</div>
 				<div class="col-12 pt-3">
 					<input type="email" name="email"  class="form-control"  value="{{$user->email}}" >
@@ -50,7 +50,7 @@
 					<input type="password" name="password"  class="form-control"  minlength="8" >
 				</div>
 			</div>
-			
+
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
 					الصورة الشخصية
@@ -63,14 +63,27 @@
 				</div>
 			</div>
 
-			<div class="col-12 col-lg-6 p-2">
-				<div class="col-12">
-					الهاتف
-				</div>
-				<div class="col-12 pt-3">
-					<input type="text" name="phone"   maxlength="190" class="form-control"  value="{{$user->phone}}" >
-				</div>
-			</div>
+                <div class="col-12 col-lg-6 p-2">
+                    <div class="col-12">
+                        الجوال
+                    </div>
+                    <div class="col-12" style="margin-top: 18px;">
+                        <div class="input-group">
+                            <!-- Country Code Dropdown -->
+                            <select class="form-select form-control" id="countryCode" name="phone_code" required style="max-width: 100px;">
+                                <option>اختر الكود</option>
+                                @foreach($countries as $country)
+                                    <option {{$user->phone_code == $country['phone'] ? 'selected' : ''}}  value="{{ $country['phone'] }}">
+                                        {{ $country['emoji']}} {{ $country['phone'] }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                            <!-- Phone Number Input -->
+                            <input type="tel" class="form-control" required id="phone" name="phone" value="{{ $user->phone }}">
+                        </div>
+                    </div>
+                </div>
 			@if(auth()->user()->can('user-roles-update'))
 			<div class="col-12 col-lg-6 p-2">
 				<div class="col-12">
@@ -105,12 +118,12 @@
 				</div>
 			</div>
 			</div>
- 
+
 		</div>
-		 
+
 		<div class="col-12 p-3">
 			<button class="btn btn-success" id="submitEvaluation">حفظ</button>
-		</div> 
+		</div>
 		</form>
 	</div>
 </div>

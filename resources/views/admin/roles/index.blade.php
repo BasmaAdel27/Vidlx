@@ -41,7 +41,7 @@
 					</tr>
 				</thead>
 				<tbody id="sortable-table">
-					@foreach($roles as $role)
+					@forelse($roles as $role)
 					<tr >
 						<td class="ui-state-default drag-handler" data-role="{{$role->id}}">{{$role->id}}</td>
 						<td>{{$role->name}}</td>
@@ -56,8 +56,7 @@
 								</span>
 							</a>
 							@endcan
-                        @if($role->name!='superadmin')
-							@can('roles-update')
+                           @if(!in_array($role->name, ['superadmin', 'creator', 'editor']))							@can('roles-update')
 							<a href="{{route('admin.roles.edit',$role)}}">
 								<span class="btn  btn-outline-success btn-sm font-1 mx-1">
 									<span class="fas fa-wrench "></span> تحكم
@@ -75,7 +74,11 @@
                         @endif
 						</td>
 					</tr>
-					@endforeach
+                    @empty
+                        <tr>
+                            <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                        </tr>
+                    @endforelse
 				</tbody>
 			</table>
 			</div>

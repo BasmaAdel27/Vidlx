@@ -114,8 +114,20 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::get('admin/cities/create/{country_id}', [BackendCityController::class, 'create'])->name('cities.create');
 
         //orders
-        Route::resource('orders', BackendOrderController::class)->except(['create','store']);
+        Route::middleware(['ExcludeRole:creator|editor'])->group(function (){
+            Route::resource('orders', BackendOrderController::class)->except(['create','store','update','show']);
+        });
+        Route::get('admin/orders/show/{order}', [BackendOrderController::class, 'show'])->name('orders.show');
 
+        //creators and editors dashboard
+        Route::middleware(['Role:creator|editor'])->group(function () {
+            Route::get('my_orders', [BackendOrderController::class, 'orders'])->name('orders.my_orders');
+            Route::get('admin/orders/edit/{order}', [BackendOrderController::class, 'edit'])->name('orders.edit');
+            Route::put('admin/orders/update/{order}', [BackendOrderController::class, 'update'])->name('orders.update');
+        });
+        Route::middleware(['Role:creator'])->group(function () {
+            Route::get('videos', [BackendOrderController::class, 'videos'])->name('creator.videos');
+        });
 
     });
     Route::prefix('data')->name('data.')->group(function(){
