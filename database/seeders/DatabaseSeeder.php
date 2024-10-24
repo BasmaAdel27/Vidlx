@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
      * @return void
      */
     public function run()
-    { 
+    {
         $this->call([
             //TagSeeder::class,
             UsersSeeder::class,
@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             PagesSeeder::class,
             MenusSeeder::class,
             PermissionsSeeder::class,
-            ContentSeeder::class,
+//            ContentSeeder::class,
             AttachSuperAdminPermissions::class,
             CountrySeeder::class,
             CitySeeder::class

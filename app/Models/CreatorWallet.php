@@ -10,5 +10,8 @@ class CreatorWallet extends Model
 {
     use HasFactory ,HasTimestamps;
 
+    public function user(){
+        return $this->belongsTo(User::class);
+    }
 
 }

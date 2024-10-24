@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 
 $messages = [
@@ -9,10 +9,14 @@ $messages = [
     'store_success_message' => 'تمت الإضافة بنجاح',
     'update_success_message' => 'تم التعديل بنجاح',
     'destroy_success_message' => 'تم الحذف بنجاح',
+    'successful_process_request'=>'تم تقديم الطلب بنجاح',
+    'successful_process_canceled'=>'تم الغاء الطلب بنجاح',
+    'successful_process_accepted'=>'تم قبول الطلب بنجاح',
+    'successful_process_declined'=>'تم رفض الطلب بنجاح',
 
 ];
 
-// Entity Name => Display Text 
+// Entity Name => Display Text
 $entities = [
     'article' => 'المقال',
     'category' => 'القسم',

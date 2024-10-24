@@ -7,7 +7,9 @@ use App\Http\Requests\Admin\CreatorRequest;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\Creator;
+use App\Models\CreatorWallet;
 use App\Models\User;
+use App\Models\WithdrawalRequest;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -178,5 +180,37 @@ class BackendCreatorController extends Controller
         $creator->delete();
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.index');
+    }
+
+    public function withdrawal_requests(Request $request){
+        $requests=WithdrawalRequest::where('user_id',auth()->id())->with('user')
+            ->Where('id', 'LIKE', '%' . $request->q . '%')
+            ->orderBy('id', 'DESC')->paginate();
+        $creator_wallet=CreatorWallet::where('user_id',auth()->id())->first();
+        return view('admin.creators.withdrawal_requests',compact('requests','creator_wallet'));
+
+    }
+
+    public function withdrawal_balance(Request $request)
+    {
+        $creator_wallet=CreatorWallet::where('user_id',auth()->id())->first();
+        WithdrawalRequest::create([
+            'user_id' => auth()->id(),
+            'status' => 'pending',
+            'amount'=>$creator_wallet->amount
+        ]);
+        toastr()->success(__('utils/toastr.successful_process_request'));
+        return redirect()->route('admin.creator.withdrawal_requests');
+    }
+
+    public function canceled_request($id)
+    {
+        $withdrawal_request=WithdrawalRequest::findOrFail($id);
+        $withdrawal_request->update([
+            'status'=>'canceled',
+        ]);
+
+        toastr()->success(__('utils/toastr.successful_process_canceled'));
+        return redirect()->route('admin.creator.withdrawal_requests');
     }
 }
