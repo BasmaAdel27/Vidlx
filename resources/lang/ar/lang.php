@@ -44,9 +44,14 @@ return [
     'creating' => 'لدى صانع المحتوى',
     'editing' => 'لدى مصمم الفيديو',
     'delivered' => 'تم التسليم',
-    'declined' => 'تم الالغاء',
 
 
     'landscape' => 'عرضي',
     'portrait' => 'طولي',
+
+    //wallet status
+    'accepted'=>'مقبول',
+    'declined'=>'مرفوض',
+    'canceled'=>'ملغي',
+    'pending'=>'قيد الانتظار',
 ];

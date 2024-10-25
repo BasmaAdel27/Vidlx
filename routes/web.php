@@ -29,6 +29,8 @@ use App\Http\Controllers\Backend\BackendTagController;
 use App\Http\Controllers\Backend\BackendTrafficsController;
 use App\Http\Controllers\Backend\BackendUserController;
 use App\Http\Controllers\Backend\BackendUserRoleController;
+use App\Http\Controllers\Backend\BackendWalletController;
+use App\Http\Controllers\Backend\BackendWithdrawalRequestController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
 use Illuminate\Support\Facades\Route;
@@ -113,6 +115,14 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::resource('cities', BackendCityController::class)->only(['edit','update','destroy','store']);
         Route::get('admin/cities/create/{country_id}', [BackendCityController::class, 'create'])->name('cities.create');
 
+        //withdrawal requests for admin
+        Route::resource('withdrawal_requests', BackendWithdrawalRequestController::class)->only(['destroy','index']);
+        Route::post('withdrawal/accept/{id}', [BackendWithdrawalRequestController::class, 'accept'])->name('withdrawal.accept');
+        Route::post('withdrawal/decline/{id}', [BackendWithdrawalRequestController::class, 'decline'])->name('withdrawal.decline');
+
+        //creators wallet in admin
+        Route::resource('creator_wallets', BackendWalletController::class)->only(['index']);
+
         //orders
         Route::middleware(['ExcludeRole:creator|editor'])->group(function (){
             Route::resource('orders', BackendOrderController::class)->except(['create','store','update','show']);
@@ -127,6 +137,9 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         });
         Route::middleware(['Role:creator'])->group(function () {
             Route::get('videos', [BackendOrderController::class, 'videos'])->name('creator.videos');
+            Route::get('creator/withdrawal_requests', [BackendCreatorController::class, 'withdrawal_requests'])->name('creator.withdrawal_requests');
+            Route::post('withdrawal_balance', [BackendCreatorController::class, 'withdrawal_balance'])->name('creator.withdrawal_balance');
+            Route::post('withdrawal_request/canceled/{id}', [BackendCreatorController::class, 'canceled_request'])->name('creator.canceled_request');
         });
 
     });

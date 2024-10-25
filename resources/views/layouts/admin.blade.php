@@ -274,9 +274,9 @@
                         </a>
                     @endcan
 
-                    @can('orders-read')
                     @hasanyrole('creator|editor')
-                        <a href="{{route('admin.orders.my_orders')}}" class="col-12 px-0" >
+                    @can('orders-read')
+                    <a href="{{route('admin.orders.my_orders')}}" class="col-12 px-0" >
                             <div class="col-12 item-container px-0 d-flex " >
                                 <div style="width: 50px" class="px-3 text-center">
                                     <span class="fal fa-shopping-cart font-2"> </span>
@@ -286,7 +286,7 @@
                                 </div>
                             </div>
                         </a>
-
+                    @endcan
                     @endhasanyrole
                     @hasrole('creator')
                         <a href="{{route('admin.creator.videos')}}" class="col-12 px-0" >
@@ -299,9 +299,21 @@
                                 </div>
                             </div>
                         </a>
+
+                        <a href="{{route('admin.creator.withdrawal_requests')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-sack-dollar font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    طلبات سحب الرصيد
+                                </div>
+                            </div>
+                        </a>
                     @endhasrole
 
                 @unlessrole('creator|editor')
+                    @can('orders-read')
                     <div class="col-12 px-0" style="cursor: pointer;">
                         <div class="col-12 item px-0 d-flex row " >
                             <div class="col-12 d-flex px-0 item-container">
@@ -330,8 +342,47 @@
                             </div>
                         </div>
                     </div>
-                @endunlessrole
                     @endcan
+                @endunlessrole
+
+               @can('withdrawal_requests-read')
+                    <a href="{{route('admin.withdrawal_requests.index')}}" class="col-12 px-0" >
+                        <div class="col-12 item-container px-0 d-flex " >
+                            <div style="width: 50px" class="px-3 text-center">
+                                <span class="fal fa-sack-dollar font-2"> </span>
+                            </div>
+                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                طلبات سحب الرصيد
+                            </div>
+                        </div>
+                    </a>
+               @endcan
+
+               @can('creator_wallets-read')
+                    <a href="{{route('admin.creator_wallets.index')}}" class="col-12 px-0" >
+                        <div class="col-12 item-container px-0 d-flex " >
+                            <div style="width: 50px" class="px-3 text-center">
+                                <span class="fal fa-info-circle font-2"> </span>
+                            </div>
+                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                محفظة صناع المحتوى
+                            </div>
+                        </div>
+                    </a>
+               @endcan
+               @can('pages-read')
+                    <a href="{{route('admin.pages.index')}}" class="col-12 px-0" >
+                        <div class="col-12 item-container px-0 d-flex " >
+                            <div style="width: 50px" class="px-3 text-center">
+                                <span class="fal fa-file-invoice font-2"> </span>
+                            </div>
+                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                               الصفحات
+                            </div>
+                        </div>
+                    </a>
+               @endcan
+
 
 
 

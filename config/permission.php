@@ -186,6 +186,8 @@ return [
             'creators' => 'c,r,u,d',
             'orders' => 'r,d',
             'countries' => 'c,r,u,d',
+            'withdrawal_requests'=>'r,d',
+            'creator_wallets'=>'r'
         ],
         'editor' => [
             'orders' => 'r,u',
