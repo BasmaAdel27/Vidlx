@@ -14,17 +14,17 @@ class CreateCategoriesTable extends Migration
     public function up()
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->bigIncrements('id');
-
-            $table->unsignedBigInteger('user_id')->nullable();
-            $table->foreign('user_id')->references('id')->on("users")->onDelete('cascade');
-            $table->string('image')->nullable();
-            $table->string('slug')->unique()->index();
-            $table->text('title')->nullable();
-            $table->longText('description')->nullable();
-            $table->text('meta_description')->nullable();
-
+            $table->id();
+            $table->boolean('status')->default(false);
             $table->timestamps();
+        });
+        Schema::create('category_translations', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
+            $table->string('name');
+            $table->string('locale')->index();
+            $table->unique(['category_id', 'locale']);
+
         });
     }
 
@@ -35,6 +35,7 @@ class CreateCategoriesTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('category_translations');
         Schema::dropIfExists('categories');
     }
 }

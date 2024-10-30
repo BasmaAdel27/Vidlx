@@ -34,6 +34,10 @@
                                     <td>{{__('lang.'.$creator->gender) }}</td>
                                 </tr>
                                 <tr>
+                                    <th>الجنسيه</th>
+                                    <td>{{$creator->nationality}}</td>
+                                </tr>
+                                <tr>
                                     <th>تاريخ الميلاد</th>
                                     <td>{{ $creator->birth_of_date }}</td>
                                 </tr>

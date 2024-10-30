@@ -43,7 +43,15 @@
                         <input type="text" name="l_name" required minlength="3"  maxlength="190" class="form-control" value="{{$name[1]}}" >
                     </div>
                 </div>
-
+                <div class="col-12 col-lg-6 p-2">
+                    <div class="col-12">
+                        الجنسيه
+                    </div>
+                    <div class="col-12 pt-3">
+                        <input type="text" name="nationality" required
+                               class="form-control" value="{{$creator->nationality}}">
+                    </div>
+                </div>
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
                         البريد الالكتروني

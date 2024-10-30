@@ -33,7 +33,10 @@ class BackendCreatorController extends Controller
                 $q->where('name', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
-        })->with(['roles'])->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
+        })->with(['roles'])
+        ->whereHas('creator', function ($query) use ($request) {
+            $query->where('step', '3');
+        })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
 
         return view('admin.creators.index', compact('creators'));
     }
@@ -72,6 +75,7 @@ class BackendCreatorController extends Controller
             'country_id' => $data['country_id'],
             'city_id' => $data['city_id'],
             'gender' => $data['gender'],
+            'nationality' => $data['nationality'],
             'birth_of_date' => $data['birth_of_date'],
             'blocked' => $data['blocked'],
             'password' => bcrypt($data['password']),
@@ -139,6 +143,7 @@ class BackendCreatorController extends Controller
             'country_id' => $data['country_id'],
             'city_id' => $data['city_id'],
             'gender' => $data['gender'],
+            'nationality' => $data['nationality'],
             'birth_of_date' => $data['birth_of_date'],
             'blocked' => $data['blocked'],
             'password' => bcrypt($data['password']),

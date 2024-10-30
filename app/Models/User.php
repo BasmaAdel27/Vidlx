@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Helpers\MainHelper;
 use App\Models\City\City;
 use App\Models\Country\Country;
+use Carbon\Carbon;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -70,6 +71,11 @@ class User extends Authenticatable implements HasMedia
 
     const TYPES = [self::CLIENT, self::CREATOR, self::EDITOR, self::ADMIN];
 
+
+    function calculateAge($birthDate) {
+        $birthDate = Carbon::parse($birthDate);
+        return $birthDate->diffInYears(Carbon::now());
+    }
     public function country()
     {
         return $this->belongsTo(Country::class);

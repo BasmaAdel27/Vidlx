@@ -13,9 +13,11 @@ return new class extends Migration {
         Schema::create('creators', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
+            $table->string('address')->nullable();
             $table->integer('step')->default(1);
             $table->enum('method_of_filming', ['mobile', 'camera'])->default('mobile');
             $table->json('filming_locations')->nullable();
+            $table->text('reason_for_reject')->nullable();
             $table->integer('price')->nullable();
             $table->integer('followers_num')->nullable();
             $table->string('specialization')->nullable();
@@ -23,6 +25,8 @@ return new class extends Migration {
             $table->string('snapchat')->nullable();
             $table->string('linkedin')->nullable();
             $table->string('twitter')->nullable();
+            $table->boolean('hide_social_media')->nullable();
+            $table->boolean('accept_gifts')->nullable();
             $table->timestamps();
 
         });

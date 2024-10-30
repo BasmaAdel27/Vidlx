@@ -2,23 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Article;
-use App\Models\Tag;
-use App\Models\Contact;
 use App\Models\ArticleComment;
+use App\Models\Category\Category;
+use App\Models\Contact;
 use App\Models\Page;
-use App\Models\Category;
+use App\Models\Tag;
+use Illuminate\Http\Request;
 
 
 class FrontController extends Controller
 {
-    
+
     public function index(Request $request)
     {
         return view('front.index');
     }
-    
+
     public function comment_post(Request $request)
     {
         if(auth()->check()){
@@ -71,7 +71,7 @@ class FrontController extends Controller
         $articles = Article::where(function($q)use($request,$category){
             if($request->user_id!=null)
                 $q->where('user_id',$request->user_id);
-            
+
             $q->whereHas('categories',function($q)use($request,$category){
                 $q->where('category_id',$category->id);
             });
@@ -99,13 +99,13 @@ class FrontController extends Controller
     }
     public function page(Request $request,Page $page)
     {
-    
+
         $customView = 'front.pages.custom-pages.' . $page->slug;
 
         if(view()->exists($customView)) {
             // If the file exists, return custom page
             return view($customView,compact('page'));
-        }         
+        }
 
         return view('front.pages.page',compact('page'));
     }

@@ -10,7 +10,7 @@ class MainHelper {
     protected static $upperLimit = 255;
     protected static $colorGap = 20;
     protected static $generated = array();
-    
+
     public static function notify_user(
         $options=[]
     ){
@@ -35,13 +35,13 @@ class MainHelper {
         }
     }
     public static function recaptcha($cap){
-        
+
          $ipAddress = 'NA';
-        if(isset($_SERVER["HTTP_CF_CONNECTING_IP"])){ 
+        if(isset($_SERVER["HTTP_CF_CONNECTING_IP"])){
             $ipAddress = $_SERVER["HTTP_CF_CONNECTING_IP"];
-        } else{ 
+        } else{
             $ipAddress = $_SERVER['REMOTE_ADDR'];
-        } 
+        }
 
         $url = 'https://www.google.com/recaptcha/api/siteverify';
         //$remoteip = $_SERVER['REMOTE_ADDR'];
@@ -62,10 +62,10 @@ class MainHelper {
                 $resultJson = json_decode($result);
 
         if ($resultJson->success != true) {
-            return 0; 
+            return 0;
         }else{
-         return json_decode(json_encode($resultJson),true)['score']; 
-        } 
+         return json_decode(json_encode($resultJson),true)['score'];
+        }
 
     }
 
@@ -88,7 +88,7 @@ class MainHelper {
                 ->setActionText($options['btn_text'])
                 ->setActionText($options['image']));
     }
-    
+
     public static function make_error_report(
         $options=[]
     ){
@@ -114,13 +114,13 @@ class MainHelper {
     public static function binaryToString($binary)
     {
         $binaries = explode(' ', $binary);
-     
+
         $string = null;
         foreach ($binaries as $binary) {
             $string .= pack('H*', dechex(bindec($binary)));
         }
-     
-        return $string;    
+
+        return $string;
     }
     /*/src=[\"\'][^\'\']+[\"\']/*/
 
@@ -128,15 +128,15 @@ class MainHelper {
         $prev_url="";
         $prev_domain="";
         if(filter_var(url()->previous(), FILTER_VALIDATE_URL))
-        { 
+        {
             $parsex= parse_url(url()->previous());
-            $prev_domain=$parsex['host'];  
+            $prev_domain=$parsex['host'];
             $prev_domain="";
             try{
                 $prev_url= url()->previous();
                 $prev_domain=$parsex['host'];
-            }catch(\Exception $e){}   
-        }  
+            }catch(\Exception $e){}
+        }
         $data=[
             'traffic_landing'=>request()->fullUrl(),
             'ip'=>\UserSystemInfoHelper::get_ip(),
@@ -157,11 +157,11 @@ class MainHelper {
          return preg_replace($url_regex, " <a href='$0' target='_blank' rel='nofollow' style='font-family: inherit;'>$0</a> ",urldecode(htmlspecialchars($string)));
     }
     public static function slug($string){
-        $t = $string; 
+        $t = $string;
         $specChars = array(
             ' ' => '-',    '!' => '',    '"' => '',
             '#' => '',    '$' => '',    '%' => '',
-            '&amp;' => '','&nbsp;' => '', 
+            '&amp;' => '','&nbsp;' => '',
             '\'' => '',   '(' => '',
             ')' => '',    '*' => '',    '+' => '',
             ',' => '',    '₹' => '',    '.' => '',
@@ -172,12 +172,12 @@ class MainHelper {
             '_' => '',    '`' => '',    '{' => '',
             '|' => '',    '}' => '',    '~' => '',
             '-----' => '-',    '----' => '-',    '---' => '-',
-            '/' => '',    '--' => '-',   '/_' => '-',    
-        ); 
+            '/' => '',    '--' => '-',   '/_' => '-',
+        );
         foreach ($specChars as $k => $v) {
             $t = str_replace($k, $v, $t);
         }
- 
+
         return substr($t,0,230);
     }
     public static function menuLinkGenerator(MenuLink $link){
@@ -189,7 +189,7 @@ class MainHelper {
                 return env("APP_URL");
             return route('page.show',$page);
         }elseif($link->type=="CATEGORY"){
-            $category = \App\Models\Category::where('id',$link->type_id)->first();
+            $category = \App\Models\Category\Category::where('id',$link->type_id)->first();
             if($category == null)
                 return env("APP_URL");
             return route('category.show',$category);
@@ -216,7 +216,7 @@ class MainHelper {
         return 1;
     }
     public static function get_validations($type="file"){
-        if($type=="file") 
+        if($type=="file")
             return "3gp,7z,7zip,ai,apk,avi,bin,bmp,bz2,css,csv,doc,docx,egg,flv,gif,gz,h264,htm,html,ia,icns,ico,jpeg,jpg,m4v,markdown,md,mdb,mkv,mov,mp3,mp4,mpa,mpeg,mpg,mpga,octet-stream,odp,ods,odt,ogg,otf,pak,pdf,pea,png,pps,ppt,pptx,psd,rar,rm,rss,rtf,s7z,sql,svg,tar,targz,tbz2,tex,tgz,tif,tiff,tlz,ttf,vob,wav,webm,wma,wmv,xhtml,xlr,xls,xlsx,xml,z,zip,zipx,gif,png,jpeg,qt";
         else if($type=="image")
             return "jpeg,bmp,png,gif";
@@ -245,7 +245,7 @@ class MainHelper {
     public static function convert_to_embed($link) {
         // Check if the link is from YouTube
         $youtubeRegex = '/(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/';
-        
+
         if (preg_match($youtubeRegex, $link, $matches)) {
             // Extract the video ID and return the embed code
             $videoId = $matches[1];
@@ -261,7 +261,7 @@ class MainHelper {
         $contents = [];
         $items = [];
         if($component_content['type'] == "categories"){
-            $query = \App\Models\Category::query();
+            $query = \App\Models\Category\Category::query();
             $items = $query->where(function($q)use($component_content){
               if( is_array($component_content['selected_ids']) && count($component_content['selected_ids']) > 0 )
                 $q->whereIn('id',$component_content['selected_ids']);
@@ -318,7 +318,7 @@ class MainHelper {
     }
 
 
-    
+
 
 
 

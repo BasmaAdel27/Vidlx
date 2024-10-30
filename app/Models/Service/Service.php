@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Models\Service;
+
+use Astrotomic\Translatable\Translatable;
+use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
+use Illuminate\Database\Eloquent\Model;
+use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
+use Spatie\Image\Enums\Fit;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+
+class Service extends Model implements TranslatableContract ,HasMedia
+{
+    use HasTimestamps,Translatable,InteractsWithMedia;
+
+
+    protected $guarded = ['created_at'];
+    public $translatedAttributes = ['title','description'];
+    protected $fillable = ['is_active','service_image'];
+
+    public $with = ['translations'];
+
+
+    public function getServiceImage($type = 'thumb')
+    {
+        if ($this->service_image == null)
+            return env('DEFAULT_IMAGE');
+        else
+            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->service_image, $type);
+    }
+
+
+    public function registerMediaConversions(Media $media = null): void
+    {
+        $this
+            ->addMediaConversion('tiny')
+            ->fit(Fit::Max, 120, 120)
+            ->width(120)
+            ->format('webp')
+            ->nonQueued();
+
+        $this
+            ->addMediaConversion('thumb')
+            ->fit(Fit::Max, 350, 1000)
+            ->width(350)
+            ->format('webp')
+            ->nonQueued();
+
+        $this
+            ->addMediaConversion('original')
+            ->fit(Fit::Max, 1200, 10000)
+            ->width(1200)
+            ->format('webp')
+            ->nonQueued();
+
+    }
+}

@@ -47,6 +47,15 @@
                                        class="form-control" value="{{old('l_name')}}">
                             </div>
                         </div>
+                        <div class="col-12 col-lg-6 p-2">
+                            <div class="col-12">
+                                الجنسيه
+                            </div>
+                            <div class="col-12 pt-3">
+                                <input type="text" name="nationality" required
+                                       class="form-control" value="{{old('nationality')}}">
+                            </div>
+                        </div>
 
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">

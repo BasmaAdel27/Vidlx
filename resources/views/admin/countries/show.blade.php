@@ -17,7 +17,7 @@
                     <div class="col-12 col-lg-4 p-0">
                     </div>
                     <div class="col-12 col-lg-4 p-2 text-lg-end">
-                        @can('users-create')
+                        @can('cities-create')
                             <a href="{{route('admin.cities.create',['country_id' => $country->id])}}">
                                 <span class="btn btn-primary"><span class="fas fa-plus"></span> إضافة جديد</span>
                             </a>

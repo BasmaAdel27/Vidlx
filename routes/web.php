@@ -14,6 +14,8 @@ use App\Http\Controllers\Backend\BackendCountryController;
 use App\Http\Controllers\Backend\BackendCreatorController;
 use App\Http\Controllers\Backend\BackendFaqController;
 use App\Http\Controllers\Backend\BackendFileController;
+use App\Http\Controllers\Backend\BackendFilmingLocationController;
+use App\Http\Controllers\Backend\BackendGiftController;
 use App\Http\Controllers\Backend\BackendHelperController;
 use App\Http\Controllers\Backend\BackendMenuController;
 use App\Http\Controllers\Backend\BackendMenuLinkController;
@@ -23,6 +25,7 @@ use App\Http\Controllers\Backend\BackendPageController;
 use App\Http\Controllers\Backend\BackendProfileController;
 use App\Http\Controllers\Backend\BackendRedirectionController;
 use App\Http\Controllers\Backend\BackendRoleController;
+use App\Http\Controllers\Backend\BackendServiceController;
 use App\Http\Controllers\Backend\BackendSettingController;
 use App\Http\Controllers\Backend\BackendSiteMapController;
 use App\Http\Controllers\Backend\BackendTagController;
@@ -89,7 +92,6 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::post('menu-links/get-type',[BackendMenuLinkController::class,'getType'])->name('menu-links.get-type');
         Route::post('menu-links/order',[BackendMenuLinkController::class,'order'])->name('menu-links.order');
         Route::resource('menu-links',BackendMenuLinkController::class);
-        Route::resource('categories',BackendCategoryController::class);
         Route::resource('redirections',BackendRedirectionController::class);
         Route::get('traffics',[BackendTrafficsController::class,'index'])->name('traffics.index');
         Route::get('traffics/logs',[BackendTrafficsController::class,'logs'])->name('traffics.logs');
@@ -122,10 +124,23 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
 
         //creators wallet in admin
         Route::resource('creator_wallets', BackendWalletController::class)->only(['index']);
+        //categories
+        Route::resource('categories',BackendCategoryController::class)->except('show');
+        Route::post('categories/change_status', [BackendCategoryController::class, 'changeStatus'])->name('categories.change_status');
+
+        //our services
+        Route::resource('services', BackendServiceController::class)->except('show');
+        Route::post('services/change_status', [BackendServiceController::class, 'changeStatus'])->name('services.change_status');
+
+        //filming locations
+        Route::resource('filming_locations', BackendFilmingLocationController::class);
+        Route::post('filming_locations/change_status', [BackendFilmingLocationController::class, 'changeStatus'])->name('filming_locations.change_status');
+
 
         //orders
         Route::middleware(['ExcludeRole:creator|editor'])->group(function (){
             Route::resource('orders', BackendOrderController::class)->except(['create','store','update','show']);
+            Route::resource('gifts', BackendGiftController::class)->except(['create','store','update','show']);
         });
         Route::get('admin/orders/show/{order}', [BackendOrderController::class, 'show'])->name('orders.show');
 

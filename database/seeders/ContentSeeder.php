@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Faker\Factory;
 use Illuminate\Database\Seeder;
-use \Faker\Factory;
+
 class ContentSeeder extends Seeder
 {
     /**
@@ -35,7 +35,7 @@ class ContentSeeder extends Seeder
         $faker = Factory::create('ar_SA');
         foreach($categories_titles as $category_title){
             $this->command->info("creating category ".$category_title);
-            $category = \App\Models\Category::create([
+            $category = \App\Models\Category\Category::create([
                 'user_id'=>\App\Models\User::firstOrFail()->id,
                 "slug"=>"test".uniqid(),
                 "title"=>$category_title,
@@ -59,7 +59,7 @@ class ContentSeeder extends Seeder
             ]);
             $main_image = $article->addMediaFromUrl("https://source.unsplash.com/700x500/?nature")->toMediaCollection('main_image');
             $article->update(['main_image'=>$main_image->id.'/'.$main_image->file_name]);
-            $article->categories()->sync(\App\Models\Category::inRandomOrder()->first()->id);
+            $article->categories()->sync(\App\Models\Category\Category::inRandomOrder()->first()->id);
         }
     }
 }
