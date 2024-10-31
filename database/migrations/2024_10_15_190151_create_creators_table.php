@@ -20,12 +20,12 @@ return new class extends Migration {
             $table->text('reason_for_reject')->nullable();
             $table->integer('price')->nullable();
             $table->integer('followers_num')->nullable();
-            $table->string('specialization')->nullable();
+            $table->json('categories')->nullable();
             $table->string('instagram')->nullable();
             $table->string('snapchat')->nullable();
             $table->string('linkedin')->nullable();
             $table->string('twitter')->nullable();
-            $table->boolean('hide_social_media')->nullable();
+            $table->boolean('hide_social_media')->default(true);
             $table->boolean('accept_gifts')->nullable();
             $table->timestamps();
 

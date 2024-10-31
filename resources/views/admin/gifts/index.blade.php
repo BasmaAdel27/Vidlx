@@ -59,10 +59,26 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if($gift->status==true)
-                                        تم القبول
+                                    @if(auth()->user()->hasRole('creator'))
+                                     @if($gift->status == 'pending')
+                                        <form action="{{ route('admin.gifts.accept', $gift->id) }}" method="POST" style="display: inline;">
+                                            @csrf
+                                            <button type="submit" class="btn btn-outline-success btn-sm font-small mx-1">
+                                                قبول
+                                            </button>
+                                        </form>
+                                        <form action="{{ route('admin.gifts.reject', $gift->id) }}" method="POST" style="display: inline;">
+                                            @csrf
+                                            <button type="submit" class="btn btn-outline-success btn-sm font-small mx-1">
+                                                رفض
+                                            </button>
+                                        </form>
+                                        @else
+                                            {{__('lang.'.$gift->status)}}
+
+                                        @endif
                                     @else
-                                        تم الرفض
+                                        {{__('lang.'.$gift->status)}}
                                     @endif
                                 </td>
                             </tr>

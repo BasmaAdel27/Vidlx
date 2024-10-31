@@ -51,6 +51,7 @@
                             <th>الجوال</th>
                             <th>الدولة / المدينة</th>
                             <th>الحالة</th>
+                            <th>حالة روابط التواصل</th>
                             <th>تحكم</th>
                         </tr>
                         </thead>
@@ -73,26 +74,24 @@
                                         </div>
                                     @endif
                                 </td>
+                                <td>
+                                    <div class="form-switch">
+                                        <input name="hide_social_media" class="form-check-input hide_creator_socialMedia"
+                                               type="checkbox"
+                                               id="flexSwitchCheckDefault2"
+                                               {{ old('hide_social_media', $creator->creator->hide_social_media ?? 0) ? 'checked' : '' }}
+                                               style="width: 50px; height: 25px"
+                                               value="1"
+                                               data-id="{{ $creator->creator->id }}">
+                                    </div>
 
-
-                                {{--                                <td>--}}
-
-                                {{--                                    @if($creator->blocked == true)--}}
-                                {{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-success">--}}
-                                {{--                                            مفعل--}}
-                                {{--                                        </a>--}}
-                                {{--                                    @else--}}
-                                {{--                                        <a href="{{ route('admin.creators.status', $creator) }}" class="btn btn-outline-danger">--}}
-                                {{--                                            غير مفعل--}}
-                                {{--                                        </a>--}}
-                                {{--                                    @endif--}}
-                                {{--                                </td>--}}
+                                </td>
                                 <td>
                                     @can('creators-read')
                                         <a href="{{route('admin.creators.show',$creator)}}">
-							<span class="btn  btn-outline-primary btn-sm font-small mx-1">
-								<span class="fas fa-search "></span> عرض
-							</span>
+                                        <span class="btn  btn-outline-primary btn-sm font-small mx-1">
+                                            <span class="fas fa-search "></span> عرض
+                                        </span>
                                         </a>
                                     @endcan
 
@@ -160,5 +159,25 @@
                 toastr.success('تم التعديل بنجاح');
             });
         });
+
+        $('.hide_creator_socialMedia').on('change', function () {
+            var isChecked = $(this).is(':checked') ? 1 : 0;
+            var creatorId = $(this).attr('data-id');
+
+            $.ajax({
+                url: "{{ route('admin.creators.hide_socialMedia') }}",
+                method: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    id: creatorId,
+                    hide_social_media: isChecked
+                }
+            }).done(function (res) {
+                toastr.success('تم التعديل بنجاح');
+            }).fail(function () {
+                toastr.error('حدث خطأ أثناء التعديل');
+            });
+        });
     </script>
+
 @endpush

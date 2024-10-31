@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();//creator
             $table->longText('gift_details')->nullable();
-            $table->boolean('status')->default(false);
+            $table->enum('status',['accepted','pending','rejected'])->default('pending');
             $table->timestamps();
         });
     }

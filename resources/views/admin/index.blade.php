@@ -209,7 +209,7 @@
                 <?php
                     $wallet=\App\Models\CreatorWallet::where('user_id',auth()->id())->first();
                     ?>
-				<h6 class="font-3">{{$wallet->amount}}</h6>
+				<h6 class="font-3">{{$wallet?->amount}}</h6>
 			</a>
 		</div>
 	</div>

@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CreatorRequest;
+use App\Models\Category\Category;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use App\Models\Creator;
 use App\Models\CreatorWallet;
+use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
 use Carbon\Carbon;
@@ -25,6 +27,7 @@ class BackendCreatorController extends Controller
     }
 
     public function index(Request $request)
+
     {
         $creators = User::where(function ($q) use ($request) {
             if ($request->id != null)
@@ -46,8 +49,10 @@ class BackendCreatorController extends Controller
     {
         $countries = Country::whereHas('cities')->get();
         $data_countries = include database_path('init_data/country.php');
+        $filming_locations=FilmingLocation::where('status',true)->with('translations')->get();
+        $categories=Category::where('status',true)->with('translations')->get();
 
-        return view('admin.creators.create', compact('countries','data_countries'));
+        return view('admin.creators.create', compact('countries','data_countries','filming_locations','categories'));
 
     }
 
@@ -66,7 +71,6 @@ class BackendCreatorController extends Controller
     public function store(CreatorRequest $creatorRequest)
     {
         $data = $creatorRequest->validated();
-
         $user = User::create([
             'name' => $data['f_name'] . ' ' . $data['l_name'],
             'phone_code' => $data['phone_code'],
@@ -95,13 +99,14 @@ class BackendCreatorController extends Controller
             'method_of_filming' => $data['method_of_filming'],
             'price' => $data['price'],
             'followers_num' => $data['followers_num'],
-            'specialization' => $data['specialization'],
             'instagram' => $data['instagram'],
             'twitter' => $data['twitter'],
             'snapchat' => $data['snapchat'],
             'linkedin' => $data['linkedin'],
         ]);
-        $creator->filming_locations = $creatorRequest->input('filming_locations');
+        $creator->filming_locations = json_encode($creatorRequest->input('filming_locations'));
+        $creator->categories = json_encode($creatorRequest->input('categories'));
+
         $creator->save();
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.index');
@@ -127,7 +132,11 @@ class BackendCreatorController extends Controller
         $countries = Country::whereHas('cities')->get();
         $data_countries = include database_path('init_data/country.php');
         $name = explode(' ', $creator->name);
-        return view('admin.creators.edit', compact('countries', 'data_countries','creator', 'name'));
+        $filming_locations=FilmingLocation::where('status',true)->with('translations')->get();
+        $categories=Category::where('status',true)->with('translations')->get();
+
+
+        return view('admin.creators.edit', compact('countries', 'data_countries','creator', 'name','filming_locations','categories'));
 
     }
 
@@ -162,13 +171,14 @@ class BackendCreatorController extends Controller
             'method_of_filming' => $data['method_of_filming'],
             'price' => $data['price'],
             'followers_num' => $data['followers_num'],
-            'specialization' => $data['specialization'],
             'instagram' => $data['instagram'],
             'twitter' => $data['twitter'],
             'snapchat' => $data['snapchat'],
             'linkedin' => $data['linkedin'],
         ]);
-        $creator->creator->filming_locations = $creatorRequest->input('filming_locations');
+        $creator->creator->filming_locations = json_encode($creatorRequest->input('filming_locations'));
+        $creator->creator->categories = json_encode($creatorRequest->input('categories'));
+
         $creator->creator->save();
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.index');
@@ -218,4 +228,57 @@ class BackendCreatorController extends Controller
         toastr()->success(__('utils/toastr.successful_process_canceled'));
         return redirect()->route('admin.creator.withdrawal_requests');
     }
+
+
+     public function creatorsAcceptance(Request $request)
+     {
+         $creators = User::where(function ($q) use ($request) {
+             if ($request->id != null)
+                 $q->where('id', $request->id);
+             if ($request->q != null)
+                 $q->where('name', 'LIKE', '%' . $request->q . '%')
+                     ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
+                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
+         })->with(['roles'])
+             ->whereHas('creator', function ($query) use ($request) {
+                 $query->whereIn('step',['2','4']);
+             })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
+         return view('admin.creators.creatorsAcceptance',compact('creators'));
+
+     }
+
+    public function acceptCreator($creator_id)
+    {
+        $user=User::find($creator_id);
+        $user->update([
+            'blocked'=>false,
+        ]);
+        $creator=Creator::where('user_id',$creator_id)->first();
+        $creator->update(['step' => '3']);
+        toastr()->success(__('utils/toastr.successful_process_message'));
+        return redirect()->route('admin.creators.acceptance');
+
+    }
+    public function rejectCreator(Request $request,$creator_id)
+    {
+        $request->validate([
+            'reason_for_reject'=>'required|string'
+        ]);
+        $creator=Creator::where('user_id',$creator_id)->first();
+        $creator->update([
+            'step' => '4',
+            'reason_for_reject'=>$request->reason_for_reject,
+            ]);
+        toastr()->success(__('utils/toastr.successful_process_message'));
+        return redirect()->route('admin.creators.acceptance');
+
+    }
+
+    public function hideSocialMedia(Request $request)
+    {
+        $creator =Creator::find($request->id);
+        $creator->update(['hide_social_media' => $request->hide_social_media]);
+        return 1;
+    }
+
 }

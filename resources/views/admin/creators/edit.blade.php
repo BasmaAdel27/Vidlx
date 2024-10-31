@@ -172,13 +172,13 @@
                     <div class="col-12 pt-3">
                         <select class="form-control select2-select" name="filming_locations[]" required multiple>
                             <option>اختر من فضلك</option>
-                            <option  value="home" {{ in_array('home', $creator->creator->creator->filming_locations ?? []) ? 'selected' : '' }}>المنزل</option>
-                            <option value="car" {{ in_array('car', $creator->creator->filming_locations ?? []) ? 'selected' : '' }}>السياره</option>
-                            <option  value="office" {{ in_array('office', $creator->creator->filming_locations ?? []) ? 'selected' : '' }}>المكتب</option>
-                            <option  value="street" {{ in_array('street', $creator->creator->filming_locations ?? []) ? 'selected' : '' }}>الشارع</option>
-                            <option value="kitchen" {{ in_array('kitchen', $creator->creator->filming_locations ?? []) ? 'selected' : '' }}>المطبخ</option>
-                            <option  value="cosmetic_corner" {{ in_array('cosmetic_corner', $creator->creator->filming_locations ?? []) ? 'selected' : '' }}>زاويه التجميل</option>
-                            <option  value="beach" {{ in_array('beach', $creator->creator->filming_locations ?? []) ? 'selected' : '' }}>الشاطئ</option>
+                            @php
+                                $selectedFilming_locations = json_decode($creator->creator->filming_locations ?? '[]', true);
+                            @endphp
+                            @foreach($filming_locations as $filming_location)
+                            <option  value="{{$filming_location->id}}" {{ in_array($filming_location->id, $selectedFilming_locations ?? []) ? 'selected' : '' }}>{{$filming_location->name}}</option>
+                            @endforeach
+
                         </select>
                     </div>
                 </div>
@@ -201,12 +201,22 @@
                 </div>
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
-                        تخصص صانع المحتوى
+                       تخصص صانع المحتوى
                     </div>
                     <div class="col-12 pt-3">
-                        <input type="text" name="specialization" required  class="form-control" value="{{$creator->creator->specialization}}" >
+                        <select class="form-control select2-select" name="categories[]" required multiple>
+                            <option>اختر من فضلك</option>
+                            @php
+                                $selectedCategories = json_decode($creator->creator->categories ?? '[]', true);
+                            @endphp
+                            @foreach($categories as $category)
+                                <option  value="{{$category->id}}" {{in_array($category->id, $selectedCategories ?? []) ? 'selected' : '' }}>{{$category->name}}</option>
+                            @endforeach
+
+                        </select>
                     </div>
                 </div>
+
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
                         رابط انستجرام

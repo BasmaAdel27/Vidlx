@@ -108,6 +108,11 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::resource('creators', BackendCreatorController::class);
         Route::get('get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('get.cities');
         Route::post('creators/change_status', [BackendCreatorController::class, 'changeStatus'])->name('creators.change_status');
+        Route::get('admin/creators/Acceptance', [BackendCreatorController::class, 'creatorsAcceptance'])->name('creators.acceptance');
+        Route::post('/admin/creators/reject/{creator_id}', [BackendCreatorController::class, 'rejectCreator'])->name('creators.reject');
+        Route::post('/admin/creators/accept/{creator_id}', [BackendCreatorController::class, 'acceptCreator'])->name('creators.accept');
+        Route::post('creators/hide_socialMedia', [BackendCreatorController::class, 'hideSocialMedia'])->name('creators.hide_socialMedia');
+
 
         //clients
         Route::resource('clients', BackendClientController::class);
@@ -140,9 +145,10 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         //orders
         Route::middleware(['ExcludeRole:creator|editor'])->group(function (){
             Route::resource('orders', BackendOrderController::class)->except(['create','store','update','show']);
-            Route::resource('gifts', BackendGiftController::class)->except(['create','store','update','show']);
         });
         Route::get('admin/orders/show/{order}', [BackendOrderController::class, 'show'])->name('orders.show');
+        //gifts
+        Route::resource('gifts', BackendGiftController::class)->except(['create','store','update','show']);
 
         //creators and editors dashboard
         Route::middleware(['Role:creator|editor'])->group(function () {
@@ -155,6 +161,9 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
             Route::get('creator/withdrawal_requests', [BackendCreatorController::class, 'withdrawal_requests'])->name('creator.withdrawal_requests');
             Route::post('withdrawal_balance', [BackendCreatorController::class, 'withdrawal_balance'])->name('creator.withdrawal_balance');
             Route::post('withdrawal_request/canceled/{id}', [BackendCreatorController::class, 'canceled_request'])->name('creator.canceled_request');
+            Route::post('/admin/gifts/reject/{gift_id}', [BackendGiftController::class, 'rejectGift'])->name('gifts.reject');
+            Route::post('/admin/gifts/accept/{gift_id}', [BackendGiftController::class, 'acceptGift'])->name('gifts.accept');
+
         });
 
     });

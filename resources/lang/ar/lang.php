@@ -54,4 +54,5 @@ return [
     'declined'=>'مرفوض',
     'canceled'=>'ملغي',
     'pending'=>'قيد الانتظار',
+    'rejected'=>'مرفوض'
 ];
