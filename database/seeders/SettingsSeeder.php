@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Setting;
 use Illuminate\Database\Seeder;
 
 class SettingsSeeder extends Seeder
@@ -52,7 +53,7 @@ class SettingsSeeder extends Seeder
 
         # Pages
         \App\Models\Setting::create(['key'=>'contact_page','value'=>""]);
-        
+
 
         # Code
         \App\Models\Setting::create(['key'=>'header_code','value'=>""]);
@@ -60,6 +61,8 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key'=>'robots_txt','value'=>"User-agent: *\nSitemap: ".env('APP_URL')."/sitemap.xml\nAllow: /"]);
 
 
+         #duration of permission to cancel the order
+        \App\Models\Setting::create(['key'=>'duration_to_cancel','value'=>""]);
 
 
 
@@ -81,7 +84,6 @@ class SettingsSeeder extends Seeder
 
 
 
- 
 
 
 

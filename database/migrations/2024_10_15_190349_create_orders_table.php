@@ -27,6 +27,7 @@ return new class extends Migration {
             $table->enum('video_shot', ['landscape', 'portrait']);
             $table->text('scene_details')->nullable();
             $table->text('note')->nullable();
+            $table->date('delivery_date')->nullable();
 
             $table->timestamps();
         });

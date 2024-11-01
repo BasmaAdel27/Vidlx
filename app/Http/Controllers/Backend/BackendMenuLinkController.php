@@ -142,7 +142,7 @@ class BackendMenuLinkController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy(MenuLink $menuLink)
-    {  
+    {
         if(!auth()->user()->can('menu-links-delete'))abort(403);
         $menu_id=$menuLink->menu_id;
         $menuLink->delete();
@@ -169,7 +169,7 @@ class BackendMenuLinkController extends Controller
                     $q->where('id',$request->id);
             })->orderBy('id','DESC')->get();
         if($request->type=="CATEGORY")
-            return \App\Models\Category::where(function($q)use($request){
+            return \App\Models\Category\Category::where(function($q)use($request){
                 if($request->id!=null)
                     $q->where('id',$request->id);
             })->orderBy('id','DESC')->get();

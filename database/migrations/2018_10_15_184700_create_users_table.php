@@ -15,9 +15,11 @@ return new class extends Migration {
             $table->bigIncrements('id');
             $table->string('name');
             $table->enum('type', [User::TYPES])->default(User::CLIENT);
+            $table->integer('otp')->nullable();
             $table->string('email')->unique();
             $table->string('avatar')->nullable();
             $table->string('phone')->nullable();
+            $table->string('nationality')->nullable();
             $table->foreignId('country_id')->nullable()->constrained('countries')->cascadeOnDelete();
             $table->foreignId('city_id')->nullable()->constrained('cities')->cascadeOnDelete();
             $table->enum('gender', ['female', 'male'])->nullable();

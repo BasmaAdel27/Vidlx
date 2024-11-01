@@ -233,6 +233,18 @@
                         </div>
                     </a>
                     @endcan
+                    @can('users-read')
+                        <a href="{{route('admin.clients.index')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-users font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    المستخدمين
+                                </div>
+                            </div>
+                        </a>
+                    @endcan
 
                     @can('countries-read')
                         <a href="{{route('admin.countries.index')}}" class="col-12 px-0" >
@@ -260,15 +272,13 @@
                                 </div>
                             </div>
                         </a>
-                    @endcan
-                    @can('users-read')
-                        <a href="{{route('admin.clients.index')}}" class="col-12 px-0" >
+                        <a href="{{route('admin.creators.acceptance')}}" class="col-12 px-0" >
                             <div class="col-12 item-container px-0 d-flex " >
                                 <div style="width: 50px" class="px-3 text-center">
                                     <span class="fal fa-users font-2"> </span>
                                 </div>
                                 <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
-                                    المستخدمين
+                                   طلبات قبول صناع المحتوى
                                 </div>
                             </div>
                         </a>
@@ -289,7 +299,7 @@
                     @endcan
                     @endhasanyrole
                     @hasrole('creator')
-                        <a href="{{route('admin.creator.videos')}}" class="col-12 px-0" >
+                        <a href="{{route('admin.videos.index')}}" class="col-12 px-0" >
                             <div class="col-12 item-container px-0 d-flex " >
                                 <div style="width: 50px" class="px-3 text-center">
                                     <span class="fal fa-list font-2"> </span>
@@ -307,6 +317,16 @@
                                 </div>
                                 <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
                                     طلبات سحب الرصيد
+                                </div>
+                            </div>
+                        </a>
+                    <a href="{{route('admin.gifts.index')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-box-open font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    طلبات ارسال هديه
                                 </div>
                             </div>
                         </a>
@@ -343,6 +363,18 @@
                         </div>
                     </div>
                     @endcan
+                    @can('gifts-read')
+                        <a href="{{route('admin.gifts.index')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-box-open font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    هدايا صناع المحتوى
+                                </div>
+                            </div>
+                        </a>
+                    @endcan
                 @endunlessrole
 
                @can('withdrawal_requests-read')
@@ -370,14 +402,63 @@
                         </div>
                     </a>
                @endcan
-               @can('pages-read')
+
+               @can('services-read')
+                    <a href="{{route('admin.services.index')}}" class="col-12 px-0" >
+                        <div class="col-12 item-container px-0 d-flex " >
+                            <div style="width: 50px" class="px-3 text-center">
+                                <span class="fal fa-list font-2"> </span>
+                            </div>
+                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                               خدماتنا
+                            </div>
+                        </div>
+                    </a>
+               @endcan
+               @can('categories-read')
+                    <a href="{{route('admin.categories.index')}}" class="col-12 px-0" >
+                        <div class="col-12 item-container px-0 d-flex " >
+                            <div style="width: 50px" class="px-3 text-center">
+                                <span class="fal fa-list font-2"> </span>
+                            </div>
+                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                               التصنيفات
+                            </div>
+                        </div>
+                    </a>
+               @endcan
+               @can('filming_locations-read')
+                    <a href="{{route('admin.filming_locations.index')}}" class="col-12 px-0" >
+                        <div class="col-12 item-container px-0 d-flex " >
+                            <div style="width: 50px" class="px-3 text-center">
+                                <span class="fal fa-list font-2"> </span>
+                            </div>
+                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                               أماكن التصوير
+                            </div>
+                        </div>
+                    </a>
+               @endcan
+                    @can('galleries-read')
+                        <a href="{{route('admin.galleries.index')}}" class="col-12 px-0" >
+                            <div class="col-12 item-container px-0 d-flex " >
+                                <div style="width: 50px" class="px-3 text-center">
+                                    <span class="fal fa-list font-2"> </span>
+                                </div>
+                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                    معرض أعمال (vidlex)
+                                </div>
+                            </div>
+                        </a>
+                    @endcan
+                    @can('pages-read')
                     <a href="{{route('admin.pages.index')}}" class="col-12 px-0" >
                         <div class="col-12 item-container px-0 d-flex " >
                             <div style="width: 50px" class="px-3 text-center">
                                 <span class="fal fa-file-invoice font-2"> </span>
                             </div>
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
-                               الصفحات
+                               الصفحات الثابته
                             </div>
                         </div>
                     </a>

@@ -169,7 +169,7 @@
                     </div>
                 </div>
                 <div style="width: calc(100% - 80px)" class="px-2 py-2">
-                    <a class="font-1" href="{{route('admin.creator.videos')}}" style="color: #212529;">
+                    <a class="font-1" href="{{route('admin.videos.index')}}" style="color: #212529;">
                         أعمالي
                         @php
                             $creator_videos = auth()->user()->getMedia('videos')->count();
@@ -209,7 +209,7 @@
                 <?php
                     $wallet=\App\Models\CreatorWallet::where('user_id',auth()->id())->first();
                     ?>
-				<h6 class="font-3">{{$wallet->amount}}</h6>
+				<h6 class="font-3">{{$wallet?->amount}}</h6>
 			</a>
 		</div>
 	</div>

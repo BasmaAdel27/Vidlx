@@ -23,7 +23,9 @@ class DatabaseSeeder extends Seeder
 //            ContentSeeder::class,
             AttachSuperAdminPermissions::class,
             CountrySeeder::class,
-            CitySeeder::class
+            CitySeeder::class,
+            CategorySeeder::class,
+            FilmingLocationSeeder::class
         ]);
     }
 }

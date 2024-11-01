@@ -4,13 +4,13 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
-use App\Models\Category;
+use App\Models\Category\Category;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class BackendArticleController extends Controller
 {
-    
+
     public function __construct()
     {
         $this->middleware('can:articles-create', ['only' => ['create','store']]);

@@ -14,6 +14,9 @@ use App\Http\Controllers\Backend\BackendCountryController;
 use App\Http\Controllers\Backend\BackendCreatorController;
 use App\Http\Controllers\Backend\BackendFaqController;
 use App\Http\Controllers\Backend\BackendFileController;
+use App\Http\Controllers\Backend\BackendFilmingLocationController;
+use App\Http\Controllers\Backend\BackendGalleryController;
+use App\Http\Controllers\Backend\BackendGiftController;
 use App\Http\Controllers\Backend\BackendHelperController;
 use App\Http\Controllers\Backend\BackendMenuController;
 use App\Http\Controllers\Backend\BackendMenuLinkController;
@@ -23,12 +26,14 @@ use App\Http\Controllers\Backend\BackendPageController;
 use App\Http\Controllers\Backend\BackendProfileController;
 use App\Http\Controllers\Backend\BackendRedirectionController;
 use App\Http\Controllers\Backend\BackendRoleController;
+use App\Http\Controllers\Backend\BackendServiceController;
 use App\Http\Controllers\Backend\BackendSettingController;
 use App\Http\Controllers\Backend\BackendSiteMapController;
 use App\Http\Controllers\Backend\BackendTagController;
 use App\Http\Controllers\Backend\BackendTrafficsController;
 use App\Http\Controllers\Backend\BackendUserController;
 use App\Http\Controllers\Backend\BackendUserRoleController;
+use App\Http\Controllers\Backend\BackendVideoController;
 use App\Http\Controllers\Backend\BackendWalletController;
 use App\Http\Controllers\Backend\BackendWithdrawalRequestController;
 use App\Http\Controllers\FrontController;
@@ -89,7 +94,6 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::post('menu-links/get-type',[BackendMenuLinkController::class,'getType'])->name('menu-links.get-type');
         Route::post('menu-links/order',[BackendMenuLinkController::class,'order'])->name('menu-links.order');
         Route::resource('menu-links',BackendMenuLinkController::class);
-        Route::resource('categories',BackendCategoryController::class);
         Route::resource('redirections',BackendRedirectionController::class);
         Route::get('traffics',[BackendTrafficsController::class,'index'])->name('traffics.index');
         Route::get('traffics/logs',[BackendTrafficsController::class,'logs'])->name('traffics.logs');
@@ -106,6 +110,11 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         Route::resource('creators', BackendCreatorController::class);
         Route::get('get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('get.cities');
         Route::post('creators/change_status', [BackendCreatorController::class, 'changeStatus'])->name('creators.change_status');
+        Route::get('admin/creators/Acceptance', [BackendCreatorController::class, 'creatorsAcceptance'])->name('creators.acceptance');
+        Route::post('/admin/creators/reject/{creator_id}', [BackendCreatorController::class, 'rejectCreator'])->name('creators.reject');
+        Route::post('/admin/creators/accept/{creator_id}', [BackendCreatorController::class, 'acceptCreator'])->name('creators.accept');
+        Route::post('creators/hide_socialMedia', [BackendCreatorController::class, 'hideSocialMedia'])->name('creators.hide_socialMedia');
+
 
         //clients
         Route::resource('clients', BackendClientController::class);
@@ -122,12 +131,30 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
 
         //creators wallet in admin
         Route::resource('creator_wallets', BackendWalletController::class)->only(['index']);
+        //categories
+        Route::resource('categories',BackendCategoryController::class)->except('show');
+        Route::post('categories/change_status', [BackendCategoryController::class, 'changeStatus'])->name('categories.change_status');
+
+        //our services
+        Route::resource('services', BackendServiceController::class)->except('show');
+        Route::post('services/change_status', [BackendServiceController::class, 'changeStatus'])->name('services.change_status');
+
+        //filming locations
+        Route::resource('filming_locations', BackendFilmingLocationController::class);
+        Route::post('filming_locations/change_status', [BackendFilmingLocationController::class, 'changeStatus'])->name('filming_locations.change_status');
+
 
         //orders
         Route::middleware(['ExcludeRole:creator|editor'])->group(function (){
             Route::resource('orders', BackendOrderController::class)->except(['create','store','update','show']);
         });
         Route::get('admin/orders/show/{order}', [BackendOrderController::class, 'show'])->name('orders.show');
+        //gifts
+        Route::resource('gifts', BackendGiftController::class)->except(['create','store','update','show']);
+
+        //galleries for vidlex
+        Route::resource('galleries', BackendGalleryController::class);
+        Route::post('gallery/change_status', [BackendGalleryController::class, 'changeStatus'])->name('gallery.change_status');
 
         //creators and editors dashboard
         Route::middleware(['Role:creator|editor'])->group(function () {
@@ -136,10 +163,14 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
             Route::put('admin/orders/update/{order}', [BackendOrderController::class, 'update'])->name('orders.update');
         });
         Route::middleware(['Role:creator'])->group(function () {
-            Route::get('videos', [BackendOrderController::class, 'videos'])->name('creator.videos');
+            Route::resource('videos', BackendVideoController::class);
+
             Route::get('creator/withdrawal_requests', [BackendCreatorController::class, 'withdrawal_requests'])->name('creator.withdrawal_requests');
             Route::post('withdrawal_balance', [BackendCreatorController::class, 'withdrawal_balance'])->name('creator.withdrawal_balance');
             Route::post('withdrawal_request/canceled/{id}', [BackendCreatorController::class, 'canceled_request'])->name('creator.canceled_request');
+            Route::post('/admin/gifts/reject/{gift_id}', [BackendGiftController::class, 'rejectGift'])->name('gifts.reject');
+            Route::post('/admin/gifts/accept/{gift_id}', [BackendGiftController::class, 'acceptGift'])->name('gifts.accept');
+
         });
 
     });

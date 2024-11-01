@@ -15,7 +15,7 @@ class BackendHelperController extends Controller
         if($request->type=="categories" || $request->type=="categories_articles"){
             if(! auth()->user()->can('categories-read') ) return $data;
 
-            $categories = \App\Models\Category::get();
+            $categories = \App\Models\Category\Category::get();
             $data['loaded']=true;
             foreach($categories as $category)
                 $data['content'][] = [
@@ -50,7 +50,7 @@ class BackendHelperController extends Controller
             'items_count' => $request->items_count,
             'view_type' => "standard",
             'paginate' => $request->paginate,
-            
+
 
             'id'=> $request->id,
             'design_text_alignment'=>$request->design_text_alignment,
@@ -58,7 +58,7 @@ class BackendHelperController extends Controller
             'design_columns' => $request->design_columns,
         ];
         $get_block_content = \MainHelper::get_block_content($component_content);
-        
+
         return $get_block_content;
     }
 
@@ -67,7 +67,7 @@ class BackendHelperController extends Controller
             'source'=>$request->upload!=null?$request->upload:$request->file,
             'validation'=>"image",
             'path_to_save'=>'/uploads/images/',
-            'type'=>'IMAGE', 
+            'type'=>'IMAGE',
             'user_id'=>\Auth::user()->id,
             'resize'=>[500,1000],
             'small_path'=>'small/',
@@ -76,7 +76,7 @@ class BackendHelperController extends Controller
             'new_extension'=>"webp",
             'optimize'=>true,
             'temp_file_selector'=>$request->temp_file_selector
-        ]); 
+        ]);
         return [
             'fileName'=>$file['filename'],
             'uploaded'=>1,
@@ -87,8 +87,8 @@ class BackendHelperController extends Controller
             'location'=>$file['link'],
             'file'=>$file['link'],
             'url'=>$file['link'],
-            'files'=>$file['files'] 
-            
+            'files'=>$file['files']
+
         ];
     }
     public function use_file(Request $request)
@@ -105,7 +105,7 @@ class BackendHelperController extends Controller
             'source'=>$request->file,
             'validation'=>"image",
             'path_to_save'=>'/uploads/uploads/',
-            'type'=>'uploads', 
+            'type'=>'uploads',
             'user_id'=>\Auth::user()->id,
             'resize'=>[500,3000],
             'small_path'=>'small/',
@@ -113,13 +113,13 @@ class BackendHelperController extends Controller
             'file_system_type'=>env('FILESYSTEM_DRIVER'),
             'new_extension'=>"webp",
             'optimize'=>true
-        ]);  
+        ]);
     }
     public function robots(){
         $settings = (new \App\Helpers\SettingsHelper)->getAllSettings();
         return response($settings['robots_txt'])->header('Content-Type', 'text/plain');
     }
-    public function manifest(){ 
+    public function manifest(){
         $settings = (new \App\Helpers\SettingsHelper)->getAllSettings();
         $manifest = [
             "name"             => $settings['website_name'],
@@ -191,5 +191,5 @@ class BackendHelperController extends Controller
     }
     public function blocked_user(){
         return "عفواً الحساب الخاص بك غير فعال - Sorry , Your Account Is Not Active";
-    }  
+    }
 }

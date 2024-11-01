@@ -47,6 +47,15 @@
                                        class="form-control" value="{{old('l_name')}}">
                             </div>
                         </div>
+                        <div class="col-12 col-lg-6 p-2">
+                            <div class="col-12">
+                                الجنسيه
+                            </div>
+                            <div class="col-12 pt-3">
+                                <input type="text" name="nationality" required
+                                       class="form-control" value="{{old('nationality')}}">
+                            </div>
+                        </div>
 
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">
@@ -173,35 +182,13 @@
                             <div class="col-12 pt-3">
                                 <select class="form-control select2-select" name="filming_locations[]" required
                                         multiple>
-                                    <option>اختر من فضلك</option>
+                                    <option >اختر من فضلك</option>
+                                    @foreach($filming_locations as $filming_location)
                                     <option
-                                        value="home" {{ in_array('home', old('filming_locations', [])) ? 'selected' : '' }}>
-                                        المنزل
+                                        value="{{$filming_location->id}}" {{ in_array($filming_location->name, old('filming_locations', [])) ? 'selected' : '' }}>
+                                        {{$filming_location->name}}
                                     </option>
-                                    <option
-                                        value="car" {{ in_array('car', old('filming_locations', [])) ? 'selected' : '' }}>
-                                        السياره
-                                    </option>
-                                    <option
-                                        value="office" {{ in_array('office', old('filming_locations', [])) ? 'selected' : '' }}>
-                                        المكتب
-                                    </option>
-                                    <option
-                                        value="street" {{ in_array('street', old('filming_locations', [])) ? 'selected' : '' }}>
-                                        الشارع
-                                    </option>
-                                    <option
-                                        value="kitchen" {{ in_array('kitchen', old('filming_locations', [])) ? 'selected' : '' }}>
-                                        المطبخ
-                                    </option>
-                                    <option
-                                        value="cosmetic_corner" {{ in_array('cosmetic_corner', old('filming_locations', [])) ? 'selected' : '' }}>
-                                        زاويه التجميل
-                                    </option>
-                                    <option
-                                        value="beach" {{ in_array('beach', old('filming_locations', [])) ? 'selected' : '' }}>
-                                        الشاطئ
-                                    </option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -229,8 +216,16 @@
                                 تخصص صانع المحتوى
                             </div>
                             <div class="col-12 pt-3">
-                                <input type="text" name="specialization" required class="form-control"
-                                       value="{{old('specialization')}}">
+                                <select class="form-control select2-select" name="categories[]" required
+                                        multiple>
+                                    <option >اختر من فضلك</option>
+                                    @foreach($categories as $category)
+                                        <option
+                                            value="{{$category->id}}" {{ in_array($category->name, old('categories', [])) ? 'selected' : '' }}>
+                                            {{$category->name}}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="col-12 col-lg-6 p-2">
