@@ -10,6 +10,7 @@ use App\Models\Country\Country;
 use App\Models\Creator;
 use App\Models\CreatorWallet;
 use App\Models\FilmingLocation\FilmingLocation;
+use App\Models\Order;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
 use Carbon\Carbon;
@@ -115,8 +116,9 @@ class BackendCreatorController extends Controller
 
     public function show(User $creator)
     {
-        $filming_locations = $creator->creator->filming_locations;
-        return view('admin.creators.show', compact('creator', 'filming_locations'));
+        $filming_locations =FilmingLocation::whereIn('id',json_decode($creator->creator->filming_locations))->get() ;
+        $categories=Category::whereIn('id',json_decode($creator->creator->categories))->get();
+        return view('admin.creators.show', compact('creator', 'filming_locations','categories'));
 
     }
 
@@ -280,5 +282,7 @@ class BackendCreatorController extends Controller
         $creator->update(['hide_social_media' => $request->hide_social_media]);
         return 1;
     }
+
+
 
 }

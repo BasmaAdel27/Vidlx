@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a030871e4293a7b0e59f147bb7888cdb",
+    "content-hash": "7997cc6fa3dc891b022191d82f7d4e43",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",

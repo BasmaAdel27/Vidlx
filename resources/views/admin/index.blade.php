@@ -169,7 +169,7 @@
                     </div>
                 </div>
                 <div style="width: calc(100% - 80px)" class="px-2 py-2">
-                    <a class="font-1" href="{{route('admin.creator.videos')}}" style="color: #212529;">
+                    <a class="font-1" href="{{route('admin.videos.index')}}" style="color: #212529;">
                         أعمالي
                         @php
                             $creator_videos = auth()->user()->getMedia('videos')->count();

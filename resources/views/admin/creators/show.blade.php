@@ -60,8 +60,14 @@
                                 </tr>
 
                                 <tr>
-                                    <th>التخصص</th>
-                                    <td>{{$creator->creator->specialization}}</td>
+                                    <th>التصنيفات</th>
+                                    <td>
+                                        @if($categories->isNotEmpty())
+                                            @foreach($categories as $category)
+                                               /{{$category->name}}
+                                            @endforeach
+                                        @endif
+                                    </td>
                                 </tr>
 
                                 <tr>
@@ -77,9 +83,10 @@
                                 <tr>
                                     <th>اماكن التصوير</th>
                                     <td>
-                                        @if(is_array($filming_locations))
+                                        @if($filming_locations->isNotEmpty())
                                             @foreach($filming_locations as $filming_location)
-                                                {{ __('lang.'.$filming_location) }}
+
+                                                /{{ $filming_location->name }}
                                             @endforeach
                                         @endif
 

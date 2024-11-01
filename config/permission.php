@@ -190,7 +190,8 @@ return [
             'services'=>'c,r,u,d',
             'categories'=>'c,r,u,d',
             'filming_locations'=>'c,r,u,d',
-            'gifts'=>'r'
+            'gifts'=>'r',
+            'galleries'=>'c,r,u,d'
         ],
         'editor' => [
             'orders' => 'r,u',

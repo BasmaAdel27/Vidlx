@@ -129,14 +129,5 @@ class BackendOrderController extends Controller
 
 
 
-    //videos for creators
-    public function videos()
-    {
-        $user=auth()->user();
-        $videos=$user->getmedia('videos');
-        $orders=Order::where('creator_id',$user->id)->where('add_video_to_creator',true)
-                ->with('media')->get();
-        return view('admin.orders.creator_videos', compact('orders','videos'));
 
-    }
 }

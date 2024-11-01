@@ -15,6 +15,7 @@ use App\Http\Controllers\Backend\BackendCreatorController;
 use App\Http\Controllers\Backend\BackendFaqController;
 use App\Http\Controllers\Backend\BackendFileController;
 use App\Http\Controllers\Backend\BackendFilmingLocationController;
+use App\Http\Controllers\Backend\BackendGalleryController;
 use App\Http\Controllers\Backend\BackendGiftController;
 use App\Http\Controllers\Backend\BackendHelperController;
 use App\Http\Controllers\Backend\BackendMenuController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\Backend\BackendTagController;
 use App\Http\Controllers\Backend\BackendTrafficsController;
 use App\Http\Controllers\Backend\BackendUserController;
 use App\Http\Controllers\Backend\BackendUserRoleController;
+use App\Http\Controllers\Backend\BackendVideoController;
 use App\Http\Controllers\Backend\BackendWalletController;
 use App\Http\Controllers\Backend\BackendWithdrawalRequestController;
 use App\Http\Controllers\FrontController;
@@ -150,6 +152,10 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
         //gifts
         Route::resource('gifts', BackendGiftController::class)->except(['create','store','update','show']);
 
+        //galleries for vidlex
+        Route::resource('galleries', BackendGalleryController::class);
+        Route::post('gallery/change_status', [BackendGalleryController::class, 'changeStatus'])->name('gallery.change_status');
+
         //creators and editors dashboard
         Route::middleware(['Role:creator|editor'])->group(function () {
             Route::get('my_orders', [BackendOrderController::class, 'orders'])->name('orders.my_orders');
@@ -157,7 +163,8 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
             Route::put('admin/orders/update/{order}', [BackendOrderController::class, 'update'])->name('orders.update');
         });
         Route::middleware(['Role:creator'])->group(function () {
-            Route::get('videos', [BackendOrderController::class, 'videos'])->name('creator.videos');
+            Route::resource('videos', BackendVideoController::class);
+
             Route::get('creator/withdrawal_requests', [BackendCreatorController::class, 'withdrawal_requests'])->name('creator.withdrawal_requests');
             Route::post('withdrawal_balance', [BackendCreatorController::class, 'withdrawal_balance'])->name('creator.withdrawal_balance');
             Route::post('withdrawal_request/canceled/{id}', [BackendCreatorController::class, 'canceled_request'])->name('creator.canceled_request');
