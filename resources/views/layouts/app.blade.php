@@ -1,152 +1,242 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html dir="rtl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="description" content="...." />
+    <meta name="author" content="misara adel" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    @include('seo.index')
-
-
-
-
-    {!!$settings['header_code']!!}
-    @livewireStyles
-    @if(auth()->check())
-        @php
-        if(session('seen_notifications')==null)
-            session(['seen_notifications'=>0]);
-        $notifications=auth()->user()->notifications()->orderBy('created_at','DESC')->limit(50)->get();
-        $unreadNotifications=auth()->user()->unreadNotifications()->count();
-        @endphp
-    @endif
-    @vite('resources/css/app.css')
-    {{-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> --}}
-    <style type="text/css">
-        body {
-            --bg-main: #fff;
-            --bg-second: #f4f4f4;
-            --font-1: #333333;
-            --font-2: #555555;
-            --border-color: #dddddd;
-            --main-color: #0194fe;
-            --main-color-rgb: 1,148,254;
-            --main-color-flexable: #0194fe;
-            --scroll-bar-color: #d1d1d1;
-        }
-        body.night {
-            --bg-main: #1c222b;
-            --bg-second: #131923;
-            --font-1: #fff;
-            --font-2: #e3e3e3;
-            --border-color: #33343b;
-            --main-color: #0194fe;
-            --main-color-rgb: 1,148,254;
-            --main-color-flexable: #15202b;
-            --scroll-bar-color: #505050;
-        }
-
-    </style>
-    @yield('styles')
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Vidlx</title>
+    <link
+        rel="shortcut icon"
+        href="{{ asset('site/assets/images/logo/icon.png') }}"
+        type="image/x-icon"
+    />
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/animate.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/swiper-bundle.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/jquery.fancybox.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/intlTelInput.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/assets/css/style.css') }}" />
 </head>
-<body style="background:#eef4f5;margin-top: 65px;" class="body">
-    <style type="text/css">
-        #toast-container>div {
-            opacity: 1;
-        }
-    </style>
-    @yield('after-body')
-    <div id="app">
-        {{-- <div class="page-loader"></div> --}}
-        <div id="body-overlay"onclick="document.getElementById('aside-menu').classList.toggle('active');document.getElementById('body-overlay').classList.toggle('active');"></div>
-        <x-navbar />
-        <main class="p-0 font-2">
-            @yield('content')
-        </main>
-        <x-footer />
+<body>
+<nav class="navbar">
+    <div class="container">
+        <div class="contain">
+            <div class="hamburger">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </div>
+
+            <a href="/" class="brand-name">
+                <img
+                    src="{{ asset('site/assets/images/logo/logo.svg') }}"
+                    class="brand-img"
+                    loading="lazy"
+                    alt=""
+                />
+            </a>
+
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="/" class="nav-link active"> الرئيسية </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link"> الطلبات </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link"> سياسة الخصوصية </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link"> الدعم الفنى </a>
+                </li>
+            </ul>
+
+            <!--
+              if user is logged in well appear this div
+            -->
+            <!-- <div class="buttons-contain">
+              <a href="notifications.html" class="notifications icons">
+                <img
+                  src="assets/images/icons/notification.svg"
+                  loading="lazy"
+                  alt=""
+                />
+
+                <span> 1 </span>
+              </a>
+
+             <a href="proccessing.html" class="notifications icons">
+                <img
+                  src="assets/images/icons/grid-data.svg"
+                  loading="lazy"
+                  alt=""
+                />
+
+                <span> 1 </span>
+              </a>
+
+              <a href="profile.html" class="custom-btn primary-btn">
+                <img src="assets/images/icons/user.svg" loading="lazy" alt="" />
+                <span> Mahmoud ElSaey </span>
+              </a>
+            </div> -->
+
+            <a href="login.html" class="custom-btn primary-btn mobile-button">
+                <span> تسجيل دخول </span>
+            </a>
+        </div>
     </div>
+</nav>
 
 
-    @vite('resources/js/app.js')
-    @livewireScripts
-    @include('layouts.scripts')
-    @auth
-    <script type="module">
-        var favicon = new Favico({bgColor: '#dc0000',textColor: '#fff',animation: 'slide',fontStyle: 'bold',fontFamily: 'sans',type: 'circle'});
-        function get_website_title(){
-            return $('meta[name="title"]').attr('content');
-        }
-        var notificationDropdown = document.getElementById('notificationDropdown')
-        notificationDropdown.addEventListener('show.bs.dropdown', function() {
-            $.ajax({
-                method: "POST",
-                url: "{{route('admin.notifications.see')}}",
-                data: { _token: "{{csrf_token()}}" }
-            }).done(function(res) {
-                $('#dropdown-notifications-icon').fadeOut();
-                favicon.badge(0);
-            });
-        });
-        function append_notification_notifications(msg) {
-            if (msg.count_unseen_notifications > 0) {
-                $('#dropdown-notifications-icon').fadeIn(0);
-                $('#dropdown-notifications-icon').text(msg.count_unseen_notifications);
-            } else {
-                $('#dropdown-notifications-icon').fadeOut(0);
-                favicon.badge(0);
-            }
-            $('.notifications-container').empty();
-            $('.notifications-container').append(msg.response);
-            $('.notifications-container a').on('click', function() { window.location.href = $(this).attr('href'); });
-        }
-        function get_notifications() {
-            $.ajax({
-                method: "GET",
-                url: "{{route('admin.notifications.ajax')}}",
-                success: function(data, textStatus, xhr) {
 
-                    favicon.badge(data.notifications.response.count_unseen_notifications);
+@yield('content')
 
-                    if (data.alert) {
-                        var audio = new Audio('{{asset("/sounds/notification.wav")}}');
-                        audio.play();
-                    }
-                    append_notification_notifications(data.notifications.response);
-                    if (data.notifications.response.count_unseen_notifications > 0) {
-                        $('title').text('(' + parseInt(data.notifications.response.count_unseen_notifications) + ')' + " " +
-                        get_website_title());
 
-                    } else {
-                        $('title').text(get_website_title());
-                    }
-                }
-            });
-        }
-        window.focused = 25000;
-        window.onfocus = function() {
-            get_notifications();
-            window.focused = 25000;
-        };
-        window.onblur = function() {
-            window.focused = 60000;
-        };
-        function get_nots() {
-            setTimeout(function() {
-                get_notifications();
-                get_nots();
-            }, window.focused);
-        }
-        get_nots();
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-12 mb-3">
+                <div class="contain">
+                    <a href="/" class="brand-name">
+                        <img src="{{ asset('site/assets/images/logo/logo.svg') }}" loading="lazy" alt="" />
+                    </a>
 
-        @if($unreadNotifications!=session('seen_notifications') && $unreadNotifications!=0)
-            @php
-            session(['seen_notifications'=>$unreadNotifications]);
-            @endphp
-            var audio = new Audio('{{asset("/sounds/notification.wav")}}');
-            audio.play();
-        @endif
-    </script>
-    @endauth
-    @yield('scripts')
-    {!!$settings['footer_code']!!}
+                    <p>
+                        مرحباً بكم في Vidlx، المنصة الرائدة في الحصول على إعلانات UGC .
+                        نحن نقدم حلولاً مبتكرة لتعزيز علامتك التجارية من خلال محتوى
+                        إبداعي، فريد، ومؤثر من صنع مستخدميكم. تقوم منصتنا بربطكم بجمهور
+                        واسع من صناع المحتوى يساهم في ترويج منتجاتكم وخدماتكم بشكل طبيعي
+                        وموثوق.
+                    </p>
+
+                    <ul class="socail">
+                        <li>
+                            <a href="#">
+                                <img
+                                    src="{{ asset('site/assets/images/footer/facebook.svg') }}"
+                                    loading="lazy"
+                                    alt=""
+                                />
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                <img
+                                    src="{{ asset('site/assets/images/footer/insta.svg') }}"
+                                    loading="lazy"
+                                    alt=""
+                                />
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                <img
+                                    src="{{ asset('site/assets/images/footer/linked.svg') }}"
+                                    loading="lazy"
+                                    alt=""
+                                />
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                <img
+                                    src="{{ asset('site/assets/images/footer/snap.svg') }}"
+                                    loading="lazy"
+                                    alt=""
+                                />
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                <img
+                                    src="{{ asset('site/assets/images/footer/tiktok.svg') }}"
+                                    loading="lazy"
+                                    alt=""
+                                />
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                <img
+                                    src="{{ asset('site/assets/images/footer/x.svg') }}"
+                                    loading="lazy"
+                                    alt=""
+                                />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-6 mb-3 padding-shape">
+                <div class="contain">
+                    <h2>الروابط السريعه</h2>
+
+                    <ul class="links">
+                        <li>
+                            <a href="/"> الرئيسية </a>
+                        </li>
+
+                        <li>
+                            <a href="#"> الطلبات </a>
+                        </li>
+
+                        <li>
+                            <a href="#"> المحفظة </a>
+                        </li>
+
+                        <li>
+                            <a href="privacy-policy.html"> سياسة الخصوصية </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-6 mb-3 padding-shape">
+                <div class="contain">
+                    <h2>تواصل معنا</h2>
+
+                    <ul class="links">
+                        <li>
+                            <a href="tel:+962780776868"> +962780776868 </a>
+                        </li>
+
+                        <li>
+                            <a href="mailto:info@vidlx.com"> info@vidlx.com </a>
+                        </li>
+                    </ul>
+
+                    <h2 class="mt-3">أو إمسح الكود</h2>
+
+                    <div class="qr-contain">
+                        <img src="{{ asset('site/assets/images/footer/qr.svg') }}" loading="lazy" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="{{ asset('site/assets/js/lib/jquery4.js') }}"></script>
+<script src="{{ asset('site/assets/js/lib/popper.js') }}"></script>
+<script src="{{ asset('site/assets/js/lib/bootstrap.js') }}"></script>
+<script src="{{ asset('site/assets/js/lib/swiper-bundle.min.js') }}"></script>
+<script src="{{ asset('site/assets/js/lib/jquery.fancybox.js') }}"></script>
+<script src="{{ asset('site/assets/js/lib/intlTelInput.js') }}"></script>
+<script src="{{ asset('site/assets/js/main.js') }}"></script>
 </body>
 </html>
