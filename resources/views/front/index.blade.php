@@ -39,7 +39,7 @@
                             <!--appear only when user is browsing -->
 
                             <div class="button-contain">
-                                <a href="#" class="custom-btn primary-btn">
+                                <a href="{{ route('register',['type'=>'user']) }}" class="custom-btn primary-btn">
                                     <img
                                             src="{{  asset('site/assets/images/icons/cart.svg') }}"
                                             loading="lazy"
@@ -48,7 +48,7 @@
                                     <span> سجل كعلامة تجارية </span>
                                 </a>
 
-                                <a href="#" class="custom-btn primary-btn">
+                                <a href="{{ route('register',['type'=>'creator']) }}" class="custom-btn primary-btn">
                                     <img
                                             src="{{ asset('site/assets/images/icons/application.svg') }}"
                                             loading="lazy"

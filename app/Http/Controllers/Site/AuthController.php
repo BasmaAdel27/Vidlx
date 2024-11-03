@@ -10,6 +10,16 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+
+    public function showRegister(Request $request)
+    {
+        $type = 'creator';
+        if ($request->type == 'user') {
+            $type = 'user';
+        }
+        return view('front.Auth.register', compact('type'));
+    }
+
     public function register(Request $request)
     {
         $request->validate([

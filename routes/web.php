@@ -38,6 +38,7 @@ use App\Http\Controllers\Backend\BackendWalletController;
 use App\Http\Controllers\Backend\BackendWithdrawalRequestController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
+use App\Http\Controllers\Site\AuthController;
 use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
@@ -45,6 +46,8 @@ use Illuminate\Support\Facades\Route;
 Auth::routes();
 
 Route::get('/', [FrontController::class,'index'])->name('home');
+
+Route::get('/register/{type}', [AuthController::class,'showRegister'])->name('register');
 
 Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->name('user.')->group(function () {
     Route::get('/', [FrontendProfileController::class,'dashboard'])->name('dashboard');
