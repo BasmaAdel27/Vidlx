@@ -92,282 +92,280 @@
                         </ul>
 
                         <div class="tab-content" id="myTabContent">
-                            {{--                            user form--}}
-                            <form>
-                                <div
-                                    class="tab-pane fade show active"
+                            {{-- user form--}}
+                                <div class="tab-pane fade show active"
                                     id="home"
                                     role="tabpanel"
-                                    aria-labelledby="home-tab"
-                                >
-                                    <div class="form-group">
-                                        <label for="Name"> إسم المستخدم </label>
+                                    aria-labelledby="home-tab">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <label for="Name"> إسم المستخدم </label>
 
-                                        <div class="form-icon">
-                                            <img
-                                                src="{{ asset('site/assets/images/contact/user.svg') }}"
-                                                loading="lazy"
-                                                class="icon"
-                                                alt=""
-                                            />
-
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                placeholder="إسم المستخدم"
-                                                id="Name"
-                                                name="Name"
-                                            />
-                                        </div>
-
-                                        <!-- <small class="error">
-                                        error message
-                                      </small> -->
-                                    </div>
-
-                                    <div class="form-group phone-number">
-                                        <label for="telephone"> رقم الهاتف </label>
-
-                                        <div class="form-icon form-phone">
-                                            <input
-                                                type="number"
-                                                placeholder="رقم الهاتف"
-                                                id="telephone"
-                                                name="mobileNumber"
-                                            />
-                                        </div>
-
-                                        <!-- <small class="error">
-                                          error message
-                                        </small> -->
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for=""> البريد الإلكترونى </label>
-
-                                        <div class="form-icon">
-                                            <img
-                                                src="{{ asset('site/assets/images/contact/email.svg') }}"
-                                                loading="lazy"
-                                                class="icon"
-                                                alt=""
-                                            />
-
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                placeholder="أدخل بريدك الإلكترونى"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="password"> كلمة المرور </label>
-
-                                        <div class="show_hide_password">
-                                            <img
-                                                src="{{ asset('site/assets/images/contact/password.svg') }}"
-                                                loading="lazy"
-                                                class="icon"
-                                                alt=""
-                                            />
-
-                                            <input
-                                                type="password"
-                                                class="form-control"
-                                                placeholder="*****"
-                                                id="password"
-                                                name="password"
-                                            />
-
-                                            <div class="show-pass">
+                                            <div class="form-icon">
                                                 <img
-                                                    src="{{ asset('site/assets/images/icons/show-pass.svg') }}"
-                                                    class="icon"
+                                                    src="{{ asset('site/assets/images/contact/user.svg') }}"
                                                     loading="lazy"
+                                                    class="icon"
                                                     alt=""
                                                 />
+
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="إسم المستخدم"
+                                                    id="Name"
+                                                    name="Name"
+                                                />
+                                            </div>
+
+                                            <!-- <small class="error">
+                                            error message
+                                          </small> -->
+                                        </div>
+
+                                        <div class="form-group phone-number">
+                                            <label for="telephone"> رقم الهاتف </label>
+
+                                            <div class="form-icon form-phone">
+                                                <input
+                                                    type="number"
+                                                    placeholder="رقم الهاتف"
+                                                    id="telephone"
+                                                    name="mobileNumber"
+                                                />
+                                            </div>
+
+                                            <!-- <small class="error">
+                                              error message
+                                            </small> -->
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for=""> البريد الإلكترونى </label>
+
+                                            <div class="form-icon">
                                                 <img
-                                                    src="{{ asset('site/assets/images/icons/password.svg') }}"
-                                                    class="slash-icon"
+                                                    src="{{ asset('site/assets/images/contact/email.svg') }}"
                                                     loading="lazy"
+                                                    class="icon"
                                                     alt=""
+                                                />
+
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل بريدك الإلكترونى"
                                                 />
                                             </div>
                                         </div>
 
-                                        <!-- <small class="error">
-                                        error message
-                                      </small> -->
-                                    </div>
+                                        <div class="form-group">
+                                            <label for="password"> كلمة المرور </label>
 
-                                    <div class="wrapper">
-                                        <input
-                                            type="checkbox"
-                                            name="Remember"
-                                            id="remain"
-                                            class="radio-check"
-                                        />
+                                            <div class="show_hide_password">
+                                                <img
+                                                    src="{{ asset('site/assets/images/contact/password.svg') }}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                                />
 
-                                        <label class="radio-title" for="remain">
-                                            أوافق على
+                                                <input
+                                                    type="password"
+                                                    class="form-control"
+                                                    placeholder="*****"
+                                                    id="password"
+                                                    name="password"
+                                                />
 
-                                            <span class="link"> الشروط و الأحكام </span>
-                                        </label>
-                                    </div>
+                                                <div class="show-pass">
+                                                    <img
+                                                        src="{{ asset('site/assets/images/icons/show-pass.svg') }}"
+                                                        class="icon"
+                                                        loading="lazy"
+                                                        alt=""
+                                                    />
+                                                    <img
+                                                        src="{{ asset('site/assets/images/icons/password.svg') }}"
+                                                        class="slash-icon"
+                                                        loading="lazy"
+                                                        alt=""
+                                                    />
+                                                </div>
+                                            </div>
 
-                                    <a
-                                        href="#"
-                                        class="custom-btn primary-btn w-100 mb-2"
-                                    >
-                                        <span> تسجيل حساب </span>
-                                    </a>
+                                            <!-- <small class="error">
+                                            error message
+                                          </small> -->
+                                        </div>
 
-                                    <a href="#" class="data-link">
-                                        تمتلك حساب بالفعل؟
+                                        <div class="wrapper">
+                                            <input
+                                                type="checkbox"
+                                                name="Remember"
+                                                id="remain"
+                                                class="radio-check"
+                                            />
 
-                                        <span> تسجيل دخول </span>
-                                    </a>
+                                            <label class="radio-title" for="remain">
+                                                أوافق على
+
+                                                <span class="link"> الشروط و الأحكام </span>
+                                            </label>
+                                        </div>
+
+                                        <a
+                                            href="#"
+                                            class="custom-btn primary-btn w-100 mb-2"
+                                        >
+                                            <span> تسجيل حساب </span>
+                                        </a>
+
+                                        <a href="#" class="data-link">
+                                            تمتلك حساب بالفعل؟
+
+                                            <span> تسجيل دخول </span>
+                                        </a>
+                                    </form>
                                 </div>
-                            </form>
                             {{--end user form--}}
-                            <form action="">
                                 <div
                                     class="tab-pane fade"
                                     id="profile"
                                     role="tabpanel"
                                     aria-labelledby="profile-tab"
                                 >
-                                    <div class="form-group">
-                                        <label for="Name"> إسم المستخدم </label>
+                                    <form action="">
+                                        <div class="form-group">
+                                            <label for="Name"> إسم المستخدم </label>
 
-                                        <div class="form-icon">
-                                            <img
-                                                src="{{ asset('site/assets/images/contact/user.svg') }}"
-                                                loading="lazy"
-                                                class="icon"
-                                                alt=""
-                                            />
-
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                placeholder="إسم المستخدم"
-                                                id="Name"
-                                                name="Name"
-                                            />
-                                        </div>
-
-                                        <!-- <small class="error">
-                                      error message
-                                    </small> -->
-                                    </div>
-
-                                    <div class="form-group phone-number">
-                                        <label for="telephone2"> رقم الهاتف </label>
-
-                                        <div class="form-icon form-phone">
-                                            <input
-                                                type="number"
-                                                placeholder="رقم الهاتف"
-                                                id="telephone2"
-                                                name="mobileNumber"
-                                            />
-                                        </div>
-
-                                        <!-- <small class="error">
-                                        error message
-                                      </small> -->
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for=""> البريد الإلكترونى </label>
-
-                                        <div class="form-icon">
-                                            <img
-                                                src="{{ asset('site/assets/images/contact/email.svg') }}"
-                                                loading="lazy"
-                                                class="icon"
-                                                alt=""
-                                            />
-
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                placeholder="أدخل بريدك الإلكترونى"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="password"> كلمة المرور </label>
-
-                                        <div class="show_hide_password">
-                                            <img
-                                                src="{{ asset('site/assets/images/icons/password.svg') }}"
-                                                loading="lazy"
-                                                class="icon"
-                                                alt=""
-                                            />
-
-                                            <input
-                                                type="password"
-                                                class="form-control"
-                                                placeholder="*****"
-                                                id="password"
-                                                name="password"
-                                            />
-
-                                            <div class="show-pass">
+                                            <div class="form-icon">
                                                 <img
-                                                    src="{{ asset('site/assets/images/icons/show-pass.svg') }}"
-                                                    class="icon"
+                                                    src="{{ asset('site/assets/images/contact/user.svg') }}"
                                                     loading="lazy"
+                                                    class="icon"
                                                     alt=""
                                                 />
+
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="إسم المستخدم"
+                                                    id="Name"
+                                                    name="Name"
+                                                />
+                                            </div>
+
+                                            <!-- <small class="error">
+                                          error message
+                                        </small> -->
+                                        </div>
+
+                                        <div class="form-group phone-number">
+                                            <label for="telephone2"> رقم الهاتف </label>
+
+                                            <div class="form-icon form-phone">
+                                                <input
+                                                    type="number"
+                                                    placeholder="رقم الهاتف"
+                                                    id="telephone2"
+                                                    name="mobileNumber"
+                                                />
+                                            </div>
+
+                                            <!-- <small class="error">
+                                            error message
+                                          </small> -->
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for=""> البريد الإلكترونى </label>
+
+                                            <div class="form-icon">
                                                 <img
-                                                    src="{{ asset('site/assets/images/icons/password.svg') }}"
-                                                    class="slash-icon"
+                                                    src="{{ asset('site/assets/images/contact/email.svg') }}"
                                                     loading="lazy"
+                                                    class="icon"
                                                     alt=""
+                                                />
+
+                                                <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل بريدك الإلكترونى"
                                                 />
                                             </div>
                                         </div>
 
-                                        <!-- <small class="error">
-                                      error message
-                                    </small> -->
-                                    </div>
+                                        <div class="form-group">
+                                            <label for="password"> كلمة المرور </label>
 
-                                    <div class="wrapper">
-                                        <input
-                                            type="checkbox"
-                                            name="Remember"
-                                            id="remain"
-                                            class="radio-check"
-                                        />
+                                            <div class="show_hide_password">
+                                                <img
+                                                    src="{{ asset('site/assets/images/icons/password.svg') }}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                                />
 
-                                        <label class="radio-title" for="remain">
-                                            أوافق على
+                                                <input
+                                                    type="password"
+                                                    class="form-control"
+                                                    placeholder="*****"
+                                                    id="password"
+                                                    name="password"
+                                                />
 
-                                            <span class="link"> الشروط و الأحكام </span>
-                                        </label>
-                                    </div>
+                                                <div class="show-pass">
+                                                    <img
+                                                        src="{{ asset('site/assets/images/icons/show-pass.svg') }}"
+                                                        class="icon"
+                                                        loading="lazy"
+                                                        alt=""
+                                                    />
+                                                    <img
+                                                        src="{{ asset('site/assets/images/icons/password.svg') }}"
+                                                        class="slash-icon"
+                                                        loading="lazy"
+                                                        alt=""
+                                                    />
+                                                </div>
+                                            </div>
 
-                                    <a
-                                        href="#"
-                                        class="custom-btn primary-btn w-100 mb-2"
-                                    >
-                                        <span> إستمر </span>
-                                    </a>
+                                            <!-- <small class="error">
+                                          error message
+                                        </small> -->
+                                        </div>
 
-                                    <a href="#" class="data-link">
-                                        تمتلك حساب بالفعل؟
+                                        <div class="wrapper">
+                                            <input
+                                                type="checkbox"
+                                                name="Remember"
+                                                id="remain"
+                                                class="radio-check"
+                                            />
 
-                                        <span> تسجيل دخول </span>
-                                    </a>
+                                            <label class="radio-title" for="remain">
+                                                أوافق على
+
+                                                <span class="link"> الشروط و الأحكام </span>
+                                            </label>
+                                        </div>
+
+                                        <a
+                                            href="#"
+                                            class="custom-btn primary-btn w-100 mb-2"
+                                        >
+                                            <span> إستمر </span>
+                                        </a>
+
+                                        <a href="#" class="data-link">
+                                            تمتلك حساب بالفعل؟
+
+                                            <span> تسجيل دخول </span>
+                                        </a>
+                                    </form>
                                 </div>
-                            </form>
                             {{--end creator form--}}
                         </div>
                     </div>
