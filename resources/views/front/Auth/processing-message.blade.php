@@ -1,4 +1,4 @@
-@extends('layouts.app',['title'=>"الرئيسية"])
+@extends('layouts.app')
 @section('content')
 
     <main>

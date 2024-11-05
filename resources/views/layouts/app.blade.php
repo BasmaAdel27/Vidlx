@@ -49,7 +49,7 @@
                 <li class="nav-item">
                     <a href="#" class="nav-link"> الطلبات </a>
                 </li>
-                @elseif(auth()->user()?->hasRole('creator'))
+                @elseif(auth()->user()?->hasRole('creator') && auth()->user()?->creator?->step == '3')
                     <li class="nav-item">
                         <a href="{{route('admin.index')}}" class="nav-link"> لوحة التحكم </a>
                     </li>
