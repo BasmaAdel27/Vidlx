@@ -47,7 +47,20 @@ Auth::routes();
 
 Route::get('/', [FrontController::class,'index'])->name('home');
 
-Route::get('/register/{type}', [AuthController::class,'showRegister'])->name('register');
+// Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/register_page/{type}', [AuthController::class, 'showRegister'])->name('register-page');
+    Route::post('/user-register', [AuthController::class, 'UserRegister'])->name('user.register');
+    Route::get('/verification-code', [AuthController::class, 'verificationCode'])->name('verification-code');
+    Route::get('/check-otp', [AuthController::class, 'checkOtp'])->name('check.otp');
+    Route::get('/resend-otp', [AuthController::class, 'ResendOtp'])->name('resend.otp');
+    Route::get('/login-page', [AuthController::class, 'showLogin'])->name('show.login');
+    Route::get('/login-site', [AuthController::class, 'login'])->name('check.login');
+    Route::get('/register-additional', [AuthController::class, 'additionalRegister'])->name('register-additional');
+    Route::post('/creator-register', [AuthController::class, 'CreatorRegister'])->name('creator-register');
+});
+Route::get('/logout-site', [AuthController::class, 'logout'])->name('logout-site');
+
 
 Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->name('user.')->group(function () {
     Route::get('/', [FrontendProfileController::class,'dashboard'])->name('dashboard');

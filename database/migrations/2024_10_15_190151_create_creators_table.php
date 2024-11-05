@@ -25,7 +25,7 @@ return new class extends Migration {
             $table->string('snapchat')->nullable();
             $table->string('linkedin')->nullable();
             $table->string('twitter')->nullable();
-            $table->boolean('hide_social_media')->default(true);
+            $table->boolean('hide_social_media')->default(false);
             $table->boolean('accept_gifts')->nullable();
             $table->timestamps();
 

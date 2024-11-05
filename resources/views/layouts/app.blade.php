@@ -45,11 +45,15 @@
                 <li class="nav-item">
                     <a href="/" class="nav-link active"> الرئيسية </a>
                 </li>
-
+                @if(auth()->user()?->type == 'client')
                 <li class="nav-item">
                     <a href="#" class="nav-link"> الطلبات </a>
                 </li>
-
+                @elseif(auth()->user()?->hasRole('creator'))
+                    <li class="nav-item">
+                        <a href="{{route('admin.index')}}" class="nav-link"> لوحة التحكم </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a href="#" class="nav-link"> سياسة الخصوصية </a>
                 </li>
@@ -62,36 +66,40 @@
             <!--
               if user is logged in well appear this div
             -->
-            <!-- <div class="buttons-contain">
-              <a href="notifications.html" class="notifications icons">
-                <img
-                  src="assets/images/icons/notification.svg"
-                  loading="lazy"
-                  alt=""
-                />
 
-                <span> 1 </span>
-              </a>
+            @guest
+                @if (Route::has('login'))
+                <a href="{{route('show.login')}}" class="custom-btn primary-btn mobile-button">
+                    <span> تسجيل دخول </span>
+                </a>
+                @endif
+            @else
+                <div class="buttons-contain">
+                     <a href="notifications.html" class="notifications icons">
+                        <img
+                          src="{{asset('site/assets/images/icons/notification.svg')}}"
+                          loading="lazy"
+                          alt=""
+                        />
 
-             <a href="proccessing.html" class="notifications icons">
-                <img
-                  src="assets/images/icons/grid-data.svg"
-                  loading="lazy"
-                  alt=""
-                />
+                        <span> 1 </span>
+                     </a>
 
-                <span> 1 </span>
-              </a>
+                     <a href="{{route('logout-site')}}" class="icons">
+                        <img
+                          src="{{asset('site/assets/images/icons/logout.svg')}}"
+                          loading="lazy"
+                          alt="تسجيل الخروج"
+                          title="تسجيل الخروج"
+                        />
+                     </a>
 
-              <a href="profile.html" class="custom-btn primary-btn">
-                <img src="assets/images/icons/user.svg" loading="lazy" alt="" />
-                <span> Mahmoud ElSaey </span>
-              </a>
-            </div> -->
-
-            <a href="login.html" class="custom-btn primary-btn mobile-button">
-                <span> تسجيل دخول </span>
-            </a>
+                      <a href="profile.html" class="custom-btn primary-btn">
+                        <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt="" />
+                        <span> {{auth()->user()->name}} </span>
+                      </a>
+                    @endguest
+            </div>
         </div>
     </div>
 </nav>

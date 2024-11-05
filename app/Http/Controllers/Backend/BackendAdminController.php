@@ -9,7 +9,12 @@ class BackendAdminController extends Controller
 {
     public function index(Request $request)
     {
-       return view('admin.index');
+        if (auth()->user()->hasRole('superadmin') || auth()->user()->hasRole('creator')
+            || auth()->user()->hasRole('editor')){
+
+            return view('admin.index');
+        }
+        return redirect()->route('home');
     }
-       
+
 }
