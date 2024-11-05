@@ -3,90 +3,225 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Site\CreatorRegisterRequest;
+use App\Http\Requests\Site\UserRegisterRequest;
 use App\Http\Resources\UserResource;
+use App\Models\Category\Category;
+use App\Models\Country\Country;
+use App\Models\Creator;
+use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
-
     public function showRegister(Request $request)
     {
-        $type = 'creator';
-        if ($request->type == 'user') {
-            $type = 'user';
-        }
-        return view('front.Auth.register', compact('type'));
+        $type = $request->type == 'user' ? 'user' : 'creator';
+        return view('front.auth.register', compact('type'));
     }
 
-    public function register(Request $request)
+
+    public function UserRegister(UserRegisterRequest $request)
     {
-        $request->validate([
-            'name' => "nullable|max:190",
-            'phone_code' => 'required',
-            'phone' => "nullable|max:190|unique:users,phone",
-            'email' => "required|unique:users,email",
-            'gender' => "required",
-            'password' => "required|min:6|max:190",
-            'country_id' => "required|exists:countries,id",
-        ]);
-        $user = User::create([
-            "name" => $request->name,
-            'phone_code' => $request->phone_code,
-            "phone" => $request->phone,
-            "blocked" => 0,
-            "email" => $request->email,
-            "password" => bcrypt($request->password),
-            'gender' => $request->gender,
-            'country_id' => $request->country_id,
-        ]);
+        $data = $request->validated();
+        $user = new User();
+        $user->fill(Arr::except($data, 'password'));
+        $user->password = bcrypt($data['password']);
+        $user->otp = random_int(100000, 999999);
+        $user->save();
+
+        session(['user_id' => $user->id]);
+        return redirect()->route('verification-code');
+    }
 
 
-        if ($request->hasFile('avatar')) {
-            $avatar = $user->addMedia($request->avatar)->toMediaCollection('avatar');
-            $user->update(['avatar' => $avatar->id . '/' . $avatar->file_name]);
+    public function verificationCode()
+    {
+        $user = User::find(session('user_id'));
+        if (!$user) {
+            return redirect()->route('register');
+        }
+        return view('front.auth.verification-code', compact('user'));
+    }
+
+
+    public function checkOtp(Request $request)
+    {
+        $user = User::find(session('user_id'));
+
+        if (!$user || $request->otp != $user->otp) {
+            $errorMessage = 'رمز التحقق الذي تم إدخاله خاطئ، يمكنك إعادة الإرسال مرة أخرى.';
+            return view('front.auth.verification-code', compact('user', 'errorMessage'));
         }
 
-        return $this->successResponse(data: UserResource::make($user), code: 201);
+        $user->otp = null;
+        $user->email_verified_at = Carbon::now();
+        $user->save();
+
+        session()->forget('user_id');
+
+        if ($user->type == 'creator') {
+            session(['user_id' => $user->id]);
+            return redirect()->route('register-additional');
+        }
+
+        return redirect()->route('show.login');
     }
+
+
+
+    public function additionalRegister()
+    {
+        $user = User::find(session('user_id'));
+        $countries=Country::with('translations')->whereHas('cities')->get();
+        $categories=Category::with('translations')->where('status',true)->get();
+        $filming_locations=FilmingLocation::with('translations')->where('status',true)->get();
+
+        if (!$user) {
+            return redirect()->route('register');
+        }
+        return view('front.auth.register-additional', compact('user','filming_locations','countries','categories'));
+    }
+
+
+
+    public function ResendOtp()
+    {
+        $user = User::find(session('user_id'));
+        if (!$user) {
+            return redirect()->route('register');
+        }
+        $user->otp = random_int(100000, 999999);
+        $user->save();
+
+        $errorMessage = '';
+        return view('front.auth.verification-code', compact('user', 'errorMessage'));
+    }
+
+    public function showLogin()
+    {
+        return view('front.auth.login');
+    }
+
+
 
     public function login(Request $request)
     {
-        // Validate login input
-        $request->validate([
-            'login' => 'required|string', // can be email or phone
-            'password' => 'required|string',
+        // Validation rules and messages
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email|exists:users,email',
+            'password' => 'required|min:8',
+        ], [
+            'email.required' => 'البريد الإلكتروني مطلوب.',
+            'email.email' => 'يرجى إدخال بريد إلكتروني صحيح.',
+            'email.exists' => 'البريد الإلكتروني غير مسجل.',
+            'password.required' => 'كلمة المرور مطلوبة.',
+            'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.',
         ]);
-        $credentials = $request->only($this->username(), 'password');
 
-        if (Auth::attempt($credentials, $request->filled('remember'))) {
-            $user = Auth::user();
-            $token = $user->createToken('auth_token')->plainTextToken;
-            return $this->successResponse(data: [
-                'user' => UserResource::make($user),
-                'token' => $token
-            ], code: 201);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        return $this->errorResponse(message: 'The provided credentials do not match our records.', code: 401);
+        $credentials = $request->only('email', 'password');
 
+        // Attempt to log the user in
+        if (Auth::attempt($credentials)) {
+            $user = Auth::user();
+
+            if (!is_null($user->otp)) {
+                session(['user_id' => $user->id]);
+                return view('front.auth.verification-code', compact('user'));
+            }
+
+            switch ($user->type) {
+                case 'client':
+                    if ($user->blocked) {
+                        return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
+                    }
+                    return redirect()->route('home');
+                case 'creator':
+                    switch ($user->creator->step) {
+                        case '2':
+                            return view('front.auth.processing-message');
+                        case '3':
+                            if ($user->blocked) {
+                                return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
+                            }
+                            return redirect()->route('home');
+                        case '4':
+                            return redirect()->back();
+
+                    }
+
+                default:
+                    return redirect()->back()->withErrors(['login_error' => 'بيانات الاعتماد غير صحيحة']);
+            }
+
+        }
+        return redirect()->back()->withErrors(['login_error' => 'بيانات الاعتماد غير صحيحة']);
     }
 
-    private function username()
+    public function CreatorRegister(CreatorRegisterRequest $request)
     {
-        $login = request()->input('login');
-        // Determine if it's an email or phone login
-        $fieldType = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'phone';
-        // Add the field type into the request
-        request()->merge([$fieldType => $login]);
-        return $fieldType;
+        $data = $request->validated();
+        $user = User::find(session('user_id'));
+
+        $user->update([
+            'country_id' => $data['country_id'],
+            'city_id' => $data['city_id'],
+            'gender' => $data['gender'],
+            'nationality' => $data['nationality'],
+            'birth_of_date' => $data['birth_of_date'],
+            'blocked' => true,
+        ]);
+        $user->assignRole('creator');
+        $acceptGifts = $request->has('accept_gifts') ? true : false;
+        $publishVideo = $request->has('publish_video') ? true : false;
+
+        $creator = Creator::create([
+            'step'=>2,
+            'user_id' => $user->id,
+            'method_of_filming' => $data['method_of_filming'],
+            'price' => $data['price'],
+            'address' => $data['address'],
+            'accept_gifts' => $acceptGifts,
+            'publish_video' => $publishVideo,
+            'instagram' => $data['instagram'],
+            'twitter' => $data['twitter'],
+            'snapchat' => $data['snapchat'],
+            'linkedin' => $data['linkedin'],
+        ]);
+        if ($request->hasFile('video')) {
+            $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
+            $creator->update(['video' => $video->id . '/' . $video->file_name]);
+
+        }
+
+        $creator->filming_locations = json_encode($request->input('filming_locations'));
+        $creator->categories = json_encode($request->input('categories'));
+        $creator->save();
+
+        return view('front.auth.processing-message');
     }
+
+
 
 
     public function logout(Request $request)
     {
-        \auth()->user()->tokens()->delete();
-        return $this->successResponse(data: [], code: 201);
+        // Log out the user
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home');
     }
 }

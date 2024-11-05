@@ -52,7 +52,7 @@
                 </div>
 
                 <div class="col-lg-6 col-12 order-mobile-0 px-0">
-                    <div action="" class="form-contain">
+                    <div  class="form-contain">
                         <div class="heading">
                             <h1>
                                 إنشاء
@@ -93,11 +93,15 @@
 
                         <div class="tab-content" id="myTabContent">
                             {{-- user form--}}
-                                <div class="tab-pane fade show active"
+
+                                <div class="tab-pane fade show @if($type == 'user') active @endif"
                                     id="home"
                                     role="tabpanel"
                                     aria-labelledby="home-tab">
-                                    <form action="">
+                                    <form action="{{route('user.register')}}" method="POST" id="validate-form"  enctype="multipart/form-data">
+                                        @csrf
+                                        <input type="hidden" value="client" name="type">
+
                                         <div class="form-group">
                                             <label for="Name"> إسم المستخدم </label>
 
@@ -114,13 +118,13 @@
                                                     class="form-control"
                                                     placeholder="إسم المستخدم"
                                                     id="Name"
-                                                    name="Name"
+                                                    name="name"
                                                 />
                                             </div>
+                                            @error('name')
+                                            <small class="error">{{ $message }}</small>
+                                            @enderror
 
-                                            <!-- <small class="error">
-                                            error message
-                                          </small> -->
                                         </div>
 
                                         <div class="form-group phone-number">
@@ -128,16 +132,15 @@
 
                                             <div class="form-icon form-phone">
                                                 <input
-                                                    type="number"
                                                     placeholder="رقم الهاتف"
                                                     id="telephone"
-                                                    name="mobileNumber"
+                                                    name="phone"
                                                 />
                                             </div>
 
-                                            <!-- <small class="error">
-                                              error message
-                                            </small> -->
+                                            @error('phone')
+                                            <small class="error">{{ $message }}</small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group">
@@ -155,8 +158,12 @@
                                                     type="text"
                                                     class="form-control"
                                                     placeholder="أدخل بريدك الإلكترونى"
+                                                    name="email"
                                                 />
                                             </div>
+                                            @error('email')
+                                            <small class="error">{{ $message }}</small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group">
@@ -193,10 +200,9 @@
                                                     />
                                                 </div>
                                             </div>
-
-                                            <!-- <small class="error">
-                                            error message
-                                          </small> -->
+                                            @error('password')
+                                            <small class="error">{{ $message }}</small>
+                                            @enderror
                                         </div>
 
                                         <div class="wrapper">
@@ -214,14 +220,11 @@
                                             </label>
                                         </div>
 
-                                        <a
-                                            href="#"
-                                            class="custom-btn primary-btn w-100 mb-2"
-                                        >
+                                        <button type="submit" class="custom-btn primary-btn w-100 mb-2"  id="submit-button" disabled>
                                             <span> تسجيل حساب </span>
-                                        </a>
+                                        </button>
 
-                                        <a href="#" class="data-link">
+                                        <a href="{{route('show.login')}}" class="data-link">
                                             تمتلك حساب بالفعل؟
 
                                             <span> تسجيل دخول </span>
@@ -229,13 +232,16 @@
                                     </form>
                                 </div>
                             {{--end user form--}}
-                                <div
-                                    class="tab-pane fade"
+
+                            <div
+                                    class="tab-pane fade @if($type == 'creator') show active @endif"
                                     id="profile"
                                     role="tabpanel"
                                     aria-labelledby="profile-tab"
                                 >
-                                    <form action="">
+                                <form action="{{route('user.register')}}" method="POST" id="validate-form"  enctype="multipart/form-data">
+                                    @csrf
+                                    <input type="hidden" value="creator" name="type">
                                         <div class="form-group">
                                             <label for="Name"> إسم المستخدم </label>
 
@@ -252,13 +258,14 @@
                                                     class="form-control"
                                                     placeholder="إسم المستخدم"
                                                     id="Name"
-                                                    name="Name"
+                                                    name="name"
                                                 />
                                             </div>
-
-                                            <!-- <small class="error">
-                                          error message
-                                        </small> -->
+                                            @error('name')
+                                                <small class="error">
+                                                    {{$message}}
+                                                </small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group phone-number">
@@ -269,13 +276,15 @@
                                                     type="number"
                                                     placeholder="رقم الهاتف"
                                                     id="telephone2"
-                                                    name="mobileNumber"
+                                                    name="phone"
                                                 />
                                             </div>
 
-                                            <!-- <small class="error">
-                                            error message
-                                          </small> -->
+                                            @error('phone')
+                                            <small class="error">
+                                                {{$message}}
+                                            </small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group">
@@ -293,8 +302,14 @@
                                                     type="text"
                                                     class="form-control"
                                                     placeholder="أدخل بريدك الإلكترونى"
+                                                    name="email"
                                                 />
                                             </div>
+                                            @error('email')
+                                            <small class="error">
+                                                {{$message}}
+                                            </small>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group">
@@ -332,16 +347,18 @@
                                                 </div>
                                             </div>
 
-                                            <!-- <small class="error">
-                                          error message
-                                        </small> -->
+                                            @error('password')
+                                            <small class="error">
+                                                {{$message}}
+                                            </small>
+                                            @enderror
                                         </div>
 
                                         <div class="wrapper">
                                             <input
                                                 type="checkbox"
                                                 name="Remember"
-                                                id="remain"
+                                                id="remain1"
                                                 class="radio-check"
                                             />
 
@@ -352,14 +369,14 @@
                                             </label>
                                         </div>
 
-                                        <a
-                                            href="#"
-                                            class="custom-btn primary-btn w-100 mb-2"
+                                        <button
+                                           type="submit"
+                                            class="custom-btn primary-btn w-100 mb-2" id="submit-button1"
                                         >
                                             <span> إستمر </span>
-                                        </a>
+                                        </button>
 
-                                        <a href="#" class="data-link">
+                                        <a href="{{route('show.login')}}" class="data-link">
                                             تمتلك حساب بالفعل؟
 
                                             <span> تسجيل دخول </span>
@@ -382,5 +399,33 @@
 <script src="{{ asset('site/assets/js/lib/jquery.fancybox.js') }}"></script>
 <script src="{{ asset('site/assets/js/lib/intlTelInput.js') }}"></script>
 <script src="{{ asset('site/assets/js/main.js') }}"></script>
+<script>
+    // Get the checkbox and submit button
+    const checkbox = document.getElementById('remain');
+    const submitButton = document.getElementById('submit-button');
+    const checkbox1 = document.getElementById('remain1');
+    const submitButton1 = document.getElementById('submit-button1');
+
+    // Function to toggle the submit button
+    checkbox.addEventListener('change', function() {
+        if (checkbox.checked) {
+            submitButton.disabled = false; // Enable the button
+        } else {
+            submitButton.disabled = true; // Disable the button
+        }
+    });
+    checkbox1.addEventListener('change', function() {
+        if (checkbox1.checked) {
+            submitButton1.disabled = false; // Enable the button
+        } else {
+            submitButton1.disabled = true; // Disable the button
+        }
+    });
+
+    // Initialize the button state
+    submitButton.disabled = true; // Ensure button is disabled initially
+    submitButton1.disabled = true; // Ensure button is disabled initially
+</script>
+
 </body>
 </html>

@@ -28,7 +28,7 @@ class FrontController extends Controller
             ArticleComment::create([
                 'user_id'=>auth()->user()->id,
                 'article_id'=>$request->article_id,
-                'content'=>$request->content,
+//                'content'=>$request->content,
             ]);
         }else{
             $request->validate([
@@ -40,7 +40,7 @@ class FrontController extends Controller
                 'article_id'=>$request->article_id,
                 'adder_name'=>$request->adder_name,
                 'adder_email'=>$request->adder_email,
-                'content'=>$request->content,
+//                'content'=>$request->content,
             ]);
         }
         toastr()->success("تم اضافة تعليقك بنجاح وسيظهر للعامة بعد المراجعة");
