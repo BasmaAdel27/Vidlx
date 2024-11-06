@@ -39,6 +39,7 @@ use App\Http\Controllers\Backend\BackendWithdrawalRequestController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
 use App\Http\Controllers\Site\AuthController;
+use App\Http\Controllers\Site\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
@@ -58,9 +59,19 @@ Route::middleware('guest')->group(function () {
     Route::get('/login-site', [AuthController::class, 'login'])->name('check.login');
     Route::get('/register-additional', [AuthController::class, 'additionalRegister'])->name('register-additional');
     Route::post('/creator-register', [AuthController::class, 'CreatorRegister'])->name('creator-register');
+    Route::post('/creator-register/updateVideo', [AuthController::class, 'updateVideo'])->name('creator.updateVideo');
 });
 Route::get('/logout-site', [AuthController::class, 'logout'])->name('logout-site');
-
+//reset password in site
+Route::prefix('site')->name('site.')->group(function () {
+    Route::get('password/reset', [PasswordResetController::class, 'showResetRequestForm'])->name('password.request');
+    Route::post('password/otp', [PasswordResetController::class, 'sendOtp'])->name('password.otp');
+    Route::get('password/reset/verify', [PasswordResetController::class, 'showVerifyOtpForm'])->name('password.verify');
+    Route::get('password/check/otp', [PasswordResetController::class, 'checkOtp'])->name('password.checkOtp');
+    Route::get('password/resend/otp', [PasswordResetController::class, 'ResendOtp'])->name('password.resendOtp');
+    Route::get('password/change', [PasswordResetController::class, 'showChangePassword'])->name('password.change');
+    Route::post('password/reset', [PasswordResetController::class, 'resetPassword'])->name('password.update');
+});
 
 Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->name('user.')->group(function () {
     Route::get('/', [FrontendProfileController::class,'dashboard'])->name('dashboard');

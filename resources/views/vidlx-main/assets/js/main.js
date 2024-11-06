@@ -37,10 +37,10 @@ $(document).ready(function () {
       clickable: true,
     },
   });
-  
+
   var swiper = new Swiper(".swiper-influencers", {
     spaceBetween: 10,
-    loop: true,
+    loop: false,
     autoplay: {
       delay: 5000,
       disableOnInteraction: false,
@@ -68,7 +68,7 @@ $(document).ready(function () {
       },
     },
   });
-  
+
   var swiper = new Swiper(".swiper-gallery", {
     spaceBetween: 10,
     loop: true,
@@ -109,10 +109,10 @@ $(document).ready(function () {
 
   $(".show-pass").on('click', function(event) {
     event.preventDefault();
-    
+
     $(this).toggleClass("active");
   });
-  
+
   $(".show_hide_password .show-pass").on('click', function(event) {
     event.preventDefault();
     if($(this).siblings("input").attr("type") == "text"){
@@ -133,15 +133,15 @@ $(document).ready(function () {
       reader.readAsDataURL(input.files[0]);
     }
   }
-  
+
   $("#imageUpload").change(function() {
     readURL(this);
   });
 
   var input = document.querySelector("#telephone");
   window.intlTelInput(input, {
-    initialCountry: "eg", 
-    separateDialCode: true, 
+    initialCountry: "eg",
+    separateDialCode: true,
     nationalMode: false,
     utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
     countrySearch: true,
@@ -150,7 +150,7 @@ $(document).ready(function () {
     countrySearch: true,
   });
 
-  
+
 });
 
 document.getElementById('logo-upload').addEventListener('change', function() {

@@ -71,79 +71,33 @@
                     <h1>
                         ماذا نقدم فى
 
-                        <span> Vidlex </span>
+                        <span> Vidlx </span>
                     </h1>
                 </div>
 
                 <div class="row">
+                    @foreach($services as $service)
                     <div class="col-lg-4 col-12 mb-3">
                         <div class="box">
                             <div class="image-contain">
                                 <img
-                                        src="{{ asset('site/assets/images/about/about_1.webp') }}"
+                                        src="{{$service->getServiceImage()}}"
                                         loading="lazy"
                                         alt=""
                                 />
                             </div>
 
                             <div class="contain">
-                                <h2>التعاون مع المؤثرين</h2>
+                                <h2>{{$service->title}}</h2>
 
                                 <p>
-                                    إتختر من بين أفضل المؤثرين مع Vidlx و قم بانشاء محتوى كامل
-                                    لعلامتك التجاريه اطلب مساعدة Vidlx فى عمل مونتاج مجاني
-                                    للفيديو ليظهر بشكل أكثر احترافيه و فعالية على المنصات
-                                    الإجتماعيه.
+                                    {{$service->description}}
                                 </p>
                             </div>
                         </div>
                     </div>
+                    @endforeach
 
-                    <div class="col-lg-4 col-12 mb-3">
-                        <div class="box">
-                            <div class="image-contain">
-                                <img
-                                        src="{{ asset('site/assets/images/about/about_2.webp') }}"
-                                        loading="lazy"
-                                        alt=""
-                                />
-                            </div>
-
-                            <div class="contain">
-                                <h2>إعلانات الUGC</h2>
-
-                                <p>
-                                    إختر من بين أفضل صناع المحتوى على مواقع التواصل الإجتماعى
-                                    وتعاون معهم فى الحصول على فديوهات فعاله تعرض منتجك بكل
-                                    شفافيه اطلب مساعدة Vidlx فى عمل مونتاج مجاني للفيديو ليظهر
-                                    بشكل أكثر احترافيه و فعالية على المنصات الإجتماعيه.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-12 mb-3">
-                        <div class="box">
-                            <div class="image-contain">
-                                <img
-                                        src="{{ asset('site/assets/images/about/about_3.webp') }}"
-                                        loading="lazy"
-                                        alt=""
-                                />
-                            </div>
-
-                            <div class="contain">
-                                <h2>التسويق الإلكترونى</h2>
-
-                                <p>
-                                    إستخدم فيديو لنشر محتوى ملفت للنظر بحيث يساعدك على تعزيز
-                                    علامتك التجارية على مواقع التواصل الإجتماعى. اطلب مساعدة
-                                    Vidlx فى عمل مونتاج مجاني للفيديو ليظهر بشكل أكثر احترافيه و
-                                    فعالية على المنصات الإجتماعيه.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -195,145 +149,27 @@
 
                 <div class="swiper swiper-influencers">
                     <div class="swiper-wrapper">
+                        @foreach($creators as $creator)
                         <div class="swiper-slide">
                             <a href="#" class="influencer-box">
                                 <div class="image-contain">
                                     <img
-                                            src="{{ asset('site/assets/images/gallery/gallery_1.png') }}"
+                                            src="{{ $creator->user->getUserAvatar()}}"
                                             loading="lazy"
                                             alt=""
                                     />
                                 </div>
 
-                                <h2>محمود الساعى</h2>
+                                <h2>{{$creator->user->name}}</h2>
 
                                 <p>
-                                    <span> $20 </span>
+                                    <span> ${{$creator->price}} </span>
 
                                     للفيديو
                                 </p>
                             </a>
                         </div>
-
-                        <div class="swiper-slide">
-                            <a href="#" class="influencer-box">
-                                <div class="image-contain">
-                                    <img
-                                            src="{{  asset('site/assets/images/gallery/gallery_2.png') }}"
-                                            loading="lazy"
-                                            alt=""
-                                    />
-                                </div>
-
-                                <h2>محمود الساعى</h2>
-
-                                <p>
-                                    <span> $20 </span>
-
-                                    للفيديو
-                                </p>
-                            </a>
-                        </div>
-
-                        <div class="swiper-slide">
-                            <a href="#" class="influencer-box">
-                                <div class="image-contain">
-                                    <img
-                                            src="{{  asset('site/assets/images/gallery/gallery_3.png') }}"
-                                            loading="lazy"
-                                            alt=""
-                                    />
-                                </div>
-
-                                <h2>محمود الساعى</h2>
-
-                                <p>
-                                    <span> $20 </span>
-
-                                    للفيديو
-                                </p>
-                            </a>
-                        </div>
-
-                        <div class="swiper-slide">
-                            <a href="#" class="influencer-box">
-                                <div class="image-contain">
-                                    <img
-                                            src="{{  asset('site/assets/images/gallery/gallery_4.png') }}"
-                                            loading="lazy"
-                                            alt=""
-                                    />
-                                </div>
-
-                                <h2>محمود الساعى</h2>
-
-                                <p>
-                                    <span> $20 </span>
-
-                                    للفيديو
-                                </p>
-                            </a>
-                        </div>
-
-                        <div class="swiper-slide">
-                            <a href="#" class="influencer-box">
-                                <div class="image-contain">
-                                    <img
-                                            src="{{  asset('site/assets/images/gallery/gallery_1.png') }}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
-                                </div>
-
-                                <h2>محمود الساعى</h2>
-
-                                <p>
-                                    <span> $20 </span>
-
-                                    للفيديو
-                                </p>
-                            </a>
-                        </div>
-
-                        <div class="swiper-slide">
-                            <a href="#" class="influencer-box">
-                                <div class="image-contain">
-                                    <img
-                                        src="assets/images/gallery/gallery_2.png"
-                                        loading="lazy"
-                                        alt=""
-                                    />
-                                </div>
-
-                                <h2>محمود الساعى</h2>
-
-                                <p>
-                                    <span> $20 </span>
-
-                                    للفيديو
-                                </p>
-                            </a>
-                        </div>
-
-                        <div class="swiper-slide">
-                            <a href="#" class="influencer-box">
-                                <div class="image-contain">
-                                    <img
-                                        src="assets/images/gallery/gallery_1.png"
-                                        loading="lazy"
-                                        alt=""
-                                    />
-                                </div>
-
-                                <h2>محمود الساعى</h2>
-
-                                <p>
-                                    <span> $20 </span>
-
-                                    للفيديو
-                                </p>
-                            </a>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -383,90 +219,21 @@
                             الكل
                         </a>
                     </li>
-
+                @foreach($categories as $category)
                     <li class="nav-item" role="presentation">
                         <a
                             class="nav-link"
-                            id="profile-tab"
+                            id="{{$category->id}}"
                             data-toggle="tab"
-                            href="#profile"
+                            href="#"
                             role="tab"
-                            aria-controls="profile"
                             aria-selected="false"
                         >
-                            مطاعم و كافيهات
+                            {{$category->name}}
                         </a>
                     </li>
+                @endforeach
 
-                    <li class="nav-item" role="presentation">
-                        <a
-                            class="nav-link"
-                            id="contact-tab"
-                            data-toggle="tab"
-                            href="#contact"
-                            role="tab"
-                            aria-controls="contact"
-                            aria-selected="false"
-                        >
-                            تجميل
-                        </a>
-                    </li>
-
-                    <li class="nav-item" role="presentation">
-                        <a
-                            class="nav-link"
-                            id="contact1-tab"
-                            data-toggle="tab"
-                            href="#contact1"
-                            role="tab"
-                            aria-controls="contact1"
-                            aria-selected="false"
-                        >
-                            منتجات
-                        </a>
-                    </li>
-
-                    <li class="nav-item" role="presentation">
-                        <a
-                            class="nav-link"
-                            id="contact2-tab"
-                            data-toggle="tab"
-                            href="#contact2"
-                            role="tab"
-                            aria-controls="contact3"
-                            aria-selected="false"
-                        >
-                            ملابس
-                        </a>
-                    </li>
-
-                    <li class="nav-item" role="presentation">
-                        <a
-                            class="nav-link"
-                            id="contact4-tab"
-                            data-toggle="tab"
-                            href="#contact4"
-                            role="tab"
-                            aria-controls="contact4"
-                            aria-selected="false"
-                        >
-                            أجهزه كهربائيه و إلكترونيات
-                        </a>
-                    </li>
-
-                    <li class="nav-item" role="presentation">
-                        <a
-                            class="nav-link"
-                            id="contact5-tab"
-                            data-toggle="tab"
-                            href="#contact5"
-                            role="tab"
-                            aria-controls="contact5"
-                            aria-selected="false"
-                        >
-                            أدوات منزليه
-                        </a>
-                    </li>
                 </ul>
 
                 <div class="tab-content" id="myTabContent">
@@ -478,670 +245,556 @@
                     >
                         <div class="swiper swiper-gallery">
                             <div class="swiper-wrapper">
+                                @foreach($galleries as $gallery)
                                 <div class="swiper-slide">
                                     <a
-                                        href="{{  asset('site/assets/images/gallery/gallery_1.png') }}"
+                                        href="{{ $gallery->getFirstMediaUrl('galleries')}}"
                                         data-fancybox="images"
                                         class="gallery-box"
+                                        target="_blank"
                                     >
-                                        <img
-                                            src="{{  asset('site/assets/images/gallery/gallery_1.png') }}"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+                                        <video class="gallery-img" controls>
+                                            <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"  type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
 
                                         <div class="icon">
                                             <img
-                                                src="assets/images/icons/video.svg"
+                                                src="{{asset('site/assets/images/icons/video.svg')}}"
                                                 loading="lazy"
                                                 alt=""
                                             />
                                         </div>
                                     </a>
                                 </div>
-
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
-
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
-
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_1.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_1.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
-
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
-
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
-
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                     </div>
-                    <div
-                        class="tab-pane fade"
-                        id="profile"
-                        role="tabpanel"
-                        aria-labelledby="profile-tab"
-                    >
-                        <div class="swiper swiper-gallery">
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_1.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_1.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                    <div--}}
+{{--                        class="tab-pane fade"--}}
+{{--                        id="profile"--}}
+{{--                        role="tabpanel"--}}
+{{--                        aria-labelledby="profile-tab"--}}
+{{--                    >--}}
+{{--                        <div class="swiper swiper-gallery">--}}
+{{--                            <div class="swiper-wrapper">--}}
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_1.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_1.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_2.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_2.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_3.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_3.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_1.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_1.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_1.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_1.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_2.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_2.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_3.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_3.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="tab-pane fade"
-                        id="contact"
-                        role="tabpanel"
-                        aria-labelledby="contact-tab"
-                    >
-                        <div class="swiper swiper-gallery">
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_1.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_1.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div--}}
+{{--                        class="tab-pane fade"--}}
+{{--                        id="contact"--}}
+{{--                        role="tabpanel"--}}
+{{--                        aria-labelledby="contact-tab"--}}
+{{--                    >--}}
+{{--                        <div class="swiper swiper-gallery">--}}
+{{--                            <div class="swiper-wrapper">--}}
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_1.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_1.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_2.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_2.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_3.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_3.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_1.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_1.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_1.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_1.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_2.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_2.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_3.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_3.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="tab-pane fade"
-                        id="contact1"
-                        role="tabpanel"
-                        aria-labelledby="contact1-tab"
-                    >
-                        <div class="swiper swiper-gallery">
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_1.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_1.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div--}}
+{{--                        class="tab-pane fade"--}}
+{{--                        id="contact1"--}}
+{{--                        role="tabpanel"--}}
+{{--                        aria-labelledby="contact1-tab"--}}
+{{--                    >--}}
+{{--                        <div class="swiper swiper-gallery">--}}
+{{--                            <div class="swiper-wrapper">--}}
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_1.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_1.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_2.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_2.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_3.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_3.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_1.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_1.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_1.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_1.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_2.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_2.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_2.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_2.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
 
-                                <div class="swiper-slide">
-                                    <a
-                                        href="assets/images/gallery/gallery_3.png"
-                                        data-fancybox="images"
-                                        class="gallery-box"
-                                    >
-                                        <img
-                                            src="assets/images/gallery/gallery_3.png"
-                                            loading="lazy"
-                                            class="gallery-img"
-                                            alt=""
-                                        />
+{{--                                <div class="swiper-slide">--}}
+{{--                                    <a--}}
+{{--                                        href="assets/images/gallery/gallery_3.png"--}}
+{{--                                        data-fancybox="images"--}}
+{{--                                        class="gallery-box"--}}
+{{--                                    >--}}
+{{--                                        <img--}}
+{{--                                            src="assets/images/gallery/gallery_3.png"--}}
+{{--                                            loading="lazy"--}}
+{{--                                            class="gallery-img"--}}
+{{--                                            alt=""--}}
+{{--                                        />--}}
 
-                                        <div class="icon">
-                                            <img
-                                                src="assets/images/icons/video.svg"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="tab-pane fade"
-                        id="contact2"
-                        role="tabpanel"
-                        aria-labelledby="contact2-tab"
-                    >
-                        <div class="row">
-                            <div class="col-lg-6 col-12 mx-auto">
-                                <div class="empty-data">
-                                    <img
-                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
+{{--                                        <div class="icon">--}}
+{{--                                            <img--}}
+{{--                                                src="assets/images/icons/video.svg"--}}
+{{--                                                loading="lazy"--}}
+{{--                                                alt=""--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div--}}
+{{--                        class="tab-pane fade"--}}
+{{--                        id="contact2"--}}
+{{--                        role="tabpanel"--}}
+{{--                        aria-labelledby="contact2-tab"--}}
+{{--                    >--}}
+{{--                        <div class="row">--}}
+{{--                            <div class="col-lg-6 col-12 mx-auto">--}}
+{{--                                <div class="empty-data">--}}
+{{--                                    <img--}}
+{{--                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"--}}
+{{--                                        loading="lazy"--}}
+{{--                                        alt=""--}}
+{{--                                    />--}}
 
-                                    <h2>لا يوجد بيانات لعرضها</h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="tab-pane fade"
-                        id="contact3"
-                        role="tabpanel"
-                        aria-labelledby="contact3-tab"
-                    >
-                        <div class="row">
-                            <div class="col-lg-6 col-12 mx-auto">
-                                <div class="empty-data">
-                                    <img
-                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
+{{--                                    <h2>لا يوجد بيانات لعرضها</h2>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div--}}
+{{--                        class="tab-pane fade"--}}
+{{--                        id="contact3"--}}
+{{--                        role="tabpanel"--}}
+{{--                        aria-labelledby="contact3-tab"--}}
+{{--                    >--}}
+{{--                        <div class="row">--}}
+{{--                            <div class="col-lg-6 col-12 mx-auto">--}}
+{{--                                <div class="empty-data">--}}
+{{--                                    <img--}}
+{{--                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"--}}
+{{--                                        loading="lazy"--}}
+{{--                                        alt=""--}}
+{{--                                    />--}}
 
-                                    <h2>لا يوجد بيانات لعرضها</h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="tab-pane fade"
-                        id="contact4"
-                        role="tabpanel"
-                        aria-labelledby="contact4-tab"
-                    >
-                        <div class="row">
-                            <div class="col-lg-6 col-12 mx-auto">
-                                <div class="empty-data">
-                                    <img
-                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
+{{--                                    <h2>لا يوجد بيانات لعرضها</h2>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div--}}
+{{--                        class="tab-pane fade"--}}
+{{--                        id="contact4"--}}
+{{--                        role="tabpanel"--}}
+{{--                        aria-labelledby="contact4-tab"--}}
+{{--                    >--}}
+{{--                        <div class="row">--}}
+{{--                            <div class="col-lg-6 col-12 mx-auto">--}}
+{{--                                <div class="empty-data">--}}
+{{--                                    <img--}}
+{{--                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"--}}
+{{--                                        loading="lazy"--}}
+{{--                                        alt=""--}}
+{{--                                    />--}}
 
-                                    <h2>لا يوجد بيانات لعرضها</h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="tab-pane fade"
-                        id="contact5"
-                        role="tabpanel"
-                        aria-labelledby="contact5-tab"
-                    >
-                        <div class="row">
-                            <div class="col-lg-6 col-12 mx-auto">
-                                <div class="empty-data">
-                                    <img
-                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
+{{--                                    <h2>لا يوجد بيانات لعرضها</h2>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div--}}
+{{--                        class="tab-pane fade"--}}
+{{--                        id="contact5"--}}
+{{--                        role="tabpanel"--}}
+{{--                        aria-labelledby="contact5-tab"--}}
+{{--                    >--}}
+{{--                        <div class="row">--}}
+{{--                            <div class="col-lg-6 col-12 mx-auto">--}}
+{{--                                <div class="empty-data">--}}
+{{--                                    <img--}}
+{{--                                        src="{{  asset('site/assets/images/icons/empty.svg') }}"--}}
+{{--                                        loading="lazy"--}}
+{{--                                        alt=""--}}
+{{--                                    />--}}
 
-                                    <h2>لا يوجد بيانات لعرضها</h2>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+{{--                                    <h2>لا يوجد بيانات لعرضها</h2>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
                 </div>
             </div>
         </section>

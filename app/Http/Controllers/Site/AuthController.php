@@ -113,7 +113,7 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        // Validation rules and messages
+        // Validate input fields
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
             'password' => 'required|min:8',
@@ -129,42 +129,62 @@ class AuthController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $credentials = $request->only('email', 'password');
+        // Retrieve user by email
+        $user = User::where('email', $request->email)->first();
 
-        // Attempt to log the user in
-        if (Auth::attempt($credentials)) {
-            $user = Auth::user();
-
-            if (!is_null($user->otp)) {
-                session(['user_id' => $user->id]);
-                return view('front.auth.verification-code', compact('user'));
+        if ($user) {
+            // Redirect if account is blocked
+            if ($user->blocked) {
+                return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
             }
 
-            switch ($user->type) {
-                case 'client':
-                    if ($user->blocked) {
-                        return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
-                    }
-                    return redirect()->route('home');
-                case 'creator':
-                    switch ($user->creator->step) {
-                        case '2':
-                            return view('front.auth.processing-message');
-                        case '3':
-                            if ($user->blocked) {
-                                return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
-                            }
-                            return redirect()->route('home');
-                        case '4':
-                            return redirect()->back();
-
-                    }
-
-                default:
-                    return redirect()->back()->withErrors(['login_error' => 'بيانات الاعتماد غير صحيحة']);
-            }
-
+            if ($user->hasRole('superadmin') || $user->hasRole('admin') || $user->hasRole('editor')){
+               return redirect()->back()->withErrors(['login_error' => 'غير مصرح لك ']);
         }
+            // Redirect based on creator step if user is a creator
+            if ($user->type === 'creator') {
+                switch ($user->creator->step) {
+                    case '2':
+                        return view('front.auth.processing-message');
+                    case '4':
+                        session(['user_id'=>$user->id]);
+                        return view('front.auth.update_video');
+                }
+
+                // If OTP is required, redirect to verification code page
+                if (!is_null($user->otp)) {
+                    session(['user_id' => $user->id]);
+                    return redirect()->route('front.auth.verification-code', ['user' => $user]);
+                }
+            }
+        }
+
+        // Attempt authentication with credentials
+        if (Auth::attempt($request->only('email', 'password'))) {
+            // Redirect user based on type
+            return $this->redirectUserByType(Auth::user());
+        }
+
+        // Return error if authentication fails
+        return redirect()->back()->withErrors(['login_error' => 'بيانات الاعتماد غير صحيحة']);
+    }
+
+    /**
+     * Redirects user based on their type and other attributes.
+     */
+    protected function redirectUserByType($user)
+    {
+        switch ($user->type) {
+            case 'client':
+                return redirect()->route('home');
+            case 'creator':
+                if ($user->creator->step === '3') {
+                    return redirect()->route('home');
+                }
+                break;
+        }
+
+        // Default redirect or error for unexpected cases
         return redirect()->back()->withErrors(['login_error' => 'بيانات الاعتماد غير صحيحة']);
     }
 
@@ -179,7 +199,6 @@ class AuthController extends Controller
             'gender' => $data['gender'],
             'nationality' => $data['nationality'],
             'birth_of_date' => $data['birth_of_date'],
-            'blocked' => true,
         ]);
         $user->assignRole('creator');
         $acceptGifts = $request->has('accept_gifts') ? true : false;
@@ -211,7 +230,31 @@ class AuthController extends Controller
         return view('front.auth.processing-message');
     }
 
+    public function updateVideo(Request $request)
+    {
+            $validator=Validator::make($request->all(),[
+                'video'=>'required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg',
+                'publish_video'=>'nullable'
+            ],[
+                'video.required' => 'يرجى تحميل ملف الفيديو.',
+                'video.file' => 'الملف الذي تم تحميله يجب أن يكون ملف فيديو صالحاً.',
+                'video.mimes' => 'صيغة الفيديو غير مدعومة. يرجى اختيار ملف بصيغة: mp4, avi, mov, wmv, flv, mkv, webm, 3gp, أو ogg.',
+            ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+        $user=User::find(session('user_id'));
+        if ($request->hasFile('video')) {
+            $user->clearMediaCollection('videos');
+            $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
+            $user->creator->update(['video' => $video->id . '/' . $video->file_name]);
+        }
+        $user->creator->step='2';
+        $user->save();
+        return view('front.auth.processing-message');
 
+
+    }
 
 
     public function logout(Request $request)
