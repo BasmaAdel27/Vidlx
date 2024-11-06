@@ -1,4 +1,4 @@
-@extends('front.Auth.layouts.main')
+@extends('front.auth.layouts.main')
 
 @section('title', 'التسجيل كصانع محتوى')
 
