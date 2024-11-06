@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Helpers\SettingsHelper;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\Paginator;
@@ -31,17 +32,16 @@ class AppServiceProvider extends ServiceProvider
         if($this->app->environment('production')) {
             URL::forceScheme('https');
         }
-        
+
         \App\Models\ContactReply::observe(\App\Observers\ContactReplyObserver::class);
         \App\Models\Contact::observe(\App\Observers\ContactObserver::class);
-        
+
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
         try{
-            $settings = (new \App\Helpers\SettingsHelper)->getAllSettings();
-            View::share('settings', $settings);
-        }catch(\Exception $e){/*\Artisan::call("db:seed");*/}
-
+            $settings = (new SettingsHelper)->getAllSettings();
+            \Illuminate\Support\Facades\View::share('settings', $settings);
+        }catch(\Exception $e){}
         Collection::macro('paginate', function($perPage, $page = null, $pageName = 'page') {
             $page = $page ?: LengthAwarePaginator::resolveCurrentPage($pageName);
             return new LengthAwarePaginator(
@@ -55,6 +55,6 @@ class AppServiceProvider extends ServiceProvider
                 ]
             );
         });
-        
+
     }
 }

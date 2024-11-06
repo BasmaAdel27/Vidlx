@@ -127,8 +127,9 @@
                     </p>
 
                     <ul class="socail">
+                        @if($settings['facebook_link'])
                         <li>
-                            <a href="#">
+                            <a href="{{$settings['facebook_link']}}">
                                 <img
                                     src="{{ asset('site/assets/images/footer/facebook.svg') }}"
                                     loading="lazy"
@@ -136,9 +137,10 @@
                                 />
                             </a>
                         </li>
-
+                        @endif
+                        @if($settings['instagram_link'])
                         <li>
-                            <a href="#">
+                            <a href="{{$settings['instagram_link']}}">
                                 <img
                                     src="{{ asset('site/assets/images/footer/insta.svg') }}"
                                     loading="lazy"
@@ -146,9 +148,10 @@
                                 />
                             </a>
                         </li>
-
+                        @endif
+                        @if($settings['linkedin_link'])
                         <li>
-                            <a href="#">
+                            <a href="{{$settings['linkedin_link']}}">
                                 <img
                                     src="{{ asset('site/assets/images/footer/linked.svg') }}"
                                     loading="lazy"
@@ -156,9 +159,10 @@
                                 />
                             </a>
                         </li>
-
+                        @endif
+                        @if($settings['snap_link'])
                         <li>
-                            <a href="#">
+                            <a href="{{$settings['snap_link']}}">
                                 <img
                                     src="{{ asset('site/assets/images/footer/snap.svg') }}"
                                     loading="lazy"
@@ -166,9 +170,10 @@
                                 />
                             </a>
                         </li>
-
+                        @endif
+                         @if($settings['tiktok_link'])
                         <li>
-                            <a href="#">
+                            <a href="{{$settings['tiktok_link']}}">
                                 <img
                                     src="{{ asset('site/assets/images/footer/tiktok.svg') }}"
                                     loading="lazy"
@@ -176,9 +181,10 @@
                                 />
                             </a>
                         </li>
-
+                         @endif
+                         @if($settings['twitter_link'])
                         <li>
-                            <a href="#">
+                            <a href="{{$settings['twitter_link']}}">
                                 <img
                                     src="{{ asset('site/assets/images/footer/x.svg') }}"
                                     loading="lazy"
@@ -186,6 +192,7 @@
                                 />
                             </a>
                         </li>
+                            @endif
                     </ul>
                 </div>
             </div>
@@ -198,14 +205,11 @@
                         <li>
                             <a href="/"> الرئيسية </a>
                         </li>
-
+                        @if(auth()->user()?->type == 'client')
                         <li>
                             <a href="#"> الطلبات </a>
                         </li>
-
-                        <li>
-                            <a href="#"> المحفظة </a>
-                        </li>
+                        @endif
 
                         <li>
                             <a href="privacy-policy.html"> سياسة الخصوصية </a>
@@ -219,12 +223,13 @@
                     <h2>تواصل معنا</h2>
 
                     <ul class="links">
+
                         <li>
-                            <a href="tel:+962780776868"> +962780776868 </a>
+                            <a href="tel:{{$settings['phone']}}">{{$settings['phone']}}  </a>
                         </li>
 
                         <li>
-                            <a href="mailto:info@vidlx.com"> info@vidlx.com </a>
+                            <a href="mailto:{{$settings['contact_email']}}"> {{$settings['contact_email']}} </a>
                         </li>
                     </ul>
 

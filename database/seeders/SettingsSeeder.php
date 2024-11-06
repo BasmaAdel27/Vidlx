@@ -32,24 +32,25 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key'=>'dashboard_dark_mode','value'=>0]);
 
         # Links
-        \App\Models\Setting::create(['key'=>'contact_email','value'=>""]);
-        \App\Models\Setting::create(['key'=>'phone','value'=>""]);
-        \App\Models\Setting::create(['key'=>'phone2','value'=>""]);
-        \App\Models\Setting::create(['key'=>'whatsapp_phone','value'=>""]);
-        \App\Models\Setting::create(['key'=>'facebook_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'telegram_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'whatsapp_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'twitter_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'instagram_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'youtube_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'tiktok_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'upwork_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'nafezly_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'linkedin_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'github_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'another_link1','value'=>""]);
-        \App\Models\Setting::create(['key'=>'another_link2','value'=>""]);
-        \App\Models\Setting::create(['key'=>'another_link3','value'=>""]);
+        \App\Models\Setting::create(['key'=>'contact_email','value'=>"info@vidlx.com"]);
+        \App\Models\Setting::create(['key'=>'phone','value'=>"+962780776868"]);
+//        \App\Models\Setting::create(['key'=>'phone2','value'=>""]);
+//        \App\Models\Setting::create(['key'=>'whatsapp_phone','value'=>""]);
+        \App\Models\Setting::create(['key'=>'facebook_link','value'=>"facebook"]);
+//        \App\Models\Setting::create(['key'=>'telegram_link','value'=>""]);
+//        \App\Models\Setting::create(['key'=>'whatsapp_link','value'=>""]);
+        \App\Models\Setting::create(['key'=>'twitter_link','value'=>"twitter"]);
+        \App\Models\Setting::create(['key'=>'instagram_link','value'=>"instagram"]);
+        \App\Models\Setting::create(['key'=>'snap_link','value'=>"snapchat"]);
+//        \App\Models\Setting::create(['key'=>'youtube_link','value'=>""]);
+        \App\Models\Setting::create(['key'=>'tiktok_link','value'=>"tiktok"]);
+//        \App\Models\Setting::create(['key'=>'upwork_link','value'=>""]);
+//        \App\Models\Setting::create(['key'=>'nafezly_link','value'=>""]);
+        \App\Models\Setting::create(['key'=>'linkedin_link','value'=>"linkedin"]);
+//        \App\Models\Setting::create(['key'=>'github_link','value'=>""]);
+//        \App\Models\Setting::create(['key'=>'another_link1','value'=>""]);
+//        \App\Models\Setting::create(['key'=>'another_link2','value'=>""]);
+//        \App\Models\Setting::create(['key'=>'another_link3','value'=>""]);
 
         # Pages
         \App\Models\Setting::create(['key'=>'contact_page','value'=>""]);
