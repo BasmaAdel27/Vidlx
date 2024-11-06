@@ -6,7 +6,10 @@ use App\Models\Article;
 use App\Models\ArticleComment;
 use App\Models\Category\Category;
 use App\Models\Contact;
+use App\Models\Creator;
+use App\Models\Gallery\Gallery;
 use App\Models\Page;
+use App\Models\Service\Service;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 
@@ -16,7 +19,13 @@ class FrontController extends Controller
 
     public function index(Request $request)
     {
-        return view('front.index');
+        $services=Service::with('translations')->where('is_active',true)->get();
+        $creators=Creator::whereHas('user',function ($q){
+            $q->where('blocked',false);
+        })->where('step',3)->get();
+        $galleries=Gallery::where('is_active',true)->get();
+        $categories=Category::with('translations')->where('status',true)->get();
+        return view('front.index',compact('services','creators','galleries','categories'));
     }
 
     public function comment_post(Request $request)
