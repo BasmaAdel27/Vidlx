@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use App\Helpers\MainHelper;
+use App\Http\Filters\Filterable;
+use App\Http\Filters\UserFilter;
 use App\Models\City\City;
 use App\Models\Country\Country;
 use Carbon\Carbon;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -20,11 +21,7 @@ use Spatie\Image\Enums\Fit;
 
 class User extends Authenticatable implements HasMedia
 {
-    use HasRoles;
-    use HasFactory;
-    use Notifiable;
-    use InteractsWithMedia;
-    use HasApiTokens;
+    use HasRoles, HasFactory, Notifiable, HasApiTokens, InteractsWithMedia, Filterable;
 
     /**
      * The attributes that are mass assignable.
@@ -71,8 +68,10 @@ class User extends Authenticatable implements HasMedia
 
     const TYPES = [self::CLIENT, self::CREATOR, self::EDITOR, self::ADMIN];
 
+    protected $filter = UserFilter::class;
 
-    function calculateAge($birthDate) {
+    function calculateAge($birthDate)
+    {
         $birthDate = Carbon::parse($birthDate);
         return $birthDate->diffInYears(Carbon::now());
     }

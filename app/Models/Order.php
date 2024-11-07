@@ -13,7 +13,6 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 class Order extends Model implements HasMedia
 {
     use HasFactory, HasTimestamps, InteractsWithMedia;
-
     protected $guarded = [];
     const NEW = 'new';   // new order
     const CREATING = 'creating';  // content creator is creating the order
@@ -27,8 +26,7 @@ class Order extends Model implements HasMedia
     const REVIEW = 'review';
     const PRODUCT_SHOW = 'product_show';
 
-    const VIEDO_TYPES = [self::PRODUCT_SHOW, self::REVIEW, self::ANNOUNCEMENT];
-
+    const VIDEO_TYPES = [self::PRODUCT_SHOW, self::REVIEW, self::ANNOUNCEMENT];
 
     public function getProductImage($type = 'thumb')
     {

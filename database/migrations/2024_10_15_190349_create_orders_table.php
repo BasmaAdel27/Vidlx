@@ -22,7 +22,7 @@ return new class extends Migration {
             $table->text('product_instructions')->nullable();
             $table->string('product_img')->nullable();
             $table->string('product_logo')->nullable();
-            $table->enum('video_type', Order::VIEDO_TYPES)->nullable();
+            $table->enum('video_type', Order::VIDEO_TYPES)->nullable();
             $table->boolean('add_video_to_creator')->default(false);
             $table->enum('video_shot', ['landscape', 'portrait']);
             $table->text('scene_details')->nullable();

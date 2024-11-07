@@ -1,6 +1,7 @@
 <?php
 namespace App\Helpers;
 use App\Models\MenuLink;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
 
@@ -317,7 +318,17 @@ class MainHelper {
         ];
     }
 
+    public static function convertBirthDateToAge($birthdate)
+    {
+        $birthDate = Carbon::parse($birthdate);
+        return $birthDate->diffInYears(Carbon::now());
+    }
 
+
+    public static function convertageToBirthDate($age)
+    {
+        return Carbon::now()->subYears($age)->format('Y-m-d');
+    }
 
 
 
