@@ -1,4 +1,5 @@
-@extends('front.Auth.layouts.main')
+@extends('front.auth.layouts.main')
+@section('title', 'رمز التحقق')
 @section('content')
 <main>
     <section class="login-page">
@@ -29,13 +30,13 @@
                 </div>
 
                 <div class="col-lg-6 col-12 order-mobile-0 px-0">
-                    <form action="{{route('site.password.checkOtp')}}"  method="get" class="form-contain">
+                    <form action="{{route('check.otp')}}"  method="get" class="form-contain">
                         <div class="heading">
                             <h1>
                                 لقد تم إرسال رمز التحقق إلى بريدك الإلكترونى
 
                                 <span>
-                      {{$email}}
+                      {{$user->email}}
                     </span>
                             </h1>
                         </div>
@@ -54,9 +55,9 @@
                                 <input type="text" class="form-control" placeholder="أدخل رمز التحقق" name="otp"/>
                             </div>
                             @if(isset($errorMessage) && $errorMessage != '')
-                                <small class="error" >
-                                    {{$errorMessage}}
-                                </small>
+                            <small class="error" >
+                                {{$errorMessage}}
+                            </small>
                             @endif
                         </div>
 
@@ -67,11 +68,11 @@
                         </button>
 
 
-                        <a href="{{route('site.password.resendOtp')}}" class="data-link">
+                            <a href="{{route('resend.otp')}}" class="data-link">
                   <span>
                     إعادة الإرسال
                   </span>
-                        </a>
+                            </a>
                     </form>
 
                 </div>
@@ -80,3 +81,4 @@
     </section>
 </main>
 @endsection
+

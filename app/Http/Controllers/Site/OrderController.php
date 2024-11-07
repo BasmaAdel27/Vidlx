@@ -31,6 +31,8 @@ class OrderController extends Controller
             $order->update(['product_logo' => $product_logo->id . '/' . $product_logo->file_name]);
         }
 
+        Order::filter()->get();
+
         return $this->successResponse(OrderResource::make($order));
     }
 }

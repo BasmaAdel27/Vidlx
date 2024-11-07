@@ -27,8 +27,9 @@ class AuthController extends Controller
     }
 
 
-    public function UserRegister(UserRegisterRequest $request)
+    public function UserRegister(Request $request)
     {
+        dd($request->all());
         $data = $request->validated();
         $user = new User();
         $user->fill(Arr::except($data, 'password'));
