@@ -75,5 +75,6 @@ class Kernel extends HttpKernel
         'ExcludeRole' => \App\Http\Middleware\ExcludeRole::class,
         'Role' => \App\Http\Middleware\Role::class,
 
+
     ];
 }

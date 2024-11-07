@@ -39,14 +39,16 @@ use App\Http\Controllers\Backend\BackendWithdrawalRequestController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
 use App\Http\Controllers\Site\AuthController;
+use App\Http\Controllers\Site\CreatorController;
 use App\Http\Controllers\Site\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
 
 Auth::routes();
+    Route::get('/', [FrontController::class,'index'])->name('home');
 
-Route::get('/', [FrontController::class,'index'])->name('home');
+
 
 // Routes
 Route::middleware('guest')->group(function () {
@@ -73,6 +75,11 @@ Route::prefix('site')->name('site.')->group(function () {
     Route::post('password/reset', [PasswordResetController::class, 'resetPassword'])->name('password.update');
 });
 
+Route::get('creator/profile/{creator}',[CreatorController::class,'show'])->name('creator.profile');
+Route::get('page/{slug}',[FrontController::class,'static_page'])->name('page.show');
+Route::get('/search-creator', [FrontController::class, 'searchCreator'])->name('creator.search');
+
+
 Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->name('user.')->group(function () {
     Route::get('/', [FrontendProfileController::class,'dashboard'])->name('dashboard');
     Route::get('/support', [FrontendProfileController::class,'support'])->name('support');
@@ -92,6 +99,7 @@ Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->nam
 
 
 #Route::get('/test',[BackendTestController::class,'test']);
+Route::get('admin/get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('admin.get.cities');
 
 Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->group(function () {
 
@@ -135,7 +143,6 @@ Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->gr
 
         // creators
         Route::resource('creators', BackendCreatorController::class);
-        Route::get('get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('get.cities');
         Route::post('creators/change_status', [BackendCreatorController::class, 'changeStatus'])->name('creators.change_status');
         Route::get('admin/creators/Acceptance', [BackendCreatorController::class, 'creatorsAcceptance'])->name('creators.acceptance');
         Route::post('/admin/creators/reject/{creator_id}', [BackendCreatorController::class, 'rejectCreator'])->name('creators.reject');
@@ -244,7 +251,7 @@ Route::get('sitemaps/{name}/{page}/sitemap.xml',[BackendSiteMapController::class
 
 
 Route::view('contact','front.pages.contact')->name('contact');
-Route::get('page/{page}',[FrontController::class,'page'])->name('page.show');
+//Route::get('page/{page}',[FrontController::class,'page'])->name('page.show');
 Route::get('tag/{tag}',[FrontController::class,'tag'])->name('tag.show');
 Route::get('category/{category}',[FrontController::class,'category'])->name('category.show');
 Route::get('article/{article}',[FrontController::class,'article'])->name('article.show');
