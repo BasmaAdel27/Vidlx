@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Filters\UserFilter;
 use App\Models\Article;
 use App\Models\ArticleComment;
 use App\Models\Category\Category;
 use App\Models\Contact;
+use App\Models\Country\Country;
 use App\Models\Creator;
 use App\Models\Gallery\Gallery;
 use App\Models\Page;
 use App\Models\Service\Service;
 use App\Models\Tag;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 
@@ -19,14 +22,48 @@ class FrontController extends Controller
 
     public function index(Request $request)
     {
+
+        $creators = Creator::whereHas('user', function ($query) use ($request) {
+            if (!empty($request->q)) {
+                $query->where('name', 'LIKE', '%' . $request->q . '%');
+            }else{
+                $query->where('blocked',false)->where('type','creator');
+            }
+        })->where('step','3')->get();
+
         $services=Service::with('translations')->where('is_active',true)->get();
-        $creators=Creator::whereHas('user',function ($q){
-            $q->where('blocked',false);
-        })->where('step',3)->get();
+
         $galleries=Gallery::where('is_active',true)->get();
         $categories=Category::with('translations')->where('status',true)->get();
-        return view('front.index',compact('services','creators','galleries','categories'));
+        $countries=Country::with('translations')->wherehas('cities')->get();
+        return view('front.index',compact('services','creators','galleries','categories','countries'));
     }
+
+
+    public function static_page($slug)
+    {
+        $page=Page::where('slug',$slug)->where('home',true)->first();
+        return view('front.privacy_policy',compact('page'));
+    }
+
+
+
+    public function searchCreator(Request $request)
+    {
+
+        $creators=User::filter()->get();
+
+        dd($creators);
+        return view('creators.index', compact('creators'));
+    }
+
+
+
+
+
+
+
+
 
     public function comment_post(Request $request)
     {

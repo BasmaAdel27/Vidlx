@@ -2,7 +2,7 @@
 @section('content')
 <div class="col-12 p-3">
 	<div class="col-12 col-lg-12 p-0 main-box">
-	 
+
 		<div class="col-12 px-0">
 			<div class="col-12 p-0 row">
 				<div class="col-12 col-lg-4 py-3 px-3">
@@ -11,11 +11,11 @@
 				<div class="col-12 col-lg-4 p-0">
 				</div>
 				<div class="col-12 col-lg-4 p-2 text-lg-end">
-					@can('pages-create')
-					<a href="{{route('admin.pages.create')}}">
-					<span class="btn btn-primary"><span class="fas fa-plus"></span> إضافة جديد</span>
-					</a>
-					@endcan
+{{--					@can('pages-create')--}}
+{{--					<a href="{{route('admin.pages.create')}}">--}}
+{{--					<span class="btn btn-primary"><span class="fas fa-plus"></span> إضافة جديد</span>--}}
+{{--					</a>--}}
+{{--					@endcan--}}
 				</div>
 			</div>
 			<div class="col-12 divider" style="min-height: 2px;"></div>
@@ -30,17 +30,18 @@
 		</div>
 		<div class="col-12 p-3" style="overflow:auto">
 			<div class="col-12 p-0" style="min-width:1100px;">
-				
-			
+
+
 			<table class="table table-bordered  table-hover">
 				<thead>
 					<tr>
 						<th>#</th>
 						<th>المستخدم</th>
 						<th>الرابط</th>
-						<th>الشعار</th>
+{{--						<th>الشعار</th>--}}
 						<th>العنوان</th>
-						<th>تحكم</th>
+                        <th>الحاله</th>
+                        <th>تحكم</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -49,26 +50,29 @@
 						<td>{{$page->id}} @if($page->home)<span class="far fa-home"></span>@endif</td>
 						<td>{{$page->user->name}}</td>
 						<td>{{$page->slug}}</td>
-						<td><img src="{{$page->image()}}" style="width:40px"></td>
+
+{{--						<td><img src="{{$page->image()}}" style="width:40px"></td>--}}
 						<td>{{$page->title}}</td>
-					 
+                        <td>
+                            @if($page->home == true) مفعل @else غير مفعل  @endif
+                        </td>
 						<td style="width: 360px;">
 
 							@can('pages-read')
-							<a href="{{route('page.show',['page'=>$page])}}">
+							<a href="{{route('page.show',['slug'=>$page->slug])}}">
 								<span class="btn  btn-outline-primary btn-sm font-1 mx-1">
 									<span class="fas fa-search "></span> عرض
 								</span>
 							</a>
 							@endcan
 
-							@can('pages-update')
-							<a href="{{route('admin.pages.builder-edit',$page)}}">
-								<span class="btn  btn-outline-success btn-sm font-1 mx-1">
-									<span class="far fa-brush "></span> صمم
-								</span>
-							</a>
-							@endcan
+{{--							@can('pages-update')--}}
+{{--							<a href="{{route('admin.pages.builder-edit',$page)}}">--}}
+{{--								<span class="btn  btn-outline-success btn-sm font-1 mx-1">--}}
+{{--									<span class="far fa-brush "></span> صمم--}}
+{{--								</span>--}}
+{{--							</a>--}}
+{{--							@endcan--}}
 
 							@can('pages-update')
 							<a href="{{route('admin.pages.edit',$page)}}">
@@ -78,12 +82,15 @@
 							</a>
 							@endcan
 							@can('pages-delete')
-							<form method="POST" action="{{route('admin.pages.destroy',$page)}}" class="d-inline-block">@csrf @method("DELETE")
-								<button class="btn  btn-outline-danger btn-sm font-1 mx-1" onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
-									<span class="fas fa-trash "></span> حذف
-								</button>
-							</form>
-							@endcan
+                                @if($page->slug != 'privacy')
+                                    <form method="POST" action="{{route('admin.pages.destroy',$page)}}" class="d-inline-block">@csrf @method("DELETE")
+                                        <button class="btn  btn-outline-danger btn-sm font-1 mx-1" onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
+                                            <span class="fas fa-trash "></span> حذف
+                                        </button>
+                                    </form>
+                               @endif
+
+                            @endcan
 						</td>
 					</tr>
 					@endforeach

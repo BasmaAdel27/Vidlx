@@ -207,6 +207,29 @@
                                             </div>
                                         </div>
 
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="bio">
+                                                    النبذة الشخصية
+                                                </label>
+
+                                                <div class="form-icon">
+                                                    <textarea
+                                                        class="form-control px-2"
+                                                        placeholder=""
+                                                        id="bio"
+                                                        name="bio"
+                                                    ></textarea>
+                                                </div>
+
+                                                @error('bio')
+                                                <small class="error">
+                                                    {{$message}}
+                                                </small>
+                                                @enderror
+                                            </div>
+                                        </div>
+
                                         <div class="col-lg-6 col-12">
                                             <div class="form-group">
                                                 <label for="gender"> الجنس </label>
@@ -645,12 +668,10 @@
     });
 
     $(document).ready(function () {
-        // On change of country dropdown
         var getCitiesBaseUrl = "{{ route('admin.get.cities', ['country_id' => 'PLACEHOLDER']) }}";
         $('#country_id').on('change', function () {
             var countryId = $(this).val();
             var getCitiesUrl = getCitiesBaseUrl.replace('PLACEHOLDER', countryId);
-            // If a country is selected, make the AJAX request
             if (countryId) {
                 $.ajax({
 
@@ -658,7 +679,6 @@
                     type: "GET",
                     dataType: "json",
                     success: function (data) {
-                        // Empty the city dropdown before populating it
                         $('#city_id').empty();
                         $('#city_id').append('<option value="" >مدينة الإقامة</option>');
 

@@ -102,7 +102,7 @@
             </div>
         </section>
 
-        <section class="influencer general-section py-0">
+        <section class="influencer general-section py-0" id="search_result">
             <div class="container">
                 <div class="flex-buttons">
                     <div class="heading">
@@ -113,7 +113,7 @@
                         </h1>
                     </div>
 
-                    <form action="" class="form-contain">
+                    <form action="" class="form-contain" method="get">
                         <div class="form-group">
                             <div class="form-icon">
                                 <img
@@ -127,6 +127,9 @@
                                         type="text"
                                         class="form-control"
                                         placeholder="ابحث عن صانع المحتوى"
+                                        id="search"
+                                        name="q"
+                                        value="{{request()->get('q')}}"
                                 />
 
                                 <a
@@ -146,12 +149,12 @@
                         </div>
                     </form>
                 </div>
-
+            @if($creators->isNotEmpty())
                 <div class="swiper swiper-influencers">
-                    <div class="swiper-wrapper">
+                    <div class="swiper-wrapper" >
                         @foreach($creators as $creator)
-                        <div class="swiper-slide">
-                            <a href="#" class="influencer-box">
+                        <div class="swiper-slide" >
+                            <a href="{{route('creator.profile',$creator->id)}}" class="influencer-box">
                                 <div class="image-contain">
                                     <img
                                             src="{{ $creator->user->getUserAvatar()}}"
@@ -172,6 +175,21 @@
                         @endforeach
                     </div>
                 </div>
+                @else
+                <div class="row">
+                    <div class="col-lg-6 col-12 mx-auto">
+                        <div class="empty-data">
+                            <img
+                                src="{{asset('site/assets/images/icons/empty.svg')}}"
+                                loading="lazy"
+                                alt=""
+                            />
+
+                            <h2>لا يوجد بيانات لعرضها</h2>
+                        </div>
+                    </div>
+                </div>
+                @endif
             </div>
         </section>
 
@@ -184,15 +202,23 @@
                             <span> Vidlex </span>
                         </h1>
                     </div>
-
-                    <a
-                        href="#"
-                        data-toggle="modal"
-                        data-target="#filterModal"
+                   @guest
+                        <a
+                        href="{{route('show.login')}}"
                         class="custom-btn primary-btn"
                     >
                         <span> إطلب فيديو الآن </span>
                     </a>
+                    @else
+                        <a
+                            href="#"
+                            data-toggle="modal"
+                            data-target="#filterModal"
+                            class="custom-btn primary-btn"
+                        >
+                            <span> إطلب فيديو الآن </span>
+                        </a>
+                    @endguest
                 </div>
 
                 <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -799,7 +825,6 @@
             </div>
         </section>
     </main>
-
     <div
         class="modal fade"
         id="filterModal"
@@ -813,7 +838,7 @@
                     <div class="contain">
                         <h1>مرشح البحث</h1>
 
-                        <form class="form-contain mt-3">
+                        <form class="form-contain mt-3" method="get" action="{{route('creator.search')}}">
                             <div class="form-group">
                                 <div class="form-icon">
                                     <img
@@ -827,6 +852,7 @@
                                         type="text"
                                         class="form-control"
                                         placeholder="ابحث عن صانع المحتوى"
+                                        name="name"
                                     />
                                 </div>
                             </div>
@@ -841,6 +867,7 @@
                                                 type="text"
                                                 class="form-control px-2"
                                                 placeholder="من"
+                                                name="price_min"
                                             />
 
                                             <span class="data"> $ </span>
@@ -853,6 +880,7 @@
                                                 type="text"
                                                 class="form-control px-2"
                                                 placeholder="إلى"
+                                                name="price_max"
                                             />
 
                                             <span class="data"> $ </span>
@@ -865,10 +893,12 @@
                                 <label for=""> التصنيف </label>
 
                                 <div class="form-icon select-data">
-                                    <select name="" class="form-control px-2" id="">
-                                        <option value="">
-                                            إختر التصنيف ( الكل / مطاعم و كافيهات / ... )
-                                        </option>
+                                    <select name="categories[]" class="form-control px-2" id="categorySelect" multiple>
+                                        <option value="" selected>اختر من فضلك</option>
+                                        <option value="all">الكل</option>
+                                        @foreach($categories as $category)
+                                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -877,8 +907,11 @@
                                 <label for=""> الجنس </label>
 
                                 <div class="form-icon select-data">
-                                    <select name="" class="form-control px-2" id="">
-                                        <option value="">إختر الجنس (الكل / ذكر / أنثى )</option>
+                                    <select name="gender[]" class="form-control px-2" id="" multiple>
+
+                                        <option value="" selected>اختر من فضلك</option>
+                                        <option value="female">أنثى</option>
+                                        <option value="female">ذكر</option>
                                     </select>
                                 </div>
                             </div>
@@ -895,6 +928,7 @@
                                                         type="text"
                                                         class="form-control px-2"
                                                         placeholder="من"
+                                                        name="age_from"
                                                     />
                                                 </div>
                                             </div>
@@ -905,6 +939,7 @@
                                                         type="text"
                                                         class="form-control px-2"
                                                         placeholder="الي"
+                                                        name="age_to"
                                                     />
                                                 </div>
                                             </div>
@@ -917,8 +952,11 @@
                                         <label for=""> الدولة </label>
 
                                         <div class="form-icon select-data">
-                                            <select name="" class="form-control px-2" id="">
+                                            <select name="country_id" class="form-control px-2" id="country_id">
                                                 <option value="">إختر الدولة</option>
+                                                @foreach($countries as $country)
+                                                <option value="{{$country->id}}">{{$country->name}}</option>
+                                                @endforeach
                                             </select>
                                         </div>
                                     </div>
@@ -929,7 +967,7 @@
                                         <label for=""> المدينة </label>
 
                                         <div class="form-icon select-data">
-                                            <select name="" class="form-control px-2" id="">
+                                            <select name="city_id" class="form-control px-2" id="city_id">
                                                 <option value="">إختر المدينه</option>
                                             </select>
                                         </div>
@@ -937,16 +975,96 @@
                                 </div>
                             </div>
 
-                            <a href="search-results.html" class="custom-btn primary-btn w-100 mt-3">
+                            <button type="submit"  class="custom-btn primary-btn w-100 mt-3">
                   <span>
-                    عرض النتائج ( 42 )
+                    عرض النتائج
                   </span>
-                            </a>
+                            </button>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 @endsection
+@push('scripts')
+    <script>
+        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check if there are any results to scroll to
+            if (window.location.search.indexOf('q=') !== -1) {
+                scrollToResults();
+            }
+        });
+
+
+        function scrollToResults() {
+            $('html, body').animate({
+
+                scrollTop: $('#search_result').offset().top
+            }, 600); // 600ms smooth scroll duration
+        }
+
+        document.getElementById('categorySelect').addEventListener('change', function(e) {
+            const select = e.target;
+            const allOption = Array.from(select.options).find(option => option.value === 'all');
+
+            // Check if "الكل" (All) was clicked
+            if (allOption.selected) {
+                const isAnyOptionUnselected = Array.from(select.options).some(option => !option.selected && option.value !== 'all');
+
+                if (isAnyOptionUnselected) {
+                    // Select all options if any option is unselected
+                    for (const option of select.options) {
+                        option.selected = true;
+                    }
+                } else {
+                    // Deselect all options if all are already selected
+                    for (const option of select.options) {
+                        option.selected = false;
+                    }
+                }
+            } else {
+                // If any other option is clicked, unselect "الكل"
+                if (Array.from(select.options).some(option => option.selected && option.value !== 'all')) {
+                    allOption.selected = false;
+                }
+            }
+        });
+
+
+            var getCitiesBaseUrl = "{{ route('admin.get.cities', ['country_id' => 'PLACEHOLDER']) }}";
+            $('#country_id').on('change', function () {
+                var countryId = $(this).val();
+                var getCitiesUrl = getCitiesBaseUrl.replace('PLACEHOLDER', countryId);
+                if (countryId) {
+                    $.ajax({
+
+                        url: getCitiesUrl,
+                        type: "GET",
+                        dataType: "json",
+                        success: function (data) {
+                            $('#city_id').empty();
+                            $('#city_id').append('<option value="" >مدينة الإقامة</option>');
+
+                            // Populate cities dropdown with the response data
+                            $.each(data, function (key, value) {
+                                $('#city_id').append('<option value="' + key + '">' + value + '</option>');
+                            });
+                        },
+                        error: function () {
+                            alert('Error loading cities.');
+                        }
+                    });
+                } else {
+                    // If no country is selected, reset the city dropdown
+                    $('#city_id').empty();
+                    $('#city_id').append('<option value="" >مدينة الإقامة</option>');
+                }
+            });
+        });
+
+    </script>
+@endpush
+
+

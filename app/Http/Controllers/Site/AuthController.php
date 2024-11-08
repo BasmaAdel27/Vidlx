@@ -200,6 +200,7 @@ class AuthController extends Controller
             'gender' => $data['gender'],
             'nationality' => $data['nationality'],
             'birth_of_date' => $data['birth_of_date'],
+            'bio'=>$data['bio']
         ]);
         $user->assignRole('creator');
         $acceptGifts = $request->has('accept_gifts') ? true : false;

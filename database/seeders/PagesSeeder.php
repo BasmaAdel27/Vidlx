@@ -15,23 +15,23 @@ class PagesSeeder extends Seeder
     public function run()
     {
 
-        Page::create([
-            'user_id'=>1,
-            'title'=>"الرئيسية",
-            'title_en'=>"home",
-            'slug'=>"home",
-            'removable'=>0,
-            'home'=>1
-        ]);
-
-        /*terms*/
-        Page::create([
-            'user_id'=>1,
-            'title'=>"شروط الاستخدام",
-            'title_en'=>"terms",
-            'slug'=>"terms",
-            'removable'=>0
-        ]);
+//        Page::create([
+//            'user_id'=>1,
+//            'title'=>"الرئيسية",
+//            'title_en'=>"home",
+//            'slug'=>"home",
+//            'removable'=>0,
+//            'home'=>1
+//        ]);
+//
+//        /*terms*/
+//        Page::create([
+//            'user_id'=>1,
+//            'title'=>"شروط الاستخدام",
+//            'title_en'=>"terms",
+//            'slug'=>"terms",
+//            'removable'=>0
+//        ]);
 
         /*privacy*/
         Page::create([
@@ -43,14 +43,14 @@ class PagesSeeder extends Seeder
         ]);
 
         /*about*/
-        Page::create([
-            'user_id'=>1,
-            'title'=>"معلومات عنا",
-            'title_en'=>"about",
-            'slug'=>"about",
-            'removable'=>0
-        ]);
-        
+//        Page::create([
+//            'user_id'=>1,
+//            'title'=>"معلومات عنا",
+//            'title_en'=>"about",
+//            'slug'=>"about",
+//            'removable'=>0
+//        ]);
+
 
     }
 }

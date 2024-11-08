@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="{{ asset('site/assets/css/lib/jquery.fancybox.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('site/assets/css/lib/intlTelInput.css') }}" />
     <link rel="stylesheet" href="{{ asset('site/assets/css/style.css') }}" />
+    @stack('styles')
 </head>
 <body>
 <nav class="navbar">
@@ -55,7 +56,7 @@
                     </li>
                 @endif
                 <li class="nav-item">
-                    <a href="#" class="nav-link"> سياسة الخصوصية </a>
+                    <a href="{{route('page.show',['slug'=>'privacy'])}}" class="nav-link"> سياسة الخصوصية </a>
                 </li>
 
                 <li class="nav-item">
@@ -160,17 +161,17 @@
                             </a>
                         </li>
                         @endif
-                        @if($settings['snap_link'])
-                        <li>
-                            <a href="{{$settings['snap_link']}}">
-                                <img
-                                    src="{{ asset('site/assets/images/footer/snap.svg') }}"
-                                    loading="lazy"
-                                    alt=""
-                                />
-                            </a>
-                        </li>
-                        @endif
+{{--                        @if($settings['snap_link'])--}}
+{{--                        <li>--}}
+{{--                            <a href="{{$settings['snap_link']}}">--}}
+{{--                                <img--}}
+{{--                                    src="{{ asset('site/assets/images/footer/snap.svg') }}"--}}
+{{--                                    loading="lazy"--}}
+{{--                                    alt=""--}}
+{{--                                />--}}
+{{--                            </a>--}}
+{{--                        </li>--}}
+{{--                        @endif--}}
                          @if($settings['tiktok_link'])
                         <li>
                             <a href="{{$settings['tiktok_link']}}">
@@ -212,7 +213,7 @@
                         @endif
 
                         <li>
-                            <a href="privacy-policy.html"> سياسة الخصوصية </a>
+                            <a href="{{route('page.show',['slug'=>'privacy'])}}"> سياسة الخصوصية </a>
                         </li>
                     </ul>
                 </div>
@@ -251,5 +252,8 @@
 <script src="{{ asset('site/assets/js/lib/jquery.fancybox.js') }}"></script>
 <script src="{{ asset('site/assets/js/lib/intlTelInput.js') }}"></script>
 <script src="{{ asset('site/assets/js/main.js') }}"></script>
+@stack('scripts')
+
+
 </body>
 </html>

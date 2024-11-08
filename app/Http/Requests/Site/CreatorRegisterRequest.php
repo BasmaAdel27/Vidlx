@@ -36,7 +36,8 @@ class CreatorRegisterRequest extends FormRequest
             'nationality'=>'required',
             'accept_gifts'=>'nullable',
             'video'=>'required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg',
-            'publish_video'=>'required'
+            'publish_video'=>'required',
+            'bio'=>'required|string'
 
         ];
         return $rules;
@@ -52,6 +53,8 @@ class CreatorRegisterRequest extends FormRequest
             'gender.required' => 'يرجى تحديد الجنس.',
             'address.required' => 'يرجى تحديد العنوان.',
             'address.string' => 'العنوان يجب أن يكون نصاً.',
+            'bio.required' => 'يرجى إدخال النبذة الشخصية.',
+            'bio.string' => 'يجب أن تكون النبذة الشخصية عبارة عن نص.',
 
             'birth_of_date.required' => 'يرجى إدخال تاريخ الميلاد.',
 

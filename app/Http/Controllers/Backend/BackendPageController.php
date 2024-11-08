@@ -57,7 +57,7 @@ class BackendPageController extends Controller
             'title_en'=>"required|max:190",
             'description'=>"nullable|max:100000",
             'meta_description'=>"nullable|max:10000",
-            "removable"=>"required|in:0,1",
+//            "removable"=>"required|in:0,1",
             "home"=>"required|in:0,1"
         ]);
         $page = Page::create([
@@ -67,15 +67,15 @@ class BackendPageController extends Controller
             "title_en"=>$request->title_en,
             "description"=>$request->description,
             "meta_description"=>$request->meta_description,
-            "removable"=>$request->removable,
+//            "removable"=>$request->removable,
             "home"=>$request->home,
         ]);
-        if($request->home ==1) Page::where('home',1)->where('id','<>',$page->id)->update(['home'=>0]);
-        \MainHelper::move_media_to_model_by_id($request->temp_file_selector,$page,"description");
-        if($request->hasFile('image')){
-            $image = $page->addMedia($request->image)->toMediaCollection('image');
-            $page->update(['image'=>$image->id.'/'.$image->file_name]);
-        }
+//        if($request->home ==1) Page::where('home',1)->where('id','<>',$page->id)->update(['home'=>0]);
+//        \MainHelper::move_media_to_model_by_id($request->temp_file_selector,$page,"description");
+//        if($request->hasFile('image')){
+//            $image = $page->addMedia($request->image)->toMediaCollection('image');
+//            $page->update(['image'=>$image->id.'/'.$image->file_name]);
+//        }
         toastr()->success('تم العملية بنجاح','عملية ناجحة');
         return redirect()->route('admin.pages.index');
     }
@@ -122,7 +122,7 @@ class BackendPageController extends Controller
             'title_en'=>"required|max:190",
             'description'=>"nullable|max:100000",
             'meta_description'=>"nullable|max:10000",
-            "removable"=>"required|in:0,1",
+//            "removable"=>"required|in:0,1",
             "home"=>"required|in:0,1"
         ]);
         $page->update([
@@ -131,16 +131,16 @@ class BackendPageController extends Controller
             "title_en"=>$request->title_en,
             "description"=>$request->description,
             "meta_description"=>$request->meta_description,
-            "removable"=>$request->removable,
+//            "removable"=>$request->removable,
             "home"=>$request->home,
         ]);
-        if($request->home ==1) Page::where('home',1)->where('id','<>',$page->id)->update(['home'=>0]);
-
-        \MainHelper::move_media_to_model_by_id($request->temp_file_selector,$page,"description");
-        if($request->hasFile('image')){
-            $image = $page->addMedia($request->image)->toMediaCollection('image');
-            $page->update(['image'=>$image->id.'/'.$image->file_name]);
-        }
+//        if($request->home ==1) Page::where('home',1)->where('id','<>',$page->id)->update(['home'=>0]);
+//
+//        \MainHelper::move_media_to_model_by_id($request->temp_file_selector,$page,"description");
+//        if($request->hasFile('image')){
+//            $image = $page->addMedia($request->image)->toMediaCollection('image');
+//            $page->update(['image'=>$image->id.'/'.$image->file_name]);
+//        }
         toastr()->success('تم العملية بنجاح','عملية ناجحة');
         return redirect()->route('admin.pages.index');
     }
