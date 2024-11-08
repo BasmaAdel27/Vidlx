@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
 
+Route::get('users', [ProfileController::class, 'users']);
+
+
 Route::prefix('site')->middleware(['auth:sanctum'])
     ->name('site.')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
