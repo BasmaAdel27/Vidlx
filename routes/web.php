@@ -78,6 +78,7 @@ Route::prefix('site')->name('site.')->group(function () {
 Route::get('creator/profile/{creator}',[CreatorController::class,'show'])->name('creator.profile');
 Route::get('page/{slug}',[FrontController::class,'static_page'])->name('page.show');
 Route::get('/search-creator', [FrontController::class, 'searchCreator'])->name('creator.search');
+Route::get('/fetchCategoryData', [FrontController::class, 'fetchCategoryData'])->name('fetchCategoryData');
 
 
 Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->name('user.')->group(function () {

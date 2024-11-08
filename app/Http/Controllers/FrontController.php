@@ -60,6 +60,28 @@ class FrontController extends Controller
 
 
 
+    public function fetchCategoryData(Request $request)
+    {
+        $categoryId = $request->get('category_id');
+
+        // Fetch items that belong to the selected category
+        if ($categoryId) {
+            $galleries = Gallery::whereJsonContains('categories', $categoryId)->where('is_active',true)->get();
+        }else{
+            $galleries = Gallery::where('is_active',true)->get();
+
+        }
+        return response()->json($galleries->map(function ($gallery) {
+            return [
+                'mediaUrl' => $gallery->getFirstMediaUrl('galleries'),
+            ];
+        }));
+    }
+
+
+
+
+
 
 
 

@@ -234,7 +234,7 @@
 
                     <li class="nav-item" role="presentation">
                         <a
-                            class="nav-link active"
+                            class="nav-link active category-link"
                             id="home-tab"
                             data-toggle="tab"
                             href="#home"
@@ -248,10 +248,10 @@
                 @foreach($categories as $category)
                     <li class="nav-item" role="presentation">
                         <a
-                            class="nav-link"
-                            id="{{$category->id}}"
+                            class="nav-link category-link"
+                            id="category-{{$category->id}}"
+                            data-category-id="{{$category->id}}"
                             data-toggle="tab"
-                            href="#"
                             role="tab"
                             aria-selected="false"
                         >
@@ -270,7 +270,7 @@
                         aria-labelledby="home-tab"
                     >
                         <div class="swiper swiper-gallery">
-                            <div class="swiper-wrapper">
+                            <div class="swiper-wrapper" id="gallery">
                                 @foreach($galleries as $gallery)
                                 <div class="swiper-slide">
                                     <a
@@ -284,13 +284,6 @@
                                             Your browser does not support the video tag.
                                         </video>
 
-                                        <div class="icon">
-                                            <img
-                                                src="{{asset('site/assets/images/icons/video.svg')}}"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
                                     </a>
                                 </div>
                                 @endforeach
@@ -998,12 +991,6 @@
         });
 
 
-        function scrollToResults() {
-            $('html, body').animate({
-
-                scrollTop: $('#search_result').offset().top
-            }, 600); // 600ms smooth scroll duration
-        }
 
         document.getElementById('categorySelect').addEventListener('change', function(e) {
             const select = e.target;
@@ -1061,6 +1048,53 @@
                     $('#city_id').empty();
                     $('#city_id').append('<option value="" >مدينة الإقامة</option>');
                 }
+            });
+
+
+            $('.category-link').on('click', function(event) {
+                event.preventDefault(); // Prevent the default link behavior
+
+                let categoryId = $(this).data('category-id');
+                if ($(this).attr('id') === 'home-tab') {
+                    categoryId = null;
+                }
+                console.log(categoryId);
+
+
+                $.ajax({
+                    url: "{{ route('fetchCategoryData') }}",
+                    type: "GET",
+                    data: {
+                        category_id: categoryId,
+                    },
+                    success: function(response) {
+                        console.log(response);
+
+                        // Empty the current gallery content
+                        $('#gallery').empty();
+
+                        // Loop through the response and create the HTML for each slide
+                        response.forEach(function(item) {
+                            let slideHtml = `
+                    <div class="swiper-slide">
+                        <a href="${item.mediaUrl}" data-fancybox="images" class="gallery-box" target="_blank">
+                            <video class="gallery-img" controls>
+                                <source src="${item.mediaUrl}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </a>
+                    </div>
+                `;
+
+                            // Append the new slide to the gallery container
+                            $('#gallery').append(slideHtml);
+                        });
+
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error fetching category data:", error);
+                    }
+                });
             });
         });
 
