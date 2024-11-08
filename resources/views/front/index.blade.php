@@ -894,7 +894,7 @@
 
                                 <div class="form-icon select-data">
                                     <select name="categories[]" class="form-control px-2" id="categorySelect" multiple>
-                                        <option value=""></option>
+                                        <option value="" selected>اختر من فضلك</option>
                                         <option value="all">الكل</option>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -909,7 +909,7 @@
                                 <div class="form-icon select-data">
                                     <select name="gender[]" class="form-control px-2" id="" multiple>
 
-                                        <option value=""></option>
+                                        <option value="" selected>اختر من فضلك</option>
                                         <option value="female">أنثى</option>
                                         <option value="female">ذكر</option>
                                     </select>
@@ -977,7 +977,7 @@
 
                             <button type="submit"  class="custom-btn primary-btn w-100 mt-3">
                   <span>
-                    عرض النتائج (count$)
+                    عرض النتائج
                   </span>
                             </button>
                         </form>

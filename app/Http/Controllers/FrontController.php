@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Filters\UserFilter;
 use App\Models\Article;
 use App\Models\ArticleComment;
 use App\Models\Category\Category;
@@ -34,7 +35,7 @@ class FrontController extends Controller
 
         $galleries=Gallery::where('is_active',true)->get();
         $categories=Category::with('translations')->where('status',true)->get();
-        $countries=Country::with('translations')->get();
+        $countries=Country::with('translations')->wherehas('cities')->get();
         return view('front.index',compact('services','creators','galleries','categories','countries'));
     }
 
@@ -47,6 +48,14 @@ class FrontController extends Controller
 
 
 
+    public function searchCreator(Request $request)
+    {
+
+        $creators=User::filter()->get();
+
+        dd($creators);
+        return view('creators.index', compact('creators'));
+    }
 
 
 
