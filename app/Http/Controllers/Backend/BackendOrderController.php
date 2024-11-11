@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\OrderRequest;
+use App\Models\CreatorWallet;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -79,11 +80,27 @@ class BackendOrderController extends Controller
             if ($request->hasFile('product_video')) {
                 $order->addMedia($request->file('product_video'))->toMediaCollection('product_video');
             }
+
+
         }
 
         // Save the updated order
         $order->save();
 
+        if ($order->status == 'editing'){
+            $creator_wallet=CreatorWallet::where('user_id',$order->creator->id)->first();
+            if (!$creator_wallet) {
+                $wallet = CreatorWallet::create([
+                    'user_id' => $order->creator->id,
+                    'amount' => $order->creator->creator->price,
+                ]);
+            }else {
+                $creator_wallet->update([
+                    'amount' => $creator_wallet->amount + $order->creator->creator->price,
+
+                ]);
+            }
+        }
         // Flash success message
         toastr()->success(__('utils/toastr.successful_process_message'));
 
@@ -115,7 +132,7 @@ class BackendOrderController extends Controller
                     });
                 })->orWhere('id', 'LIKE', '%' . $request->q . '%')
                   ->orWhere('product_name', 'LIKE', '%' . $request->q . '%');
-            });
+            })->where('status','!=','canceled');
 
         if ($user->hasRole('creator')){
             $orders=$query->where('creator_id',$user->id)->latest()->paginate();

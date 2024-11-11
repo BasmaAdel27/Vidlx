@@ -22,8 +22,8 @@ class BackendSettingController extends Controller
 
     public function update(Request $request)
     {
-      
-        
+
+
         cache()->forget('settings');
 
         foreach($request->settings as $key => $value ){
@@ -65,7 +65,7 @@ class BackendSettingController extends Controller
                 'source'=>$request['settings']['website_logo'],
                 'validation'=>"image",
                 'path_to_save'=>'/uploads/website/',
-                'type'=>'IMAGE', 
+                'type'=>'IMAGE',
                 'user_id'=>\Auth::user()->id,
                 'small_path'=>'small/',
                 'visibility'=>'PUBLIC',
@@ -79,7 +79,7 @@ class BackendSettingController extends Controller
                 'source'=>$request['settings']['website_wide_logo'],
                 'validation'=>"image",
                 'path_to_save'=>'/uploads/website/',
-                'type'=>'IMAGE', 
+                'type'=>'IMAGE',
                 'user_id'=>\Auth::user()->id,
                 'small_path'=>'small/',
                 'visibility'=>'PUBLIC',
@@ -93,7 +93,7 @@ class BackendSettingController extends Controller
                 'source'=>$request['settings']['website_icon'],
                 'validation'=>"image",
                 'path_to_save'=>'/uploads/website/',
-                'type'=>'IMAGE', 
+                'type'=>'IMAGE',
                 'user_id'=>\Auth::user()->id,
                 'small_path'=>'small/',
                 'visibility'=>'PUBLIC',
@@ -107,7 +107,7 @@ class BackendSettingController extends Controller
                 'source'=>$request['settings']['website_cover'],
                 'validation'=>"image",
                 'path_to_save'=>'/uploads/website/',
-                'type'=>'IMAGE', 
+                'type'=>'IMAGE',
                 'user_id'=>\Auth::user()->id,
                 'resize'=>[500,1000],
                 'small_path'=>'small/',
@@ -118,7 +118,9 @@ class BackendSettingController extends Controller
             \App\Models\Setting::where('key','website_cover')->update(['value'=>$file]);
         }*/
         toastr()->success('تم تحديث الإعدادات بنجاح','عملية ناجحة');
-        return redirect()->back();
+        return redirect()->back()->with([
+            'website_logo_setting'=> $website_logo_setting,
+        ]);
 
     }
 

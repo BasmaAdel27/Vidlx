@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_admin')
 @section('content')
 
 <style type="text/css">
@@ -27,13 +27,13 @@
     <div class="col-12 p-0 row d-flex">
         <div class="col-12 col-lg-6 text-center p-0" style="">
             <div class="col-12 p-4 align-items-center justify-content-center d-flex row" style="min-height:70vh">
-                
+
 
                 <div class="col-12 p-3 p-lg-4" style="background:#fff;border-radius: 10px;">
-                    
+
                         <div class="col-12 p-0 mb-5 mt-3" style="width: 550px;max-width: 100%;margin: 0px auto;">
                             <h3 class="mb-4 font-4">{{ __('lang.Verify Your Email Address') }}</h3>
-                             
+
                         </div>
                         @if (session('resent'))
                             <div class="alert alert-success" role="alert">

@@ -255,10 +255,9 @@
 
                                             <div class="form-icon form-phone">
                                                 <input
-                                                        type="number"
-                                                        placeholder="رقم الهاتف"
-                                                        id="telephone2"
-                                                        name="phone"
+                                                    placeholder="رقم الهاتف"
+                                                    id="telephone2"
+                                                    name="phone"
                                                 />
                                             </div>
 
@@ -404,9 +403,10 @@
 
 
         document.addEventListener("DOMContentLoaded", function () {
-            // Initialize intlTelInput on the phone input
+            // Initialize intlTelInput on both phone input fields
             const input = document.querySelector("#telephone");
             const input2 = document.querySelector("#telephone2");
+
             const iti = intlTelInput(input, {
                 initialCountry: "eg",
                 separateDialCode: true,
@@ -415,29 +415,33 @@
                 countrySearch: true,
                 formatAsYouType: true,
                 containerClass: "form-control",
-
             });
 
-            // Event listener to update the hidden field with the full phone number
+            const iti2 = intlTelInput(input2, {
+                initialCountry: "eg",
+                separateDialCode: true,
+                nationalMode: false,
+                utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+                countrySearch: true,
+                formatAsYouType: true,
+                containerClass: "form-control",
+            });
+
+            // Update the input field with the full phone number
             function updateFullPhone() {
-                document.querySelector("#telephone").value = iti.getNumber();
-                document.querySelector("#telephone2").value = iti.getNumber();
+                input.value = iti.getNumber();
             }
 
-            // Update hidden input with the full number when user types
-            input.addEventListener("input", function () {
-                document.querySelector("#telephone").value = iti.getNumber();
-                document.querySelector("#telephone2").value = iti.getNumber();
-            });
+            function updateFullPhone2() {
+                input2.value = iti2.getNumber();
+            }
 
-            // Update hidden input when user changes country
-            input.addEventListener("country_change", function () {
-                document.querySelector("#telephone").value = iti.getNumber();
-                document.querySelector("#telephone2").value = iti.getNumber();
-            });
-            // Trigger update on input change and country selection
+            // Trigger updates on input changes and country selection changes
             input.addEventListener("input", updateFullPhone);
-            input.addEventListener("country_change", updateFullPhone);
+            input.addEventListener("countrychange", updateFullPhone);
+
+            input2.addEventListener("input", updateFullPhone2);
+            input2.addEventListener("countrychange", updateFullPhone2);
         });
     </script>
 

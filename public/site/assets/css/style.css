@@ -2494,7 +2494,7 @@ footer .contain .qr-contain img {
   filter: var(--danger-filter);
 }
 
-.pagintain {
+.pagination {
   width: 100%;
   margin-top: 30px;
   display: flex;
@@ -2503,12 +2503,12 @@ footer .contain .qr-contain img {
   justify-content: center;
   gap: 10px;
 }
-.pagintain li {
+.pagination li {
   font-size: 15px;
   font-weight: 500;
   color: var(--dark-color);
 }
-.pagintain li a {
+.pagination li a {
   width: 45px;
   height: 45px;
   display: flex;
@@ -2521,7 +2521,7 @@ footer .contain .qr-contain img {
   font-size: 15px;
   font-weight: 500;
 }
-.pagintain li a:hover, .pagintain li a.active {
+.pagination li a:hover, .pagination li a.active {
   background-color: var(--primary-color);
   color: var(--light-color);
 }

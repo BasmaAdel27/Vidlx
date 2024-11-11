@@ -117,7 +117,7 @@ class BackendUserController extends Controller
         $request->validate([
             'name' => "nullable|max:190",
             'phone_code'=>'required',
-            'phone' => "nullable|max:190|unique:users,phone",
+            'phone' => "nullable|max:190|unique:users,phone," . $user->id,
             'bio' => "nullable|max:5000",
             'blocked' => "required|in:0,1",
             'email' => "required|unique:users,email," . $user->id,

@@ -11,9 +11,9 @@
 				 			{{auth()->user()->name}}
 				 		</div>
 			 		</div>
-			 		
+
 			 	</div>
-			 	
+
 			</div>
 			<div class="col-12 p-0">
 				<table class="table table-bordered table-striped rounded table-hover">
@@ -32,10 +32,10 @@
 								@endif
 							</td>
 						</tr>
-						<tr>
-							<td>نوع الحساب</td>
-							<td>{{auth()->user()->power}}</td>
-						</tr>
+{{--						<tr>--}}
+{{--							<td>نوع الحساب</td>--}}
+{{--							<td>{{auth()->user()->power}}</td>--}}
+{{--						</tr>--}}
 						<tr>
 							<td>فعال</td>
 							<td>
@@ -52,13 +52,13 @@
 								{{auth()->user()->bio}}
 							</td>
 						</tr>
-						
+
 						<tr>
 							<td>تحكم</td>
 							<td><a href="{{route('admin.profile.edit')}}" class="rounded-0 btn btn-success btn-sm border"><span class="fal fa-wrench"></span> تعديل</a></td>
 						</tr>
 
-						
+
 					</tbody>
 				</table>
 			</div>

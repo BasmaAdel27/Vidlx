@@ -10,6 +10,7 @@ use App\Models\Category\Category;
 use App\Models\Country\Country;
 use App\Models\Creator;
 use App\Models\FilmingLocation\FilmingLocation;
+use App\Models\Gallery\Gallery;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -27,9 +28,8 @@ class AuthController extends Controller
     }
 
 
-    public function UserRegister(Request $request)
+    public function UserRegister(UserRegisterRequest $request)
     {
-        dd($request->all());
         $data = $request->validated();
         $user = new User();
         $user->fill(Arr::except($data, 'password'));
@@ -132,7 +132,10 @@ class AuthController extends Controller
 
         // Retrieve user by email
         $user = User::where('email', $request->email)->first();
-
+        if ($user->otp != null) {
+            session(['user_id' => $user->id]);
+            return redirect()->route('verification-code', ['user' => $user]);
+        }
         if ($user) {
             // Redirect if account is blocked
             if ($user->blocked) {
@@ -153,10 +156,7 @@ class AuthController extends Controller
                 }
 
                 // If OTP is required, redirect to verification code page
-                if (!is_null($user->otp)) {
-                    session(['user_id' => $user->id]);
-                    return redirect()->route('front.auth.verification-code', ['user' => $user]);
-                }
+
             }
         }
 
@@ -220,7 +220,8 @@ class AuthController extends Controller
             'linkedin' => $data['linkedin'],
         ]);
         if ($request->hasFile('video')) {
-            $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
+            $tempPath = $request->file('video')->store('temp_files');
+            $video = $user->addMedia(storage_path('app/' . $tempPath))->toMediaCollection('videos');
             $creator->update(['video' => $video->id . '/' . $video->file_name]);
 
         }
@@ -228,6 +229,8 @@ class AuthController extends Controller
         $creator->filming_locations = json_encode($request->input('filming_locations'));
         $creator->categories = json_encode($request->input('categories'));
         $creator->save();
+
+
 
         return view('front.auth.processing-message');
     }
@@ -248,7 +251,7 @@ class AuthController extends Controller
         $user=User::find(session('user_id'));
         if ($request->hasFile('video')) {
             $user->clearMediaCollection('videos');
-            $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
+            $video = $user->addMedia($request->file('video'))->toMediaCollection('galleries');
             $user->creator->update(['video' => $video->id . '/' . $video->file_name]);
         }
         $user->creator->step='2';

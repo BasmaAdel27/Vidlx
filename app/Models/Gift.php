@@ -13,6 +13,9 @@ class Gift extends Model
 
 
     public function user(){
+        return $this->belongsTo(User::class)->where('type','client');
+    }
+    public function creator(){
         return $this->belongsTo(User::class)->where('type','creator');
     }
 

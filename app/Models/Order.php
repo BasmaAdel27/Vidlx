@@ -19,7 +19,8 @@ class Order extends Model implements HasMedia
     const EDITING = 'editing';  // video editor is editing the order
     const DELIVERED = 'delivered';  // customer has delivered the order
     const DECLINED = 'declined';
-    const STATUSES = [self::DECLINED, self::NEW, self::CREATING, self::EDITING, self::DELIVERED];
+    const CANCELED = 'canceled';
+    const STATUSES = [self::DECLINED, self::NEW, self::CREATING, self::EDITING, self::DELIVERED,self::CANCELED];
 
 
     const ANNOUNCEMENT = 'announcement';
@@ -28,12 +29,12 @@ class Order extends Model implements HasMedia
 
     const VIDEO_TYPES = [self::PRODUCT_SHOW, self::REVIEW, self::ANNOUNCEMENT];
 
-    public function getProductImage($type = 'thumb')
+    public function getProductFile($type = 'thumb')
     {
-        if ($this->product_img == null)
+        if ($this->product_file == null)
             return env('DEFAULT_IMAGE');
         else
-            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->product_img, $type);
+            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->product_file, $type);
     }
 
     public function getProductLogo($type = 'thumb')

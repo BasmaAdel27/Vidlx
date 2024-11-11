@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_admin')
 @section('content')
 <style type="text/css">
     #navbar{
@@ -26,20 +26,20 @@
     <div class="col-12 col-xxl-4 col-lg-6  mx-auto text-center p-0" style="">
         <div class="col-12 p-4 align-items-center justify-content-center d-flex row" style="height:100vh">
             <div class="col-12 p-3 p-lg-4" style="background:#fff;border-radius: 10px;">
-                
-                    
+
+
                     <div class="alert alert-success mb-3" role="alert">
                         {{ __('Please confirm your password before continuing.') }}
                     </div>
-                    
+
 
                     <form method="POST" action="{{ route('password.confirm') }}">
                         @csrf
 
-                       
+
                         <div class="col-12 p-0 mb-5 mt-3" style="width: 550px;max-width: 100%;margin: 0px auto;">
                             <h3 class="mb-4 text-center font-4">{{ __('Reset Password') }}</h3>
-                             
+
                         </div>
 
                         <div class="form-group row mb-4 col-12   px-0 pt-2 ">
@@ -53,9 +53,9 @@
                                 </span>
                             @enderror
                         </div>
- 
+
                         <div class="col-12 p-0 row d-flex align-items-center">
-                          
+
                             <div class="col-12 col-lg-6 p-2 ">
                                 <div class="form-group row mb-0 ">
                                     <div class="col-12 p-0 d-flex">
@@ -67,7 +67,7 @@
 
                             </div>
                         </div>
-                    
+
 
                     </form>
                 </div>

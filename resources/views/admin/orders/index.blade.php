@@ -58,9 +58,7 @@
                                 <td>{{$order->creator->name}}</td>
                                 <td>{{$order->product_name}}</td>
                                 <td>
-                                    @if($order->video_type)
-                                    {{ __('lang.' . $order->video_type)}}</td>
-                                @endif
+                                    {{$order->video_type}}</td>
                                 <td>
                                     @if($order->add_video_to_creator)
                                         نعم

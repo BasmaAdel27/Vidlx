@@ -16,10 +16,11 @@ class IsAdmin
      */
     public function handle($request, Closure $next)
     {
-        if (\Auth::check() && \Auth::user()->power=="ADMIN") {
+        if (\Auth::check() && \Auth::user()->hasrole('admin') || \Auth::user()->hasrole('creator')
+       || \Auth::user()->hasrole('editor')|| \Auth::user()->hasrole('superadmin')) {
             return $next($request);
         }
         abort(404);
-  
+
     }
 }

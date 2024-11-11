@@ -75,7 +75,7 @@
                             @foreach($countries as $country)
                                 <option @if(old('phone_code') == $country['phone']) selected
                                         @endif value="{{ $country['phone']}}">
-                                    {{ $country['emoji'] }} {{ $country['phone']}}
+                                    {!! $country['emoji']  !!}  {{ $country['phone']}}
                                 </option>
                             @endforeach
                         </select>

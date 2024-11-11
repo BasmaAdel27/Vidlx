@@ -15,12 +15,13 @@
         href="{{ asset('site/assets/images/logo/icon.png') }}"
         type="image/x-icon"
     />
-    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/animate.css') }}" />
-    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/bootstrap.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/swiper-bundle.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/jquery.fancybox.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/intlTelInput.css') }}" />
-    <link rel="stylesheet" href="{{ asset('site/assets/css/style.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/animate.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/bootstrap.min.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/swiper-bundle.min.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/jquery.fancybox.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/intlTelInput.min.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('site/assets/css/style.css') }}"/>
+
     @stack('styles')
 </head>
 <body>
@@ -48,7 +49,7 @@
                 </li>
                 @if(auth()->user()?->type == 'client')
                 <li class="nav-item">
-                    <a href="#" class="nav-link"> الطلبات </a>
+                    <a href="{{route('get.allOrders')}}" class="nav-link"> الطلبات </a>
                 </li>
                 @elseif(auth()->user()?->hasRole('creator') && auth()->user()?->creator?->step == '3')
                     <li class="nav-item">
@@ -95,7 +96,7 @@
                         />
                      </a>
 
-                      <a href="profile.html" class="custom-btn primary-btn">
+                      <a href="{{route('show.profile',auth()->user()->id)}}" class="custom-btn primary-btn">
                         <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt="" />
                         <span> {{auth()->user()->name}} </span>
                       </a>
@@ -208,7 +209,7 @@
                         </li>
                         @if(auth()->user()?->type == 'client')
                         <li>
-                            <a href="#"> الطلبات </a>
+                            <a href="{{route('get.allOrders')}}"> الطلبات </a>
                         </li>
                         @endif
 

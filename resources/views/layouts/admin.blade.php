@@ -641,18 +641,18 @@
 
 
 
-                                @can('hub-files-read')
-                                <li><a class="dropdown-item font-1" href="{{route('admin.files.index')}}"><span class="fal fa-file font-1"></span> الملفات</a></li>
-                                @endcan
+{{--                                @can('hub-files-read')--}}
+{{--                                <li><a class="dropdown-item font-1" href="{{route('admin.files.index')}}"><span class="fal fa-file font-1"></span> الملفات</a></li>--}}
+{{--                                @endcan--}}
 
 
-                                @can('traffics-read')
-                                <li><a class="dropdown-item font-1" href="{{route('admin.traffics.index')}}"><span class="fal fa-traffic-light font-1"></span> الترافيك</a></li>
-                                @endcan
+{{--                                @can('traffics-read')--}}
+{{--                                <li><a class="dropdown-item font-1" href="{{route('admin.traffics.index')}}"><span class="fal fa-traffic-light font-1"></span> الترافيك</a></li>--}}
+{{--                                @endcan--}}
 
-                                @can('error-reports-read')
-                                <li><a class="dropdown-item font-1" href="{{route('admin.traffics.error-reports')}}"><span class="fal fa-bug font-1"></span> تقارير الأخطاء</a></li>
-                                @endcan
+{{--                                @can('error-reports-read')--}}
+{{--                                <li><a class="dropdown-item font-1" href="{{route('admin.traffics.error-reports')}}"><span class="fal fa-bug font-1"></span> تقارير الأخطاء</a></li>--}}
+{{--                                @endcan--}}
 
 
 

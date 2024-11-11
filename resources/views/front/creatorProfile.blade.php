@@ -41,7 +41,8 @@
                                 <span> إرسال هديه </span>
                             </a>
                         @else
-                            <a href="add-request.html" class="custom-btn primary-btn small-btn">
+                            @if(auth()->user()->type == 'client')
+                            <a href="{{route('order.page',$creator->id)}}" class="custom-btn primary-btn small-btn">
                                 <img src="{{ asset('site/assets/images/icons/cart.svg') }}" loading="lazy" alt="" />
                                 <span> طلب الخدمة </span>
                             </a>
@@ -50,6 +51,7 @@
                                 <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy" alt="" />
                                 <span> إرسال هديه </span>
                             </a>
+                            @endif
                             @endif
                         @endguest
 
@@ -62,7 +64,7 @@
             <div class="profile-details">
                 <div class="row">
                     <div class="col-lg-6 col-12 mb-3">
-                        @if($creator->hide_social_media == false)
+                        @if($creator->hide_social_media == true)
                         <ul class="socail">
                             @if($creator->instagram)
                                 <li>
@@ -227,5 +229,93 @@
         </div>
     </section>
 </main>
+<div
+    class="modal fade"
+    id="giftModal"
+    tabindex="-1"
+    aria-labelledby="giftModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1>إرسال هدية</h1>
 
+                <a
+                    href="#"
+                    class="close-popup"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </a>
+            </div>
+
+            <div class="modal-body">
+                <div class="contain">
+                    <p>
+                        يمكنك ارساله هديه لصانع المحتوى لكن لن تتمكن من الحصول على
+                        بيانات العنوان الا بعد قبول صانع المحتوى هذا الطلب نظرا منا
+                        للحفاظ على خصوصيه عملاء Vidlx.
+                    </p>
+
+                    <form class="form-contain mt-3" action="{{route('send.gift')}}" method="post">
+                        @csrf
+                        <input type="hidden" value="{{$creator->user->id}}" name="user_id">
+
+                        <div class="form-group">
+                            <label for=""> تفاصيل الهدية </label>
+                            <div class="form-icon text-area">
+                                <img
+                                    src="{{asset('site/assets/images/icons/gift.svg')}}"
+                                    loading="lazy"
+                                    alt=""
+                                    class="icon"
+                                />
+
+                                <textarea
+                                    name="gift_details"
+                                    class="form-control"
+                                    placeholder="تفاصيل الهدية"
+                                    id=""
+                                ></textarea>
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="custom-btn primary-btn w-100 mt-3"
+                        >
+                            <span> إرسال طلب إستلام هدية </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="contain">
+                    <img src="{{asset('site/assets/images/icons/done.svg')}}" loading="lazy" alt="" />
+                    <h1>تم إرسال الهدية بنجاح</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
+@push('scripts')
+    @if(session('send_gift'))
+        <script>
+            $(document).ready(function() {
+                // Ensure the modal shows up after the document is ready
+                $('#successModal').modal('show');
+            });
+        </script>
+    @endif
+
+
+@endpush
