@@ -57,14 +57,17 @@
                                 <td>{{$gallery->id}}</td>
                                 <td>{{$gallery->title}}</td>
                                 <td>
-                                    {{ Str::limit($gallery->description, 50) }}
-                                    @if(strlen($gallery->description) > 50)
+
+                                    {{ Str::limit($gallery->description ?? '', 50) }}
+
+                                    @if(strlen($gallery->description ?? '') > 50)
                                         <a href="#" data-bs-toggle="modal" data-bs-target="#descriptionModal"
-                                           data-description="{{ $gallery->description}}">
+                                           data-description="{{ $gallery->description }}">
                                             مشاهدة المزيد
                                         </a>
                                     @endif
                                 </td>
+
                                 <td>
                                     <?php
                                         $categories=\App\Models\Category\Category::whereIn('id',json_decode($gallery->categories))->get();

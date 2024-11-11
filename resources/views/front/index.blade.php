@@ -27,14 +27,7 @@
                                 أصيلة، وعصرية.
                             </p>
 
-                            <!--appear only when user login-->
 
-                            <!-- <a href="#" data-toggle="modal"
-                                data-target="#filterModal" class="custom-btn primary-btn">
-                              <span>
-                                إطلب فيديو الآن
-                              </span>
-                            </a> -->
 
                             <!--appear only when user is browsing -->
                             @guest
@@ -76,7 +69,7 @@
                         <span> Vidlx </span>
                     </h1>
                 </div>
-
+            @if($services->isNotEmpty())
                 <div class="row">
                     @foreach($services as $service)
                         <div class="col-lg-4 col-12 mb-3">
@@ -99,8 +92,19 @@
                             </div>
                         </div>
                     @endforeach
-
                 </div>
+                        @else
+                        <div class="row empty">
+                            <div class="col-lg-6 col-12 mx-auto">
+                                <div class="empty-data">
+                                    <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />
+                                    <h2>لا يوجد بيانات لعرضها</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                       @endif
+
             </div>
         </section>
 
@@ -115,7 +119,7 @@
                         </h1>
                     </div>
 
-                    <form action="" class="form-contain" method="get">
+                    <form action="{{route('creator.search')}}" class="form-contain" method="get">
                         <div class="form-group">
                             <div class="form-icon">
                                 <img
@@ -130,8 +134,7 @@
                                     class="form-control"
                                     placeholder="ابحث عن صانع المحتوى"
                                     id="search"
-                                    name="q"
-                                    value="{{request()->get('q')}}"
+                                    name="name"
                                 />
 
                                 <a
@@ -204,23 +207,6 @@
                             <span> Vidlex </span>
                         </h1>
                     </div>
-                    @guest
-                        <a
-                            href="{{route('show.login')}}"
-                            class="custom-btn primary-btn"
-                        >
-                            <span> إطلب فيديو الآن </span>
-                        </a>
-                    @else
-                        <a
-                            href="#"
-                            data-toggle="modal"
-                            data-target="#filterModal"
-                            class="custom-btn primary-btn"
-                        >
-                            <span> إطلب فيديو الآن </span>
-                        </a>
-                    @endguest
                 </div>
 
                 <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -270,6 +256,7 @@
                         role="tabpanel"
                         aria-labelledby="home-tab"
                     >
+                        @if($galleries->isNotEmpty())
                         <div class="swiper swiper-gallery">
                             <div class="swiper-wrapper" id="gallery">
                                 @foreach($galleries as $gallery)
@@ -292,6 +279,21 @@
                                 @endforeach
                             </div>
                         </div>
+                            @else
+                            <div class="row empty">
+                                <div class="col-lg-6 col-12 mx-auto">
+                                    <div class="empty-data">
+                                        <img
+                                            src="{{asset('site/assets/images/icons/empty.svg')}}"
+                                            loading="lazy"
+                                            alt=""
+                                        />
+
+                                        <h2>لا يوجد بيانات لعرضها</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
                     </div>
 
                 </div>
@@ -340,7 +342,7 @@
                                                 type="text"
                                                 class="form-control px-2"
                                                 placeholder="من"
-                                                name="price_min"
+                                                name="priceMin"
                                             />
 
                                             <span class="data"> $ </span>
@@ -367,10 +369,9 @@
 
                                 <div class="form-icon select-data">
                                     <select name="categories[]" class="form-control px-2" id="categorySelect" multiple>
-                                        <option disabled selected>اختر من فضلك</option>
-                                        <option value="all">الكل</option>
+                                        <option value="all" {{ request('categories') == 'all' ? 'selected' : '' }}>الكل</option>
                                         @foreach($categories as $category)
-                                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                            <option value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -382,9 +383,8 @@
                                 <div class="form-icon select-data">
                                     <select name="gender[]" class="form-control px-2" id="" multiple>
 
-                                        <option disabled selected>اختر من فضلك</option>
                                         <option value="female">أنثى</option>
-                                        <option value="female">ذكر</option>
+                                        <option value="male">ذكر</option>
                                     </select>
                                 </div>
                             </div>
@@ -401,7 +401,7 @@
                                                         type="text"
                                                         class="form-control px-2"
                                                         placeholder="من"
-                                                        name="age_from"
+                                                        name="ageFrom"
                                                     />
                                                 </div>
                                             </div>
@@ -412,7 +412,7 @@
                                                         type="text"
                                                         class="form-control px-2"
                                                         placeholder="الي"
-                                                        name="age_to"
+                                                        name="ageTo"
                                                     />
                                                 </div>
                                             </div>
@@ -463,48 +463,6 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            document.addEventListener('DOMContentLoaded', function () {
-                // Check if there are any results to scroll to
-                if (window.location.search.indexOf('q=') !== -1) {
-                    scrollToResults();
-                }
-            });
-
-
-            function scrollToResults() {
-                $('html, body').animate({
-
-                    scrollTop: $('#search_result').offset().top
-                }, 600); // 600ms smooth scroll duration
-            }
-
-            document.getElementById('categorySelect').addEventListener('change', function (e) {
-                const select = e.target;
-                const allOption = Array.from(select.options).find(option => option.value === 'all');
-
-                // Check if "الكل" (All) was clicked
-                if (allOption.selected) {
-                    const isAnyOptionUnselected = Array.from(select.options).some(option => !option.selected && option.value !== 'all');
-
-                    if (isAnyOptionUnselected) {
-                        // Select all options if any option is unselected
-                        for (const option of select.options) {
-                            option.selected = true;
-                        }
-                    } else {
-                        // Deselect all options if all are already selected
-                        for (const option of select.options) {
-                            option.selected = false;
-                        }
-                    }
-                } else {
-                    // If any other option is clicked, unselect "الكل"
-                    if (Array.from(select.options).some(option => option.selected && option.value !== 'all')) {
-                        allOption.selected = false;
-                    }
-                }
-            });
-
 
             var getCitiesBaseUrl = "{{ route('admin.get.cities', ['country_id' => 'PLACEHOLDER']) }}";
             $('#country_id').on('change', function () {
@@ -542,10 +500,9 @@
 
                 let categoryId = $(this).data('category-id');
                 if ($(this).attr('id') === 'home-tab') {
-                    categoryId = null;
+                    categoryId = null; // Set categoryId to null if 'home' tab is clicked
                 }
                 console.log(categoryId);
-
 
                 $.ajax({
                     url: "{{ route('fetchCategoryData') }}",
@@ -554,35 +511,61 @@
                         category_id: categoryId,
                     },
                     success: function(response) {
-                        console.log(response);
-
-                        // Empty the current gallery content
+                        // Clear the current gallery content
                         $('#gallery').empty();
+                        $('.empty').remove();
+                        // Check if there are items in the response
+                        if (response.length > 0) {
+                            // Loop through each item and append it to the gallery
+                            response.forEach(function(item) {
+                                let slideHtml = `
+                <div class="swiper-slide">
+                    <a href="${item.mediaUrl}" data-fancybox="images" class="gallery-box" target="_blank">
+                        <video class="gallery-img" controls>
+                            <source src="${item.mediaUrl}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </a>
+                </div>
+            `;
+                                // Append the new slide to the gallery container
+                                $('#gallery').append(slideHtml);
+                            });
+                        } else {
+                            $('.empty').remove();
 
-                        // Loop through the response and create the HTML for each slide
-                        response.forEach(function(item) {
-                            let slideHtml = `
-                    <div class="swiper-slide">
-                        <a href="${item.mediaUrl}" data-fancybox="images" class="gallery-box" target="_blank">
-                            <video class="gallery-img" controls>
-                                <source src="${item.mediaUrl}" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                        </a>
+                            // If no data is available, show the "no data" message
+                            let noDataHtml = `
+            <div class="row empty">
+                <div class="col-lg-6 col-12 mx-auto">
+                    <div class="empty-data">
+                        <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />
+                        <h2>لا يوجد بيانات لعرضها</h2>
                     </div>
-                `;
-
-                            // Append the new slide to the gallery container
-                            $('#gallery').append(slideHtml);
-                        });
-
+                </div>
+            </div>
+        `;
+                            // Append the "no data" message
+                            $('#home').append(noDataHtml);
+                        }
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching category data:", error);
                     }
                 });
             });
-        });
+
+
+                document.querySelector('form').addEventListener('submit', function(event) {
+                const inputs = this.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                if (!input.value) {
+                input.setAttribute('disabled', 'disabled');
+            }
+            });
+            });
+
+    });
 
     </script>
 @endpush

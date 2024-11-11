@@ -5,11 +5,11 @@
         <div class="container">
             <div class="empty-data">
                 <h2>
-                    {{$page->title}}
+                    {{$page?->title}}
                 </h2>
 
                 <p>
-                    {!! $page->description !!}
+                    {!! $page?->description !!}
                 </p>
             </div>
         </div>

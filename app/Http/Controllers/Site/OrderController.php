@@ -6,33 +6,81 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\StoreOrderRequest;
 use App\Http\Resources\Site\OrderResource;
 use App\Http\Resources\UserResource;
+use App\Models\Creator;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 
 class OrderController extends Controller
 {
-    public function store(StoreOrderRequest $request)
+    public function orderPage($creator_id)
     {
-        $data = collect($request->validated())->except([
-            'product_img', 'product_logo'])->toArray();
-        $order = Order::create($data + [
-                'user_id' => auth()->id(),
-                'status' => Order::NEW,
-            ]);
+        $creator = Creator::find($creator_id);
+        return view('front.order.order_request', compact('creator'));
+    }
 
-        if ($request->hasFile('product_img')) {
-            $product_img = $order->addMedia($request->product_img)->toMediaCollection('product_img');
-            $order->update(['product_img' => $product_img->id . '/' . $product_img->file_name]);
+    public function storeOrder(StoreOrderRequest $request, Order $order)
+    {
+
+        $data = $request->validated();
+        $add_video_to_creator = $request->has('add_video_to_creator') ? true : false;
+
+        $order->fill(Arr::except($data, ['product_file', 'product_logo', 'creator_id']));
+        $order->user_id = auth()->id();
+        $order->creator_id = $data['creator_id'];
+        $order->status = Order::NEW;
+        $order->add_video_to_creator = $add_video_to_creator;
+        $order->save();
+
+        if ($request->hasFile('product_file') && $request->file('product_file')->isValid()) {
+            // Copy the file to a custom temp directory
+            $tempPath = $request->file('product_file')->store('temp_files');
+            $file = $order->addMedia(storage_path('app/' . $tempPath))->toMediaCollection('product_file');
+            $order->update(['product_file' => $file->id . '/' . $file->file_name]);
         }
 
-        if ($request->hasFile('product_logo')) {
-            $product_logo= $order->addMedia($request->product_logo)->toMediaCollection('product_logo');
-            $order->update(['product_logo' => $product_logo->id . '/' . $product_logo->file_name]);
+        if ($request->hasFile('product_logo') && $request->file('product_logo')->isValid()) {
+            $tempPath = $request->file('product_logo')->store('temp_files');
+            $image = $order->addMedia(storage_path('app/' . $tempPath))->toMediaCollection('product_logo');
+            $order->update(['product_logo' => $image->id . '/' . $image->file_name]);
         }
 
-        Order::filter()->get();
+        $creator = Creator::where('user_id', $request->creator_id)->first();
+        return redirect()->back()->with([
+            'order_details' => true,
+            'order' => $order,
+            'creator' => $creator
+        ]);
 
-        return $this->successResponse(OrderResource::make($order));
+    }
+
+
+    public function allOrders()
+    {
+        $current_orders=Order::wherein('status',[Order::NEW , Order::CREATING , Order::EDITING])->get();
+        $last_orders=Order::wherein('status',[Order::DELIVERED , Order::DECLINED, Order::CANCELED])->get();
+        $count=count($current_orders) + count($last_orders);
+
+        return view('front.order.all_orders',compact('current_orders','last_orders','current_orders','count'));
+
+    }
+
+    public function declineOrder($order_id)
+    {
+        $order=Order::find($order_id);
+        $order->status=Order::CANCELED;
+        $order->save();
+        return redirect()->back();
+    }
+
+
+    public function showOrder($order_id)
+    {
+        $order=Order::find($order_id);
+        return view('front.order.order_details',compact('order'));
     }
 }
+
+

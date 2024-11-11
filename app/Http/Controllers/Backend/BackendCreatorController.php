@@ -10,6 +10,7 @@ use App\Models\Country\Country;
 use App\Models\Creator;
 use App\Models\CreatorWallet;
 use App\Models\FilmingLocation\FilmingLocation;
+use App\Models\Gallery\Gallery;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
@@ -257,6 +258,27 @@ class BackendCreatorController extends Controller
         ]);
         $creator=Creator::where('user_id',$creator_id)->first();
         $creator->update(['step' => '3']);
+        if ($creator->publish_video == true){
+            $gallery = new Gallery();
+            $gallery->is_active=true;
+              $gallery->save();
+
+            $gallery->translations()->createMany([
+                [
+                    'locale' => 'en',
+                    'title' => 'Sample Gallery EN',
+                    'description' => 'This is a sample gallery description in English.',
+                ],
+                [
+                    'locale' => 'ar',
+                    'title' => 'معرض عينة AR',
+                    'description' => 'هذا هو وصف معرض العينة باللغة العربية.',
+                ],
+            ]);
+           $video= $gallery->addMedia(public_path($creator->user->getFirstMediaUrl('videos')))->toMediaCollection('galleries');
+            $gallery->update(['video' => $video->id . '/' . $video->file_name]);
+
+        }
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
 

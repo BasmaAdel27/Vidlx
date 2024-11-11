@@ -2,14 +2,18 @@
 
 namespace App\Http\Filters;
 
+use App\Helpers\MainHelper;
+
 class UserFilter extends BaseFilters
 {
     protected $filters = [
         'name',
-        'price',
+        'priceMin',
+        'priceMax',
         'categories',
         'gender',
-        'age',
+        'ageFrom',
+        'ageTo',
         'country',
         'city'
 
@@ -17,11 +21,9 @@ class UserFilter extends BaseFilters
 
     protected function name($value)
     {
-        if ($value && !is_null($value)) {
+        if (!empty($value)) {
 
-            return $this->builder->when($this->request->filled('country_id'), function ($query) use ($value) {
-                $query->where('name', 'like', "%$value%");
-            });
+            return $this->builder->where('name', 'like', "%$value%");
         }
 
         return $this->builder;
@@ -29,13 +31,9 @@ class UserFilter extends BaseFilters
 
     protected function gender($value)
     {
-        if ($value && !is_null($value)) {
+        if (!empty($value)) {
 
-            return $this->builder->
-            when($this->request->filled('gender'),
-                function ($query) use ($value) {
-                    $query->whereIn('gender', $value);
-                });
+            return $this->builder->whereIn('gender', $value);
         }
         return $this->builder;
 
@@ -43,67 +41,73 @@ class UserFilter extends BaseFilters
 
     protected function country($value)
     {
-        if ($value && !is_null($value)) {
-            return $this->builder->when($this->request->filled('country_id'), function ($query) use ($value) {
-              $query->where('country_id', $value);
-            });
+        if (!empty($value)) {
+            return $this->builder->where('country_id', $value);
         }
         return $this->builder;
     }
 
     protected function city($value)
     {
-        if ($value && !is_null($value)) {
-            return $this->builder->when($this->request->filled('city_id'), function ($query) use ($value) {
-                 $query->where('city_id', $value);
+        if (!empty($value)) {
+            return $this->builder->where('city_id', $value);
+
+        }
+        return $this->builder;
+    }
+    protected function categories($value)
+    {
+        if (!empty($value)) {
+            return $this->builder->whereHas('creator', function ($query) use ($value) {
+                if (!in_array('all', $value)) {
+                    $query->whereJsonContains('categories', $value);
+                }
             });
-
         }
-        return $this->builder;
-    }
-     protected function categories($value)
-    {
-        if ($value && !is_null($value)) {
-            return $this->builder->
-            when($this->request->filled('categories'), function ($query) use ($value) {
-            if (!in_array('all', $value)) {
-                $query->whereHas('creator', function ($subQuery) use ($value) {
-                    $subQuery->whereJsonContains('categories', $value);
-                });
-            }
-        });
 
-        }
         return $this->builder;
     }
 
 
-    protected function price($value)
+    protected function priceMin($value)
     {
-        if ($value && !is_null($value)) {
-            return $this->builder->
-            when($this->request->filled('price_min') && $this->request->filled('price_max'),
-                function ($query) {
-                    $query->whereBetween('price', [
-                        $this->request->price_min,
-                        $this->request->price_max
-                    ]);
-                });
+
+        if (!empty($value)) {  // Check if $value is not empty
+            return $this->builder->wherehas('creator',function ($query) use ($value){
+                $query->where('price', '>=', $value);
+            });
+        }
+
+        return $this->builder;
+    }
+    protected function priceMax($value)
+    {
+
+        if (!empty($value)) {  // Check if $value is not empty
+            return $this->builder->wherehas('creator', function ($query) use ($value) {
+                $query->where('price', '<=', $value);
+            });
         }
         return $this->builder;
     }
 
-    protected function age($value)
+    protected function ageFrom($value)
     {
-        if ($value && !is_null($value)) {
-            return $this->builder->
-            when($this->request->filled('age_from') || $this->request->filled('age_to'),
-                function ($query)  {
-                    $query->whereBetween('birth_of_date', [
-                        $this->request->age_from,
-                        $this->request->age_to]);
-                });
+
+        if (!empty($value)) {  // Check if $value is not empty
+            return $this->builder->where('birth_of_date','<=', MainHelper::convertageToBirthDate($value));
         }
+
+        return $this->builder;
+    }
+
+    protected function ageTo($value)
+    {
+
+        if (!empty($value)) {  // Check if $value is not empty
+            return $this->builder->where('birth_of_date', '>=',MainHelper::convertageToBirthDate($value));
+        }
+
         return $this->builder;
     }
 

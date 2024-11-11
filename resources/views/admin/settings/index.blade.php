@@ -38,9 +38,9 @@
 			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="pages-tab">
 				<span  class="fal fa-pager me-2"></span>	نصوص
 			</div>
-			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="codes-tab">
-				<span  class="fal fa-code me-2"></span>	أكواد
-			</div>
+{{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="codes-tab">--}}
+{{--				<span  class="fal fa-code me-2"></span>	أكواد--}}
+{{--			</div>--}}
 			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="others-tab">
 				<span  class="fal fa-cogs me-2"></span>	اخرى
 			</div>
@@ -178,22 +178,22 @@
 	 				<input type="" name="settings[phone]" class="form-control" value="{{$settings['phone']}}" maxlength="190">
 	 			</div>
 	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رقم الهاتف 2
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="" name="settings[phone2]" class="form-control" value="{{$settings['phone2']}}" maxlength="190">
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رقم واتس آب
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="" name="settings[whatsapp_phone]" class="form-control" value="{{$settings['whatsapp_phone']}}" >
-	 			</div>
-	 		</div>
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رقم الهاتف 2--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="" name="settings[phone2]" class="form-control" value="{{$settings['phone2']}}" maxlength="190">--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رقم واتس آب--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="" name="settings[whatsapp_phone]" class="form-control" value="{{$settings['whatsapp_phone']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
 	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
 	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
 	 				رابط فيس بوك
@@ -218,30 +218,30 @@
 	 				<input type="url" name="settings[instagram_link]" class="form-control" value="{{$settings['instagram_link']}}" >
 	 			</div>
 	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط يوتيوب
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[youtube_link]" class="form-control" value="{{$settings['youtube_link']}}" >
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط تيلي جرام
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[telegram_link]" class="form-control" value="{{$settings['telegram_link']}}" >
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط واتس أب
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[whatsapp_link]" class="form-control" value="{{$settings['whatsapp_link']}}" >
-	 			</div>
-	 		</div>
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط يوتيوب--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[youtube_link]" class="form-control" value="{{$settings['youtube_link']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط تيلي جرام--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[telegram_link]" class="form-control" value="{{$settings['telegram_link']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط واتس أب--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[whatsapp_link]" class="form-control" value="{{$settings['whatsapp_link']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
 	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
 	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
 	 				رابط تيك توك
@@ -250,15 +250,15 @@
 	 				<input type="url" name="settings[tiktok_link]" class="form-control" value="{{$settings['tiktok_link']}}" >
 	 			</div>
 	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط نفذلي
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[nafezly_link]" class="form-control" value="{{$settings['nafezly_link']}}" >
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط نفذلي--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[nafezly_link]" class="form-control" value="{{$settings['nafezly_link']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
 	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
 	 				رابط لينكد ان
 	 			</div>
@@ -266,42 +266,42 @@
 	 				<input type="url" name="settings[linkedin_link]" class="form-control" value="{{$settings['linkedin_link']}}" >
 	 			</div>
 	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط جيت هب
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[github_link]" class="form-control" value="{{$settings['github_link']}}" >
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<br>
-	 			<hr>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط مخصص 1
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[another_link1]" class="form-control" value="{{$settings['another_link1']}}" >
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط مخصص 2
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[another_link2]" class="form-control" value="{{$settings['another_link2']}}" >
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				رابط مخصص 3
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<input type="url" name="settings[another_link3]" class="form-control" value="{{$settings['another_link3']}}" >
-	 			</div>
-	 		</div>
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط جيت هب--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[github_link]" class="form-control" value="{{$settings['github_link']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<br>--}}
+{{--	 			<hr>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط مخصص 1--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[another_link1]" class="form-control" value="{{$settings['another_link1']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط مخصص 2--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[another_link2]" class="form-control" value="{{$settings['another_link2']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				رابط مخصص 3--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<input type="url" name="settings[another_link3]" class="form-control" value="{{$settings['another_link3']}}" >--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
 	 	</div>
 	 	<div class="col-12 row p-0 taber" id="pages-tab">
 
@@ -315,36 +315,36 @@
 	 		</div>
 
 	 	</div>
-	 	<div class="col-12 row p-0 taber" id="codes-tab">
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				كود الهيدر
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<textarea name="settings[header_code]" class="form-control" style="min-height: 200px;text-align: left;direction: ltr;">{{$settings['header_code']}}</textarea>
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				كود الفوتر
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<textarea name="settings[footer_code]" class="form-control" style="min-height: 200px;text-align: left;direction: ltr;">{{$settings['footer_code']}}</textarea>
-	 			</div>
-	 		</div>
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				ملف robots
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<textarea name="settings[robots_txt]" class="form-control" style="min-height: 200px;text-align: left;direction: ltr;">{{$settings['robots_txt']}}</textarea>
-	 			</div>
-	 		</div>
-	 	</div>
-	 	<div class="col-12 row p-0 taber" id="others-tab">
-	 	</div>
+{{--	 	<div class="col-12 row p-0 taber" id="codes-tab">--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				كود الهيدر--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<textarea name="settings[header_code]" class="form-control" style="min-height: 200px;text-align: left;direction: ltr;">{{$settings['header_code']}}</textarea>--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				كود الفوتر--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<textarea name="settings[footer_code]" class="form-control" style="min-height: 200px;text-align: left;direction: ltr;">{{$settings['footer_code']}}</textarea>--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				ملف robots--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<textarea name="settings[robots_txt]" class="form-control" style="min-height: 200px;text-align: left;direction: ltr;">{{$settings['robots_txt']}}</textarea>--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+{{--	 	</div>--}}
+{{--	 	<div class="col-12 row p-0 taber" id="others-tab">--}}
+{{--	 	</div>--}}
 
-	 </div>
+{{--	 </div>--}}
 
 	 	<div class="col-12 col-lg-8 px-0 d-flex mb-3 row pb-3">
 
@@ -353,7 +353,7 @@
 
 	 			</div>
 	 			<div class="col-12 col-lg-9 px-2">
-	 				<button class="btn pb-2 px-4" style="background: #ffa725;border-radius: 0px;color: #fff ">حفظ التغييرات</button>
+	 				<button type="submit" class="btn pb-2 px-4" style="background: #ffa725;border-radius: 0px;color: #fff ">حفظ التغييرات</button>
 	 			</div>
 	 		</div>
 

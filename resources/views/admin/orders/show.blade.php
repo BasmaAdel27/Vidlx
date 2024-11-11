@@ -43,7 +43,11 @@
                                 </tr>
                                 <tr>
                                     <th>النوع</th>
-                                    <td>{{__('lang.'.$order->user->gender) }}</td>
+
+                                    <td>
+                                        @if($order->user->gender)
+                                        {{__('lang.'.$order->user->gender) }}
+                                        @endif</td>
                                 </tr>
                                 <tr>
                                     <th>تاريخ الميلاد</th>
@@ -51,7 +55,7 @@
                                 </tr>
                                 <tr>
                                     <th>الدولة</th>
-                                    <td>{{ $order->user->country->name }}</td>
+                                    <td>{{ $order->user->country?->name }}</td>
                                 </tr>
 
                                 <!-- Add more fields as necessary -->
@@ -81,12 +85,18 @@
                             </tr>
                             <tr>
                                 <th>وصف المنتج</th>
-                                <td>{{$order->product_desc}}</td>
+                                <td>{{$order->product_description}}</td>
                             </tr>
-                            @if($order->product_img)
+                            @if($order->product_file)
                                 <tr>
                                     <th>صورة المنتج</th>
-                                    <td><img src="{{$order->getProductImage()}}" style="width:40px"></td>
+
+                                    <td>
+                                        @if(in_array(pathinfo($order->product_file, PATHINFO_EXTENSION), ['jpeg', 'jpg', 'png', 'gif']))
+                                            <a href="{{$order->getProductFile()}}" target="_blank"><img src="{{ $order->getProductFile() }}" alt="Uploaded Image" width="40" /></a>
+                                        @else
+                                            <a href="{{ $order->getFirstMediaUrl('product_file') }}" target="_blank" download>تحميل الملف</a>
+                                        @endif
                                 </tr>
                             @endif
 
@@ -96,19 +106,20 @@
                                     <td><img src="{{$order->getProductLogo()}}" style="width:40px"></td>
                                 </tr>
                             @endif
-                            @if($order->product_link)
-                                <tr>
-                                    <th>رابط المنتج</th>
-                                    <td><a href="{{ $order->product_link }}">{{ $order->product_link }}</a></td>
-                                </tr>
-                            @endif
-                            <tr>
-                                <th>تعليمات المنتج</th>
-                                <td>{{ $order->product_instructions }}</td>
-                            </tr>
+{{--                            @if($order->product_link)--}}
+{{--                                <tr>--}}
+{{--                                    <th>رابط المنتج</th>--}}
+{{--                                    <td><a href="{{ $order->product_link }}">{{ $order->product_link }}</a></td>--}}
+{{--                                </tr>--}}
+{{--                            @endif--}}
+
                             <tr>
                                 <th>نوع الفيديو</th>
-                                <td>{{ __('lang.' . $order->video_type) }}</td>
+                                <td>{{ $order->video_type}}</td>
+                            </tr>
+                            <tr>
+                                <th>مدة الفيديو</th>
+                                <td>{{ $order->video_duration}}</td>
                             </tr>
                             <tr>
                                 <th>اضافه الفيديو لدى صانع محتوى؟</th>
@@ -122,11 +133,15 @@
                             </tr>
                             <tr>
                                 <th> طريقه عرض الفيديو</th>
-                                <td>{{ __('lang.' .$order->video_shot )}}</td>
+                                <td>{{$order->video_shot }}</td>
                             </tr>
+{{--                            <tr>--}}
+{{--                                <th> طبيعه المشهد المطلوب</th>--}}
+{{--                                <td>{{ $order->scene_details }}</td>--}}
+{{--                            </tr>--}}
                             <tr>
-                                <th> طبيعه المشهد المطلوب</th>
-                                <td>{{ $order->scene_details }}</td>
+                                <th>تعليمات المنتج</th>
+                                <td>{{ $order->product_instructions }}</td>
                             </tr>
                             <tr>
                                 <th> الملاحظات</th>

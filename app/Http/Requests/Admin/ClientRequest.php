@@ -20,7 +20,6 @@ class ClientRequest extends FormRequest
         $rules= [
             'f_name'=>"required|string|min:2",
             'l_name'=>"required|string|min:2",
-            'phone'=>"required|unique:users,phone",
             'phone_code'=>"required",
             'country_id'=>"required",
             'gender'=>"required",
@@ -31,9 +30,13 @@ class ClientRequest extends FormRequest
         if (!$this->isMethod('PUT')) {
             $rules['email']="required|unique:users,email";
             $rules['password'] = 'required|min:8|max:25';
+            $rules['phone'] = "required|unique:users,phone";
+;
         }else{
             $rules['email']="required|unique:users,email,".$this->client?->id;
             $rules['password'] = 'nullable|min:8|max:25';
+            $rules['phone'] ="nullable|max:190|unique:users,phone," . $this->client->id;
+;
 
         }
 

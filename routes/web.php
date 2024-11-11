@@ -40,6 +40,7 @@ use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
 use App\Http\Controllers\Site\AuthController;
 use App\Http\Controllers\Site\CreatorController;
+use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,8 @@ Auth::routes();
 
 
 // Routes
+
+//site
 Route::middleware('guest')->group(function () {
     Route::get('/register_page/{type}', [AuthController::class, 'showRegister'])->name('register-page');
     Route::post('/user-register', [AuthController::class, 'UserRegister'])->name('user.register');
@@ -79,8 +82,18 @@ Route::get('creator/profile/{creator}',[CreatorController::class,'show'])->name(
 Route::get('page/{slug}',[FrontController::class,'static_page'])->name('page.show');
 Route::get('/search-creator', [FrontController::class, 'searchCreator'])->name('creator.search');
 Route::get('/fetchCategoryData', [FrontController::class, 'fetchCategoryData'])->name('fetchCategoryData');
+Route::middleware(['auth'])->group(function (){
+    Route::get('/show/profile/{id}',[FrontController::class,'showProfile'])->name('show.profile');
+    Route::post('/edit/profile',[FrontController::class,'editProfile'])->name('edit.profile');
+    Route::post('/user/change-password', [FrontController::class, 'changePassword'])->name('user.password.change');
+    Route::post('/send/gift', [CreatorController::class, 'sendGift'])->name('send.gift');
+    Route::get('/order/{creator}', [OrderController::class, 'orderPage'])->name('order.page');
+    Route::post('/store/order', [OrderController::class, 'storeOrder'])->name('store.order');
+    Route::get('/all-orders', [OrderController::class, 'allOrders'])->name('get.allOrders');
+    Route::get('/decline-order/{order_id}', [OrderController::class, 'declineOrder'])->name('decline.order');
+    Route::get('/order-details/{order_id}', [OrderController::class, 'showOrder'])->name('details.order');
 
-
+});
 Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->name('user.')->group(function () {
     Route::get('/', [FrontendProfileController::class,'dashboard'])->name('dashboard');
     Route::get('/support', [FrontendProfileController::class,'support'])->name('support');
@@ -102,7 +115,7 @@ Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->nam
 #Route::get('/test',[BackendTestController::class,'test']);
 Route::get('admin/get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('admin.get.cities');
 
-Route::prefix('admin')->middleware(['auth','ActiveAccount'])->name('admin.')->group(function () {
+Route::prefix('admin')->middleware(['auth','IsAdmin','ActiveAccount'])->name('admin.')->group(function () {
 
     Route::get('/',[BackendAdminController::class,'index'])->name('index');
     Route::middleware('auth')->group(function () {

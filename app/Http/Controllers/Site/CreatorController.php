@@ -3,11 +3,16 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Site\StoreOrderRequest;
 use App\Models\Category\Category;
 use App\Models\Creator;
 use App\Models\FilmingLocation\FilmingLocation;
+use App\Models\Gift;
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Validator;
 
 class CreatorController extends Controller
 {
@@ -21,4 +26,29 @@ class CreatorController extends Controller
             ->with('media')->get();
         return view('front.creatorProfile',compact('creator','categories','filming_locations','orders','videos'));
     }
+
+    public function sendGift(Request $request,Gift $gift)
+    {
+        $validator=Validator::make($request->all(),[
+            'gift_details'=>'required|string|min:20'
+        ], [
+                'gift_details.required' => 'وصف الهدية مطلوب.',
+                'gift_details.string' => 'يجب أن يكون وصف الهدية نصًا.',
+                'gift_details.min' => 'يجب أن يحتوي وصف الهدية على الأقل 20 حرفًا.',
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $data=$validator->validated();
+        $gift->fill($data);
+        $gift->creator_id=$request->user_id;
+        $gift->user_id=auth()->id();
+        $gift->save();
+
+        return redirect()->back()->with('send_gift',true);
+    }
+
+
+
 }

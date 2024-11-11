@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Filters\UserFilter;
+use App\Http\Requests\Site\UserRegisterRequest;
 use App\Models\Article;
 use App\Models\ArticleComment;
 use App\Models\Category\Category;
@@ -15,6 +16,9 @@ use App\Models\Service\Service;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 
 class FrontController extends Controller
@@ -24,11 +28,9 @@ class FrontController extends Controller
     {
 
         $creators = Creator::whereHas('user', function ($query) use ($request) {
-            if (!empty($request->q)) {
-                $query->where('name', 'LIKE', '%' . $request->q . '%');
-            }else{
+
                 $query->where('blocked',false)->where('type','creator');
-            }
+
         })->where('step','3')->get();
 
         $services=Service::with('translations')->where('is_active',true)->get();
@@ -51,14 +53,86 @@ class FrontController extends Controller
     public function searchCreator(Request $request)
     {
 
-        $creators=User::filter()->get();
+            $creators = User::where('blocked',false)->where('type','creator')
+                ->wherehas('roles',function ($q){
+                    $q->where('name','creator');
+                })->wherehas('creator')->filter()->paginate(15);
+        $categories=Category::with('translations')->where('status',true)->get();
+        $countries=Country::with('translations')->wherehas('cities')->get();
 
-        dd($creators);
-        return view('creators.index', compact('creators'));
+        return view('front.search_result', compact('creators','categories','countries'));
     }
 
+    public function showProfile($id)
+    {
+        $user=User::find($id);
+        return view('front.edit_profile',compact('user'));
+    }
 
+    public function editProfile(Request $request)
+    {
+    $user=User::find(auth()->id());
+        $validator=Validator::make($request->all(),[
+            'name'=>"required|string|min:2",
+            'phone'=>"required|unique:users,phone",
+            'email'=>"required|unique:users,email,".$user->id,
+            'avatar'=> 'nullable|image|max:10000',
+            'gender' => 'required',
+            'birth_of_date' => 'required|date',
 
+        ],
+            [
+            'name.required' => 'حقل الاسم مطلوب.',
+            'name.string' => 'يجب أن يكون الاسم نصاً.',
+            'name.min' => 'يجب أن يكون الاسم على الأقل 2 حرفاً.',
+            'phone.required' => 'رقم الهاتف مطلوب.',
+            'phone.unique' => 'رقم الهاتف مسجل مسبقاً.',
+            'email.required' => 'عنوان البريد الإلكتروني مطلوب.',
+            'email.unique' => 'عنوان البريد الإلكتروني مسجل مسبقاً.',
+            'avatar.image' => 'يجب أن تكون الصورة الرمزية ملف صورة.',
+            'avatar.max' => 'يجب أن لا يتجاوز حجم الصورة الرمزية 10 ميجابايت.',
+            'gender.required' => 'يرجى اختيار الجنس.',
+            'birth_of_data.required' => 'تاريخ الميلاد مطلوب.',
+            'birth_of_data.date' => 'يجب أن يكون تاريخ الميلاد تاريخًا صالحًا.',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+        $data=$validator->validated();
+        $user->fill(Arr::except($data,'avatar'))->save();
+
+        if ($request->has('avatar')){
+            $user->clearMediaCollection('avatar');
+            $image = $user->addMedia($request->file('avatar'))->toMediaCollection('avatar');
+            $user->update(['avatar' => $image->id . '/' . $image->file_name]);
+        }
+        return redirect()->back()->with('password_changed', true);
+    }
+
+    public function changePassword(Request $request)
+    {
+        $request->validate([
+            'old_password' => 'required',
+            'password' => 'required|min:8|confirmed',
+        ], [
+            'old_password.required' => 'حقل كلمة المرور القديمة مطلوب.',
+            'password.required' => 'حقل كلمة المرور الجديدة مطلوب.',
+            'password.min' => 'يجب أن تتكون كلمة المرور الجديدة من 8 أحرف على الأقل.',
+            'password.confirmed' => 'تأكيد كلمة المرور الجديدة غير مطابق.',
+        ]);
+
+        if (!Hash::check($request->old_password, auth()->user()->password)) {
+            return back()->withErrors(['old_password' => 'كلمة المرور القديمة غير صحيحة.']);
+        }
+
+        // Update password
+        auth()->user()->update([
+            'password' => Hash::make($request->password),
+        ]);
+
+        return redirect()->back()->with('password_changed', true);
+    }
 
     public function fetchCategoryData(Request $request)
     {
