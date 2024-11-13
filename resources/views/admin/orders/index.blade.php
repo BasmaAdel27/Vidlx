@@ -93,7 +93,7 @@
                                 @hasrole('creator|editor')
                                     @can('orders-update')
                                         @if(in_array($order->status,['new','creating']))
-                                            <a href="{{route('admin.orders.edit',$order)}}">
+                                            <a href="{{route('admin.orders.edits',$order)}}">
                                                 <span class="btn  btn-outline-success btn-sm font-small mx-1">
                                                     <span class="fas fa-wrench "></span> تعديل
                                                 </span>
@@ -101,7 +101,7 @@
                                         @else
                                             @role('editor')
                                                 @if(in_array($order->status,['editing']))
-                                                    <a href="{{route('admin.orders.edit',$order)}}">
+                                                    <a href="{{route('admin.orders.edits',$order)}}">
                                                 <span class="btn  btn-outline-success btn-sm font-small mx-1">
                                                     <span class="fas fa-wrench "></span> تعديل
                                                 </span>

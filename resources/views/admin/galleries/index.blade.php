@@ -91,7 +91,7 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <video width="100%" controls>
-                                                        <source src="{{ $gallery->getFirstMediaUrl('galleries')}}" type="video/mp4">
+                                                        <source src="{{asset($gallery->getFirstMediaUrl('galleries'))}}" type="video/mp4">
                                                         المتصفح الخاص بك لا يدعم الفيديو.
                                                     </video>
                                                 </div>
