@@ -207,8 +207,8 @@ Route::prefix('admin')->middleware(['auth','IsAdmin','ActiveAccount'])->name('ad
         //creators and editors dashboard
         Route::middleware(['Role:creator|editor'])->group(function () {
             Route::get('my_orders', [BackendOrderController::class, 'orders'])->name('orders.my_orders');
-            Route::get('admin/orders/edit/{order}', [BackendOrderController::class, 'edit'])->name('orders.edit');
-            Route::put('admin/orders/update/{order}', [BackendOrderController::class, 'update'])->name('orders.update');
+            Route::get('admin/orders/edit/{order}', [BackendOrderController::class, 'edit'])->name('orders.edits');
+            Route::put('admin/orders/update/{order}', [BackendOrderController::class, 'update'])->name('orders.updates');
         });
         Route::middleware(['Role:creator'])->group(function () {
             Route::resource('videos', BackendVideoController::class);

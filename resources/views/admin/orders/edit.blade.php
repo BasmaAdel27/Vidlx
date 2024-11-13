@@ -15,7 +15,7 @@
         <div class="col-12 col-lg-12 p-0 ">
 
 
-            <form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.orders.update',$order)}}">
+            <form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.orders.updates',$order)}}">
                 @csrf
                 @method("PUT")
                 <div class="col-12  p-0 main-box">
