@@ -142,9 +142,7 @@ class AuthController extends Controller
                 return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
             }
 
-            if ($user->hasRole('superadmin') || $user->hasRole('admin') || $user->hasRole('editor')){
-               return redirect()->back()->withErrors(['login_error' => 'غير مصرح لك ']);
-        }
+
             // Redirect based on creator step if user is a creator
             if ($user->type === 'creator') {
                 switch ($user->creator->step) {
@@ -163,10 +161,12 @@ class AuthController extends Controller
         // Attempt authentication with credentials
         if (Auth::attempt($request->only('email', 'password'))) {
             // Redirect user based on type
+            if ($user->hasRole('superadmin') || $user->hasRole('admin') || $user->hasRole('editor')){
+                return redirect()->route('admin.index');
+            }
             return $this->redirectUserByType(Auth::user());
         }
-
-        // Return error if authentication fails
+           // Return error if authentication fails
         return redirect()->back()->withErrors(['login_error' => 'بيانات الاعتماد غير صحيحة']);
     }
 
