@@ -200,16 +200,16 @@
 
                                         <li>
                                         <a
-                                            href="{{$video->geturl()}}"
+                                            href="{{$order_video->geturl()}}"
                                             data-fancybox
                                             class="icon-img"
                                         >
-                                            @if($video)
+                                            @if($order_video)
                                                 <video   loading="lazy"
                                                          class="gallery-img"
                                                          alt="" controls>
                                                     <source
-                                                        src="{{ $video->getUrl() }}" type="video/mp4"
+                                                        src="{{ $order_video->getUrl() }}" type="video/mp4"
                                                     >
                                                     Your browser does not support the video tag.
                                                 </video>
