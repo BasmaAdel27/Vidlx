@@ -47,8 +47,7 @@ use Illuminate\Support\Facades\Route;
 # Frontend Controllers
 
 Auth::routes();
-    Route::get('/', [FrontController::class,'index'])->name('home');
-
+Route::get('/', [FrontController::class, 'index'])->name('home');
 
 
 // Routes
@@ -78,13 +77,13 @@ Route::prefix('site')->name('site.')->group(function () {
     Route::post('password/reset', [PasswordResetController::class, 'resetPassword'])->name('password.update');
 });
 
-Route::get('creator/profile/{creator}',[CreatorController::class,'show'])->name('creator.profile');
-Route::get('page/{slug}',[FrontController::class,'static_page'])->name('page.show');
+Route::get('creator/profile/{creator}', [CreatorController::class, 'show'])->name('creator.profile');
+Route::get('page/{slug}', [FrontController::class, 'static_page'])->name('page.show');
 Route::get('/search-creator', [FrontController::class, 'searchCreator'])->name('creator.search');
 Route::get('/fetchCategoryData', [FrontController::class, 'fetchCategoryData'])->name('fetchCategoryData');
-Route::middleware(['auth'])->group(function (){
-    Route::get('/show/profile/{id}',[FrontController::class,'showProfile'])->name('show.profile');
-    Route::post('/edit/profile',[FrontController::class,'editProfile'])->name('edit.profile');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/show/profile/{id}', [FrontController::class, 'showProfile'])->name('show.profile');
+    Route::post('/edit/profile', [FrontController::class, 'editProfile'])->name('edit.profile');
     Route::post('/user/change-password', [FrontController::class, 'changePassword'])->name('user.password.change');
     Route::post('/send/gift', [CreatorController::class, 'sendGift'])->name('send.gift');
     Route::get('/order/{creator}', [OrderController::class, 'orderPage'])->name('order.page');
@@ -94,64 +93,63 @@ Route::middleware(['auth'])->group(function (){
     Route::get('/order-details/{order_id}', [OrderController::class, 'showOrder'])->name('details.order');
 
 });
-Route::prefix('dashboard')->middleware(['auth','ActiveAccount','verified'])->name('user.')->group(function () {
-    Route::get('/', [FrontendProfileController::class,'dashboard'])->name('dashboard');
-    Route::get('/support', [FrontendProfileController::class,'support'])->name('support');
-    Route::get('/support/create-ticket', [FrontendProfileController::class,'create_ticket'])->name('create-ticket');
-    Route::post('/support/create-ticket', [FrontendProfileController::class,'store_ticket'])->name('store-ticket');
-    Route::get('/support/{ticket}', [FrontendProfileController::class,'ticket'])->name('ticket');
-    Route::post('/support/{ticket}/reply', [FrontendProfileController::class,'reply_ticket'])->name('reply-ticket');
-    Route::get('/notifications', [FrontendProfileController::class,'notifications'])->name('notifications');
+Route::prefix('dashboard')->middleware(['auth', 'ActiveAccount', 'verified'])->name('user.')->group(function () {
+    Route::get('/', [FrontendProfileController::class, 'dashboard'])->name('dashboard');
+    Route::get('/support', [FrontendProfileController::class, 'support'])->name('support');
+    Route::get('/support/create-ticket', [FrontendProfileController::class, 'create_ticket'])->name('create-ticket');
+    Route::post('/support/create-ticket', [FrontendProfileController::class, 'store_ticket'])->name('store-ticket');
+    Route::get('/support/{ticket}', [FrontendProfileController::class, 'ticket'])->name('ticket');
+    Route::post('/support/{ticket}/reply', [FrontendProfileController::class, 'reply_ticket'])->name('reply-ticket');
+    Route::get('/notifications', [FrontendProfileController::class, 'notifications'])->name('notifications');
     Route::prefix('profile')->name('profile.')->group(function () {
-        Route::get('/settings',[FrontendProfileController::class,'profile_edit'])->name('edit');
-        Route::put('/update',[FrontendProfileController::class,'profile_update'])->name('update');
-        Route::put('/update-password',[FrontendProfileController::class,'profile_update_password'])->name('update-password');
-        Route::put('/update-email',[FrontendProfileController::class,'profile_update_email'])->name('update-email');
+        Route::get('/settings', [FrontendProfileController::class, 'profile_edit'])->name('edit');
+        Route::put('/update', [FrontendProfileController::class, 'profile_update'])->name('update');
+        Route::put('/update-password', [FrontendProfileController::class, 'profile_update_password'])->name('update-password');
+        Route::put('/update-email', [FrontendProfileController::class, 'profile_update_email'])->name('update-email');
     });
 });
-
 
 
 #Route::get('/test',[BackendTestController::class,'test']);
 Route::get('admin/get-cities/{country_id}', [BackendCreatorController::class, 'getCities'])->name('admin.get.cities');
 
-Route::prefix('admin')->middleware(['auth','IsAdmin','ActiveAccount'])->name('admin.')->group(function () {
+Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('admin.')->group(function () {
 
-    Route::get('/',[BackendAdminController::class,'index'])->name('index');
+    Route::get('/', [BackendAdminController::class, 'index'])->name('index');
     Route::middleware('auth')->group(function () {
-        Route::resource('announcements',BackendAnnouncementController::class);
-        Route::resource('files',BackendFileController::class);
-        Route::post('contacts/resolve',[BackendContactController::class,'resolve'])->name('contacts.resolve');
-        Route::resource('contacts',BackendContactController::class);
-        Route::resource('menus',BackendMenuController::class);
-        Route::get('users/{user}/access',[BackendUserController::class,'access'])->name('users.access');
-        Route::resource('users',BackendUserController::class);
-        Route::resource('roles',BackendRoleController::class);
-        Route::get('user-roles/{user}',[BackendUserRoleController::class,'index'])->name('users.roles.index');
-        Route::put('user-roles/{user}',[BackendUserRoleController::class,'update'])->name('users.roles.update');
-        Route::resource('articles',BackendArticleController::class);
-        Route::post('article-comments/change_status',[BackendArticleCommentController::class,'change_status'])->name('article-comments.change_status');
-        Route::resource('article-comments',BackendArticleCommentController::class);
-        Route::get('pages/{page}/builder',[BackendPageController::class,'builder_edit'])->name('pages.builder-edit');
-        Route::post('pages/{page}/builder',[BackendPageController::class,'builder_update'])->name('pages.builder-update');
-        Route::resource('pages',BackendPageController::class);
-        Route::resource('builders',BackendBuilderController::class);
-        Route::resource('tags',BackendTagController::class);
-        Route::resource('contact-replies',BackendContactReplyController::class);
-        Route::post('faqs/order',[BackendFaqController::class,'order'])->name('faqs.order');
-        Route::resource('faqs',BackendFaqController::class);
-        Route::post('menu-links/get-type',[BackendMenuLinkController::class,'getType'])->name('menu-links.get-type');
-        Route::post('menu-links/order',[BackendMenuLinkController::class,'order'])->name('menu-links.order');
-        Route::resource('menu-links',BackendMenuLinkController::class);
-        Route::resource('redirections',BackendRedirectionController::class);
-        Route::get('traffics',[BackendTrafficsController::class,'index'])->name('traffics.index');
-        Route::get('traffics/logs',[BackendTrafficsController::class,'logs'])->name('traffics.logs');
-        Route::get('error-reports',[BackendTrafficsController::class,'error_reports'])->name('traffics.error-reports');
-        Route::get('error-reports/{report}',[BackendTrafficsController::class,'error_report'])->name('traffics.error-report');
+        Route::resource('announcements', BackendAnnouncementController::class);
+        Route::resource('files', BackendFileController::class);
+        Route::post('contacts/resolve', [BackendContactController::class, 'resolve'])->name('contacts.resolve');
+        Route::resource('contacts', BackendContactController::class);
+        Route::resource('menus', BackendMenuController::class);
+        Route::get('users/{user}/access', [BackendUserController::class, 'access'])->name('users.access');
+        Route::resource('users', BackendUserController::class);
+        Route::resource('roles', BackendRoleController::class);
+        Route::get('user-roles/{user}', [BackendUserRoleController::class, 'index'])->name('users.roles.index');
+        Route::put('user-roles/{user}', [BackendUserRoleController::class, 'update'])->name('users.roles.update');
+        Route::resource('articles', BackendArticleController::class);
+        Route::post('article-comments/change_status', [BackendArticleCommentController::class, 'change_status'])->name('article-comments.change_status');
+        Route::resource('article-comments', BackendArticleCommentController::class);
+        Route::get('pages/{page}/builder', [BackendPageController::class, 'builder_edit'])->name('pages.builder-edit');
+        Route::post('pages/{page}/builder', [BackendPageController::class, 'builder_update'])->name('pages.builder-update');
+        Route::resource('pages', BackendPageController::class);
+        Route::resource('builders', BackendBuilderController::class);
+        Route::resource('tags', BackendTagController::class);
+        Route::resource('contact-replies', BackendContactReplyController::class);
+        Route::post('faqs/order', [BackendFaqController::class, 'order'])->name('faqs.order');
+        Route::resource('faqs', BackendFaqController::class);
+        Route::post('menu-links/get-type', [BackendMenuLinkController::class, 'getType'])->name('menu-links.get-type');
+        Route::post('menu-links/order', [BackendMenuLinkController::class, 'order'])->name('menu-links.order');
+        Route::resource('menu-links', BackendMenuLinkController::class);
+        Route::resource('redirections', BackendRedirectionController::class);
+        Route::get('traffics', [BackendTrafficsController::class, 'index'])->name('traffics.index');
+        Route::get('traffics/logs', [BackendTrafficsController::class, 'logs'])->name('traffics.logs');
+        Route::get('error-reports', [BackendTrafficsController::class, 'error_reports'])->name('traffics.error-reports');
+        Route::get('error-reports/{report}', [BackendTrafficsController::class, 'error_report'])->name('traffics.error-report');
 
         Route::prefix('settings')->name('settings.')->group(function () {
-            Route::get('/',[BackendSettingController::class,'index'])->name('index');
-            Route::put('/update',[BackendSettingController::class,'update'])->name('update');
+            Route::get('/', [BackendSettingController::class, 'index'])->name('index');
+            Route::put('/update', [BackendSettingController::class, 'update'])->name('update');
         });
 
 
@@ -169,18 +167,18 @@ Route::prefix('admin')->middleware(['auth','IsAdmin','ActiveAccount'])->name('ad
 
         //countries
         Route::resource('countries', BackendCountryController::class);
-        Route::resource('cities', BackendCityController::class)->only(['edit','update','destroy','store']);
+        Route::resource('cities', BackendCityController::class)->only(['edit', 'update', 'destroy', 'store']);
         Route::get('admin/cities/create/{country_id}', [BackendCityController::class, 'create'])->name('cities.create');
 
         //withdrawal requests for admin
-        Route::resource('withdrawal_requests', BackendWithdrawalRequestController::class)->only(['destroy','index']);
+        Route::resource('withdrawal_requests', BackendWithdrawalRequestController::class)->only(['destroy', 'index']);
         Route::post('withdrawal/accept/{id}', [BackendWithdrawalRequestController::class, 'accept'])->name('withdrawal.accept');
         Route::post('withdrawal/decline/{id}', [BackendWithdrawalRequestController::class, 'decline'])->name('withdrawal.decline');
 
         //creators wallet in admin
         Route::resource('creator_wallets', BackendWalletController::class)->only(['index']);
         //categories
-        Route::resource('categories',BackendCategoryController::class)->except('show');
+        Route::resource('categories', BackendCategoryController::class)->except('show');
         Route::post('categories/change_status', [BackendCategoryController::class, 'changeStatus'])->name('categories.change_status');
 
         //our services
@@ -193,12 +191,12 @@ Route::prefix('admin')->middleware(['auth','IsAdmin','ActiveAccount'])->name('ad
 
 
         //orders
-        Route::middleware(['ExcludeRole:creator|editor'])->group(function (){
-            Route::resource('orders', BackendOrderController::class)->except(['create','store','update','show']);
+        Route::middleware(['ExcludeRole:creator|editor'])->group(function () {
+            Route::resource('orders', BackendOrderController::class)->except(['create', 'store', 'update', 'show']);
         });
         Route::get('admin/orders/show/{order}', [BackendOrderController::class, 'show'])->name('orders.show');
         //gifts
-        Route::resource('gifts', BackendGiftController::class)->except(['create','store','update','show']);
+        Route::resource('gifts', BackendGiftController::class)->except(['create', 'store', 'update', 'show']);
 
         //galleries for vidlex
         Route::resource('galleries', BackendGalleryController::class);
@@ -222,53 +220,58 @@ Route::prefix('admin')->middleware(['auth','IsAdmin','ActiveAccount'])->name('ad
         });
 
     });
-    Route::prefix('data')->name('data.')->group(function(){
-        Route::post('/',[BackendHelperController::class,'get_data'])->name('index');
-        Route::post('/load',[BackendHelperController::class,'load_data'])->name('load');
+    Route::prefix('data')->name('data.')->group(function () {
+        Route::post('/', [BackendHelperController::class, 'get_data'])->name('index');
+        Route::post('/load', [BackendHelperController::class, 'load_data'])->name('load');
     });
-    Route::prefix('upload')->name('upload.')->group(function(){
-        Route::post('/image',[BackendHelperController::class,'upload_image'])->name('image');
-        Route::post('/file',[BackendHelperController::class,'upload_file'])->name('file');
-        Route::post('/remove-file',[BackendHelperController::class,'remove_files'])->name('remove-file');
+    Route::prefix('upload')->name('upload.')->group(function () {
+        Route::post('/image', [BackendHelperController::class, 'upload_image'])->name('image');
+        Route::post('/file', [BackendHelperController::class, 'upload_file'])->name('file');
+        Route::post('/remove-file', [BackendHelperController::class, 'remove_files'])->name('remove-file');
     });
 
     Route::prefix('profile')->name('profile.')->group(function () {
-        Route::get('/',[BackendProfileController::class,'index'])->name('index');
-        Route::get('/edit',[BackendProfileController::class,'edit'])->name('edit');
-        Route::put('/update',[BackendProfileController::class,'update'])->name('update');
-        Route::put('/update-password',[BackendProfileController::class,'update_password'])->name('update-password');
-        Route::put('/update-email',[BackendProfileController::class,'update_email'])->name('update-email');
+        Route::get('/', [BackendProfileController::class, 'index'])->name('index');
+        Route::get('/edit', [BackendProfileController::class, 'edit'])->name('edit');
+        Route::put('/update', [BackendProfileController::class, 'update'])->name('update');
+        Route::put('/update-password', [BackendProfileController::class, 'update_password'])->name('update-password');
+        Route::put('/update-email', [BackendProfileController::class, 'update_email'])->name('update-email');
     });
 
     Route::prefix('notifications')->name('notifications.')->group(function () {
-        Route::get('/',[BackendNotificationsController::class,'index'])->name('index');
-        Route::get('/ajax',[BackendNotificationsController::class,'ajax'])->name('ajax');
-        Route::post('/see',[BackendNotificationsController::class,'see'])->name('see');
-        Route::get('/create',[BackendNotificationsController::class,'create'])->name('create');
-        Route::post('/create',[BackendNotificationsController::class,'store'])->name('store');
+        Route::get('/', [BackendNotificationsController::class, 'index'])->name('index');
+        Route::get('/ajax', [BackendNotificationsController::class, 'ajax'])->name('ajax');
+        Route::post('/see', [BackendNotificationsController::class, 'see'])->name('see');
+        Route::get('/create', [BackendNotificationsController::class, 'create'])->name('create');
+        Route::post('/create', [BackendNotificationsController::class, 'store'])->name('store');
     });
 
 });
 
-Route::get('/login/google/redirect', [LoginController::class,'redirect_google']);
-Route::get('/login/google/callback', [LoginController::class,'callback_google']);
-Route::get('/login/facebook/redirect', [LoginController::class,'redirect_facebook']);
-Route::get('/login/facebook/callback', [LoginController::class,'callback_facebook']);
+Route::get('/login/google/redirect', [LoginController::class, 'redirect_google']);
+Route::get('/login/google/callback', [LoginController::class, 'callback_google']);
+Route::get('/login/facebook/redirect', [LoginController::class, 'redirect_facebook']);
+Route::get('/login/facebook/callback', [LoginController::class, 'callback_facebook']);
 
 
-Route::get('blocked',[BackendHelperController::class,'blocked_user'])->name('blocked');
-Route::get('robots.txt',[BackendHelperController::class,'robots']);
-Route::get('manifest.json',[BackendHelperController::class,'manifest'])->name('manifest');
-Route::get('sitemap.xml',[BackendSiteMapController::class,'sitemap']);
-Route::get('sitemaps/links',[BackendSiteMapController::class,'custom_links']);
-Route::get('sitemaps/{name}/{page}/sitemap.xml',[BackendSiteMapController::class,'viewer']);
+Route::get('blocked', [BackendHelperController::class, 'blocked_user'])->name('blocked');
+Route::get('robots.txt', [BackendHelperController::class, 'robots']);
+Route::get('manifest.json', [BackendHelperController::class, 'manifest'])->name('manifest');
+Route::get('sitemap.xml', [BackendSiteMapController::class, 'sitemap']);
+Route::get('sitemaps/links', [BackendSiteMapController::class, 'custom_links']);
+Route::get('sitemaps/{name}/{page}/sitemap.xml', [BackendSiteMapController::class, 'viewer']);
 
 
-Route::view('contact','front.pages.contact')->name('contact');
+Route::view('contact', 'front.pages.contact')->name('contact');
 //Route::get('page/{page}',[FrontController::class,'page'])->name('page.show');
-Route::get('tag/{tag}',[FrontController::class,'tag'])->name('tag.show');
-Route::get('category/{category}',[FrontController::class,'category'])->name('category.show');
-Route::get('article/{article}',[FrontController::class,'article'])->name('article.show');
-Route::get('blog',[FrontController::class,'blog'])->name('blog');
-Route::post('contact',[FrontController::class,'contact_post'])->name('contact-post');
-Route::post('comment',[FrontController::class,'comment_post'])->name('comment-post');
+Route::get('tag/{tag}', [FrontController::class, 'tag'])->name('tag.show');
+Route::get('category/{category}', [FrontController::class, 'category'])->name('category.show');
+Route::get('article/{article}', [FrontController::class, 'article'])->name('article.show');
+Route::get('blog', [FrontController::class, 'blog'])->name('blog');
+Route::post('contact', [FrontController::class, 'contact_post'])->name('contact-post');
+Route::post('comment', [FrontController::class, 'comment_post'])->name('comment-post');
+
+
+Route::get('test_whatsapp',function (){
+    \App\Services\WhatsappService::sendMessage('48516023096','test from karem');
+});
