@@ -45,4 +45,10 @@ return [
         'client_id' => env('WHATSAPP_CLIENT_ID'),
         'token' => env('WHATSAPP_TOKEN'),
     ],
+
+
+    'stripe' => [
+        'key' => env('STRIPE_KEY'),
+        'secret' => env('STRIPE_SECRET'),
+    ]
 ];
