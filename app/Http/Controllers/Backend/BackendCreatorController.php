@@ -258,10 +258,12 @@ class BackendCreatorController extends Controller
         ]);
         $creator=Creator::where('user_id',$creator_id)->first();
         $creator->update(['step' => '3']);
+
         if ($creator->publish_video == true){
             $gallery = new Gallery();
             $gallery->is_active=true;
-              $gallery->save();
+            $gallery->categories=$creator->categories;
+            $gallery->save();
 
             $gallery->translations()->createMany([
                 [
