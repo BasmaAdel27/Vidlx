@@ -95,11 +95,17 @@
                           title="تسجيل الخروج"
                         />
                      </a>
-
-                      <a href="{{route('show.profile',auth()->user()->id)}}" class="custom-btn primary-btn">
+                    @if(auth()->user()->hasRole('creator'))
+                      <a href="{{route('creator.profile',auth()->user()->creator->id)}}" class="custom-btn primary-btn">
                         <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt="" />
                         <span> {{auth()->user()->name}} </span>
                       </a>
+                    @else
+                        <a href="{{route('show.profile',auth()->user()->id)}}" class="custom-btn primary-btn">
+                            <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt="" />
+                            <span> {{auth()->user()->name}} </span>
+                        </a>
+                    @endif
                     @endguest
             </div>
         </div>

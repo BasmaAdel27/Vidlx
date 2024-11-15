@@ -53,6 +53,12 @@
                             </a>
                             @endif
                             @endif
+                        @if(auth()->user()->hasRole('creator'))
+                                <a href="{{ route('show.profile',$creator->user->id) }}" class="custom-btn dark-btn small-btn">
+                                    <img src="{{ asset('site/assets/images/icons/user.svg') }}" loading="lazy" alt="" />
+                                    <span> تعديل الملف الشخصي </span>
+                                </a>
+                        @endif
                         @endguest
 
                     </div>
