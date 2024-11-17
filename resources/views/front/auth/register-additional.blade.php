@@ -350,7 +350,7 @@
                                                 <option value="">
                                                     إختر طريقة التصوير
                                                 </option>
-                                                    <option value="phone">هاتف</option>
+                                                    <option value="mobile">هاتف</option>
                                                     <option value="camera">كاميرا</option>
                                             </select>
                                         </div>

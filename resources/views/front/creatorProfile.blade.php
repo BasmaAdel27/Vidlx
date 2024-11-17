@@ -53,6 +53,12 @@
                             </a>
                             @endif
                             @endif
+                        @if(auth()->user()->hasRole('creator'))
+                                <a href="{{ route('show.profile',$creator->user->id) }}" class="custom-btn dark-btn small-btn">
+                                    <img src="{{ asset('site/assets/images/icons/user.svg') }}" loading="lazy" alt="" />
+                                    <span> تعديل الملف الشخصي </span>
+                                </a>
+                        @endif
                         @endguest
 
                     </div>
@@ -200,16 +206,16 @@
 
                                         <li>
                                         <a
-                                            href="{{$video->geturl()}}"
+                                            href="{{$order_video->geturl()}}"
                                             data-fancybox
                                             class="icon-img"
                                         >
-                                            @if($video)
+                                            @if($order_video)
                                                 <video   loading="lazy"
                                                          class="gallery-img"
                                                          alt="" controls>
                                                     <source
-                                                        src="{{ $video->getUrl() }}" type="video/mp4"
+                                                        src="{{ $order_video->getUrl() }}" type="video/mp4"
                                                     >
                                                     Your browser does not support the video tag.
                                                 </video>

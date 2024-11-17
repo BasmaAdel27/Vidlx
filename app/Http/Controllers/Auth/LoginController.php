@@ -36,8 +36,8 @@ class LoginController extends Controller
     protected function redirectTo()
     {
         // Check if the authenticated user has an "admin" role
-        if (Auth::user()->hasRole('superadmin')||Auth::user()->hasrole('admin')
-        || Auth::user()->hasrole('editor')) {
+        if (Auth::user()->hasRole('superadmin')||Auth::user()->hasRole('admin')
+        || Auth::user()->hasRole('editor')) {
 
             return route('admin.index');
         } else {
