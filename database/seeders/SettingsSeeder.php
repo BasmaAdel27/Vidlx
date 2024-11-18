@@ -36,17 +36,17 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key'=>'phone','value'=>"+962780776868"]);
 //        \App\Models\Setting::create(['key'=>'phone2','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'whatsapp_phone','value'=>""]);
-        \App\Models\Setting::create(['key'=>'facebook_link','value'=>"facebook"]);
+        \App\Models\Setting::create(['key'=>'facebook_link','value'=>"https://facebook.com"]);
 //        \App\Models\Setting::create(['key'=>'telegram_link','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'whatsapp_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'twitter_link','value'=>"twitter"]);
-        \App\Models\Setting::create(['key'=>'instagram_link','value'=>"instagram"]);
-        \App\Models\Setting::create(['key'=>'snap_link','value'=>"snapchat"]);
+        \App\Models\Setting::create(['key'=>'twitter_link','value'=>"https://x.com"]);
+        \App\Models\Setting::create(['key'=>'instagram_link','value'=>"https://instagram.com"]);
+        \App\Models\Setting::create(['key'=>'snap_link','value'=>"https://snapchat.com"]);
 //        \App\Models\Setting::create(['key'=>'youtube_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'tiktok_link','value'=>"tiktok"]);
+        \App\Models\Setting::create(['key'=>'tiktok_link','value'=>"https://tiktok.com"]);
 //        \App\Models\Setting::create(['key'=>'upwork_link','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'nafezly_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'linkedin_link','value'=>"linkedin"]);
+        \App\Models\Setting::create(['key'=>'linkedin_link','value'=>"https://linkedin.com"]);
 //        \App\Models\Setting::create(['key'=>'github_link','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'another_link1','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'another_link2','value'=>""]);
@@ -63,8 +63,21 @@ class SettingsSeeder extends Seeder
 
 
          #duration of permission to cancel the order
-        \App\Models\Setting::create(['key'=>'duration_to_cancel','value'=>""]);
+        \App\Models\Setting::create(['key'=>'duration_to_cancel','value'=>"15"]);
 
+        # duration for delivered time
+        \App\Models\Setting::create(['key'=>'delivered_time','value'=>"2"]);
+
+        #profit ratio
+        \App\Models\Setting::create(['key'=>'profit_ratio','value'=>"20"]);
+
+        #strip values
+        \App\Models\Setting::create(['key'=>'STRIPE_KEY','value'=>""]);
+        \App\Models\Setting::create(['key'=>'STRIPE_SECRET','value'=>""]);
+
+        #whatsapp values
+        \App\Models\Setting::create(['key'=>'WHATSAPP_CLIENT_ID','value'=>""]);
+        \App\Models\Setting::create(['key'=>'WHATSAPP_TOKEN','value'=>""]);
 
 
 

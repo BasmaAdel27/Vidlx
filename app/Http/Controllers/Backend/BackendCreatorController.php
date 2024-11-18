@@ -14,6 +14,7 @@ use App\Models\Gallery\Gallery;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
+use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -281,6 +282,10 @@ class BackendCreatorController extends Controller
             $gallery->update(['video' => $video->id . '/' . $video->file_name]);
 
         }
+
+        $phone= ltrim($creator->user->phone, '+');
+        WhatsappService::sendMessage($phone,'تم قبول حسابك بنجاح , مرحبا بك في vidlx');
+
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
 
@@ -295,6 +300,14 @@ class BackendCreatorController extends Controller
             'step' => '4',
             'reason_for_reject'=>$request->reason_for_reject,
             ]);
+
+        $phone= ltrim($creator->user->phone, '+');
+        WhatsappService::sendMessage(
+            $phone,
+            'تم رفض حسابك لهذا السبب: ' . $creator->reason_for_reject .
+            ' يمكنك تسجيل الدخول واستكمال البيانات مره اخرى من خلال الرابط التالي: ' . route('show.login')
+        );
+
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
 

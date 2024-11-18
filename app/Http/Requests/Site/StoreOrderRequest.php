@@ -21,7 +21,7 @@ class StoreOrderRequest extends FormRequest
             'note' => 'nullable|max:255|min:3',
             'product_file' => 'required|file|mimes:jpeg,jpg,png,gif,pdf,docx',
             'product_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
-            'delivery_date' => 'required|date|after:+7 days', // Delivery date should be at least a week ahead
+//            'delivery_date' => 'required|date|after:+7 days', // Delivery date should be at least a week ahead
         ];
 
         return $rules;

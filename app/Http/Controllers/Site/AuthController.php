@@ -12,6 +12,7 @@ use App\Models\Creator;
 use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gallery\Gallery;
 use App\Models\User;
+use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -38,6 +39,9 @@ class AuthController extends Controller
         $user->save();
 
         session(['user_id' => $user->id]);
+        $phone= ltrim($user->phone, '+');
+
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
         return redirect()->route('verification-code');
     }
 
@@ -100,7 +104,9 @@ class AuthController extends Controller
         }
         $user->otp = random_int(100000, 999999);
         $user->save();
+        $phone= ltrim($user->phone, '+');
 
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
     }

@@ -35,6 +35,9 @@ class BackendSettingController extends Controller
         }
         if($request->hasFile('settings.website_logo')){
             $website_logo_setting= \App\Models\Setting::where('key','website_logo')->first();
+            if ($website_logo_setting->getFirstMedia('website_logo')) {
+                $website_logo_setting->clearMediaCollection('website_logo');
+            }
             $image = $website_logo_setting->addMedia($request['settings']['website_logo'])->toMediaCollection('website_logo');
             $website_logo_setting->update(['value'=>$image->id.'/'.$image->file_name]);
         }
@@ -118,9 +121,7 @@ class BackendSettingController extends Controller
             \App\Models\Setting::where('key','website_cover')->update(['value'=>$file]);
         }*/
         toastr()->success('تم تحديث الإعدادات بنجاح','عملية ناجحة');
-        return redirect()->back()->with([
-            'website_logo_setting'=> $website_logo_setting,
-        ]);
+        return redirect()->back();
 
     }
 

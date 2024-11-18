@@ -42,6 +42,7 @@ use App\Http\Controllers\Site\AuthController;
 use App\Http\Controllers\Site\CreatorController;
 use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PasswordResetController;
+use App\Http\Controllers\Site\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
@@ -93,6 +94,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/order-details/{order_id}', [OrderController::class, 'showOrder'])->name('details.order');
 
 });
+
+Route::get('/payment', [PaymentController::class, 'showPaymentForm'])->name('payment');
+Route::post('/payment/process', [PaymentController::class, 'processPayment']);
+Route::post('/payment/update-order-status', [PaymentController::class, 'updateOrderStatus']);
+Route::post('/order/delete', [PaymentController::class, 'deleteOrder']);
+
 Route::prefix('dashboard')->middleware(['auth', 'ActiveAccount', 'verified'])->name('user.')->group(function () {
     Route::get('/', [FrontendProfileController::class, 'dashboard'])->name('dashboard');
     Route::get('/support', [FrontendProfileController::class, 'support'])->name('support');

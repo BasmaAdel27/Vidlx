@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +32,9 @@ class PasswordResetController extends Controller
            'otp'=> $otp,
         ]);
         session(['email' => $request->email]);
+
+        $phone= ltrim($user->phone, '+');
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
 
         return redirect()->route('site.password.verify');
     }
@@ -71,6 +75,10 @@ class PasswordResetController extends Controller
         }
         $user->otp = random_int(100000, 999999);
         $user->save();
+
+        $phone= ltrim($user->phone, '+');
+
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
 
         $errorMessage = '';
         return view('front.auth.passwords.verification_otp', compact('user', 'errorMessage'));

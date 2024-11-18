@@ -3112,14 +3112,14 @@ footer .contain .qr-contain img {
   justify-content: center;
   text-align: center;
 }
-.aspect-ratio input[type=checkbox] {
+.aspect-ratio input[type=radio] {
   display: none;
 }
 .aspect-ratio span {
   display: block;
   text-align: center;
 }
-.aspect-ratio input[type=checkbox]:checked + span {
+.aspect-ratio input[type=radio]:checked + span {
   background-color: #6970FF;
   color: #ffffff;
   padding: 5px;
