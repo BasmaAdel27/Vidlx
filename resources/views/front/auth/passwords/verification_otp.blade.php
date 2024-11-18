@@ -32,11 +32,8 @@
                     <form action="{{route('site.password.checkOtp')}}"  method="get" class="form-contain">
                         <div class="heading">
                             <h1>
-                                لقد تم إرسال رمز التحقق إلى بريدك الإلكترونى
+                                لقد تم إرسال رمز التحقق إلى الواتساب
 
-                                <span>
-                      {{$email}}
-                    </span>
                             </h1>
                         </div>
 

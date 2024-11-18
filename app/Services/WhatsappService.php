@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Setting;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -9,10 +10,14 @@ class WhatsappService
 {
     public static function sendMessage(string $to, string $message): array
     {
-        // Retrieve configuration from .env or config file
         $url = config('services.whatsapp.api_url');
-        $clientId = config('services.whatsapp.client_id');
-        $token = config('services.whatsapp.token');
+
+        $setting_clientId = Setting::where('key', 'WHATSAPP_CLIENT_ID')->first();
+        $setting_token = Setting::where('key', 'WHATSAPP_TOKEN')->first();
+
+       // Check for empty or null values and fallback to defaults
+        $clientId = !empty($setting_clientId?->value) ? $setting_clientId->value : config('services.whatsapp.client_id');
+        $token = !empty($setting_token?->value) ? $setting_token->value : config('services.whatsapp.token');
 
         // Validate essential configuration
         if (!$url || !$clientId || !$token) {
@@ -25,7 +30,6 @@ class WhatsappService
             'mobile' => $to,
             'text' => $message,
         ];
-
         try {
             // Make the HTTP request using Laravel's HTTP client
             $response = Http::withHeaders([

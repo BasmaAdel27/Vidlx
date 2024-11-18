@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\OrderRequest;
 use App\Models\CreatorWallet;
 use App\Models\Order;
+use App\Models\Setting;
+use App\Services\WhatsappService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 
@@ -70,14 +72,17 @@ class BackendOrderController extends Controller
 
         if (auth()->user()->hasRole('editor')) {
             $order->editor_id = auth()->id();
+            $phone= ltrim($order->user->phone, '+');
+            WhatsappService::sendMessage($phone,'لقد تم إنجاز الفيديو يمكنك الاستلام من الموقع ');
         }
 
-        if (auth()->user()->hasRole('creator') && $request->status === 'editing') {
+        if ( $request->status === 'editing' || $request->status === 'delivered') {
             $request->validate([
                 'product_video' => 'required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg',
             ]);
 
             if ($request->hasFile('product_video')) {
+                $order->clearMediaCollection('product_video');
                 $order->addMedia($request->file('product_video'))->toMediaCollection('product_video');
             }
 
@@ -89,17 +94,24 @@ class BackendOrderController extends Controller
 
         if ($order->status == 'editing'){
             $creator_wallet=CreatorWallet::where('user_id',$order->creator->id)->first();
+            $profit_ratio=Setting::where('key','profit_ratio')->first();
+            $profit_value=$order->creator->creator->price * ($profit_ratio->value / 100);
             if (!$creator_wallet) {
                 $wallet = CreatorWallet::create([
                     'user_id' => $order->creator->id,
-                    'amount' => $order->creator->creator->price,
+                    'amount' => $order->creator->creator->price - $profit_value,
                 ]);
             }else {
                 $creator_wallet->update([
-                    'amount' => $creator_wallet->amount + $order->creator->creator->price,
+                    'amount' =>$creator_wallet->amount + ($order->creator->creator->price - $profit_value)  ,
 
                 ]);
             }
+
+            $phone= ltrim($order->user->phone, '+');
+
+            WhatsappService::sendMessage($phone,'الفيديو الان لدى المصمم ');
+
         }
         // Flash success message
         toastr()->success(__('utils/toastr.successful_process_message'));

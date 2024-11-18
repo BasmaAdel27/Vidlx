@@ -27,7 +27,6 @@
                     </div>
 
                     <div class="col-12 p-3 row">
-                        @if($order->status == 'creating')
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">
                                 تحميل الفيديو
@@ -40,7 +39,6 @@
                             </div>
                         </div>
 
-                        @endif
                             <div class="col-12 col-lg-6 p-2">
                                 <div class="col-12">
                                     الحاله

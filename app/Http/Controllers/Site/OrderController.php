@@ -10,6 +10,8 @@ use App\Models\Creator;
 use App\Models\Order;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\WhatsappService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 
@@ -34,6 +36,12 @@ class OrderController extends Controller
         $order->add_video_to_creator = $add_video_to_creator;
         $order->save();
 
+        $delivered_time = Setting::where('key', 'delivered_time')->first();
+        $delivered_days = $delivered_time?->value;
+        $delivered_days = $delivered_days ? $delivered_days . ' days' : '0 days';
+        $order->delivery_date = Carbon::parse($order->created_at)->add($delivered_days);
+        $order->save();
+
         if ($request->hasFile('product_file') && $request->file('product_file')->isValid()) {
             // Copy the file to a custom temp directory
             $tempPath = $request->file('product_file')->store('temp_files');
@@ -48,11 +56,9 @@ class OrderController extends Controller
         }
 
         $creator = Creator::where('user_id', $request->creator_id)->first();
-        return redirect()->back()->with([
-            'order_details' => true,
-            'order' => $order,
-            'creator' => $creator
-        ]);
+
+
+        return redirect()->route('payment',['order'=>$order->id]);
 
     }
 
@@ -72,6 +78,7 @@ class OrderController extends Controller
         $order=Order::find($order_id);
         $order->status=Order::CANCELED;
         $order->save();
+
         return redirect()->back();
     }
 

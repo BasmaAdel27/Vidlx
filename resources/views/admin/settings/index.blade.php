@@ -35,9 +35,14 @@
 			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="links-tab">
 				<span  class="fal fa-link me-2"></span>	روابط
 			</div>
-			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="pages-tab">
-				<span  class="fal fa-pager me-2"></span>	نصوص
+            <div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="strip-tab">
+				<span  class="fal fa-link me-2"></span>	 بوابه الدفع
+			</div>  <div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="whatsapp-tab">
+				<span  class="fal fa-link me-2"></span>	خدمة الواتساب
 			</div>
+{{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="pages-tab">--}}
+{{--				<span  class="fal fa-pager me-2"></span>	نصوص--}}
+{{--			</div>--}}
 {{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="codes-tab">--}}
 {{--				<span  class="fal fa-code me-2"></span>	أكواد--}}
 {{--			</div>--}}
@@ -88,10 +93,16 @@
 		 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
 		 				لوجو الموقع (200*200)
 		 			</div>
+                    <?php
+                    $website_logo_setting= \App\Models\Setting::where('key','website_logo')->first();
+
+                    ?>
+
+
 		 			<div class="col-12 col-lg-9 px-2">
 		 				<input type="file" name="settings[website_logo]" class="filepond" >
 		 				<div class="col-12 p-2">
-		 					<img src="{{$settings['get_website_logo']}}" style="width:100px;max-height: 100px;">
+		 					<img src="{{$website_logo_setting->getFirstMediaUrl('website_logo')}}" style="width:100px;max-height: 100px;">
 		 				</div>
 		 			</div>
 		 		</div>
@@ -122,7 +133,23 @@
                         مدة إلغاء الطلب
                     </div>
                     <div class="col-12 col-lg-9 px-2">
-                        <input type="number" class="form-control" placeholder="برجاء إدخال المده بالدقائق" id="cancel_duration" name="settings[duration_to_cancel]" min="1" required value="{{$settings['duration_to_cancel']}}">		 			</div>
+                        <input type="number" class="form-control" placeholder="برجاء إدخال المده بالدقائق"   name="settings[duration_to_cancel]" min="1" required value="{{$settings['duration_to_cancel']}}">		 			</div>
+                </div>
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                        مدة تسليم الفيديو
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <input type="number" class="form-control" placeholder="برجاء إدخال المده بالايام"   name="settings[delivered_time]" min="1" required value="{{$settings['delivered_time']}}">
+                    </div>
+                </div>
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                        نسبة الريح
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <input type="number" class="form-control" placeholder="برجاء إدخال نسبه الربح %" min="0" id="cancel_duration" name="settings[profit_ratio]"  required value="{{$settings['profit_ratio']}}">
+                    </div>
                 </div>
 	 		</div>
 
@@ -266,6 +293,46 @@
 	 				<input type="url" name="settings[linkedin_link]" class="form-control" value="{{$settings['linkedin_link']}}" >
 	 			</div>
 	 		</div>
+            <div class="col-12 row p-0 taber" id="strip-tab">
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                        stripe_key
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <input type="text" name="settings[STRIPE_KEY]" class="form-control" value="{{$settings['STRIPE_KEY']}}" >
+                    </div>
+                </div>
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                        stripe_secret
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <input type="text" name="settings[STRIPE_SECRET]" class="form-control" value="{{$settings['STRIPE_SECRET']}}" >
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-12 row p-0 taber" id="whatsapp-tab">
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                       whatsapp_client_id
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <input type="text" name="settings[WHATSAPP_CLIENT_ID]" class="form-control" value="{{$settings['WHATSAPP_CLIENT_ID']}}" >
+                    </div>
+                </div>
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                       whatsapp_token
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <input type="text" name="settings[WHATSAPP_TOKEN]" class="form-control" value="{{$settings['WHATSAPP_TOKEN']}}" >
+                    </div>
+                </div>
+
+            </div>
+
+
 {{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
 {{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
 {{--	 				رابط جيت هب--}}
@@ -302,19 +369,19 @@
 {{--	 				<input type="url" name="settings[another_link3]" class="form-control" value="{{$settings['another_link3']}}" >--}}
 {{--	 			</div>--}}
 {{--	 		</div>--}}
-	 	</div>
-	 	<div class="col-12 row p-0 taber" id="pages-tab">
 
-	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
-	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-	 				تواصل معنا
-	 			</div>
-	 			<div class="col-12 col-lg-9 px-2">
-	 				<textarea  name="settings[contact_page]" class="form-control" style="min-height: 300px">{{$settings['contact_page']}}</textarea>
-	 			</div>
-	 		</div>
+{{--	 	<div class="col-12 row p-0 taber" id="pages-tab">--}}
 
-	 	</div>
+{{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
+{{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
+{{--	 				تواصل معنا--}}
+{{--	 			</div>--}}
+{{--	 			<div class="col-12 col-lg-9 px-2">--}}
+{{--	 				<textarea  name="settings[contact_page]" class="form-control" style="min-height: 300px">{{$settings['contact_page']}}</textarea>--}}
+{{--	 			</div>--}}
+{{--	 		</div>--}}
+
+{{--	 	</div>--}}
 {{--	 	<div class="col-12 row p-0 taber" id="codes-tab">--}}
 {{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
 {{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
