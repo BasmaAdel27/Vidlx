@@ -70,7 +70,7 @@
                                 @foreach (['3:4', '2:1', '4:3', '16:9', '1:1', '9:16'] as $shot)
                                     <label class="aspect-ratio">
                                         <input type="radio" name="video_shot" value="{{ $shot }}"
-                                            {{ in_array($shot, $selectedShots) ? 'checked' : '' }}>
+                                            {{ $shot === $selectedShots ? 'checked' : '' }}>
                                         <span>{{ $shot }}</span>
                                     </label>
                                 @endforeach
@@ -110,6 +110,12 @@
                                         </label>
                                     </div>
                                 </div>
+                                @error('product_file')
+                                <small class="error">
+                                    {{$message}}
+                                </small><br>
+                                @enderror
+
                             </div>
 
                             <div class="col-lg-6 col-12">
@@ -133,18 +139,14 @@
                                         </label>
                                     </div>
                                 </div>
-                            </div>
-                            @error('product_file')
-                            <small class="error">
-                                {{$message}}
-                            </small><br>
-                            @enderror
 
-                            @error('product_logo')
-                            <small class="error">
-                                {{$message}}
-                            </small>
-                            @enderror
+                                @error('product_logo')
+                                <small class="error">
+                                    {{$message}}
+                                </small>
+                                @enderror
+                            </div>
+
                             <div class="col-lg-6 col-12">
                                 <div class="form-group">
                                     <label for=""> إسم المنتج </label>

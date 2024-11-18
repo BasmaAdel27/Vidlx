@@ -14,13 +14,21 @@ class PaymentController extends Controller
     public function showPaymentForm(Request $request)
     {
        $order=Order::find($request->order);
-        return view('front.order.payment',compact('order'));
-    }
+        return response()
+            ->view('front.order.payment', compact('order'))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')
+            ->header('Expires', '0');    }
 
 
 
     public function processPayment(Request $request)
     {
+        $request->validate([
+            'price' => 'required|integer|min:1',
+            'order_id' => 'required|exists:orders,id',
+            'email' => 'required|email', // Validate the email
+        ]);
+
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $order=Order::find($request->order_id);
         if ($order->payment_status === 'succeeded') {
@@ -30,6 +38,10 @@ class PaymentController extends Controller
             $paymentIntent = PaymentIntent::create([
                 'amount' =>$request->price,
                 'currency' => 'usd',
+                'metadata' => [
+                    'order_id' => $order->id,
+                ],
+                'receipt_email' => $request->email, // Send a receipt to the email
             ]);
 
             return response()->json([

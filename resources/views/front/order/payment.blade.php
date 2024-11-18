@@ -62,6 +62,18 @@
             text-align: center;
             margin-top: 10px;
         }
+        form#payment-form div {
+            margin-bottom: 20px;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
     </style>
 @endpush
 
@@ -71,6 +83,10 @@
 <div id="payment-container">
     <h2>Vidlx</h2>
     <form id="payment-form">
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
         <div id="card-element"></div> <!-- A Stripe Element will be inserted here. -->
         <button id="submit"> $ {{$order->creator->creator->price}} ادفع الان </button>
         <div id="error-message"></div>
@@ -101,6 +117,7 @@
         event.preventDefault();
 
         // Get CSRF token from the meta tag
+        const email = document.getElementById('email').value;
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         const orderPrice = {{ $order->creator->creator->price }} * 100;  // Ensure this is a valid variable or value
 
@@ -113,7 +130,8 @@
             },
             body: JSON.stringify({
                     price: orderPrice,
-                    order_id: {{$order->id}} // Send the price as part of the request
+                    order_id: {{$order->id}} ,// Send the price as part of the request
+                    email: email, // Include email in the request
                 }),
         }); const res = await response.json();
 
@@ -123,6 +141,9 @@
         const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
             payment_method: {
                 card: card,
+                billing_details: {
+                    email: email, // Add email to the billing details
+                },
             }
         });
 
@@ -172,9 +193,10 @@
                 }),
 
 
+            }).then(() => {
+                // Redirect to a "Thank You" page
+                window.location.href = '/all-orders';
             });
-            window.location.href = '/all-orders';
-
             // Log the response from the update request for debugging
             const updateRes = await updateResponse.json();
             if (updateRes.success) {
