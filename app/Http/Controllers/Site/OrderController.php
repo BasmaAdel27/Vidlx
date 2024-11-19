@@ -10,6 +10,8 @@ use App\Models\Creator;
 use App\Models\Order;
 use App\Models\Setting;
 use App\Models\User;
+use App\Notifications\CancelOrder;
+use App\Notifications\CreateOrder;
 use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -55,18 +57,16 @@ class OrderController extends Controller
             $order->update(['product_logo' => $image->id . '/' . $image->file_name]);
         }
 
-        $creator = Creator::where('user_id', $request->creator_id)->first();
-
-
+        $creator = User::find($request->creator_id);
+        $creator->notify(new CreateOrder ($order));
         return redirect()->route('payment',['order'=>$order->id]);
-
     }
 
 
     public function allOrders()
     {
-        $current_orders=Order::wherein('status',[Order::NEW , Order::CREATING , Order::EDITING])->get();
-        $last_orders=Order::wherein('status',[Order::DELIVERED , Order::DECLINED, Order::CANCELED])->get();
+        $current_orders=Order::wherein('status',[Order::NEW , Order::CREATING , Order::EDITING])->orderBy('created_at','desc')->get();
+        $last_orders=Order::wherein('status',[Order::DELIVERED , Order::DECLINED, Order::CANCELED])->orderBy('created_at','desc')->get();
         $count=count($current_orders) + count($last_orders);
 
         return view('front.order.all_orders',compact('current_orders','last_orders','current_orders','count'));
@@ -79,6 +79,8 @@ class OrderController extends Controller
         $order->status=Order::CANCELED;
         $order->save();
 
+        $creator=User::find($order->creator->id);
+        $creator->notify(new CancelOrder($order));
         return redirect()->back();
     }
 

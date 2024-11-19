@@ -25,7 +25,7 @@
                         </div>
                         <div class="col-12 divider" style="min-height: 2px;"></div>
                     </div>
-
+                    @if($order->status == 'creating' || $order->status == 'editing')
                     <div class="col-12 p-3 row">
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">
@@ -38,7 +38,7 @@
 
                             </div>
                         </div>
-
+                        @endif
                             <div class="col-12 col-lg-6 p-2">
                                 <div class="col-12">
                                     الحاله
@@ -60,7 +60,6 @@
                                         @if($order->status == "editing")
                                             <option value="editing" selected disabled>لدى مصمم الفيديو</option>
                                             <option value="delivered">تم التسليم</option>
-                                            <option value="declined">تم الرفض</option>
                                         @endif
                                     </select>
 

@@ -98,18 +98,18 @@
 
 
 
-							@can('notifications-create')
-							<a href="{{route('admin.notifications.index',['user_id'=>$user->id])}}">
-							<span class="btn  btn-outline-primary btn-sm font-small mx-1">
-								<span class="far fa-bells"></span> الاشعارات
-							</span>
-							</a>
-							<a href="{{route('admin.notifications.create',['user_id'=>$user->id])}}">
-							<span class="btn  btn-outline-primary btn-sm font-small mx-1">
-								<span class="far fa-bell"></span>
-							</span>
-							</a>
-							@endcan
+{{--							@can('notifications-create')--}}
+{{--							<a href="{{route('admin.notifications.index',['user_id'=>$user->id])}}">--}}
+{{--							<span class="btn  btn-outline-primary btn-sm font-small mx-1">--}}
+{{--								<span class="far fa-bells"></span> الاشعارات--}}
+{{--							</span>--}}
+{{--							</a>--}}
+{{--							<a href="{{route('admin.notifications.create',['user_id'=>$user->id])}}">--}}
+{{--							<span class="btn  btn-outline-primary btn-sm font-small mx-1">--}}
+{{--								<span class="far fa-bell"></span>--}}
+{{--							</span>--}}
+{{--							</a>--}}
+{{--							@endcan--}}
                         @if(!$user->hasRole('superadmin'))
 							@can('user-roles-update')
 							<a href="{{route('admin.users.roles.index',$user)}}">

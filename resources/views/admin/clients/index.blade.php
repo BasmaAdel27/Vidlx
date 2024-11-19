@@ -71,7 +71,7 @@
                                     @endif
                                 </td>
                                 <td>{{$client->birth_of_date}}</td>
-                                <td>{{$client->country->name}}</td>
+                                <td>{{$client->country?->name}}</td>
                                 <td>
                                     @if($client)
                                         <div class="form-switch">

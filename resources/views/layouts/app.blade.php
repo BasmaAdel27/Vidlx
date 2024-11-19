@@ -49,23 +49,31 @@
 
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a href="/" class="nav-link active"> الرئيسية </a>
+                    <a href="/" class="nav-link {{ request()->is('/') ? 'active' : '' }}"> الرئيسية </a>
                 </li>
                 @if(auth()->user()?->type == 'client')
-                <li class="nav-item">
-                    <a href="{{route('get.allOrders')}}" class="nav-link"> الطلبات </a>
-                </li>
+                    <li class="nav-item">
+                        <a href="{{ route('get.allOrders') }}"
+                           class="nav-link {{ request()->routeIs('get.allOrders') ? 'active' : '' }}">
+                            الطلبات
+                        </a>
+                    </li>
                 @elseif(auth()->user()?->hasRole('creator') && auth()->user()?->creator?->step == '3')
                     <li class="nav-item">
-                        <a href="{{route('admin.index')}}" class="nav-link"> لوحة التحكم </a>
+                        <a href="{{ route('admin.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.index') ? 'active' : '' }}">
+                            لوحة التحكم
+                        </a>
                     </li>
                 @endif
                 <li class="nav-item">
-                    <a href="{{route('page.show',['slug'=>'privacy'])}}" class="nav-link"> سياسة الخصوصية </a>
+                    <a href="{{ route('page.show', ['slug' => 'privacy']) }}"
+                       class="nav-link {{ request()->is('page/privacy') ? 'active' : '' }}">
+                        سياسة الخصوصية
+                    </a>
                 </li>
-
                 <li class="nav-item">
-                    <a href="#" class="nav-link"> الدعم الفنى </a>
+                    <a href="#footer-section" class="nav-link"> الدعم الفنى </a>
                 </li>
             </ul>
 
@@ -79,19 +87,23 @@
                     <span> تسجيل دخول </span>
                 </a>
                 @endif
+
             @else
                 <div class="buttons-contain">
-                     <a href="notifications.html" class="notifications icons">
-                        <img
-                          src="{{asset('site/assets/images/icons/notification.svg')}}"
-                          loading="lazy"
-                          alt=""
-                        />
 
-                        <span> 1 </span>
-                     </a>
+                @if(auth()->user()->type == 'creator' || auth()->user()->type =='client')
 
-                     <a href="{{route('logout-site')}}" class="icons">
+                        <a href="{{route('site.notifications')}}" class="notifications icons">
+                            <img
+                                src="{{asset('site/assets/images/icons/notification.svg')}}"
+                                loading="lazy"
+                                alt=""
+                            />
+
+                            <span> {{count(auth()->user()->unreadNotifications)}} </span>
+                        </a>
+                @endif
+                <a href="{{route('logout-site')}}" class="icons">
                         <img
                           src="{{asset('site/assets/images/icons/logout.svg')}}"
                           loading="lazy"
@@ -121,7 +133,7 @@
 @yield('content')
 
 
-<footer>
+<footer id="footer-section">
     <div class="container">
         <div class="row">
             <div class="col-lg-4 col-12 mb-3">

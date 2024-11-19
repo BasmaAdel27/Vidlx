@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\User;
+use App\Notifications\CreateOrder;
 use App\Services\WhatsappService;
 use Illuminate\Http\Request;
 use Stripe\PaymentIntent;
@@ -65,6 +67,9 @@ class PaymentController extends Controller
         $user_phone= ltrim($order->user->phone, '+');
         WhatsappService::sendMessage($creator_phone,'لقد قام '. $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
         WhatsappService::sendMessage($user_phone,'تم تقديم الطلب لصانع المحتوى '. $order->creator->name . 'من منصة vidlx برجاء الانتظار حتى بتم فحص الطلب والعمل عليه ');
+
+        $creator=User::find($order->creator->id);
+        $creator->notify(new CreateOrder($order));
 
             return response()->json(['success' => true]);
         }
