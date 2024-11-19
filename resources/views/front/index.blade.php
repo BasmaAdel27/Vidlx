@@ -258,7 +258,7 @@
                     >
                         @if($galleries->isNotEmpty())
                         <div class="swiper swiper-gallery">
-                            <div class="swiper-wrapper" id="gallery" style="padding: 20px 0px 0px">
+                            <div class="swiper-wrapper" id="gallery" style="padding: 0">
                                 @foreach($galleries as $gallery)
                                     <div class="swiper-slide">
                                         <a
