@@ -61,8 +61,10 @@ class PaymentController extends Controller
             $order->transaction_num=$request->transaction_id;
             $order->save();
 
-        $phone= ltrim($order->user->phone, '+');
-        WhatsappService::sendMessage($phone,'لقد قام '. $order->user->name . 'بطلب الخدمه منك ');
+        $creator_phone= ltrim($order->creator->phone, '+');
+        $user_phone= ltrim($order->user->phone, '+');
+        WhatsappService::sendMessage($creator_phone,'لقد قام '. $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
+        WhatsappService::sendMessage($user_phone,'تم تقديم الطلب لصانع المحتوى '. $order->creator->name . 'من منصة vidlx برجاء الانتظار حتى بتم فحص الطلب والعمل عليه ');
 
             return response()->json(['success' => true]);
         }

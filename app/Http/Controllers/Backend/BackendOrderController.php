@@ -73,7 +73,7 @@ class BackendOrderController extends Controller
         if (auth()->user()->hasRole('editor')) {
             $order->editor_id = auth()->id();
             $phone= ltrim($order->user->phone, '+');
-            WhatsappService::sendMessage($phone,'لقد تم إنجاز الفيديو يمكنك الاستلام من الموقع ');
+            WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب الخاص بك المقدم من قبل منصة vidlx برجاء المتابعه ' . route('details.order',$order->id));
         }
 
         if ( $request->status === 'editing' || $request->status === 'delivered') {
@@ -109,8 +109,8 @@ class BackendOrderController extends Controller
             }
 
             $phone= ltrim($order->user->phone, '+');
+            WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب من قبل صانع المحتوى '. $order->creator->name . 'وجاري العمل على تحسينه من قبل المصمم , منصه vidlx ');
 
-            WhatsappService::sendMessage($phone,'الفيديو الان لدى المصمم ');
 
         }
         // Flash success message

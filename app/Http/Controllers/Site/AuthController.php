@@ -41,7 +41,7 @@ class AuthController extends Controller
         session(['user_id' => $user->id]);
         $phone= ltrim($user->phone, '+');
 
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
         return redirect()->route('verification-code');
     }
 
@@ -106,7 +106,7 @@ class AuthController extends Controller
         $user->save();
         $phone= ltrim($user->phone, '+');
 
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
     }
