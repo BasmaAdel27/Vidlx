@@ -28,7 +28,6 @@
                             </p>
 
 
-
                             <!--appear only when user is browsing -->
                             @guest
                                 <div class="button-contain">
@@ -69,41 +68,41 @@
                         <span> Vidlx </span>
                     </h1>
                 </div>
-            @if($services->isNotEmpty())
-                <div class="row">
-                    @foreach($services as $service)
-                        <div class="col-lg-4 col-12 mb-3">
-                            <div class="box">
-                                <div class="image-contain">
-                                    <img
-                                        src="{{$service->getServiceImage()}}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
-                                </div>
+                @if($services->isNotEmpty())
+                    <div class="row">
+                        @foreach($services as $service)
+                            <div class="col-lg-4 col-12 mb-3">
+                                <div class="box">
+                                    <div class="image-contain">
+                                        <img
+                                            src="{{$service->getServiceImage()}}"
+                                            loading="lazy"
+                                            alt=""
+                                        />
+                                    </div>
 
-                                <div class="contain">
-                                    <h2>{{$service->title}}</h2>
+                                    <div class="contain">
+                                        <h2>{{$service->title}}</h2>
 
-                                    <p>
-                                        {{$service->description}}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-                        @else
-                        <div class="row empty">
-                            <div class="col-lg-6 col-12 mx-auto">
-                                <div class="empty-data">
-                                    <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />
-                                    <h2>لا يوجد بيانات لعرضها</h2>
+                                        <p>
+                                            {{$service->description}}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="row empty">
+                        <div class="col-lg-6 col-12 mx-auto">
+                            <div class="empty-data">
+                                <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt=""/>
+                                <h2>لا يوجد بيانات لعرضها</h2>
+                            </div>
                         </div>
+                    </div>
 
-                       @endif
+                @endif
 
             </div>
         </section>
@@ -233,20 +232,20 @@
                             الكل
                         </a>
                     </li>
-                @foreach($categories as $category)
-                    <li class="nav-item" role="presentation">
-                        <a
-                            class="nav-link category-link"
-                            id="category-{{$category->id}}"
-                            data-category-id="{{$category->id}}"
-                            data-toggle="tab"
-                            role="tab"
-                            aria-selected="false"
-                        >
-                            {{$category->name}}
-                        </a>
-                    </li>
-                @endforeach
+                    @foreach($categories as $category)
+                        <li class="nav-item" role="presentation">
+                            <a
+                                class="nav-link category-link"
+                                id="category-{{$category->id}}"
+                                data-category-id="{{$category->id}}"
+                                data-toggle="tab"
+                                role="tab"
+                                aria-selected="false"
+                            >
+                                {{$category->name}}
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
 
                 <div class="tab-content" id="myTabContent">
@@ -257,29 +256,28 @@
                         aria-labelledby="home-tab"
                     >
                         @if($galleries->isNotEmpty())
-                        <div class="swiper swiper-gallery">
-                            <div class="swiper-wrapper" id="gallery">
-                                @foreach($galleries as $gallery)
-                                    <div class="swiper-slide">
-                                        <a
-                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"
-                                            data-fancybox="images"
-                                            class="gallery-box"
-                                            target="_blank"
-                                        >
-                                            <video class="gallery-img" controls>
-                                                <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
-                                                        type="video/mp4">
-                                                Your browser does not support the video tag.
-                                            </video>
+                            <div class="swiper swiper-gallery">
+                                <div class="swiper-wrapper" id="gallery">
+                                    @foreach($galleries as $gallery)
+                                        <div class="swiper-slide">
+                                            <a
+                                                href="{{ $gallery->getFirstMediaUrl('galleries')}}"
+                                                data-fancybox="images"
+                                                class="gallery-box"
+                                                target="_blank">
+                                                <video class="gallery-img" controls>
+                                                    <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
+                                                            type="video/mp4">
+                                                    Your browser does not support the video tag.
+                                                </video>
 
-                                    </a>
+                                            </a>
+                                        </div>
+
+                                    @endforeach
                                 </div>
-
-                                @endforeach
                             </div>
-                        </div>
-                            @else
+                        @else
                             <div class="row empty">
                                 <div class="col-lg-6 col-12 mx-auto">
                                     <div class="empty-data">
@@ -369,9 +367,12 @@
 
                                 <div class="form-icon select-data">
                                     <select name="categories[]" class="form-control px-2" id="categorySelect" multiple>
-                                        <option value="all" {{ request('categories') == 'all' ? 'selected' : '' }}>الكل</option>
+                                        <option value="all" {{ request('categories') == 'all' ? 'selected' : '' }}>
+                                            الكل
+                                        </option>
                                         @foreach($categories as $category)
-                                            <option value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
+                                            <option
+                                                value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -495,7 +496,7 @@
             });
 
 
-            $('.category-link').on('click', function(event) {
+            $('.category-link').on('click', function (event) {
                 event.preventDefault(); // Prevent the default link behavior
 
                 let categoryId = $(this).data('category-id');
@@ -510,14 +511,14 @@
                     data: {
                         category_id: categoryId,
                     },
-                    success: function(response) {
+                    success: function (response) {
                         // Clear the current gallery content
                         $('#gallery').empty();
                         $('.empty').remove();
                         // Check if there are items in the response
                         if (response.length > 0) {
                             // Loop through each item and append it to the gallery
-                            response.forEach(function(item) {
+                            response.forEach(function (item) {
                                 let slideHtml = `
                 <div class="swiper-slide">
                     <a href="${item.mediaUrl}" data-fancybox="images" class="gallery-box" target="_blank">
@@ -549,23 +550,23 @@
                             $('#home').append(noDataHtml);
                         }
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error("Error fetching category data:", error);
                     }
                 });
             });
 
 
-                document.querySelector('form').addEventListener('submit', function(event) {
+            document.querySelector('form').addEventListener('submit', function (event) {
                 const inputs = this.querySelectorAll('input, select');
                 inputs.forEach(input => {
-                if (!input.value) {
-                input.setAttribute('disabled', 'disabled');
-            }
-            });
+                    if (!input.value) {
+                        input.setAttribute('disabled', 'disabled');
+                    }
+                });
             });
 
-    });
+        });
 
     </script>
 @endpush
