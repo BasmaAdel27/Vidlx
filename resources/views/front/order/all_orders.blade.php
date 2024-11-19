@@ -92,19 +92,28 @@
                                                         $cancellationPeriod=$duration_setting->value;
                                                         $cancellationDeadline = \Carbon\Carbon::parse($current_order->created_at)->addMinutes($cancellationPeriod);                                                        ?>
                                                     <li>
+                                                        @if($current_order->status == 'new')
+
                                                         <span class="name"> يمكنك الإلغاء خلال: </span>
-                                                        <span class="data primary-color" id="countdown_{{$current_order->id}}"></span>
+                                                            <span class="data primary-color" id="countdown_{{$current_order->id}}"></span>
+                                                        @endif
                                                     </li>
                                                 </ul>
                                             </div>
                                             @if(now() < $cancellationDeadline)
+                                                @if($current_order->status == 'new')
                                                 <!-- If before deadline, show the cancel button -->
                                                 <a href="#"
                                                    data-toggle="modal"
-                                                   data-target="#cancelOrderModal"
+                                                   data-target="#cancelOrderModal_{{$current_order->id}}"
                                                    class="custom-btn danger-btn small-btn">
                                                     <span> إلغاء الخدمة </span>
                                                 </a>
+                                                @else
+                                                    <div class="custom-btn gray-btn small-btn">
+                                                        <span> إلغاء الخدمة </span>
+                                                    </div>
+                                                @endif
                                             @else
                                                 <!-- If after deadline, show a disabled or gray button -->
                                                 <div class="custom-btn gray-btn small-btn">
@@ -201,9 +210,10 @@
             </div>
         </section>
     </main>
+    @foreach($current_orders as $current_order)
     <div
         class="modal fade"
-        id="cancelOrderModal"
+        id="cancelOrderModal_{{$current_order->id}}"
         tabindex="-1"
         aria-labelledby="cancelOrderModalLabel"
         aria-hidden="true"
@@ -242,7 +252,7 @@
             </div>
         </div>
     </div>
-
+    @endforeach
 @endsection
 @push('scripts')
     <script>

@@ -29,9 +29,9 @@
 			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener active" data-opentab="general-tab">
 				<span  class="fal fa-wrench me-2"></span>	عام
 			</div>
-			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="appearance-tab">
-				<span  class="fal fa-paint-roller me-2"></span>	مظهر
-			</div>
+{{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="appearance-tab">--}}
+{{--				<span  class="fal fa-paint-roller me-2"></span>	مظهر--}}
+{{--			</div>--}}
 			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="links-tab">
 				<span  class="fal fa-link me-2"></span>	روابط
 			</div>
@@ -46,9 +46,9 @@
 {{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="codes-tab">--}}
 {{--				<span  class="fal fa-code me-2"></span>	أكواد--}}
 {{--			</div>--}}
-			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="others-tab">
-				<span  class="fal fa-cogs me-2"></span>	اخرى
-			</div>
+{{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="others-tab">--}}
+{{--				<span  class="fal fa-cogs me-2"></span>	اخرى--}}
+{{--			</div>--}}
 		</div>
 	 	<form class="col-12 row " id="validate-form" method="POST" action="{{route('admin.settings.update')}}" enctype="multipart/form-data" >
 	 	@csrf
@@ -130,14 +130,14 @@
 		 		</div>
                 <div class="col-12 px-0 d-flex mb-3 row pb-3">
                     <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-                        مدة إلغاء الطلب
+                        مدة إلغاء الطلب (بالدقائق)
                     </div>
                     <div class="col-12 col-lg-9 px-2">
                         <input type="number" class="form-control" placeholder="برجاء إدخال المده بالدقائق"   name="settings[duration_to_cancel]" min="1" required value="{{$settings['duration_to_cancel']}}">		 			</div>
                 </div>
                 <div class="col-12 px-0 d-flex mb-3 row pb-3">
                     <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-                        مدة تسليم الفيديو
+                        مدة تسليم الفيديو (بالايام)
                     </div>
                     <div class="col-12 col-lg-9 px-2">
                         <input type="number" class="form-control" placeholder="برجاء إدخال المده بالايام"   name="settings[delivered_time]" min="1" required value="{{$settings['delivered_time']}}">
@@ -145,7 +145,7 @@
                 </div>
                 <div class="col-12 px-0 d-flex mb-3 row pb-3">
                     <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-                        نسبة الريح
+                        نسبة الريح %
                     </div>
                     <div class="col-12 col-lg-9 px-2">
                         <input type="number" class="form-control" placeholder="برجاء إدخال نسبه الربح %" min="0" id="cancel_duration" name="settings[profit_ratio]"  required value="{{$settings['profit_ratio']}}">

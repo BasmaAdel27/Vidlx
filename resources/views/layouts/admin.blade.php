@@ -355,7 +355,7 @@
                                                 <span class="fal fa-edit px-2" style="width: 28px;font-size: 15px;"></span> الطلبات لدى مصمم الفيديو</a></li>
                                         <li><a href="{{route('admin.orders.index',['status'=>'delivered'])}}" style="font-size: 14px;">
                                                 <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات المقبوله</a></li>
-                                        <li><a href="{{route('admin.orders.index',['status'=>'declined'])}}" style="font-size: 14px;">
+                                        <li><a href="{{route('admin.orders.index',['status'=>'canceled'])}}" style="font-size: 14px;">
                                                 <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات الملغيه </a></li>
 
                                 </ul>
@@ -601,7 +601,7 @@
 
 
 
-
+                    @if(auth()->user()->type == 'creator')
                     <div class="btn-group" id="notificationDropdown">
 
                         <div class="col-12 px-0 d-flex justify-content-center align-items-center btn  " style="width: 55px;height: 55px;" data-bs-toggle="dropdown" aria-expanded="false" id="dropdown-notifications">
@@ -628,6 +628,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                     <div class="col-12 px-0 d-flex justify-content-center align-items-center  dropdown"  style="width: 55px;height: 55px;" >
                         <div style="width: 55px;height: 55px;cursor: pointer;" data-bs-toggle="dropdown" aria-expanded="false" class="d-flex justify-content-center align-items-center cursor-pointer">
                             <img src="{{auth()->user()->getUserAvatar()}}" style="padding: 10px;border-radius: 50%;width: 55px;height: 55px;">

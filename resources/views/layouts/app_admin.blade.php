@@ -11,7 +11,7 @@
 
     {!!$settings['header_code']!!}
     @livewireStyles
-    @if(auth()->check())
+    @if(auth()->check() && auth()->user()->type == 'creator')
         @php
             if(session('seen_notifications')==null)
                 session(['seen_notifications'=>0]);

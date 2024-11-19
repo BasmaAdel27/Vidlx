@@ -41,7 +41,7 @@ class AuthController extends Controller
         session(['user_id' => $user->id]);
         $phone= ltrim($user->phone, '+');
 
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
         return redirect()->route('verification-code');
     }
 
@@ -106,7 +106,7 @@ class AuthController extends Controller
         $user->save();
         $phone= ltrim($user->phone, '+');
 
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
     }
@@ -257,11 +257,12 @@ class AuthController extends Controller
         $user=User::find(session('user_id'));
         if ($request->hasFile('video')) {
             $user->clearMediaCollection('videos');
-            $video = $user->addMedia($request->file('video'))->toMediaCollection('galleries');
+            $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
             $user->creator->update(['video' => $video->id . '/' . $video->file_name]);
         }
-        $user->creator->step='2';
-        $user->save();
+        $creator=Creator::where('user_id',$user->id)->first();
+        $creator->step='2';
+        $creator->save();
         return view('front.auth.processing-message');
 
 

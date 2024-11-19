@@ -34,7 +34,7 @@ class PasswordResetController extends Controller
         session(['email' => $request->email]);
 
         $phone= ltrim($user->phone, '+');
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
 
         return redirect()->route('site.password.verify');
     }
@@ -78,7 +78,7 @@ class PasswordResetController extends Controller
 
         $phone= ltrim($user->phone, '+');
 
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك هو '.$user->otp);
+        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
 
         $errorMessage = '';
         return view('front.auth.passwords.verification_otp', compact('user', 'errorMessage'));

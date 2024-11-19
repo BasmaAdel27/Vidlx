@@ -200,6 +200,7 @@
                                 </a>
                             </li>
                             @endforeach
+                            @if($orders->isNotEmpty())
                             @foreach($orders as $order)
                                     @if($order->hasMedia('product_video'))
                                         @foreach($order->getMedia('product_video') as $order_video)
@@ -227,7 +228,7 @@
 
                             @endif
                             @endforeach
-
+                                @endif
                         </ul>
                     </div>
                 </div>

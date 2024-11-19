@@ -71,10 +71,15 @@ class BackendVideoController extends Controller
      */
     public function destroy($video)
     {
-        $media=Media::find($video);
 
-        $media->delete();
+        $user=auth()->user();
+        $mediaItem = $user->getMedia('videos')->where('id', $video)->first();
 
+        if ($mediaItem) {
+            // Delete the media item from the database and storage
+            $mediaItem->delete();
+        }
+        toastr()->success(__('utils/toastr.successful_process_message'));
 
         return redirect()->back();
 

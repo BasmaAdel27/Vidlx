@@ -7,6 +7,10 @@ use App\Http\Requests\Admin\OrderRequest;
 use App\Models\CreatorWallet;
 use App\Models\Order;
 use App\Models\Setting;
+use App\Models\User;
+use App\Notifications\DeliveredOrder;
+use App\Notifications\OrderAtCreator;
+use App\Notifications\OrderAtEditor;
 use App\Services\WhatsappService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -41,7 +45,7 @@ class BackendOrderController extends Controller
             'delivered' => Order::DELIVERED,
         ];
 
-        $status = $statusMap[$request->status] ?? Order::DECLINED;
+        $status = $statusMap[$request->status] ?? Order::CANCELED;
 
 // Apply status condition and paginate the results
         $orders = $query->where('status', $status)->latest()->paginate();
@@ -70,12 +74,6 @@ class BackendOrderController extends Controller
 
         $order->status = $request->status;
 
-        if (auth()->user()->hasRole('editor')) {
-            $order->editor_id = auth()->id();
-            $phone= ltrim($order->user->phone, '+');
-            WhatsappService::sendMessage($phone,'لقد تم إنجاز الفيديو يمكنك الاستلام من الموقع ');
-        }
-
         if ( $request->status === 'editing' || $request->status === 'delivered') {
             $request->validate([
                 'product_video' => 'required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg',
@@ -88,11 +86,17 @@ class BackendOrderController extends Controller
 
 
         }
+        if (auth()->user()->hasRole('editor')) {
+            $order->editor_id = auth()->id();
 
+        }
         // Save the updated order
         $order->save();
-
-        if ($order->status == 'editing'){
+         if ($order->status == 'creating'){
+             $user=User::find($order->user->id);
+             $user->notify(new OrderAtCreator($order));
+         }
+        elseif ($order->status == 'editing'){
             $creator_wallet=CreatorWallet::where('user_id',$order->creator->id)->first();
             $profit_ratio=Setting::where('key','profit_ratio')->first();
             $profit_value=$order->creator->creator->price * ($profit_ratio->value / 100);
@@ -109,9 +113,18 @@ class BackendOrderController extends Controller
             }
 
             $phone= ltrim($order->user->phone, '+');
+            WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب من قبل صانع المحتوى '. $order->creator->name . 'وجاري العمل على تحسينه من قبل المصمم , منصه vidlx ');
 
-            WhatsappService::sendMessage($phone,'الفيديو الان لدى المصمم ');
+            $user=User::find($order->user->id);
+            $user->notify(new OrderAtEditor($order));
 
+        }elseif ($order->status == 'delivered'){
+
+             $phone= ltrim($order->user->phone, '+');
+             WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب الخاص بك المقدم من قبل منصة vidlx برجاء المتابعه ' . route('details.order',$order->id));
+
+             $user=User::find($order->user->id);
+             $user->notify(new DeliveredOrder($order));
         }
         // Flash success message
         toastr()->success(__('utils/toastr.successful_process_message'));

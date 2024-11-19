@@ -92,6 +92,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/all-orders', [OrderController::class, 'allOrders'])->name('get.allOrders');
     Route::get('/decline-order/{order_id}', [OrderController::class, 'declineOrder'])->name('decline.order');
     Route::get('/order-details/{order_id}', [OrderController::class, 'showOrder'])->name('details.order');
+    Route::get('/site/notifications', [FrontController::class, 'notifications'])->name('site.notifications');
 
 });
 
