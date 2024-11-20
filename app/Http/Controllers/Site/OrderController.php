@@ -57,8 +57,7 @@ class OrderController extends Controller
             $order->update(['product_logo' => $image->id . '/' . $image->file_name]);
         }
 
-        $creator = User::find($request->creator_id);
-        $creator->notify(new CreateOrder ($order));
+
         return redirect()->route('payment',['order'=>$order->id]);
     }
 
