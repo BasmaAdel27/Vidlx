@@ -147,18 +147,20 @@ class AuthController extends Controller
             if ($user->blocked) {
                 return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
             }
-
+            $creator=Creator::where('user_id',$user->id)->first();
+            if ($user->type == 'creator' && !$creator){
+                return redirect()->route('register-additional');
+            }
 
             // Redirect based on creator step if user is a creator
             if ($user->type === 'creator') {
-                switch ($user->creator->step) {
+                switch ($user->creator?->step) {
                     case '2':
                         return view('front.auth.processing-message');
                     case '4':
                         session(['user_id'=>$user->id]);
                         return view('front.auth.update_video');
                 }
-
                 // If OTP is required, redirect to verification code page
 
             }
@@ -170,6 +172,7 @@ class AuthController extends Controller
             if ($user->hasRole('superadmin') || $user->hasRole('admin') || $user->hasRole('editor')){
                 return redirect()->route('admin.index');
             }
+
             return $this->redirectUserByType(Auth::user());
         }
            // Return error if authentication fails
