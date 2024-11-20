@@ -40,9 +40,9 @@ class BackendCreatorController extends Controller
                     ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
         })->with(['roles'])
-        ->whereHas('creator', function ($query) use ($request) {
-            $query->where('step', '3');
-        })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
+            ->whereHas('creator', function ($query) use ($request) {
+                $query->where('step', '3');
+            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
 
         return view('admin.creators.index', compact('creators'));
     }
@@ -234,22 +234,22 @@ class BackendCreatorController extends Controller
     }
 
 
-     public function creatorsAcceptance(Request $request)
-     {
-         $creators = User::where(function ($q) use ($request) {
-             if ($request->id != null)
-                 $q->where('id', $request->id);
-             if ($request->q != null)
-                 $q->where('name', 'LIKE', '%' . $request->q . '%')
-                     ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
-                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
-         })->with(['roles'])
-             ->whereHas('creator', function ($query) use ($request) {
-                 $query->whereIn('step',['2','4']);
-             })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
-         return view('admin.creators.creatorsAcceptance',compact('creators'));
+    public function creatorsAcceptance(Request $request)
+    {
+        $creators = User::where(function ($q) use ($request) {
+            if ($request->id != null)
+                $q->where('id', $request->id);
+            if ($request->q != null)
+                $q->where('name', 'LIKE', '%' . $request->q . '%')
+                    ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
+                    ->orWhere('email', 'LIKE', '%' . $request->q . '%');
+        })->with(['roles'])
+            ->whereHas('creator', function ($query) use ($request) {
+                $query->whereIn('step',['2','4']);
+            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
+        return view('admin.creators.creatorsAcceptance',compact('creators'));
 
-     }
+    }
 
     public function acceptCreator($creator_id)
     {
@@ -305,10 +305,14 @@ class BackendCreatorController extends Controller
         $creator->update([
             'step' => '4',
             'reason_for_reject'=>$request->reason_for_reject,
-            ]);
+        ]);
 
         $phone= ltrim($creator->user->phone, '+');
-        WhatsappService::sendMessage($phone, 'تم رفض حسابك لهذا السبب: ' . $creator->reason_for_reject . ' يمكنك تسجيل الدخول واستكمال البيانات مره اخرى من خلال الرابط التالي: ' . route('show.login'));
+        $reason = $creator->reason_for_reject;
+        $login_route = route('show.login');
+
+        WhatsappService::sendMessage($phone, 'تم رفض حسابك لهذا السبب: ' . $reason .
+            ' برجاء تسجيل الدخول والمحاولة مرة اخرى');
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
