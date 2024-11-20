@@ -76,7 +76,7 @@ class FrontController extends Controller
     $user=User::find(auth()->id());
         $validator=Validator::make($request->all(),[
             'name'=>"required|string|min:2",
-            'phone'=>"required|unique:users,phone",
+            'phone'=>"required|unique:users,phone,".$user->id,
             'email'=>"required|unique:users,email,".$user->id,
             'avatar'=> 'nullable|image|max:10000',
             'gender' => 'required',
