@@ -58,6 +58,9 @@
 
                                 <input type="text" class="form-control" placeholder="أدخل بريدك الإلكترونى" name="email" />
                             </div>
+                            @error('email')
+                            <small class="error">{{$message}}</small>
+                            @enderror
                         </div>
 
                         <button type="submit"  class="custom-btn primary-btn w-100 mb-2">
