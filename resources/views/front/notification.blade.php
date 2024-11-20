@@ -8,7 +8,7 @@
                     الإشعارات
                 </h1>
             </div>
-
+            @if($notifications->isNotEmpty())
             <div class="row">
                 @foreach($notifications as $notification)
                 <div class="col-12 mb-3">
@@ -37,6 +37,16 @@
             <div class="col-12">
                 {{$notifications->links()}}
             </div>
+            @else
+                <div class="row empty">
+                    <div class="col-lg-6 col-12 mx-auto">
+                        <div class="empty-data">
+                            <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />
+                            <h2>لا يوجد بيانات لعرضها</h2>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
     </section>
 </main>
