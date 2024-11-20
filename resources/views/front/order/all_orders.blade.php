@@ -122,6 +122,9 @@
                                             @endif
                                         </div>
                                         @endforeach
+                                            <div class="col-12">
+                                                {{$current_orders->links()}}
+                                            </div>
                                         @else
                                             <div class="row empty">
                                                 <div class="col-lg-6 col-12 mx-auto">
@@ -190,6 +193,9 @@
                                             @endif
                                         </div>
                                         @endforeach
+                                            <div class="col-12">
+                                                {{$last_orders->links()}}
+                                            </div>
                                         @else
                                             <div class="row empty">
                                                 <div class="col-lg-6 col-12 mx-auto">

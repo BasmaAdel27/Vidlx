@@ -200,7 +200,7 @@
                                     </a>
                                 </div>
                             </div>
-
+                        @if($order->getFirstMediaUrl('product_logo'))
                             <div class="col-lg-6 col-12 mb-2">
                                 <div class="data-contain between-data">
                                     <span class="name"> الشعار: </span>
@@ -215,7 +215,7 @@
                                     </a>
                                 </div>
                             </div>
-
+                            @endif
                             <div class="col-12 mb-2">
                                 <div class="data-contain">
                                     <span class="name"> الوصف: </span>

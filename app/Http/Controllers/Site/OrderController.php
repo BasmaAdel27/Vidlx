@@ -65,8 +65,8 @@ class OrderController extends Controller
 
     public function allOrders()
     {
-        $current_orders=Order::wherein('status',[Order::NEW , Order::CREATING , Order::EDITING])->orderBy('created_at','desc')->get();
-        $last_orders=Order::wherein('status',[Order::DELIVERED , Order::DECLINED, Order::CANCELED])->orderBy('created_at','desc')->get();
+        $current_orders=Order::wherein('status',[Order::NEW , Order::CREATING , Order::EDITING])->orderBy('created_at','desc')->paginate('5');
+        $last_orders=Order::wherein('status',[Order::DELIVERED , Order::DECLINED, Order::CANCELED])->orderBy('created_at','desc')->paginate('5');
         $count=count($current_orders) + count($last_orders);
 
         return view('front.order.all_orders',compact('current_orders','last_orders','current_orders','count'));
@@ -81,6 +81,9 @@ class OrderController extends Controller
 
         $creator=User::find($order->creator->id);
         $creator->notify(new CancelOrder($order));
+
+        $phone= ltrim($creator->phone, '+');
+        WhatsappService::sendMessage($phone,'لقد قام '. $order->user->name . 'بإلغاء الطلب المقدم من منصة vidlx');
         return redirect()->back();
     }
 
