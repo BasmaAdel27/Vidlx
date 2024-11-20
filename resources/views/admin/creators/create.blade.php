@@ -185,7 +185,7 @@
                                     <option >اختر من فضلك</option>
                                     @foreach($filming_locations as $filming_location)
                                     <option
-                                        value="{{$filming_location->id}}" {{ in_array($filming_location->name, old('filming_locations', [])) ? 'selected' : '' }}>
+                                        value="{{$filming_location->id}}" {{ in_array($filming_location->id, old('filming_locations', [])) ? 'selected' : '' }}>
                                         {{$filming_location->name}}
                                     </option>
                                     @endforeach

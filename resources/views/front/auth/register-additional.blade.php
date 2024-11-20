@@ -107,8 +107,7 @@
                             @csrf
                             <div class="tab-content" id="myTabContent">
                                 <div
-                                    class="tab-pane fade show active"
-                                    id="home"
+                                    class="tab-pane fade show {{ $errors->isEmpty() ? 'active' : ($errors->hasAny(['nationality', 'country_id', 'city_id', 'address', 'bio', 'gender', 'birth_of_date']) ? 'active' : '') }}"                                    id="home"
                                     role="tabpanel"
                                     aria-labelledby="home-tab"
                                 >
@@ -123,6 +122,7 @@
                                                         class="form-control px-2"
                                                         id="nationality"
                                                         name="nationality"
+                                                        value="{{old('nationality')}}"
                                                     />
                                                 </div>
                                                 @error('nationality')
@@ -136,51 +136,45 @@
                                         <div class="col-lg-6 col-12">
                                             <div class="form-group">
                                                 <label for="countries"> دولة الإقامة </label>
-
                                                 <div class="form-icon select-data">
-                                                    <select
-                                                        name="country_id"
-                                                        id="country_id"
-                                                        class="form-control px-2"
-                                                    >
+                                                    <select name="country_id" id="country_id" class="form-control px-2">
                                                         <option value="">دولة الإقامة</option>
-
-                                                    @foreach($countries as $country)
-                                                        <option value="{{$country->id}}">{{$country->name}}</option>
-                                                     @endforeach
+                                                        @foreach($countries as $country)
+                                                            <option value="{{ $country->id }}"
+                                                                {{ old('country_id') == $country->id ? 'selected' : '' }}>
+                                                                {{ $country->name }}
+                                                            </option>
+                                                        @endforeach
                                                     </select>
                                                 </div>
-
                                                 @error('country_id')
-                                                <small class="error">
-                                                    {{$message}}
-                                                </small>
+                                                <small class="error">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
-
                                         <div class="col-lg-6 col-12">
                                             <div class="form-group">
                                                 <label for="city_id"> مدينة الإقامة </label>
-
                                                 <div class="form-icon select-data">
-                                                    <select
-                                                        name="city_id"
-                                                        id="city_id"
-                                                        class="form-control px-2"
-                                                    >
+                                                    <select name="city_id" id="city_id" class="form-control px-2">
                                                         <option value="">مدينة الإقامة</option>
-
+                                                        <!-- Dynamically populate cities based on the selected country -->
+                                                        @if(old('country_id') && isset($cities))
+                                                            @foreach($cities as $city)
+                                                                <option value="{{ $city->id }}"
+                                                                    {{ old('city_id') == $city->id ? 'selected' : '' }}>
+                                                                    {{ $city->name }}
+                                                                </option>
+                                                            @endforeach
+                                                        @endif
                                                     </select>
                                                 </div>
-
                                                 @error('city_id')
-                                                <small class="error">
-                                                    {{$message}}
-                                                </small>
+                                                <small class="error">{{ $message }}</small>
                                                 @enderror
                                             </div>
                                         </div>
+
 
                                         <div class="col-12">
                                             <div class="form-group">
@@ -196,6 +190,7 @@
                                                         placeholder="أدخل العنوان بالتفصيل"
                                                         id="address"
                                                         name="address"
+                                                        value="{{old('address')}}"
                                                     />
                                                 </div>
 
@@ -219,7 +214,7 @@
                                                         placeholder=""
                                                         id="bio"
                                                         name="bio"
-                                                    ></textarea>
+                                                    >{{old('bio')}}</textarea>
                                                 </div>
 
                                                 @error('bio')
@@ -249,9 +244,9 @@
                                                     >
                                                         <option value="">الجنس</option>
 
-                                                        <option value="male">ذكر</option>
+                                                        <option value="male" {{old('male') == 'male' ? 'selected' : ''}}>ذكر</option>
 
-                                                        <option value="female">أنثى</option>
+                                                        <option value="female" {{old('female') == 'female' ? 'selected' : ''}}>أنثى</option>
                                                     </select>
                                                 </div>
 
@@ -281,6 +276,7 @@
                                                         placeholder="تاريخ الميلاد"
                                                         id="birth_of_date"
                                                         name="birth_of_date"
+                                                        value="{{old('birth_of_date')}}"
                                                     />
                                                 </div>
                                                 @error('birth_of_date')
@@ -299,6 +295,7 @@
                                             id="remain"
                                             class="radio-check"
                                             value="1"
+                                            {{old('accept_gifts') == '1' ? 'checked' : ''}}
                                         />
 
                                         <label class="radio-title" for="remain">
@@ -318,7 +315,7 @@
                                 </div>
 
                                 <div
-                                    class="tab-pane fade"
+                                    class="tab-pane fade show {{ $errors->hasAny(['price', 'method_of_filming', 'filming_locations', 'categories']) ? 'active' : '' }}"
                                     id="profile"
                                     role="tabpanel"
                                     aria-labelledby="profile-tab"
@@ -332,6 +329,7 @@
                                                 class="form-control px-2"
                                                 placeholder="من"
                                                 name="price"
+                                                value="{{old('price')}}"
                                             />
 
                                             <span class="data"> $ </span>
@@ -350,8 +348,8 @@
                                                 <option value="">
                                                     إختر طريقة التصوير
                                                 </option>
-                                                    <option value="mobile">هاتف</option>
-                                                    <option value="camera">كاميرا</option>
+                                                    <option value="mobile" {{old('method_of_filming') == 'mobile' ? 'selected' : ''}}>هاتف</option>
+                                                    <option value="camera" {{old('method_of_filming') == 'camera' ? 'selected' : ''}}>كاميرا</option>
                                             </select>
                                         </div>
                                         @error('method_of_filming')
@@ -370,7 +368,8 @@
                                                     إختر اماكن التصوير
                                                 </option>
                                                 @foreach($filming_locations as $filming_location)
-                                                <option value="{{$filming_location->id}}">
+                                                <option value="{{$filming_location->id}}"
+                                                {{is_array(old('filming_locations')) && in_array($filming_location->id, old('filming_locations'))}}>
                                                     {{$filming_location->name}}
                                                 </option>
                                                 @endforeach
@@ -390,7 +389,10 @@
                                             <select name="categories[]" class="form-control px-2" id="" multiple>
                                                 <option value="">مواضيع تفضل العمل بها</option>
                                                 @foreach($categories as $category)
-                                                <option value="{{$category->id}}">{{$category->name}}</option>
+                                                <option value="{{$category->id}}"
+                                                {{is_array(old('categories')) && in_array($category->id, old('categories'))
+}}>
+                                                    {{$category->name}}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -411,7 +413,7 @@
                                 </div>
 
                                 <div
-                                    class="tab-pane fade"
+                                    class="tab-pane fade show {{ $errors->hasAny(['instagram', 'linkedin', 'snapchat', 'twitter']) ? 'active' : '' }}"
                                     id="profile2"
                                     role="tabpanel"
                                     aria-labelledby="profile2-tab"
@@ -432,6 +434,7 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="instagram"
+                                                value="{{old('instagram')}}"
                                             />
                                         </div>
                                         @error('instagram')
@@ -452,6 +455,8 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="linkedin"
+                                                value="{{old('linkedin')}}"
+
                                             />
                                         </div>
                                         @error('linkedin')
@@ -472,6 +477,7 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="snapchat"
+                                                value="{{old('snapchat')}}"
                                             />
                                         </div>
                                         @error('snapchat')
@@ -493,6 +499,8 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="twitter"
+                                                value="{{old('twitter')}}"
+
                                             />
                                         </div>
                                         @error('twitter')
@@ -512,8 +520,7 @@
                                 </div>
 
                                 <div
-                                    class="tab-pane fade"
-                                    id="profile3"
+                                    class="tab-pane fade show {{ $errors->hasAny(['video']) ? 'active' : '' }}"                                    id="profile3"
                                     role="tabpanel"
                                     aria-labelledby="profile3-tab"
                                 >
@@ -701,5 +708,25 @@
 
 
 </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get all tab panes
+            const tabs = document.querySelectorAll('.tab-pane');
+            const errorsExist = Array.from(tabs).some(tab => tab.classList.contains('active'));
+
+            // If errors exist, find the active tab and make it visible
+            if (errorsExist) {
+                const activeTab = document.querySelector('.tab-pane.active');
+                const tabId = activeTab.id;
+
+                // Activate the corresponding tab
+                const tabLink = document.querySelector(`[href="#${tabId}"]`);
+                if (tabLink) {
+                    tabLink.click();
+                }
+            }
+        });
+
+    </script>
 @endpush
 
