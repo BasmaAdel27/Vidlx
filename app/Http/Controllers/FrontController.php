@@ -158,7 +158,7 @@ class FrontController extends Controller
     public function notifications()
     {
         $user = auth()->user();
-        $notifications = $user->notifications()->orderBy('created_at','DESC');
+        $notifications = $user->notifications()->orderBy('created_at','DESC')->paginate('10');
         $user->unreadNotifications->markAsRead();
         return view('front.notification',compact('notifications'));
     }
