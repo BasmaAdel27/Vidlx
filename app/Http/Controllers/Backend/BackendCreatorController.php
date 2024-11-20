@@ -278,7 +278,13 @@ class BackendCreatorController extends Controller
                     'description' => 'هذا هو وصف معرض العينة باللغة العربية.',
                 ],
             ]);
-           $video= $gallery->addMedia(public_path($creator->user->getFirstMediaUrl('videos')))->toMediaCollection('galleries');
+            $firstVideo = $creator->user->getFirstMedia('videos');
+
+            $videoPath = $firstVideo->getPath();
+            $video= $gallery->addMedia($videoPath)
+                ->preservingOriginal()
+                ->toMediaCollection('galleries');
+
             $gallery->update(['video' => $video->id . '/' . $video->file_name]);
 
         }
@@ -302,11 +308,7 @@ class BackendCreatorController extends Controller
             ]);
 
         $phone= ltrim($creator->user->phone, '+');
-        WhatsappService::sendMessage(
-            $phone,
-            'تم رفض حسابك لهذا السبب: ' . $creator->reason_for_reject .
-            ' يمكنك تسجيل الدخول واستكمال البيانات مره اخرى من خلال الرابط التالي: ' . route('show.login')
-        );
+        WhatsappService::sendMessage($phone, 'تم رفض حسابك لهذا السبب: ' . $creator->reason_for_reject . ' يمكنك تسجيل الدخول واستكمال البيانات مره اخرى من خلال الرابط التالي: ' . route('show.login'));
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
