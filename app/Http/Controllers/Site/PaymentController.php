@@ -66,7 +66,7 @@ class PaymentController extends Controller
         $creator_phone= ltrim($order->creator->phone, '+');
         $user_phone= ltrim($order->user->phone, '+');
         WhatsappService::sendMessage($creator_phone,'لقد قام '. $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
-        WhatsappService::sendMessage($user_phone,'تم تقديم الطلب لصانع المحتوى '. $order->creator->name . 'من منصة vidlx برجاء الانتظار حتى بتم فحص الطلب والعمل عليه ');
+        WhatsappService::sendMessage($user_phone,'تم تقديم الطلب لصانع المحتوى '. $order->creator->name . ' من منصة vidlx برجاء الانتظار حتى يتم فحص الطلب والعمل عليه');
 
         $creator=User::find($order->creator->id);
         $creator->notify(new CreateOrder($order));

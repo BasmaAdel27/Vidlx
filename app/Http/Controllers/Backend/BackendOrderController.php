@@ -113,7 +113,7 @@ class BackendOrderController extends Controller
             }
 
             $phone= ltrim($order->user->phone, '+');
-            WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب من قبل صانع المحتوى '. $order->creator->name . 'وجاري العمل على تحسينه من قبل المصمم , منصه vidlx ');
+            WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب من قبل صانع المحتوى '. $order->creator->name . ' وجاري العمل على تحسينه من قبل المصمم , منصه vidlx  ');
 
             $user=User::find($order->user->id);
             $user->notify(new OrderAtEditor($order));
@@ -121,7 +121,7 @@ class BackendOrderController extends Controller
         }elseif ($order->status == 'delivered'){
 
              $phone= ltrim($order->user->phone, '+');
-             WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب الخاص بك المقدم من قبل منصة vidlx برجاء المتابعه ' . route('details.order',$order->id));
+             WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب الخاص بك المقدم من قبل منصة vidlx برجاء المتابعه ');
 
              $user=User::find($order->user->id);
              $user->notify(new DeliveredOrder($order));
