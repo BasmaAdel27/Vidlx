@@ -9,7 +9,7 @@
                     <div class="profile-data">
                         <div class="image-contain">
                             <img
-                                src="{{asset('site/assets/images/logo/icon.png')}}"
+                                src="{{$creator->user->getUserAvatar()}}"
                                 loading="lazy"
                                 alt=""
                             />
