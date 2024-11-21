@@ -27,7 +27,7 @@ class BackendGiftController extends Controller
                 })->orWhere('id', 'LIKE', '%' . $request->q . '%');
             });
         if (auth()->user()->hasRole('creator')){
-            $gifts=$query->where('user_id',auth()->id())->latest()->paginate();
+            $gifts=$query->where('creator_id',auth()->id())->latest()->paginate();
         }
          $gifts=$query->latest()->paginate();
         return view('admin.gifts.index', compact('gifts'));

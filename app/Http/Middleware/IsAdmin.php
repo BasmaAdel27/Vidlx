@@ -16,8 +16,8 @@ class IsAdmin
      */
     public function handle($request, Closure $next)
     {
-        if (\Auth::check() && \Auth::user()->hasrole('admin') || \Auth::user()->hasrole('creator')
-       || \Auth::user()->hasrole('editor')|| \Auth::user()->hasrole('superadmin')) {
+        if (\Auth::check() && \Auth::user()->hasRole('admin') || \Auth::user()->hasRole('creator')
+       || \Auth::user()->hasRole('editor')|| \Auth::user()->hasRole('superadmin')) {
             return $next($request);
         }
         abort(404);
