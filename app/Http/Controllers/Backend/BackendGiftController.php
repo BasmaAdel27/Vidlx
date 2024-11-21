@@ -42,7 +42,7 @@ class BackendGiftController extends Controller
         ]);
 
         $phone= ltrim($gift->user->phone, '+');
-        WhatsappService::sendMessage($phone,'لقد قام '. $gift->creator->name. ' بقبول الهديه التي قمت بإرسالها من خلال منصة vidlx , هنوان صانع المحتوى هو '. $gift->creator->address);
+        WhatsappService::sendMessage($phone,'لقد قام '. $gift->creator->name. ' بقبول الهديه التي قمت بإرسالها من خلال منصة vidlx , عنوان صانع المحتوى هو '. $gift->creator->creator->address);
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.gifts.index');
