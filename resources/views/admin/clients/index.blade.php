@@ -49,9 +49,6 @@
                             <th>الاسم</th>
                             <th>البريد الالكتروني</th>
                             <th>الجوال</th>
-                            <th>النوع</th>
-                            <th>تاريخ الميلاد</th>
-                            <th>الدوله</th>
                             <th>الحاله</th>
                             <th>تحكم</th>
                         </tr>
@@ -63,15 +60,7 @@
                                 <td>{{$client->name}}</td>
                                 <td>{{$client->email}}</td>
                                 <td>{{$client->phone}}</td>
-                                <td>
-                                    @if($client->gender == 'female')
-                                        انثى
-                                    @else
-                                        ذكر
-                                    @endif
-                                </td>
-                                <td>{{$client->birth_of_date}}</td>
-                                <td>{{$client->country?->name}}</td>
+
                                 <td>
                                     @if($client)
                                         <div class="form-switch">

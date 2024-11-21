@@ -76,7 +76,6 @@ class BackendCreatorController extends Controller
         $data = $creatorRequest->validated();
         $user = User::create([
             'name' => $data['name'],
-            'phone_code' => $data['phone_code'],
             'phone' => $data['phone'],
             'email' => $data['email'],
             'country_id' => $data['country_id'],
@@ -92,7 +91,8 @@ class BackendCreatorController extends Controller
         ]);
         $user->assignRole('creator');
         if ($creatorRequest->hasFile('avatar')) {
-            $image = $user->addMedia($creatorRequest->file('avatar'))->toMediaCollection('avatar');
+            $tempPath = $creatorRequest->file('avatar')->store('temp_files');
+            $image = $user->addMedia(storage_path('app/' . $tempPath))->toMediaCollection('avatar');
             $user->update(['avatar' => $image->id . '/' . $image->file_name]);
         }
 
@@ -101,11 +101,12 @@ class BackendCreatorController extends Controller
             'user_id' => $user->id,
             'method_of_filming' => $data['method_of_filming'],
             'price' => $data['price'],
-            'followers_num' => $data['followers_num'],
             'instagram' => $data['instagram'],
             'twitter' => $data['twitter'],
             'snapchat' => $data['snapchat'],
             'linkedin' => $data['linkedin'],
+            'accept_gifts'=>$data['accept_gifts'],
+            'address'=>$data['address'],
         ]);
         $creator->filming_locations = json_encode($creatorRequest->input('filming_locations'));
         $creator->categories = json_encode($creatorRequest->input('categories'));
@@ -149,7 +150,6 @@ class BackendCreatorController extends Controller
         $data = $creatorRequest->validated();
         $creator->update([
             'name' => $data['name'],
-            'phone_code' => $data['phone_code'],
             'phone' => $data['phone'],
             'email' => $data['email'],
             'country_id' => $data['country_id'],
@@ -173,11 +173,12 @@ class BackendCreatorController extends Controller
         $creator->creator->update([
             'method_of_filming' => $data['method_of_filming'],
             'price' => $data['price'],
-            'followers_num' => $data['followers_num'],
             'instagram' => $data['instagram'],
             'twitter' => $data['twitter'],
             'snapchat' => $data['snapchat'],
             'linkedin' => $data['linkedin'],
+            'accept_gifts'=>$data['accept_gifts'],
+            'address'=>$data['address'],
         ]);
         $creator->creator->filming_locations = json_encode($creatorRequest->input('filming_locations'));
         $creator->creator->categories = json_encode($creatorRequest->input('categories'));

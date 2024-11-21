@@ -20,7 +20,7 @@
         verify_html : false ,
         object_resizing : 'img',
     });
-@else 
+@else
 /* Guest Js */
 
 
@@ -57,3 +57,4 @@ toastr.options={"positionClass": "toast-top-left"};
     @endforeach
 @endif
 </script>
+<script src="{{ asset('site/assets/js/lib/intlTelInput.js') }}"></script>
