@@ -1,4 +1,16 @@
 @extends('layouts.admin')
+@section('styles')
+
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/intlTelInput.min.css') }}"/>
+    <style>
+        .iti {
+            padding: 0px;
+        }
+        .iti__flag{
+            margin: 2px;
+        }
+    </style>
+@endsection
 @section('content')
     <div class="col-12 p-3">
         <!-- breadcrumb -->
@@ -49,64 +61,19 @@
                         </div>
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">
-                                النوع
+                                <label for="telephone"> رقم الهاتف </label>
                             </div>
                             <div class="col-12 pt-3">
-                                <select class="form-control" name="gender" >
-                                    <option>اختر من فضلك</option>
-                                    <option @if(old('gender')=="female") selected @endif value="female">انثى</option>
-                                    <option @if(old('gender')=="male") selected @endif value="male">ذكر</option>
-                                </select>
+                                <input
+                                    class="form-control"
+                                    placeholder="رقم الهاتف"
+                                    id="telephone"
+                                    name="phone"
+                                />
                             </div>
                         </div>
-                        <div class="col-12 col-lg-6 p-2">
-                            <div class="col-12">
-                                الجوال
-                            </div>
-                            <div class="col-12" style="margin-top: 18px;">
-                                <div class="input-group">
-                                    <!-- Country Code Dropdown -->
-                                    <select class="form-select form-control" id="countryCode" name="phone_code" required
-                                            style="max-width: 100px;">
-                                        <option>اختر الكود</option>
-                                        @foreach($data_countries as $data_country)
-                                            <option @if(old('phone_code') == $data_country['phone']) selected
-                                                    @endif value="{{$data_country['phone'] }}">
-                                                {{ $data_country['emoji'] }} {{ $data_country['phone'] }}
-                                            </option>
-                                        @endforeach
-                                    </select>
 
-                                    <!-- Phone Number Input -->
-                                    <input type="tel" class="form-control" required id="phone" name="phone"
-                                           value="{{ old('phone') }}">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-lg-6 p-2">
-                            <div class="col-12">
-                                تاريخ المبلاد
-                            </div>
-                            <div class="col-12 pt-3">
-                                <input type="date" name="birth_of_date"  class="form-control"
-                                       value="{{old('birth_of_date')}}">
-                            </div>
-                        </div>
-                        <div class="col-12 col-lg-6 p-2">
-                            <div class="col-12">
-                                الدوله
-                            </div>
-                            <div class="col-12 pt-3">
-                                <select class="form-select select2-select"  name="country_id" >
-                                    <option>اختر من فضلك</option>
-                                    @foreach($countries as $country)
-                                        <option @if(old('country_id')==$country->id) selected
-                                                @endif value={{$country->id}}>{{$country->name}}</option>
-                                    @endforeach
-                                </select>
 
-                            </div>
-                        </div>
 
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">
@@ -139,4 +106,34 @@
         </div>
     </div>
 @endsection
+@section('scripts')
+    <script src="{{ asset('site/assets/js/lib/intlTelInput.js') }}"></script>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Initialize intlTelInput on both phone input fields
+            const input = document.querySelector("#telephone");
+
+            const iti = intlTelInput(input, {
+                initialCountry: "eg",
+                separateDialCode: true,
+                nationalMode: false,
+                utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+                countrySearch: true,
+                formatAsYouType: true,
+                containerClass: "form-control",
+            });
+            // Update the input field with the full phone number
+            function updateFullPhone() {
+                input.value = iti.getNumber();
+            }
+
+
+            // Trigger updates on input changes and country selection changes
+            input.addEventListener("input", updateFullPhone);
+            input.addEventListener("countrychange", updateFullPhone);
+
+        });
+
+    </script>
+@endsection

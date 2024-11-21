@@ -55,8 +55,8 @@
                                 </tr>
 
                                 <tr>
-                                    <th>عدد المتابعين</th>
-                                    <td>{{$creator->creator->followers_num}}</td>
+                                    <th>العنوان</th>
+                                    <td>{{$creator->creator->address}}</td>
                                 </tr>
 
                                 <tr>
@@ -125,6 +125,16 @@
                                     </tr>
                                 @endif
                                     <tr>
+                                        <th>قبول الهدايا</th>
+                                        <td>
+                                           @if($creator->creator->accept_gifts == '0')
+                                                غير مفعل
+                                            @else
+                                                مفعل
+                                           @endif
+                                        </td>
+                                    </tr>
+                                <tr>
                                         <th>الحاله</th>
                                         <td>
                                            @if($creator->blocked)

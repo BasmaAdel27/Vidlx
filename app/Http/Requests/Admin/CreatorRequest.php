@@ -17,7 +17,6 @@ class CreatorRequest extends FormRequest
     {
         $rules= [
             'name'=>"required|string|min:2",
-            'phone_code'=>"required",
             'country_id'=>"required",
             'city_id'=>"required",
             'gender'=>"required",
@@ -28,13 +27,14 @@ class CreatorRequest extends FormRequest
             'categories'=>"required|array",
             'categories.*'=>"string",
             'price'=>"required|numeric",
-            'followers_num'=>'required|numeric',
             'instagram'=>'nullable',
             'twitter'=>'nullable',
             'snapchat'=>'nullable',
             'linkedin'=>'nullable',
             'nationality'=>'nullable',
             'blocked'=>'required|in:0,1',
+            'accept_gifts'=>'required|in:0,1',
+            'address'=>'required|string'
 
         ];
         if (!$this->isMethod('PUT')) {

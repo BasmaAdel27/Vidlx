@@ -37,10 +37,9 @@ class BackendClientController extends Controller
 
     public function create()
     {
-        $countries=Country::with('translations')->get();
-        $data_countries = include database_path('init_data/country.php');
 
-        return view('admin.clients.create',compact('countries','data_countries'));
+
+        return view('admin.clients.create');
     }
 
 
@@ -60,10 +59,8 @@ class BackendClientController extends Controller
 
     public function edit( User $client)
     {
-        $countries=Country::with('translations')->get();
-        $data_countries = include database_path('init_data/country.php');
 
-        return view('admin.clients.edit',compact('data_countries','countries','client'));
+        return view('admin.clients.edit',compact('client'));
     }
 
 

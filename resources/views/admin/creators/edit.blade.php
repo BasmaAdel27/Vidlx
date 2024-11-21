@@ -1,4 +1,18 @@
 @extends('layouts.admin')
+@section('styles')
+
+    <link rel="stylesheet" href="{{ asset('site/assets/css/lib/intlTelInput.min.css') }}"/>
+    {{--    <link rel="stylesheet" href="{{ asset('site/assets/css/style.css') }}"/>--}}
+    <style>
+        .iti {
+            padding: 0px;
+        }
+        .iti__flag{
+            margin: 2px;
+        }
+    </style>
+@endsection
+
 @section('content')
 <div class="col-12 p-3">
 	<!-- breadcrumb -->
@@ -67,23 +81,16 @@
                 </div>
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
-                        الجوال
+                        <label for="telephone"> رقم الهاتف </label>
                     </div>
-                    <div class="col-12" style="margin-top: 18px;">
-                        <div class="input-group">
-                            <!-- Country Code Dropdown -->
-                            <select class="form-select form-control" id="countryCode" name="phone_code"  style="max-width: 100px;">
-                                <option>اختر الكود</option>
-                                @foreach($data_countries as $data_country)
-                                    <option {{$creator->phone_code == $data_country['phone'] ? 'selected' : ''}}  value="{{ $data_country['phone'] }}">
-                                        {{ $data_country['emoji'] }} {{ $data_country['phone'] }}
-                                    </option>
-                                @endforeach
-                            </select>
-
-                            <!-- Phone Number Input -->
-                            <input type="tel" class="form-control"  id="phone" name="phone" value="{{ $creator->phone }}">
-                        </div>
+                    <div class="col-12 pt-3">
+                        <input
+                            class="form-control"
+                            placeholder="رقم الهاتف"
+                            id="telephone"
+                            name="phone"
+                            value="{{$creator->phone}}"
+                        />
                     </div>
                 </div>
 
@@ -109,7 +116,15 @@
                         @endif
                     </div>
                 </div>
-
+                <div class="col-12 col-lg-6 p-2">
+                    <div class="col-12">
+                        العنوان
+                    </div>
+                    <div class="col-12 pt-3">
+                        <input type="text" name="address" required class="form-control"
+                               value="{{$creator->creator->address}}">
+                    </div>
+                </div>
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
                         تاريخ المبلاد
@@ -183,14 +198,7 @@
                         <input type="number" name="price" required min="0" step="1" class="form-control" value="{{$creator->creator->price}}" >
                     </div>
                 </div>
-                <div class="col-12 col-lg-6 p-2">
-                    <div class="col-12">
-                        عدد المتابعيين
-                    </div>
-                    <div class="col-12 pt-3">
-                        <input type="number" name="followers_num" min="0" step="1" required  class="form-control" value="{{$creator->creator->followers_num}}" >
-                    </div>
-                </div>
+
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
                        تخصص صانع المحتوى
@@ -243,6 +251,18 @@
                 </div>
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
+                        قبول الهدايا
+                    </div>
+                    <div class="col-12 pt-3">
+                        <select class="form-control" name="accept_gifts" >
+                            <option>اختر من فضلك</option>
+                            <option @if($creator->creator->accept_gifts =="1") selected @endif value="1">مفعل</option>
+                            <option @if($creator->creator->accept_gifts =="0") selected @endif value="0">غير مفعل</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 p-2">
+                    <div class="col-12">
                         الحاله
                     </div>
                     <div class="col-12 pt-3">
@@ -265,6 +285,35 @@
 </div>
 @endsection
 @section('scripts')
+    <script src="{{ asset('site/assets/js/lib/intlTelInput.js') }}"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Initialize intlTelInput on both phone input fields
+            const input = document.querySelector("#telephone");
+
+            const iti = intlTelInput(input, {
+                initialCountry: "eg",
+                separateDialCode: true,
+                nationalMode: false,
+                utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+                countrySearch: true,
+                formatAsYouType: true,
+                containerClass: "form-control",
+            });
+            // Update the input field with the full phone number
+            function updateFullPhone() {
+                input.value = iti.getNumber();
+            }
+
+
+            // Trigger updates on input changes and country selection changes
+            input.addEventListener("input", updateFullPhone);
+            input.addEventListener("countrychange", updateFullPhone);
+
+        });
+
+    </script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         $(document).ready(function () {
