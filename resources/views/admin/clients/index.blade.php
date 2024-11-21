@@ -20,7 +20,7 @@
                     <div class="col-12 col-lg-4 p-0">
                     </div>
                     <div class="col-12 col-lg-4 p-2 text-lg-end">
-                        @can('creators-create')
+                        @can('users-create')
                             <a href="{{route('admin.clients.create')}}">
                                 <span class="btn btn-primary"><span class="fas fa-plus"></span> إضافة جديد</span>
                             </a>
@@ -87,11 +87,13 @@
 
 
                                     @can('users-update')
+
                                         <a href="{{route('admin.clients.edit',$client)}}">
                                             <span class="btn  btn-outline-success btn-sm font-small mx-1">
                                                 <span class="fas fa-wrench "></span> تعديل
                                             </span>
                                         </a>
+
                                     @endcan
 
 
