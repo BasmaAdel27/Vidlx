@@ -52,7 +52,7 @@
                                 النوع
                             </div>
                             <div class="col-12 pt-3">
-                                <select class="form-control" name="gender" required>
+                                <select class="form-control" name="gender" >
                                     <option>اختر من فضلك</option>
                                     <option @if(old('gender')=="female") selected @endif value="female">انثى</option>
                                     <option @if(old('gender')=="male") selected @endif value="male">ذكر</option>
@@ -88,7 +88,7 @@
                                 تاريخ المبلاد
                             </div>
                             <div class="col-12 pt-3">
-                                <input type="date" name="birth_of_date" required class="form-control"
+                                <input type="date" name="birth_of_date"  class="form-control"
                                        value="{{old('birth_of_date')}}">
                             </div>
                         </div>
@@ -97,7 +97,7 @@
                                 الدوله
                             </div>
                             <div class="col-12 pt-3">
-                                <select class="form-select select2-select"  name="country_id" required>
+                                <select class="form-select select2-select"  name="country_id" >
                                     <option>اختر من فضلك</option>
                                     @foreach($countries as $country)
                                         <option @if(old('country_id')==$country->id) selected

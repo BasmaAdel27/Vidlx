@@ -49,7 +49,7 @@
                                 النوع
                             </div>
                             <div class="col-12 pt-3">
-                                <select class="form-control" name="gender" required>
+                                <select class="form-control" name="gender" >
                                     <option value="">اختر من فضلك</option>
                                     <option value="female" {{ $client->gender == "female" ? 'selected' : '' }}>انثى</option>
                                     <option value="male" {{ $client->gender == "male" ? 'selected' : '' }}>ذكر</option>
@@ -83,7 +83,7 @@
                                 تاريخ المبلاد
                             </div>
                             <div class="col-12 pt-3">
-                                <input type="date" name="birth_of_date" required  class="form-control" value="{{$client->birth_of_date}}" >
+                                <input type="date" name="birth_of_date"   class="form-control" value="{{$client->birth_of_date}}" >
                             </div>
                         </div>
                         <div class="col-12 col-lg-6 p-2">
@@ -91,7 +91,7 @@
                                 الدوله
                             </div>
                             <div class="col-12 pt-3">
-                                <select class="form-select select2-select" id="country1" name="country_id" required>
+                                <select class="form-select select2-select" id="country1" name="country_id" >
                                     <option>اختر من فضلك</option>
                                     @foreach($countries as $country)
                                         <option @if($client->country_id==$country->id) selected @endif value={{$country->id}}>{{$country->name}}</option>
@@ -105,7 +105,7 @@
                                 كلمة المرور
                             </div>
                             <div class="col-12 pt-3">
-                                <input type="password" name="password"  class="form-control" required minlength="8" >
+                                <input type="password" name="password"  class="form-control"  minlength="8" >
                             </div>
                         </div>
 
