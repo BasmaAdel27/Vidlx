@@ -47,8 +47,7 @@ class BackendClientController extends Controller
     public function store(ClientRequest $clientRequest,User $client)
     {
         $data=$clientRequest->validated();
-        $client->fill(Arr::except($data, ['f_name','l_name','password']));
-        $client->name=$data['f_name'].' '.$data['l_name'];
+        $client->fill(Arr::except($data, ['password']));
         $client->password=bcrypt($data['password']);
         $client->email_verified_at= Carbon::now();
          $client->created_at= Carbon::now();
@@ -63,17 +62,15 @@ class BackendClientController extends Controller
     {
         $countries=Country::with('translations')->get();
         $data_countries = include database_path('init_data/country.php');
-        $name = explode(' ', $client->name);
 
-        return view('admin.clients.edit',compact('data_countries','countries','client','name'));
+        return view('admin.clients.edit',compact('data_countries','countries','client'));
     }
 
 
     public function update(ClientRequest $clientRequest, User $client)
     {
         $data=$clientRequest->validated();
-        $client->fill(Arr::except($data, ['f_name','l_name','password']));
-        $client->name=$data['f_name'].' '.$data['l_name'];
+        $client->fill(Arr::except($data, ['password']));
         $client->password=bcrypt($data['password']);
 
         $client->save();
