@@ -256,27 +256,46 @@
                         aria-labelledby="home-tab"
                     >
                         @if($galleries->isNotEmpty())
-                            <div class="swiper swiper-gallery">
-                                <div class="swiper-wrapper" id="gallery">
-                                    @foreach($galleries as $gallery)
-                                        <div class="swiper-slide">
-                                            <a
-                                                href="{{ $gallery->getFirstMediaUrl('galleries')}}"
-                                                data-fancybox="images"
-                                                class="gallery-box"
-                                                target="_blank">
-                                                <video class="gallery-img" controls>
-                                                    <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
-                                                            type="video/mp4">
-                                                    Your browser does not support the video tag.
-                                                </video>
+                            <div class="row" id="gallery">
+                                @foreach($galleries as $gallery)
+                                    <div class="col-lg-3 col-6 mb-3">
+                                        <a
+                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"
+                                            data-fancybox="images"
+                                            class="gallery-box"
+                                            target="_blank">
+                                            <video class="gallery-img" controls>
+                                                <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
+                                                        type="video/mp4">
+                                                Your browser does not support the video tag.
+                                            </video>
 
-                                            </a>
-                                        </div>
+                                        </a>
+                                    </div>
 
-                                    @endforeach
-                                </div>
+                                @endforeach
                             </div>
+                            {{--                            <div class="swiper swiper-gallery">--}}
+                            {{--                                <div class="swiper-wrapper" id="gallery">--}}
+                            {{--                                    @foreach($galleries as $gallery)--}}
+                            {{--                                        <div class="swiper-slide">--}}
+                            {{--                                            <a--}}
+                            {{--                                                href="{{ $gallery->getFirstMediaUrl('galleries')}}"--}}
+                            {{--                                                data-fancybox="images"--}}
+                            {{--                                                class="gallery-box"--}}
+                            {{--                                                target="_blank">--}}
+                            {{--                                                <video class="gallery-img" controls>--}}
+                            {{--                                                    <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"--}}
+                            {{--                                                            type="video/mp4">--}}
+                            {{--                                                    Your browser does not support the video tag.--}}
+                            {{--                                                </video>--}}
+
+                            {{--                                            </a>--}}
+                            {{--                                        </div>--}}
+
+                            {{--                                    @endforeach--}}
+                            {{--                                </div>--}}
+                            {{--                            </div>--}}
                         @else
                             <div class="row empty">
                                 <div class="col-lg-6 col-12 mx-auto">
@@ -520,14 +539,20 @@
                             // Loop through each item and append it to the gallery
                             response.forEach(function (item) {
                                 let slideHtml = `
-                <div class="swiper-slide">
-                    <a href="${item.mediaUrl}" data-fancybox="images" class="gallery-box" target="_blank">
-                        <video class="gallery-img" controls>
-                            <source src="${item.mediaUrl}" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </a>
-                </div>
+                                <div class="col-lg-3 col-6 mb-3">
+                                    <a
+                                        href="${item.mediaUrl}"
+                                                data-fancybox="images"
+                                                class="gallery-box"
+                                                target="_blank">
+                                                <video class="gallery-img" controls>
+                                                    <source src="${item.mediaUrl}"
+                                                            type="video/mp4">
+                                                    Your browser does not support the video tag.
+                                                </video>
+
+                                            </a>
+                                        </div>
             `;
                                 // Append the new slide to the gallery container
                                 $('#gallery').append(slideHtml);
