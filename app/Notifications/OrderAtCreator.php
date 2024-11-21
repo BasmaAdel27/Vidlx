@@ -32,7 +32,7 @@ class OrderAtCreator extends Notification
             'user_id'=>$this->order->user->id,
             'creator_id'=>$this->order->creator->id,
             'amount' => $this->order->price,
-            'message'=>'جاري العمل على الطلب الخاص بك من صانع المحتوى'. $this->order->creator->name . 'يرجى الانتظار '
+            'message'=>'جاري العمل على الطلب الخاص بك من صانع المحتوى'. $this->order->creator->name . ' يرجى الانتظار '
         ];
     }
 }
