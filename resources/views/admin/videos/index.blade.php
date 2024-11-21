@@ -51,53 +51,50 @@
         </div>
 
         <!-- Loop through orders and display videos -->
-        <div class="row">
-            @foreach($videos as $video)
-                <div class="col-md-4 p-2">
-                    <div class="card" style="width: 18rem;">
-                        @if($video)
-                            <video class="card-img-top" controls>
-                                <source src="{{asset($video->getUrl())}}" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                        @else
-                            <img src="path/to/default/image.jpg" class="card-img-top" alt="No Video Available">
-                        @endif
-                        <div class="card-body">
-                            <a href="{{ $video->getUrl() }}" class="card-link" download>تحميل الفيديو</a>
-                            <form method="POST" action="{{route('admin.videos.destroy',$video)}}"
-                                  class="d-inline-block">@csrf @method("DELETE")
-                                <button class="btn  btn-outline-danger btn-sm font-small mx-1"
-                                        onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
-                                    <span class="fas fa-trash "></span> حذف
-                                </button>
-                            </form>
+            <div class="row">
+                <!-- Videos -->
+                @foreach($videos as $video)
+                    <div class="col-md-4 p-2">
+                        <div class="card" style="width: 18rem;">
+                            @if($video)
+                                <video class="card-img-top" controls>
+                                    <source src="{{ asset($video->getUrl()) }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            @else
+                                <img src="{{ asset('path/to/default/image.jpg') }}" class="card-img-top" alt="No Video Available">
+                            @endif
+                            <div class="card-body">
+                                <a href="{{ $video->getUrl() }}" class="card-link" download>تحميل الفيديو</a>
+                                <form method="POST" action="{{ route('admin.videos.destroy', $video) }}" class="d-inline-block">
+                                    @csrf @method('DELETE')
+                                    <button class="btn btn-outline-danger btn-sm font-small mx-1"
+                                            onclick="return confirm('{{ __('Are you sure you want to delete this?') }}');">
+                                        <span class="fas fa-trash"></span> حذف
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
-                </div>
-            @endforeach
+                @endforeach
 
-        @if($orders->isNotEmpty())
-            @foreach($orders as $order)
-                <div class="col-md-4 p-2">
-                    <div class="card" style="width: 18rem;">
-                        @if($order->hasMedia('product_video'))
-                            @foreach($order->getMedia('product_video') as $video)
+                <!-- Orders -->
+                @foreach($orders as $order)
+                    @foreach($order->getMedia('product_video') as $video)
+                        <div class="col-md-4 p-2">
+                            <div class="card" style="width: 18rem;">
                                 <video class="card-img-top" controls>
                                     <source src="{{ $video->getUrl() }}" type="video/mp4">
                                     Your browser does not support the video tag.
                                 </video>
                                 <div class="card-body">
-                                    <a href="{{ route('admin.orders.show', $order->id) }}" class="card-link">تفاصيل الطلب</a>/
+                                    <a href="{{ route('admin.orders.show', $order->id) }}" class="card-link">تفاصيل الطلب</a> /
                                     <a href="{{ $video->getUrl() }}" class="card-link" download>تحميل الفيديو</a>
                                 </div>
-                            @endforeach
-                        @endif
-                    </div>
-                </div>
-            @endforeach
-            @endif
-
-        </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @endforeach
+            </div>
     </div>
 @endsection

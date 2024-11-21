@@ -620,7 +620,7 @@
                                 <x-notifications :notifications="$notifications" />
                             </div>
                             <div class="col-12 d-flex border-top">
-                                <a href="{{route('admin.notifications.index')}}" class="d-block py-2 px-3 ">
+                                <a href="{{route('site.notifications')}}" class="d-block py-2 px-3 ">
                                     <div class="col-12 align-items-center">
                                       <span class="fal fa-bells"></span>  عرض كل الإشعارات
                                     </div>
