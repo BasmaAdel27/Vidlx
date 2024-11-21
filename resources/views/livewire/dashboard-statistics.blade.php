@@ -30,7 +30,7 @@ $flat_colors = collect([
     </div> --}}
     <div class="col-12 row p-0 d-flex">
         <div class="col-12 col-lg-4 p-2">
-            
+
             <div class="col-12 p-0 main-box">
                 <div class="col-12 px-0">
                     <div class="col-12 px-3 py-3">
@@ -85,10 +85,11 @@ $flat_colors = collect([
                             </div>
                         </a>
                     </div>
+                    @if(auth()->user()->type == 'creator')
                     <div class="col-4 d-flex justify-content-center align-items-center mb-3 py-2">
-                        <a href="{{route('admin.notifications.index')}}" style="color:inherit;">
+                        <a href="{{route('site.notifications')}}" style="color:inherit;">
                             <div class="col-12 p-0 text-center">
-                                
+
                                 <img src="/images/icons/notification.png" style="width:30px;height: 30px">
                                 {{-- <span class="fal fa-bells font-5" ></span> --}}
                                 <div class="col-12 p-0 text-center" >
@@ -97,11 +98,12 @@ $flat_colors = collect([
                             </div>
                         </a>
                     </div>
+                    @endif
                     @can('announcements-read')
                     <div class="col-4 d-flex justify-content-center align-items-center mb-3 py-2">
                         <a href="{{route('admin.announcements.index')}}" style="color:inherit;">
                             <div class="col-12 p-0 text-center">
-                                
+
                                 <img src="/images/icons/annonce.png" style="width:30px;height: 30px">
                                 {{-- <span class="fal fa-bullhorn font-5" ></span> --}}
                                 <div class="col-12 p-0 text-center" >
@@ -114,7 +116,7 @@ $flat_colors = collect([
                     <div class="col-4 d-flex justify-content-center align-items-center mb-3 py-2">
                         <a href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();" style="color:inherit;">
                             <div class="col-12 p-0 text-center">
-                                
+
                                 <img src="/images/icons/logout.png" style="width:30px;height: 30px">
                                 {{-- <span class="fal fa-sign-out-alt font-5" ></span> --}}
                                 <div class="col-12 p-0 text-center" >
@@ -140,10 +142,10 @@ $flat_colors = collect([
                                 <div class="col-4">
                                     معدل الزوار
 
-                                    
+
                                 </div>
                                 <div class="col-8 d-flex justify-content-end align-items-center">
-                                    
+
 
                                     <div class="spinner-grow text-info mx-2" role="status" style="width:15px;height: 15px">
                                       <span class="visually-hidden"></span>
@@ -153,7 +155,7 @@ $flat_colors = collect([
                                 </div>
                             </div>
                         </div>
-                        
+
                     </div>
                     <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>
                 </div>
@@ -212,13 +214,13 @@ $flat_colors = collect([
                 <div class="col-12 p-3">
 
                     @foreach($data['top_domains'] as $main_domain)
-             
+
                     <div class="col-12 px-2 py-1 row">
                         <div class="col-4 p-0">
                             <span style="width: 30px;height: 17px;font-weight: bold;background: #0194fe;color: #fff;" class="badge badge-light d-flex align-items-center justify-content-center">
                                 {{$main_domain->domain_count}}
                             </span>
-                            
+
                         </div>
                         <div class="col-8 text-truncate p-0" style="direction:ltr;font-size: 12px;">
                             <a href="//{{$main_domain->main_domain}}" target="_blank" style="color:inherit">
@@ -228,7 +230,7 @@ $flat_colors = collect([
                         </div>
                     </div>
                     @endforeach
- 
+
                 </div>
             </div>
         </div>
@@ -248,16 +250,16 @@ $flat_colors = collect([
 
 
                     @foreach($data['top_countries'] as $country)
-             
+
                     <div class="col-12 px-2 py-1 row">
                         <div class="col-4 p-0">
                             <span style="width: 30px;height: 17px;font-weight: bold;background: #0194fe;color: #fff;" class="badge badge-light d-flex align-items-center justify-content-center">
                                 {{$country->count}}
                             </span>
-                            
+
                         </div>
                         <div class="col-8 text-truncate p-0" style="direction:ltr;font-size: 12px;">
-                            
+
                                 <span class="fi fi-{{strtolower($country->country_code)}} mx-1" style="font-size:10px"></span>
                                 {{$country->country_name}}
                         </div>
@@ -265,7 +267,7 @@ $flat_colors = collect([
                     @endforeach
 
 
-                   
+
                 </div>
             </div>
         </div>
@@ -317,7 +319,7 @@ $flat_colors = collect([
 
         new Chart(document.getElementById('traffics-chart').getContext('2d'), {
             type: 'line',
-            data: {     
+            data: {
             labels: [
             @foreach(array_reverse($data['traffics']) as $key => $value)
             "{{$key}}",
@@ -364,7 +366,7 @@ $flat_colors = collect([
                       display: false
                     }
                   },
-                  y: { 
+                  y: {
                     grid: {
                       display: true,
                       color:"rgb(3,169,244,0.05)"
@@ -396,7 +398,7 @@ $flat_colors = collect([
 
         new Chart(document.getElementById('new-users').getContext('2d'), {
             type: 'line',
-            data: {     
+            data: {
             labels: [
             @foreach(array_reverse($data['new_users']['days_list']) as $day)
             "{{$day}}",
@@ -443,7 +445,7 @@ $flat_colors = collect([
                       display: false
                     }
                   },
-                  y: { 
+                  y: {
                     grid: {
                       display: true,
                       color:"rgb(3,169,244,0.05)"

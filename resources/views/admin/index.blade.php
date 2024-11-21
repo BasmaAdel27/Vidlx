@@ -156,7 +156,7 @@
 		<div style="width: calc(100% - 80px)" class="px-2 py-2">
 			<a class="font-1" href="{{route('admin.orders.my_orders')}}" style="color: #212529;">
 				الطلبات
-				<h6 class="font-3">{{\App\Models\Order::where('creator_id',auth()->id())->count()}}</h6>
+				<h6 class="font-3">{{\App\Models\Order::where('creator_id',auth()->id())->where('status','canceled')->count()}}</h6>
 			</a>
 		</div>
 	</div>
