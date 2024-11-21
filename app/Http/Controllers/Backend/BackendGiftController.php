@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Gift;
+use App\Services\WhatsappService;
 use Illuminate\Http\Request;
 
 class BackendGiftController extends Controller
@@ -39,6 +40,10 @@ class BackendGiftController extends Controller
         $gift->update([
             'status'=>'accepted',
         ]);
+
+        $phone= ltrim($gift->user->phone, '+');
+        WhatsappService::sendMessage($phone,'لقد قام '. $gift->creator->name. ' بقبول الهديه التي قمت بإرسالها من خلال منصة vidlx ');
+
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.gifts.index');
 
@@ -49,6 +54,9 @@ class BackendGiftController extends Controller
         $gift->update([
             'status'=>'rejected',
         ]);
+        $phone= ltrim($gift->user->phone, '+');
+        WhatsappService::sendMessage($phone,'لقد قام '. $gift->creator->name. ' برفض الهديه التي قمت بإرسالها من خلال منصة vidlx ');
+
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.gifts.index');
     }

@@ -10,6 +10,8 @@ use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gift;
 use App\Models\Order;
 use App\Models\User;
+use App\Notifications\SendGift;
+use App\Services\WhatsappService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
@@ -45,6 +47,12 @@ class CreatorController extends Controller
         $gift->creator_id=$request->user_id;
         $gift->user_id=auth()->id();
         $gift->save();
+
+        $phone= ltrim($gift->creator->phone, '+');
+        WhatsappService::sendMessage($phone,'لقد تم إرسال هدية لك من '.$gift->user->name. ' من خلال منصة vidlx ');
+
+        $creator=User::find($gift->creator->id);
+        $creator->notify(new SendGift($gift));
 
         return redirect()->back()->with('send_gift',true);
     }
