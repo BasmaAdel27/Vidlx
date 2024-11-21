@@ -39,8 +39,11 @@
                         <thead>
                         <tr>
                             <th>#</th>
+                            <th>الإسم</th>
+                            @if(auth()->user()->type == 'admin')
                             <th>اسم صانع المحتوى</th>
-                            <th>تفاصبل الهديه</th>
+                            @endif
+                            <th>تفاصيل الهديه</th>
                             <th>الحالة</th>
                         </tr>
                         </thead>
@@ -49,6 +52,9 @@
                             <tr>
                                 <td>{{$gift->id}}</td>
                                 <td>{{$gift->user->name}}</td>
+                                @if(auth()->user()->type == 'admin')
+                                    <td>{{$gift->creator->name}}</td>
+                                @endif
                                 <td>
                                     {{ Str::limit($gift->gift_details, 50) }}
                                     @if(strlen($gift->gift_details) > 50)
