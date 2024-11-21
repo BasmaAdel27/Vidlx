@@ -32,7 +32,7 @@ class CreateOrder extends Notification
             'user_id'=>$this->order->user->id,
             'creator_id'=>$this->order->creator->id,
             'amount' => $this->order->price,
-            'message'=>'لقد قام '. $this->order->user->name . 'بتقديم طلب خدمه برجاء متابعة الطلب '
+            'message'=>'لقد قام '. $this->order->user->name . ' بتقديم طلب خدمه برجاء متابعة الطلب '
         ];
     }
 }

@@ -32,7 +32,7 @@ class OrderAtEditor extends Notification
             'user_id' => $this->order->user->id,
             'creator_id' => $this->order->creator->id,
             'amount' => $this->order->price,
-            'message' => 'تم الانتهاء من الطلب من قبل صانع المحتوى '. $this->order->creator->name . 'وجاري العمل على تحسينه من قبل المصمم '
+            'message' => 'تم الانتهاء من الطلب من قبل صانع المحتوى '. $this->order->creator->name . ' وجاري العمل على تحسينه من قبل المصمم '
         ];
     }
 }
