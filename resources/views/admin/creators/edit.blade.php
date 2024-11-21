@@ -99,7 +99,7 @@
                         كلمة المرور
                     </div>
                     <div class="col-12 pt-3">
-                        <input type="password" name="password"  class="form-control" required minlength="8" >
+                        <input type="password" name="password"  class="form-control"  minlength="8" >
                     </div>
                 </div>
 
