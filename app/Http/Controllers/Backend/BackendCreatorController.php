@@ -75,7 +75,7 @@ class BackendCreatorController extends Controller
     {
         $data = $creatorRequest->validated();
         $user = User::create([
-            'name' => $data['f_name'] . ' ' . $data['l_name'],
+            'name' => $data['name'],
             'phone_code' => $data['phone_code'],
             'phone' => $data['phone'],
             'email' => $data['email'],
@@ -135,12 +135,11 @@ class BackendCreatorController extends Controller
     {
         $countries = Country::whereHas('cities')->get();
         $data_countries = include database_path('init_data/country.php');
-        $name = explode(' ', $creator->name);
         $filming_locations=FilmingLocation::where('status',true)->with('translations')->get();
         $categories=Category::where('status',true)->with('translations')->get();
 
 
-        return view('admin.creators.edit', compact('countries', 'data_countries','creator', 'name','filming_locations','categories'));
+        return view('admin.creators.edit', compact('countries', 'data_countries','creator','filming_locations','categories'));
 
     }
 
@@ -149,7 +148,7 @@ class BackendCreatorController extends Controller
     {
         $data = $creatorRequest->validated();
         $creator->update([
-            'name' => $data['f_name'] . ' ' . $data['l_name'],
+            'name' => $data['name'],
             'phone_code' => $data['phone_code'],
             'phone' => $data['phone'],
             'email' => $data['email'],

@@ -31,20 +31,11 @@
 
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">
-                                الاسم الاول
+                                الاسم
                             </div>
                             <div class="col-12 pt-3">
-                                <input type="text" name="f_name" required minlength="3" maxlength="190"
-                                       class="form-control" value="{{old('f_name')}}">
-                            </div>
-                        </div>
-                        <div class="col-12 col-lg-6 p-2">
-                            <div class="col-12">
-                                الاسم الاخير
-                            </div>
-                            <div class="col-12 pt-3">
-                                <input type="text" name="l_name" required minlength="3" maxlength="190"
-                                       class="form-control" value="{{old('l_name')}}">
+                                <input type="text" name="name" required minlength="3" maxlength="190"
+                                       class="form-control" value="{{old('name')}}">
                             </div>
                         </div>
 
