@@ -30,7 +30,7 @@ class BackendVideoController extends Controller
     {
         $user=auth()->user();
         $request->validate([
-            'video' => 'required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg',
+            'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
         ]);
 
         if ($request->hasFile('video')) {
@@ -42,7 +42,7 @@ class BackendVideoController extends Controller
 
     }
 
-    
+
     public function destroy($video)
     {
 
