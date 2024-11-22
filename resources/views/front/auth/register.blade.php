@@ -172,6 +172,7 @@
                                                             loading="lazy"
                                                             alt=""
                                                     />
+
                                                     <img
                                                             src="{{ asset('site/assets/images/icons/password.svg') }}"
                                                             class="slash-icon"
@@ -298,7 +299,7 @@
 
                                             <div class="show_hide_password">
                                                 <img
-                                                        src="{{ asset('site/assets/images/icons/password.svg') }}"
+                                                        src="{{ asset('site/assets/images/contact/password.svg') }}"
                                                         loading="lazy"
                                                         class="icon"
                                                         alt=""
@@ -408,7 +409,7 @@
             const input2 = document.querySelector("#telephone2");
 
             const iti = intlTelInput(input, {
-                initialCountry: "eg",
+                initialCountry: "jo",
                 separateDialCode: true,
                 nationalMode: false,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
@@ -418,7 +419,7 @@
             });
 
             const iti2 = intlTelInput(input2, {
-                initialCountry: "eg",
+                initialCountry: "jo",
                 separateDialCode: true,
                 nationalMode: false,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
