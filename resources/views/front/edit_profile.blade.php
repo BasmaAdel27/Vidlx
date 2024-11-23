@@ -390,7 +390,7 @@
             // Initialize intlTelInput on the phone input
             const input = document.querySelector("#telephone");
             const iti = intlTelInput(input, {
-                initialCountry: "eg",
+                initialCountry: "jo",
                 separateDialCode: true,
                 nationalMode: false,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
