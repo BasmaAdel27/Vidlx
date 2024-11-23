@@ -33,24 +33,24 @@
 
 
 
-                        @if(env('GOOGLE_CLIENT_ID')!=null)
-                        <div class="col-6 py-2 px-2">
-                            <div class="col-12 p-0">
-                                <a href="/login/google/redirect" style="border:2px solid #51c75b;color:inherit;box-shadow: 0px 6px 10px rgb(52 52 52 / 12%);" class="col-12 d-flex p-3 align-items-center justify-content-center btn">
-                                 دخول عبر <img src="/images/icons/google.png" style="width:30px" class="mx-2" />
-                                </a>
-                            </div>
-                        </div>
-                        @endif
-                        @if(env('FACEBOOK_CLIENT_ID')!=null)
-                        <div class="col-6 py-2 px-2">
-                            <div class="col-12 p-0">
-                                <a href="/login/facebook/redirect" style="border:2px solid #3f71cd;color:inherit;box-shadow: 0px 6px 10px rgb(52 52 52 / 12%);background: #3f71cd;color:#fff" class="col-12 d-flex p-3 align-items-center justify-content-center btn">
-                                 دخول عبر  <span class="fab fa-facebook-f mx-2" style="color:#fff"></span>
-                                </a>
-                            </div>
-                        </div>
-                        @endif
+{{--                        @if(env('GOOGLE_CLIENT_ID')!=null)--}}
+{{--                        <div class="col-6 py-2 px-2">--}}
+{{--                            <div class="col-12 p-0">--}}
+{{--                                <a href="/login/google/redirect" style="border:2px solid #51c75b;color:inherit;box-shadow: 0px 6px 10px rgb(52 52 52 / 12%);" class="col-12 d-flex p-3 align-items-center justify-content-center btn">--}}
+{{--                                 دخول عبر <img src="/images/icons/google.png" style="width:30px" class="mx-2" />--}}
+{{--                                </a>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        @endif--}}
+{{--                        @if(env('FACEBOOK_CLIENT_ID')!=null)--}}
+{{--                        <div class="col-6 py-2 px-2">--}}
+{{--                            <div class="col-12 p-0">--}}
+{{--                                <a href="/login/facebook/redirect" style="border:2px solid #3f71cd;color:inherit;box-shadow: 0px 6px 10px rgb(52 52 52 / 12%);background: #3f71cd;color:#fff" class="col-12 d-flex p-3 align-items-center justify-content-center btn">--}}
+{{--                                 دخول عبر  <span class="fab fa-facebook-f mx-2" style="color:#fff"></span>--}}
+{{--                                </a>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        @endif--}}
 
 
                         <div class="nafezly-divider-right" style="    background-image: linear-gradient( 90deg,transparent,rgb(0 0 0/72%));right: auto;left: 10px;opacity: .1;margin: 14px 0;min-height: 2px;"></div>
@@ -79,12 +79,6 @@
                                 </span>
                             @enderror
                         </div>
-
-
-
-
-
-
                         <div class="col-12 p-0 row d-flex align-items-center">
                             <div class="col-12 col-lg-6 p-2">
                                 <div class="form-group row ">
@@ -114,19 +108,19 @@
 
 
 
-                        <div class="col-12 px-4 py-2">
+{{--                        <div class="col-12 px-4 py-2">--}}
 {{--                            <div class="col-12 px-0 mb-2">--}}
 {{--                            مساعدة--}}
 {{--                            </div>--}}
-                            <ul style="list-style:none;" class="p-0 m-0">
-                                @if (Route::has('register'))
-                                <li class=" d-block"><a href="{{route('register')}}" class="naskh py-2 d-block" style="text-decoration: none!important;"><span class="fas fa-circle font-small" ></span> لا أملك حساب بعد</a></li>
-                                @endif
-                                @if (Route::has('password.request'))
-                                <li class="d-block"><a href="{{ route('password.request') }}" class="naskh py-2 d-block" style="text-decoration: none!important;"><span class="fas fa-circle font-small" ></span> نسيت كلمة المرور</a></li>
-                                @endif
-                            </ul>
-                        </div>
+{{--                            <ul style="list-style:none;" class="p-0 m-0">--}}
+{{--                                @if (Route::has('register'))--}}
+{{--                                <li class=" d-block"><a href="{{route('register')}}" class="naskh py-2 d-block" style="text-decoration: none!important;"><span class="fas fa-circle font-small" ></span> لا أملك حساب بعد</a></li>--}}
+{{--                                @endif--}}
+{{--                                @if (Route::has('password.request'))--}}
+{{--                                <li class="d-block"><a href="{{ route('password.request') }}" class="naskh py-2 d-block" style="text-decoration: none!important;"><span class="fas fa-circle font-small" ></span> نسيت كلمة المرور</a></li>--}}
+{{--                                @endif--}}
+{{--                            </ul>--}}
+{{--                        </div>--}}
 
                     </form>
                 </div>
