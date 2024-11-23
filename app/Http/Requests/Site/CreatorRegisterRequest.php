@@ -35,8 +35,7 @@ class CreatorRegisterRequest extends FormRequest
             'linkedin'=>'nullable|url',
             'nationality'=>'required',
             'accept_gifts'=>'nullable',
-            'video'=>'required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg',
-            'publish_video'=>'required',
+            'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
             'bio'=>'required|string'
 
         ];
@@ -49,7 +48,6 @@ class CreatorRegisterRequest extends FormRequest
 
             'country_id.required' => 'يرجى اختيار الدولة.',
             'city_id.required' => 'يرجى اختيار المدينة.',
-
             'gender.required' => 'يرجى تحديد الجنس.',
             'address.required' => 'يرجى تحديد العنوان.',
             'address.string' => 'العنوان يجب أن يكون نصاً.',

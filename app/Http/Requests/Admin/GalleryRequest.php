@@ -23,10 +23,11 @@ class GalleryRequest extends FormRequest
         ];
 
         if (!$this->isMethod('PUT')) {
-            $rules['video']='required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg';
+            $rules['video']='required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg';// 100MB
+
 
         }else{
-            $rules['video']='nullable|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg';
+            $rules['video']='nullable|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg';
 
 
 

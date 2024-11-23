@@ -112,33 +112,13 @@
                                     aria-labelledby="home-tab"
                                 >
                                     <div class="row">
-                                        <div class="col-12">
-                                            <div class="form-group">
-                                                <label for="nationality"> الجنسيه </label>
-
-                                                <div class="form-icon">
-                                                    <input
-                                                        type="text"
-                                                        class="form-control px-2"
-                                                        id="nationality"
-                                                        name="nationality"
-                                                        value="{{old('nationality')}}"
-                                                    />
-                                                </div>
-                                                @error('nationality')
-                                                <small class="error">
-                                                    {{$message}}
-                                                </small>
-                                                @enderror
-                                            </div>
-                                        </div>
 
                                         <div class="col-lg-6 col-12">
                                             <div class="form-group">
                                                 <label for="countries"> دولة الإقامة </label>
                                                 <div class="form-icon select-data">
-                                                    <select name="country_id" id="country_id" class="form-control px-2">
-                                                        <option value="">دولة الإقامة</option>
+                                                    <select name="country_id" id="country_id" class="form-control px-2"  onchange="updateNationality()">
+                                                        <option  readonly>دولة الإقامة</option>
                                                         @foreach($countries as $country)
                                                             <option value="{{ $country->id }}"
                                                                 {{ old('country_id') == $country->id ? 'selected' : '' }}>
@@ -157,8 +137,11 @@
                                                 <label for="city_id"> مدينة الإقامة </label>
                                                 <div class="form-icon select-data">
                                                     <select name="city_id" id="city_id" class="form-control px-2">
-                                                        <option value="">مدينة الإقامة</option>
+                                                        <option readonly>مدينة الإقامة</option>
                                                         <!-- Dynamically populate cities based on the selected country -->
+                                                        <?php
+                                                            $cities=App\Models\City\City::where('country_id',old('country_id'))->get();
+                                                            ?>
                                                         @if(old('country_id') && isset($cities))
                                                             @foreach($cities as $city)
                                                                 <option value="{{ $city->id }}"
@@ -171,6 +154,27 @@
                                                 </div>
                                                 @error('city_id')
                                                 <small class="error">{{ $message }}</small>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="nationality"> الجنسيه </label>
+
+                                                <div class="form-icon">
+                                                    <input
+                                                        readonly
+                                                        type="text"
+                                                        class="form-control px-2"
+                                                        id="nationality"
+                                                        name="nationality"
+                                                        value="{{old('nationality')}}"
+                                                    />
+                                                </div>
+                                                @error('nationality')
+                                                <small class="error">
+                                                    {{$message}}
+                                                </small>
                                                 @enderror
                                             </div>
                                         </div>
@@ -242,11 +246,11 @@
                                                         id="gender"
                                                         class="form-control"
                                                     >
-                                                        <option value="">الجنس</option>
+                                                        <option readonly>الجنس</option>
 
-                                                        <option value="male" {{old('male') == 'male' ? 'selected' : ''}}>ذكر</option>
+                                                        <option value="male" {{old('gender') == 'male' ? 'selected' : ''}}>ذكر</option>
 
-                                                        <option value="female" {{old('female') == 'female' ? 'selected' : ''}}>أنثى</option>
+                                                        <option value="female" {{old('gender') == 'female' ? 'selected' : ''}}>أنثى</option>
                                                     </select>
                                                 </div>
 
@@ -345,7 +349,7 @@
 
                                         <div class="form-icon select-data">
                                             <select name="method_of_filming" class="form-control px-2" id="" >
-                                                <option value="">
+                                                <option disabled>
                                                     إختر طريقة التصوير
                                                 </option>
                                                     <option value="mobile" {{old('method_of_filming') == 'mobile' ? 'selected' : ''}}>هاتف</option>
@@ -364,16 +368,18 @@
 
                                         <div class="form-icon select-data">
                                             <select name="filming_locations[]" class="form-control px-2" id="" multiple>
-                                                <option value="">
+                                                <option disabled>
                                                     إختر اماكن التصوير
                                                 </option>
                                                 @foreach($filming_locations as $filming_location)
-                                                <option value="{{$filming_location->id}}"
-                                                {{is_array(old('filming_locations')) && in_array($filming_location->id, old('filming_locations'))}}>
-                                                    {{$filming_location->name}}
-                                                </option>
+                                                    <option
+                                                        value="{{ $filming_location->id }}"
+                                                        {{ is_array(old('filming_locations')) && in_array($filming_location->id, old('filming_locations')) ? 'selected' : '' }}>
+                                                        {{ $filming_location->name }}
+                                                    </option>
                                                 @endforeach
                                             </select>
+
                                         </div>
                                         @error('filming_locations')
                                         <small class="error">
@@ -387,10 +393,10 @@
 
                                         <div class="form-icon select-data">
                                             <select name="categories[]" class="form-control px-2" id="" multiple>
-                                                <option value="">مواضيع تفضل العمل بها</option>
+                                                <option disabled>مواضيع تفضل العمل بها</option>
                                                 @foreach($categories as $category)
                                                 <option value="{{$category->id}}"
-                                                {{is_array(old('categories')) && in_array($category->id, old('categories'))
+                                                {{is_array(old('categories')) && in_array($category->id, old('categories'))? 'selected' : '' }}
 }}>
                                                     {{$category->name}}</option>
                                                 @endforeach
@@ -553,7 +559,7 @@
                                                     <input
                                                         type="file"
                                                         id="logo-upload"
-                                                        accept="image/*"
+                                                        accept="video/*"
                                                         hidden
                                                         name="video"
                                                     />
@@ -728,5 +734,13 @@
         });
 
     </script>
+<script>
+    function updateNationality() {
+        const countryDropdown = document.getElementById('country_id');
+        const selectedCountryName = countryDropdown.options[countryDropdown.selectedIndex].text;
+        const nationalityInput = document.getElementById('nationality');
+        nationalityInput.value = selectedCountryName === 'دولة الإقامة' ? '' : selectedCountryName; // Avoid default placeholder
+    }
+</script>
 @endpush
 
