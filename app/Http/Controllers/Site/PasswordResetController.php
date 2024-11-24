@@ -102,11 +102,23 @@ class PasswordResetController extends Controller
     public function resetPassword(Request $request)
     {
        $validator=  Validator::make($request->all(), [
-            'password' => 'required|confirmed|min:8',
-        ], [
-            'password.required' => 'كلمة المرور مطلوبة.',  // Password is required
-            'password.confirmed' => 'تأكيد كلمة المرور غير مطابق.', // Password confirmation does not match
-            'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.', // Password must be at least 8 characters
+           'password' => [
+               'required',
+               'string',
+               'min:8', // Minimum length
+               'regex:/[A-Z]/', // At least one uppercase letter
+               'regex:/[a-z]/', // At least one lowercase letter
+               'regex:/[0-9]/', // At least one digit
+               'regex:/[@$!%*?&]/',// At least one special character
+               'confirmed,'
+           ]
+       ], [
+           'password.required' => 'كلمة المرور مطلوبة',
+           'password.string' => 'يجب أن تكون كلمة المرور نصًا',
+           'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل',
+           'password.regex' => 'يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم، ورمز خاص',
+           'password.confirmed' => 'تأكيد كلمة المرور غير متطابق',
+
         ]);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();

@@ -100,6 +100,7 @@
                                                         placeholder="إسم المستخدم"
                                                         id="Name"
                                                         name="name"
+                                                        value="{{old('name')}}"
                                                 />
                                             </div>
                                             @error('name')
@@ -116,6 +117,7 @@
                                                         placeholder="رقم الهاتف"
                                                         id="telephone"
                                                         name="phone"
+                                                        value="{{old('phone')}}"
                                                 />
                                             </div>
                                             @error('phone')
@@ -132,6 +134,7 @@
                                                         loading="lazy"
                                                         class="icon"
                                                         alt=""
+
                                                 />
 
                                                 <input
@@ -139,6 +142,7 @@
                                                         class="form-control"
                                                         placeholder="أدخل بريدك الإلكترونى"
                                                         name="email"
+                                                        value="{{old('email')}}"
                                                 />
                                             </div>
                                             @error('email')
@@ -242,6 +246,7 @@
                                                         placeholder="إسم المستخدم"
                                                         id="Name"
                                                         name="name"
+                                                        value="{{old('name')}}"
                                                 />
                                             </div>
                                             @error('name')
@@ -259,6 +264,7 @@
                                                     placeholder="رقم الهاتف"
                                                     id="telephone2"
                                                     name="phone"
+                                                    value="{{old('phone')}}"
                                                 />
                                             </div>
 
@@ -285,6 +291,7 @@
                                                         class="form-control"
                                                         placeholder="أدخل بريدك الإلكترونى"
                                                         name="email"
+                                                        value="{{old('email')}}"
                                                 />
                                             </div>
                                             @error('email')
