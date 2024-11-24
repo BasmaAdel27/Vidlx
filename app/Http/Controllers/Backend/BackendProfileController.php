@@ -77,7 +77,22 @@ class BackendProfileController extends Controller
     public function update_password(Request $request){
         $request->validate([
             'old_password'=>"required|string|min:8|max:190",
-            'password'=>"required|string|confirmed|min:8|max:190"
+            'password' => [
+                'required',
+                'string',
+                'min:8', // Minimum length
+                'regex:/[A-Z]/', // At least one uppercase letter
+                'regex:/[a-z]/', // At least one lowercase letter
+                'regex:/[0-9]/', // At least one digit
+                'regex:/[@$!%*?&]/',// At least one special character
+                'confirmed,'
+            ]
+        ], [
+            'password.required' => 'كلمة المرور مطلوبة',
+            'password.string' => 'يجب أن تكون كلمة المرور نصًا',
+            'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل',
+            'password.regex' => 'يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم، ورمز خاص',
+            'password.confirmed' => 'تأكيد كلمة المرور غير متطابق',
         ]);
         if(Hash::check($request->old_password, auth()->user()->password)){
             auth()->user()->update([

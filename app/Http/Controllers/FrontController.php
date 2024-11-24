@@ -116,12 +116,23 @@ class FrontController extends Controller
     {
         $request->validate([
             'old_password' => 'required',
-            'password' => 'required|min:8|confirmed',
-        ], [
-            'old_password.required' => 'حقل كلمة المرور القديمة مطلوب.',
-            'password.required' => 'حقل كلمة المرور الجديدة مطلوب.',
-            'password.min' => 'يجب أن تتكون كلمة المرور الجديدة من 8 أحرف على الأقل.',
-            'password.confirmed' => 'تأكيد كلمة المرور الجديدة غير مطابق.',
+            'password' => [
+                'required',
+                'string',
+                'min:8', // Minimum length
+                'regex:/[A-Z]/', // At least one uppercase letter
+                'regex:/[a-z]/', // At least one lowercase letter
+                'regex:/[0-9]/', // At least one digit
+                'regex:/[@$!%*?&]/',// At least one special character
+                'confirmed,'
+            ],
+            ], [
+            'password.required' => 'كلمة المرور مطلوبة',
+            'password.string' => 'يجب أن تكون كلمة المرور نصًا',
+            'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل',
+            'password.regex' => 'يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم، ورمز خاص',
+            'password.confirmed' => 'تأكيد كلمة المرور غير متطابق',
+
         ]);
 
         if (!Hash::check($request->old_password, auth()->user()->password)) {

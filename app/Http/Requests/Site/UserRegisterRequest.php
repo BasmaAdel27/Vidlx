@@ -23,8 +23,16 @@ class UserRegisterRequest extends FormRequest
             'type'=>'required',
             'phone'=>"required|unique:users,phone",
             'email'=>"required|unique:users,email",
-            'password'=>"required|min:8"
-        ];
+            'password' => [
+                'required',
+                'string',
+                'min:8', // Minimum length
+                'regex:/[A-Z]/', // At least one uppercase letter
+                'regex:/[a-z]/', // At least one lowercase letter
+                'regex:/[0-9]/', // At least one digit
+                'regex:/[@$!%*?&]/', // At least one special character
+            ],
+            ];
         return $rules;
     }
 
@@ -39,8 +47,10 @@ class UserRegisterRequest extends FormRequest
             'phone.unique' => 'رقم الهاتف مسجل مسبقاً.',
             'email.required' => 'عنوان البريد الإلكتروني مطلوب.',
             'email.unique' => 'عنوان البريد الإلكتروني مسجل مسبقاً.',
-            'password.required' => 'كلمة المرور مطلوبة.',
-            'password.min' => 'يجب أن تكون كلمة المرور على الأقل 8 أحرف.',
+            'password.required' => 'كلمة المرور مطلوبة',
+            'password.string' => 'يجب أن تكون كلمة المرور نصًا',
+            'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل',
+            'password.regex' => 'يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم، ورمز خاص',
         ];
     }
 

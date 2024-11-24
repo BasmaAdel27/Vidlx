@@ -139,7 +139,7 @@
 		<div style="width: calc(100% - 80px)" class="px-2 py-2">
 			<a class="font-1" href="{{route('admin.orders.index',['status'=>'declined'])}}" style="color: #212529;">
 				الطلبات الملغيه
-				<h6 class="font-3">{{\App\Models\Order::where('status','declined')->count()}}</h6>
+				<h6 class="font-3">{{\App\Models\Order::where('status','canceled')->count()}}</h6>
 			</a>
 		</div>
 	</div>

@@ -15,7 +15,7 @@ class Setting extends Model implements HasMedia
 {
     use HasFactory;
     use InteractsWithMedia;
-    
+
     protected $guarded = ['id','created_at','updated_at'];
 
 
@@ -50,6 +50,6 @@ class Setting extends Model implements HasMedia
             ->nonQueued();
 
     }
-    
+
 
 }
