@@ -66,15 +66,15 @@
                         </a>
                     </li>
                 @endif
-                <li class="nav-item">
-                    <a href="{{ route('page.show', ['slug' => 'privacy']) }}"
-                       class="nav-link {{ request()->is('page/privacy') ? 'active' : '' }}">
-                        سياسة الخصوصية
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="#footer-section" class="nav-link"> الدعم الفنى </a>
-                </li>
+{{--                <li class="nav-item">--}}
+{{--                    <a href="{{ route('page.show', ['slug' => 'privacy']) }}"--}}
+{{--                       class="nav-link {{ request()->is('page/privacy') ? 'active' : '' }}">--}}
+{{--                        سياسة الخصوصية--}}
+{{--                    </a>--}}
+{{--                </li>--}}
+{{--                <li class="nav-item">--}}
+{{--                    <a href="#footer-section" class="nav-link"> الدعم الفنى </a>--}}
+{{--                </li>--}}
             </ul>
 
             <!--

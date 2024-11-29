@@ -110,7 +110,7 @@ class PasswordResetController extends Controller
                'regex:/[a-z]/', // At least one lowercase letter
                'regex:/[0-9]/', // At least one digit
                'regex:/[@$!%*?&]/',// At least one special character
-               'confirmed,'
+               'confirmed'
            ]
        ], [
            'password.required' => 'كلمة المرور مطلوبة',
