@@ -57,7 +57,7 @@
                         <tbody>
                         @forelse($creators as $creator)
                             <tr>
-                                <td>{{$creator->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$creator->name}}</td>
                                 <td>{{$creator->phone}}</td>
                                 <td>{{$creator->country->name}} / {{$creator->city->name}}</td>
@@ -74,7 +74,8 @@
                                 </td>
                                 <td>
                                     <div class="form-switch">
-                                        <input name="hide_social_media" class="form-check-input hide_creator_socialMedia"
+                                        <input name="hide_social_media"
+                                               class="form-check-input hide_creator_socialMedia"
                                                type="checkbox"
                                                id="flexSwitchCheckDefault2"
                                                {{ old('hide_social_media', $creator->creator->hide_social_media ?? 0) ? 'checked' : '' }}

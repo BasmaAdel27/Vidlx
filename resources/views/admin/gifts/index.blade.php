@@ -50,7 +50,7 @@
                         <tbody>
                         @forelse($gifts as $gift)
                             <tr>
-                                <td>{{$gift->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$gift->user->name}}</td>
                                 @if(auth()->user()->type == 'admin')
                                     <td>{{$gift->creator->name}}</td>

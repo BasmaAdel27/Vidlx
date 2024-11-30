@@ -62,7 +62,7 @@
                         <tbody>
                         @forelse($requests as $request)
                             <tr>
-                                <td>{{$request->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$request->amount}}</td>
                                 <td>{{$request->created_at}}</td>
                                 <td>{{__('lang.'.$request->status)}}</td>

@@ -53,7 +53,7 @@
                         @forelse($services as $service)
                             <!-- Inside your table row -->
                             <tr>
-                                <td>{{$service->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$service->title}}</td>
                                 <td>
                                     <a href="{{$service->getServiceImage()}}" target="_blank">

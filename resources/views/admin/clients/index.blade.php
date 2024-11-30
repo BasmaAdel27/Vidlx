@@ -56,7 +56,7 @@
                         <tbody>
                         @forelse($clients as $client)
                             <tr>
-                                <td>{{$client->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$client->name}}</td>
                                 <td>{{$client->email}}</td>
                                 <td>{{$client->phone}}</td>

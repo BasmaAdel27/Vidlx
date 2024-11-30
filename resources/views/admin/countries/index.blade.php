@@ -50,7 +50,7 @@
                         <tbody>
                         @forelse($countries as $country)
                             <tr>
-                                <td>{{$country->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$country->name}}</td>
                                 <td>{{$country->phone_code}}</td>
                                 <td>

@@ -51,7 +51,7 @@
                         @forelse($filming_locations as $filming_location)
                             <!-- Inside your table row -->
                             <tr>
-                                <td>{{$filming_location->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$filming_location->name}}</td>
                                 <td>
                                     @if($filming_location)

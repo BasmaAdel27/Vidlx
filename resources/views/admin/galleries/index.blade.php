@@ -54,7 +54,7 @@
                         @forelse($galleries as $gallery)
                             <!-- Inside your table row -->
                             <tr>
-                                <td>{{$gallery->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$gallery->title}}</td>
                                 <td>
 

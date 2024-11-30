@@ -46,7 +46,7 @@
                         <tbody>
                         @forelse($creator_wallets as $creator_wallet)
                             <tr>
-                                <td>{{$creator_wallet->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$creator_wallet->user->name}}</td>
                                 <td>{{$creator_wallet->amount}}</td>
                             </tr>

@@ -51,7 +51,7 @@
                         @forelse($categories as $category)
                             <!-- Inside your table row -->
                             <tr>
-                                <td>{{$category->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$category->name}}</td>
                                 <td>
                                     @if($category)

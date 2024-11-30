@@ -41,18 +41,20 @@
                         <thead>
                         <tr>
                             <th>#</th>
+                            <th>رقم الطلب</th>
                             <th> المستخدم</th>
                             <th>صانع المحتوى</th>
                             <th>اسم المنتج</th>
                             <th>نوع الفيديو</th>
                             <th>نشر الفيديو لدى صانع المحتوى</th>
-                            <th>الحاله</th>
+                            <th>الحالة</th>
                             <th>تحكم</th>
                         </tr>
                         </thead>
                         <tbody>
                         @forelse ($orders as $order)
                             <tr>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$order->id}}</td>
                                 <td>{{$order->user->name}}</td>
                                 <td>{{$order->creator->name}}</td>

@@ -51,7 +51,7 @@
                         <tbody>
                         @forelse($creators as $creator)
                             <tr>
-                                <td>{{$creator->id}}</td>
+                                <td>{{$loop->iteration}}</td>
                                 <td>{{$creator->name}}</td>
                                 <td>{{$creator->email}}</td>
                                 <td>{{$creator->phone}}</td>
