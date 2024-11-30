@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\CreatorRegisterRequest;
 use App\Http\Requests\Site\UserRegisterRequest;
-use App\Http\Resources\UserResource;
 use App\Models\Category\Category;
 use App\Models\Country\Country;
 use App\Models\Creator;
@@ -24,24 +23,23 @@ class AuthController extends Controller
 {
     public function showRegister(Request $request)
     {
-        $type = $request->type == 'user' ? 'user' : 'creator';
+        $type = $request->type ?? 'creator';
         return view('front.auth.register', compact('type'));
     }
 
 
     public function UserRegister(UserRegisterRequest $request)
     {
-        $data = $request->validated();
-        $user = new User();
-        $user->fill(Arr::except($data, 'password'));
-        $user->password = bcrypt($data['password']);
-        $user->otp = random_int(100000, 999999);
-        $user->save();
-
+        $data = collect($request->validated())->except(['password'])->toArray();
+        $user = User::create($data);
+        $user->update([
+            'password' => bcrypt($request->password),
+            'otp' => random_int(100000, 999999),
+        ]);
         session(['user_id' => $user->id]);
-        $phone= ltrim($user->phone, '+');
 
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
+        $phone = ltrim($user->phone, '+');
+        WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصة vidlx هو ' . $user->otp);
         return redirect()->route('verification-code');
     }
 
@@ -65,35 +63,33 @@ class AuthController extends Controller
             return view('front.auth.verification-code', compact('user', 'errorMessage'));
         }
 
-        $user->otp = null;
-        $user->email_verified_at = Carbon::now();
-        $user->save();
-
-        session()->forget('user_id');
+        $user->update([
+            'email_verified_at' => Carbon::now(),
+            'otp' => null,
+        ]);
 
         if ($user->type == 'creator') {
             session(['user_id' => $user->id]);
             return redirect()->route('register-additional');
         }
 
+        session()->forget('user_id');
         return redirect()->route('show.login');
     }
-
 
 
     public function additionalRegister()
     {
         $user = User::find(session('user_id'));
-        $countries=Country::with('translations')->whereHas('cities')->get();
-        $categories=Category::with('translations')->where('status',true)->get();
-        $filming_locations=FilmingLocation::with('translations')->where('status',true)->get();
+        $countries = Country::with('translations')->whereHas('cities')->get();
+        $categories = Category::with('translations')->where('status', true)->get();
+        $filming_locations = FilmingLocation::with('translations')->where('status', true)->get();
 
         if (!$user) {
             return redirect()->route('register');
         }
-        return view('front.auth.register-additional', compact('user','filming_locations','countries','categories'));
+        return view('front.auth.register-additional', compact('user', 'filming_locations', 'countries', 'categories'));
     }
-
 
 
     public function ResendOtp()
@@ -104,9 +100,9 @@ class AuthController extends Controller
         }
         $user->otp = random_int(100000, 999999);
         $user->save();
-        $phone= ltrim($user->phone, '+');
+        $phone = ltrim($user->phone, '+');
 
-        WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
+        WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصه vidlx هو ' . $user->otp);
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
     }
@@ -115,7 +111,6 @@ class AuthController extends Controller
     {
         return view('front.auth.login');
     }
-
 
 
     public function login(Request $request)
@@ -147,8 +142,8 @@ class AuthController extends Controller
             if ($user->blocked) {
                 return redirect()->back()->withErrors(['login_error' => 'لفد تم حظر حسابك.']);
             }
-            $creator=Creator::where('user_id',$user->id)->first();
-            if ($user->type == 'creator' && !$creator){
+            $creator = Creator::where('user_id', $user->id)->first();
+            if ($user->type == 'creator' && !$creator) {
                 return redirect()->route('register-additional');
             }
 
@@ -158,7 +153,7 @@ class AuthController extends Controller
                     case '2':
                         return view('front.auth.processing-message');
                     case '4':
-                        session(['user_id'=>$user->id]);
+                        session(['user_id' => $user->id]);
                         return view('front.auth.update_video');
                 }
                 // If OTP is required, redirect to verification code page
@@ -169,13 +164,13 @@ class AuthController extends Controller
         // Attempt authentication with credentials
         if (Auth::attempt($request->only('email', 'password'))) {
             // Redirect user based on type
-            if ($user->hasRole('superadmin') || $user->hasRole('admin') || $user->hasRole('editor')){
+            if ($user->hasRole('superadmin') || $user->hasRole('admin') || $user->hasRole('editor')) {
                 return redirect()->route('admin.index');
             }
 
             return $this->redirectUserByType(Auth::user());
         }
-           // Return error if authentication fails
+        // Return error if authentication fails
         return redirect()->back()->withErrors(['login_error' => 'بيانات الاعتماد غير صحيحة']);
     }
 
@@ -209,14 +204,14 @@ class AuthController extends Controller
             'gender' => $data['gender'],
             'nationality' => $data['nationality'],
             'birth_of_date' => $data['birth_of_date'],
-            'bio'=>$data['bio']
+            'bio' => $data['bio']
         ]);
         $user->assignRole('creator');
         $acceptGifts = $request->has('accept_gifts') ? true : false;
         $publishVideo = $request->has('publish_video') ? true : false;
 
         $creator = Creator::create([
-            'step'=>2,
+            'step' => 2,
             'user_id' => $user->id,
             'method_of_filming' => $data['method_of_filming'],
             'price' => $data['price'],
@@ -240,31 +235,30 @@ class AuthController extends Controller
         $creator->save();
 
 
-
         return view('front.auth.processing-message');
     }
 
     public function updateVideo(Request $request)
     {
-            $validator=Validator::make($request->all(),[
-                'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
-                'publish_video'=>'nullable'
-            ],[
-                'video.required' => 'يرجى تحميل ملف الفيديو.',
-                'video.file' => 'الملف الذي تم تحميله يجب أن يكون ملف فيديو صالحاً.',
-                'video.mimes' => 'صيغة الفيديو غير مدعومة. يرجى اختيار ملف بصيغة: mp4, avi, mov, wmv, flv, mkv, webm, 3gp, أو ogg.',
-            ]);
+        $validator = Validator::make($request->all(), [
+            'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
+            'publish_video' => 'nullable'
+        ], [
+            'video.required' => 'يرجى تحميل ملف الفيديو.',
+            'video.file' => 'الملف الذي تم تحميله يجب أن يكون ملف فيديو صالحاً.',
+            'video.mimes' => 'صيغة الفيديو غير مدعومة. يرجى اختيار ملف بصيغة: mp4, avi, mov, wmv, flv, mkv, webm, 3gp, أو ogg.',
+        ]);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
-        $user=User::find(session('user_id'));
+        $user = User::find(session('user_id'));
         if ($request->hasFile('video')) {
             $user->clearMediaCollection('videos');
             $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
             $user->creator->update(['video' => $video->id . '/' . $video->file_name]);
         }
-        $creator=Creator::where('user_id',$user->id)->first();
-        $creator->step='2';
+        $creator = Creator::where('user_id', $user->id)->first();
+        $creator->step = '2';
         $creator->save();
         return view('front.auth.processing-message');
 
