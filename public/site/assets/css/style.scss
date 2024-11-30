@@ -371,7 +371,7 @@
     padding: 15px 0px;
 
     @include media() {
-
+      
       .navbar-nav {
         top: 75px !important;
       }
@@ -392,7 +392,7 @@
       .line{
         width: 30px;
         height: 3px;
-        background: var(--primary-color);
+        background: var(--primary-color); 
         display: block;
         margin: 8px auto;
         transition: all 0.3s ease-in-out;
@@ -416,10 +416,10 @@
           &:nth-child(1){
             transform: translateY(6.5px);
           }
-
+          
           &:nth-child(3){
             transform: translateY(-15px) rotate(90deg);
-          }
+          }                             
         }
       }
     }
@@ -519,7 +519,7 @@
     .buttons-contain {
       @include flexData();
       gap: 10px;
-
+      
 
       .icons {
         width: 50px;
@@ -564,11 +564,11 @@
             display: none;
           }
         }
-
+  
         @include media() {
           width: 45px;
           height: 45px;
-
+  
           span {
             display: none;
           }
@@ -589,13 +589,13 @@ header {
   width: 100%;
   position: relative;
   z-index: 9;
-
+  
   .container {
     padding-top: 200px;
     padding-bottom: 100px;
     position: relative;
     z-index: 9;
-
+  
     @include media() {
       padding-top: 500px;
     }
@@ -608,25 +608,25 @@ header {
       height: 100%;
       top: 0%;
       left: 0%;
-
+  
       @include media() {
         width: 100%;
         height: 450px;
         left: 0px;
       }
     }
-
+  
     &::after {
       background: url('../images/intro/intro.webp') center / cover repeat-y;
       z-index: -2;
       animation: moving 400s linear infinite;
     }
-
+  
     &::before {
       height: 105%;
       background: url('../images/intro/shadow.svg') center / cover no-repeat;
       z-index: -1;
-
+  
       @include media() {
         width: 100%;
         height: 400px !important;
@@ -785,7 +785,7 @@ header {
       margin-bottom: 12px;
       text-align: right;
     }
-
+  
     .form-icon, .show_hide_password {
       width: 100%;
       height: 50px;
@@ -917,7 +917,7 @@ header {
       }
 
       .select2-container--default .select2-selection--single,
-      .form-control, #Specialization, .iti.iti--allow-dropdown {
+      .form-control, #Specialization{
         width: 100%;
         height: 100%;
         border: 1px solid #E5E7E7;
@@ -1014,7 +1014,7 @@ header {
     cursor: pointer;
     position: relative;
     width: fit-content;
-
+  
     .radio-check {
       appearance: none;
       -webkit-appearance: none;
@@ -1026,7 +1026,7 @@ header {
       position: relative;
       overflow: hidden;
       z-index: 9;
-
+  
       &.radio-circle {
         border-radius: 50%;
 
@@ -1039,13 +1039,13 @@ header {
           background-color: var(--light-color);
         }
       }
-
+  
       &::after, &::before {
         content: '';
         position: absolute;
         transition: all .2s linear;
       }
-
+  
       &::before {
         background: url('../images/icons/check_data.svg') center / contain no-repeat;
         transform: scale(0);
@@ -1064,10 +1064,10 @@ header {
         left: 0;
         z-index: -2;
       }
-
+  
       &:checked {
         border-color: var(--primary-color) !important;
-
+  
         &::before {
           transform: scale(1);
         }
@@ -1077,7 +1077,7 @@ header {
         }
       }
     }
-
+  
     .radio-title {
       color: #000;
       width: calc(100% - 30px);
@@ -1111,7 +1111,7 @@ header {
     background-position: top !important;
     background-repeat: no-repeat !important;
       cursor: pointer;
-
+    
     input {
       position: absolute;
       bottom: 0;
@@ -1142,7 +1142,7 @@ header {
       right: 0px;
       bottom: 0px;
       cursor: pointer;
-
+      
       img {
         width: 24px;
         height: 24px;
@@ -1214,7 +1214,7 @@ header {
       margin: 0px !important;
 
       span {
-        @include media() {
+        @include media() { 
           font-size: 10px;
         }
       }
@@ -1267,7 +1267,7 @@ header {
     @include media() {
       width: 100%;
     }
-  }
+  } 
 
   .flex-contain-boxes {
     width: 100%;
@@ -1486,7 +1486,7 @@ header {
     @include media() {
       height: 150px;
     }
-
+    
     .gallery-img {
       width: 100%;
       height: 100%;
@@ -1724,7 +1724,7 @@ footer {
       border: 1px solid #DCE2FF;
       border-radius: 5px;
       @include flexCenter();
-
+  
       img {
         width: 100px;
         height: 100%;
@@ -1785,7 +1785,7 @@ footer {
               width: 24px !important;
               height: 24px !important;
               @include flexData();
-
+              
               @include media() {
                 display: none;
               }
@@ -1846,7 +1846,7 @@ footer {
             &.login {
               padding-inline-start: 15px;
               border-inline-start: 1px solid rgba($color: #052180, $alpha: 0.10);
-
+              
               @include media() {
                 display: none;
               }
@@ -1913,7 +1913,7 @@ footer {
         .socail {
           width: 100%;
           justify-content: center;
-
+    
           img {
             filter: var(--secondary-filter);
           }
@@ -1977,12 +1977,12 @@ footer {
           width: 100%;
           @include flexCenter();
           gap: 10px;
-
+          
           .custom-btn {
             width: calc(50% - 5px);
           }
         }
-
+        
       }
     }
 
@@ -2073,7 +2073,7 @@ footer {
 
     table {
       width: 100%;
-
+      
       tr {
         width: 100%;
         border-bottom: 1px solid #E8E7E7;
@@ -2119,7 +2119,7 @@ footer {
   }
 }
 
-.pagination {
+.pagintain {
   width: 100%;
   margin-top: 30px;
   @include flexCenter();
@@ -2163,9 +2163,10 @@ footer {
     background-color: transparent;
     border: 0px;
     padding: 0px;
-    padding-inline-start: 10px;
-    margin-inline-start: 8px;
+    padding-inline-end: 10px;
+    margin-inline-end: 8px;
     color: var(--dark-color);
+    direction: ltr;
 
     &::placeholder {
       color: var(--dark-color);
@@ -2176,7 +2177,7 @@ footer {
   .form-icon:hover .form-control {
     border-color: var(--dark-color);
   }
-
+  
 }
 
 .orders {
@@ -2675,7 +2676,7 @@ footer {
     li  {
       width: 100%;
     }
-
+    
     a {
       width: 100%;
       height: 400px;
@@ -3027,5 +3028,13 @@ $hover-color: #d9d9d9;
   }
 }
 
+.iti.iti--allow-dropdown  {
+  padding-left: 75px !important;
+}
+
+[dir=rtl] .iti--allow-dropdown .iti__country-container, [dir=rtl] .iti--show-selected-dial-code .iti__country-container {
+  left: 0px !important;
+  right: unset;
+}
 
 @import 'media';

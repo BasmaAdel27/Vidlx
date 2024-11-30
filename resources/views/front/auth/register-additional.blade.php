@@ -552,6 +552,26 @@
                                             <div class="form-group">
                                                 <label for="">فيديو إختبارى</label>
 
+{{--                                                <div--}}
+{{--                                                    class="upload-box text-center"--}}
+{{--                                                    id="logo-upload-box"--}}
+{{--                                                >--}}
+{{--                                                    <input--}}
+{{--                                                        type="file"--}}
+{{--                                                        id="logo-upload"--}}
+{{--                                                        accept="video/*"--}}
+{{--                                                        hidden--}}
+{{--                                                        name="video"--}}
+{{--                                                    />--}}
+{{--                                                    <label for="logo-upload" class="upload-label">--}}
+{{--                                                        <img--}}
+{{--                                                            src="{{asset('site/assets/images/icons/upload-icon.svg')}}"--}}
+{{--                                                            alt="Upload Icon"--}}
+{{--                                                        />--}}
+{{--                                                        <p>تحميل الفيديو</p>--}}
+{{--                                                    </label>--}}
+{{--                                                </div>--}}
+
                                                 <div
                                                     class="upload-box text-center"
                                                     id="logo-upload-box"
@@ -559,7 +579,7 @@
                                                     <input
                                                         type="file"
                                                         id="logo-upload"
-                                                        accept="video/*"
+                                                        accept="video/*, video/"
                                                         hidden
                                                         name="video"
                                                     />
@@ -571,6 +591,7 @@
                                                         <p>تحميل الفيديو</p>
                                                     </label>
                                                 </div>
+
                                                 @error('video')
                                                 <small class="error">
                                                     {{$message}}
