@@ -16,7 +16,7 @@ class CreatorRequest extends FormRequest
     public function rules(): array
     {
         $rules= [
-            'name'=>"required|string|min:2",
+            'name' => ['required', 'string','min:2','max:20', 'regex:/^[a-zA-Z\s]+$/'],
             'country_id'=>"required",
             'city_id'=>"required",
             'gender'=>"required",

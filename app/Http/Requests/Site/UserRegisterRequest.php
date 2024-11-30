@@ -19,7 +19,7 @@ class UserRegisterRequest extends FormRequest
     {
 
         $rules= [
-            'name' => ['required', 'string','min:2', 'regex:/^[a-zA-Z\s]+$/'],
+            'name' => ['required', 'string','min:2','max:20', 'regex:/^[a-zA-Z\s]+$/'],
             'type'=>'required',
             'phone'=>"required|unique:users,phone",
             'email'=>"required|unique:users,email",
