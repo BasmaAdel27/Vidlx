@@ -13,6 +13,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 class Order extends Model implements HasMedia
 {
     use HasFactory, HasTimestamps, InteractsWithMedia;
+
     protected $guarded = [];
     const NEW = 'new';   // new order
     const CREATING = 'creating';  // content creator is creating the order
@@ -20,7 +21,7 @@ class Order extends Model implements HasMedia
     const DELIVERED = 'delivered';  // customer has delivered the order
     const DECLINED = 'declined';
     const CANCELED = 'canceled';
-    const STATUSES = [self::DECLINED, self::NEW, self::CREATING, self::EDITING, self::DELIVERED,self::CANCELED];
+    const STATUSES = [self::DECLINED, self::NEW, self::CREATING, self::EDITING, self::DELIVERED, self::CANCELED];
 
 
     const ANNOUNCEMENT = 'announcement';
@@ -44,7 +45,6 @@ class Order extends Model implements HasMedia
         else
             return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->product_logo, $type);
     }
-
 
 
     public function registerMediaConversions(Media $media = null): void
@@ -85,5 +85,10 @@ class Order extends Model implements HasMedia
     public function editor()
     {
         return $this->belongsTo(User::class, 'editor_id');
+    }
+
+    public static function getOrders($status)
+    {
+        return self::where('status', $status)->get();
     }
 }

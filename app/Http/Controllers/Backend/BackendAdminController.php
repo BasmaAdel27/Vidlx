@@ -3,19 +3,41 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Creator;
+use App\Models\Order;
+use App\Models\User;
+use App\Models\WithdrawalRequest;
 use Illuminate\Http\Request;
 
 class BackendAdminController extends Controller
 {
     public function index(Request $request)
     {
-        $creator= auth()->user()->creator?->step;
-        if (auth()->user()->hasRole('superadmin') ||  auth()->user()->hasRole('creator') && $creator == '3'
-            || auth()->user()->hasRole('editor')){
+        $creator = auth()->user()->creator?->step;
+        if (auth()->user()->hasRole('superadmin') || auth()->user()->hasRole('creator') && $creator == '3'
+            || auth()->user()->hasRole('editor')) {
 
-            return view('admin.index');
+
+            $userCount = User::where('type', User::CLIENT)->count();
+            $creatorCount = Creator::where('step', 3)->count();
+            $notificationCount = auth()->user()->unreadNotifications->count();
+            $newOrders = Order::getOrders('new');
+            $creatingOrders = Order::getOrders('creating');
+            $editingOrders = Order::getOrders('editing');
+            $acceptedOrders = Order::getOrders('accepted');
+            $canceledOrders = Order::getOrders('canceled');
+
+            $creatorOrders = Order::where('creator_id',auth()->id())
+                ->where('status','canceled')->count();
+
+            $withdrawalRequests = WithdrawalRequest::count();
+
+
+            return view('admin.index', compact('userCount', 'creatorCount',
+                'notificationCount','newOrders','creatingOrders',
+                'editingOrders','acceptedOrders','canceledOrders','creatorOrders','withdrawalRequests'));
         }
-        return  redirect()->back();
+        return redirect()->back();
     }
 
 }
