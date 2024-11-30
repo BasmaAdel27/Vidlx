@@ -47,7 +47,6 @@
                         <tr>
                             <th>#</th>
                             <th>الاسم</th>
-                            <th>البريد الالكتروني</th>
                             <th>الجوال</th>
                             <th>الدولة / المدينة</th>
                             <th>الحالة</th>
@@ -60,7 +59,6 @@
                             <tr>
                                 <td>{{$creator->id}}</td>
                                 <td>{{$creator->name}}</td>
-                                <td>{{$creator->email}}</td>
                                 <td>{{$creator->phone}}</td>
                                 <td>{{$creator->country->name}} / {{$creator->city->name}}</td>
                                 <td>

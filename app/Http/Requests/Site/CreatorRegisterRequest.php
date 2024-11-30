@@ -28,7 +28,7 @@ class CreatorRegisterRequest extends FormRequest
             'filming_locations.*'=>"string",
             'categories'=>"required|array",
             'categories.*'=>"string",
-            'price'=>"required|numeric",
+            'price'=>"required|numeric|gt:0|lt:500",
             'instagram'=>'nullable|url',
             'twitter'=>'nullable|url',
             'snapchat'=>'nullable|url',

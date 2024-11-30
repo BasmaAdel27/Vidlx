@@ -241,6 +241,24 @@
                         <input type="text" name="snapchat"   class="form-control" value="{{$creator->creator->snapchat}}" >
                     </div>
                 </div>
+
+                <div class="col-12 col-lg-6 p-2">
+                    <div class="col-12">
+                        رابط تيك توك
+                    </div>
+                    <div class="col-12 pt-3">
+                        <input type="text" name="tiktok" class="form-control" value="{{$creator->creator->tiktok}}" >
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6 p-2">
+                    <div class="col-12">
+                        رابط فيسبوك
+                    </div>
+                    <div class="col-12 pt-3">
+                        <input type="text" name="facebook" class="form-control" value="{{$creator->creator->facebook}}" >
+                    </div>
+                </div>
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
                         رابط منصه اكس
@@ -263,7 +281,7 @@
                 </div>
                 <div class="col-12 col-lg-6 p-2">
                     <div class="col-12">
-                        الحاله
+                        الحالة
                     </div>
                     <div class="col-12 pt-3">
                         <select class="form-control" name="blocked" required>
