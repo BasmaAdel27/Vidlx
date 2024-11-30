@@ -207,8 +207,8 @@ class AuthController extends Controller
             'bio' => $data['bio']
         ]);
         $user->assignRole('creator');
-        $acceptGifts = $request->has('accept_gifts') ? true : false;
-        $publishVideo = $request->has('publish_video') ? true : false;
+        $acceptGifts = $request->has('accept_gifts');
+        $publishVideo = $request->has('publish_video');
 
         $creator = Creator::create([
             'step' => 2,
@@ -222,6 +222,8 @@ class AuthController extends Controller
             'twitter' => $data['twitter'],
             'snapchat' => $data['snapchat'],
             'linkedin' => $data['linkedin'],
+            'facebook' => $data['facebook'],
+            'tiktok' => $data['tiktok'],
         ]);
         if ($request->hasFile('video')) {
             $tempPath = $request->file('video')->store('temp_files');

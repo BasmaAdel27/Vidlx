@@ -23,6 +23,8 @@ return new class extends Migration {
             $table->json('categories')->nullable();
             $table->string('instagram')->nullable();
             $table->string('snapchat')->nullable();
+            $table->string('facebook')->nullable();
+            $table->string('tiktok')->nullable();
             $table->string('linkedin')->nullable();
             $table->string('twitter')->nullable();
             $table->boolean('hide_social_media')->default(true);

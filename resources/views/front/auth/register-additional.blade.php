@@ -427,6 +427,7 @@
                                     <div class="form-group">
                                         <label for="">مواقع التواصل الإجتماعى </label>
 
+{{--                                        instagram--}}
                                         <div class="form-icon mb-2">
                                             <img
                                                 src="{{asset('site/assets/images/footer/insta.svg')}}"
@@ -448,9 +449,10 @@
                                             {{$message}}
                                         </small>
                                         @enderror
+
                                         <div class="form-icon mb-2">
                                             <img
-                                                src="{{asset('site/assets/images/footer/linked.svg')}}"
+                                                src="{{asset('site/assets/images/footer/tiktok.svg')}}"
                                                 loading="lazy"
                                                 class="icon"
                                                 alt=""
@@ -460,16 +462,40 @@
                                                 type="text"
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
-                                                name="linkedin"
-                                                value="{{old('linkedin')}}"
-
+                                                name="instagram"
+                                                value="{{old('tiktok')}}"
                                             />
                                         </div>
-                                        @error('linkedin')
+                                        @error('tiktok')
                                         <small class="error">
                                             {{$message}}
                                         </small>
                                         @enderror
+
+                                        <div class="form-icon mb-2">
+                                            <img
+                                                src="{{asset('site/assets/images/footer/facebook.svg')}}"
+                                                loading="lazy"
+                                                class="icon"
+                                                alt=""
+                                            />
+
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                placeholder="أدخل الرابط"
+                                                name="instagram"
+                                                value="{{old('facebook')}}"
+                                            />
+                                        </div>
+                                        @error('facebook')
+                                        <small class="error">
+                                            {{$message}}
+                                        </small>
+                                        @enderror
+
+
+{{--                                        snapchat--}}
                                         <div class="form-icon mb-2">
                                             <img
                                                 src="{{asset('site/assets/images/footer/snap.svg')}}"
@@ -492,6 +518,7 @@
                                         </small>
                                         @enderror
 
+{{--                                        twitter--}}
                                         <div class="form-icon mb-2">
                                             <img
                                                 src="{{asset('site/assets/images/footer/x.svg')}}"
@@ -516,6 +543,30 @@
                                         @enderror
                                     </div>
 
+{{--                                    linkedin--}}
+                                    <div class="form-icon mb-2">
+                                        <img
+                                            src="{{asset('site/assets/images/footer/linked.svg')}}"
+                                            loading="lazy"
+                                            class="icon"
+                                            alt=""
+                                        />
+
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            placeholder="أدخل الرابط"
+                                            name="linkedin"
+                                            value="{{old('linkedin')}}"
+
+                                        />
+                                    </div>
+                                    @error('linkedin')
+                                    <small class="error">
+                                        {{$message}}
+                                    </small>
+                                    @enderror
+
                                     <a
                                         href="#"
                                         class="custom-btn primary-btn w-100 mb-2"
@@ -532,7 +583,7 @@
                                 >
                                     <div class="heading">
                                         <p>
-                                            من فضلك قم بعمل فيديو تتحدث فيه عن موقع Vidlx و عن كيفيه
+                                            من فضلك قم بعمل فيديو تتحدث فيه عن موقع Vidlx و عن كيفية
                                             الربح من خلال الموقع و التركيز على ميزة أن الموقع يقوم
                                             بعمل المونتاج بشكل إحترافى بدلا منك و بدون مقابل و يرجى
                                             اتباع الآتى
@@ -611,7 +662,7 @@
                                         />
 
                                         <label class="radio-title" for="remain">
-                                            أوافق على إستخدام هذا الفيديو كمحتوى إعلانى لشركه
+                                            أوافق على إستخدام هذا الفيديو كمحتوى إعلانى لمنصة
                                             <span class="link"> Vidlx </span>
                                         </label>
                                     </div>

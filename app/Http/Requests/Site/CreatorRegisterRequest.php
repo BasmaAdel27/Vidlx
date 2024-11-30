@@ -33,6 +33,8 @@ class CreatorRegisterRequest extends FormRequest
             'twitter'=>'nullable|url',
             'snapchat'=>'nullable|url',
             'linkedin'=>'nullable|url',
+            'facebook'=>'nullable|url',
+            'tiktok'=>'nullable|url',
             'nationality'=>'required',
             'accept_gifts'=>'nullable',
             'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
