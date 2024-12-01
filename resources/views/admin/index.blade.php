@@ -221,12 +221,9 @@
                         </div>
                     </div>
                     <div style="width: calc(100% - 80px)" class="px-2 py-2">
-                        <a class="font-1" href="#" style="color: #212529;">
+                        <a class="font-1" href="{{ route('admin.creator.withdrawal_requests') }}" style="color: #212529;">
                             محفظتي
-                                <?php
-                                $wallet = \App\Models\CreatorWallet::where('user_id', auth()->id())->first();
-                                ?>
-                            <h6 class="font-3">{{$wallet?->amount}}</h6>
+                            <h6 class="font-3">{{ $creatorWallet }}</h6>
                         </a>
                     </div>
                 </div>

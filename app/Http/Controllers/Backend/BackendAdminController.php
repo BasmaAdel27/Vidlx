@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Creator;
+use App\Models\CreatorWallet;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
@@ -27,15 +28,17 @@ class BackendAdminController extends Controller
             $acceptedOrders = Order::getOrders('accepted');
             $canceledOrders = Order::getOrders('canceled');
 
-            $creatorOrders = Order::where('creator_id',auth()->id())
-                ->where('status','canceled')->count();
+            $creatorOrders = Order::where('creator_id', auth()->id())
+                ->where('status', 'canceled')->count();
 
             $withdrawalRequests = WithdrawalRequest::count();
 
+            $wallet = CreatorWallet::where('user_id', auth()->id())->first();
+            $creatorWallet = $wallet ? $wallet->amount : 0;
 
             return view('admin.index', compact('userCount', 'creatorCount',
-                'notificationCount','newOrders','creatingOrders',
-                'editingOrders','acceptedOrders','canceledOrders','creatorOrders','withdrawalRequests'));
+                'notificationCount', 'newOrders', 'creatingOrders', 'creatorWallet',
+                'editingOrders', 'acceptedOrders', 'canceledOrders', 'creatorOrders', 'withdrawalRequests'));
         }
         return redirect()->back();
     }
