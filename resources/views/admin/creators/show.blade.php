@@ -64,7 +64,7 @@
                                     <td>
                                         @if($categories->isNotEmpty())
                                             @foreach($categories as $category)
-                                               /{{$category->name}}
+                                                /{{$category->name}}
                                             @endforeach
                                         @endif
                                     </td>
@@ -93,18 +93,36 @@
                                     </td>
                                 </tr>
                                 @if($creator->creator->instagram)
-                                <tr>
-                                    <th>انستجرام</th>
-                                    <td>
-                                        <a href="{{$creator->creator->instagram}}">{{$creator->creator->instagram}}</a>
-                                    </td>
-                                </tr>
+                                    <tr>
+                                        <th>انستجرام</th>
+                                        <td>
+                                            <a href="{{$creator->creator->instagram}}">{{$creator->creator->instagram}}</a>
+                                        </td>
+                                    </tr>
                                 @endif
                                 @if($creator->creator->snapchat)
                                     <tr>
                                         <th>سناب شات</th>
                                         <td>
                                             <a href="{{$creator->creator->snapchat}}">{{$creator->creator->snapchat}}</a>
+                                        </td>
+                                    </tr>
+                                @endif
+
+                                @if($creator->creator->facebook)
+                                    <tr>
+                                        <th>فيسبوك</th>
+                                        <td>
+                                            <a href="{{$creator->creator->facebook}}">{{$creator->creator->facebook}}</a>
+                                        </td>
+                                    </tr>
+                                @endif
+
+                                @if($creator->creator->tiktok)
+                                    <tr>
+                                        <th>تيك توك</th>
+                                        <td>
+                                            <a href="{{$creator->creator->tiktok}}">{{$creator->creator->tiktok}}</a>
                                         </td>
                                     </tr>
                                 @endif
@@ -124,26 +142,26 @@
                                         </td>
                                     </tr>
                                 @endif
-                                    <tr>
-                                        <th>قبول الهدايا</th>
-                                        <td>
-                                           @if($creator->creator->accept_gifts == '0')
-                                                غير مفعل
-                                            @else
-                                                مفعل
-                                           @endif
-                                        </td>
-                                    </tr>
                                 <tr>
-                                        <th>الحاله</th>
-                                        <td>
-                                           @if($creator->blocked)
-                                                غير مفعل
-                                            @else
-                                                مفعل
-                                           @endif
-                                        </td>
-                                    </tr>
+                                    <th>قبول الهدايا</th>
+                                    <td>
+                                        @if($creator->creator->accept_gifts == '0')
+                                            غير مفعل
+                                        @else
+                                            مفعل
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>الحاله</th>
+                                    <td>
+                                        @if($creator->blocked)
+                                            غير مفعل
+                                        @else
+                                            مفعل
+                                        @endif
+                                    </td>
+                                </tr>
                                 <!-- Add more fields as necessary -->
                             </table>
                         @else

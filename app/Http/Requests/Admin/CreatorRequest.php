@@ -30,6 +30,8 @@ class CreatorRequest extends FormRequest
             'instagram'=>'nullable',
             'twitter'=>'nullable',
             'snapchat'=>'nullable',
+            'facebook'=>'nullable',
+            'tiktok'=>'nullable',
             'linkedin'=>'nullable',
             'nationality'=>'nullable',
             'blocked'=>'required|in:0,1',

@@ -79,6 +79,8 @@ class CreatorRegisterRequest extends FormRequest
             'instagram.url' => 'رابط إنستغرام يجب أن يكون رابطاً صحيحاً.',
             'twitter.url' => 'رابط تويتر يجب أن يكون رابطاً صحيحاً.',
             'snapchat.url' => 'رابط سناب شات يجب أن يكون رابطاً صحيحاً.',
+            'facebook.url' => 'رابط فيسبوك يجب أن يكون رابطاً صحيحاً.',
+            'tiktok.url' => 'رابط تيك توك يجب أن يكون رابطاً صحيحاً.',
             'linkedin.url' => 'رابط لينكدإن يجب أن يكون رابطاً صحيحاً.',
             'nationality.string' => 'الجنسية يجب أن تكون نصاً.',
             'nationality.required' =>' الجنسية مطلوبه'

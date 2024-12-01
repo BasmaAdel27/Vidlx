@@ -419,7 +419,7 @@
                                 </div>
 
                                 <div
-                                    class="tab-pane fade show {{ $errors->hasAny(['instagram', 'linkedin', 'snapchat', 'twitter']) ? 'active' : '' }}"
+                                    class="tab-pane fade show {{ $errors->hasAny(['instagram', 'linkedin', 'snapchat','tiktok','facebook', 'twitter']) ? 'active' : '' }}"
                                     id="profile2"
                                     role="tabpanel"
                                     aria-labelledby="profile2-tab"
