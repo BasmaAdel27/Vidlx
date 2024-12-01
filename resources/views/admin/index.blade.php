@@ -63,12 +63,7 @@
                         <span class="fal fa-bells font-5"></span>
                     </div>
                 </div>
-                <div style="width: calc(100% - 80px)" class="px-2 py-2">
-                    <a class="font-1" href="{{route('admin.notifications.index')}}" style="color: #212529">
-                        الإشعارات
-                        <h6 class="font-3">{{ $notificationCount }}</h6>
-                    </a>
-                </div>
+
             </div>
         </div>
         @can('orders-read')
@@ -152,7 +147,7 @@
                     <div style="width: calc(100% - 80px)" class="px-2 py-2">
                         <a class="font-1" href="{{route('admin.orders.index',['status'=>'declined'])}}"
                            style="color: #212529;">
-                            الطلبات الملغيه
+                            الطلبات الملغية
                             <h6 class="font-3">{{$canceledOrders->count()}}</h6>
                         </a>
                     </div>

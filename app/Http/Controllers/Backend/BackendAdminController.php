@@ -28,8 +28,7 @@ class BackendAdminController extends Controller
             $acceptedOrders = Order::getOrders('accepted');
             $canceledOrders = Order::getOrders('canceled');
 
-            $creatorOrders = Order::where('creator_id', auth()->id())
-                ->where('status', 'canceled')->count();
+            $creatorOrders = Order::where('creator_id', auth()->id())->count();
 
             $withdrawalRequests = WithdrawalRequest::count();
 
