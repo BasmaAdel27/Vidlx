@@ -22,13 +22,15 @@ class BackendAdminController extends Controller
             $userCount = User::where('type', User::CLIENT)->count();
             $creatorCount = Creator::where('step', 3)->count();
             $notificationCount = auth()->user()->unreadNotifications->count();
-            $newOrders = Order::getOrders('new');
-            $creatingOrders = Order::getOrders('creating');
-            $editingOrders = Order::getOrders('editing');
-            $acceptedOrders = Order::getOrders('accepted');
+            $newOrders = Order::getOrders(Order::NEW);
+            $creatingOrders = Order::getOrders(Order::CREATING);
+            $editingOrders = Order::getOrders(Order::EDITING);
+            $acceptedOrders = Order::getOrders(Order::ACCEPTED);
             $canceledOrders = Order::getOrders('canceled');
 
             $creatorOrders = Order::where('creator_id', auth()->id())->count();
+            $creatorNewOrders = Order::where('creator_id', auth()->id())
+                ->where('status', Order::NEW)->count();
 
             $withdrawalRequests = WithdrawalRequest::count();
 
@@ -36,7 +38,7 @@ class BackendAdminController extends Controller
             $creatorWallet = $wallet ? $wallet->amount : 0;
 
             return view('admin.index', compact('userCount', 'creatorCount',
-                'notificationCount', 'newOrders', 'creatingOrders', 'creatorWallet',
+                'notificationCount', 'newOrders', 'creatingOrders', 'creatorWallet','creatorNewOrders',
                 'editingOrders', 'acceptedOrders', 'canceledOrders', 'creatorOrders', 'withdrawalRequests'));
         }
         return redirect()->back();
