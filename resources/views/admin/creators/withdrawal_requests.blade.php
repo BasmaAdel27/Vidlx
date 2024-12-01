@@ -15,14 +15,17 @@
             <div class="col-12 px-0">
                 <div class="col-12 p-0 row">
                     <div class="col-12 col-lg-4 py-3 px-3">
-                        <span class="fas fa-sack-dollar"></span>    طلبات سحب الرصيد / رصيدي الحالي : <b style="color:red">{{$creator_wallet->amount}}</b>
+                        <span class="fas fa-sack-dollar"></span> طلبات سحب الرصيد / رصيدي الحالي : <b style="color:red">
+                            {{$creator_wallet->amount ?? 0}}
+                        </b>
                     </div>
                     <div class="col-12 col-lg-4 p-0">
                     </div>
                     @if($creator_wallet && $creator_wallet->amount > 0)
                         @if($requests->isEmpty() || in_array($requests->sortBy('id')->last()->status, ['declined', 'accepted', 'canceled']))
                             <div class="col-12 col-lg-4 p-2 text-lg-end">
-                                <form action="{{ route('admin.creator.withdrawal_balance') }}" method="POST" style="display: inline;">
+                                <form action="{{ route('admin.creator.withdrawal_balance') }}" method="POST"
+                                      style="display: inline;">
                                     @csrf
                                     <button type="submit" class="btn btn-primary">
                                         <span class="fas fa-plus"></span> سحب الرصيد
@@ -68,7 +71,8 @@
                                 <td>{{__('lang.'.$request->status)}}</td>
                                 <td>
                                     @if($request->status == 'pending')
-                                        <form action="{{ route('admin.creator.canceled_request',$request->id) }}" method="POST" style="display: inline;">
+                                        <form action="{{ route('admin.creator.canceled_request',$request->id) }}"
+                                              method="POST" style="display: inline;">
                                             @csrf
                                             <button type="submit" class="btn btn-outline-danger">
                                                 إلغاء الطلب
