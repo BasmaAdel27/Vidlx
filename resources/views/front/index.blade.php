@@ -2,6 +2,8 @@
 @section('content')
 
     <main>
+        @guest
+
         <header>
             <div class="container">
                 <div class="row">
@@ -31,34 +33,23 @@
                             <!--appear only when user is browsing -->
                             @guest
                                 <div class="button-contain">
-                                    <a href="{{ route('register-page',['type'=>'user']) }}"
+                                    <a href="{{ route('register-type') }}"
                                        class="custom-btn primary-btn">
                                         <img
-                                            src="{{  asset('site/assets/images/icons/cart.svg') }}"
+                                            src="{{  asset('site/assets/images/icons/application.svg') }}"
                                             loading="lazy"
                                             alt=""
                                         />
-                                        <span> سجل كعلامة تجارية </span>
-                                    </a>
-
-                                    <a href="{{ route('register-page',['type'=>'creator']) }}"
-                                       class="custom-btn primary-btn">
-                                        <img
-                                            src="{{ asset('site/assets/images/icons/application.svg') }}"
-                                            loading="lazy"
-                                            alt=""
-                                        />
-
-                                        <span> سجل كصانع محتوى </span>
+                                        <span> سجل معنا الآن </span>
                                     </a>
                                 </div>
                             @endguest
                         </div>
                     </div>
+
                 </div>
             </div>
         </header>
-
         <section class="about general-section patterns">
             <div class="container">
                 <div class="heading">
@@ -106,7 +97,15 @@
 
             </div>
         </section>
+        @else
+            <header>
+                <div style="padding-top: 150px">
+                    <div class="row">
 
+                    </div>
+                </div>
+            </header>
+        @endguest
         <section class="influencer general-section py-0" id="search_result">
             <div class="container">
                 <div class="flex-buttons">

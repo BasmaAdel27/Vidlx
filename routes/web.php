@@ -36,6 +36,7 @@ use App\Http\Controllers\Backend\BackendUserRoleController;
 use App\Http\Controllers\Backend\BackendVideoController;
 use App\Http\Controllers\Backend\BackendWalletController;
 use App\Http\Controllers\Backend\BackendWithdrawalRequestController;
+use App\Http\Controllers\Backend\BackendWithdrawRequestUserController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
 use App\Http\Controllers\Site\AuthController;
@@ -43,6 +44,7 @@ use App\Http\Controllers\Site\CreatorController;
 use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PasswordResetController;
 use App\Http\Controllers\Site\PaymentController;
+use App\Http\Controllers\Site\WalletController;
 use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
@@ -55,7 +57,9 @@ Route::get('/', [FrontController::class, 'index'])->name('home');
 
 //site
 Route::middleware('guest')->group(function () {
-    Route::get('/register_page/{type}', [AuthController::class, 'showRegister'])->name('register-page');
+    Route::get('/register_page', [AuthController::class, 'registerType'])->name('register-type');
+    Route::get('/register/user', [AuthController::class, 'showRegisterUser'])->name('register-user');
+    Route::get('/register/creator', [AuthController::class, 'showRegisterCreator'])->name('register-creator');
     Route::post('/user-register', [AuthController::class, 'UserRegister'])->name('user.register');
     Route::get('/verification-code', [AuthController::class, 'verificationCode'])->name('verification-code');
     Route::get('/check-otp', [AuthController::class, 'checkOtp'])->name('check.otp');
@@ -93,13 +97,34 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/decline-order/{order_id}', [OrderController::class, 'declineOrder'])->name('decline.order');
     Route::get('/order-details/{order_id}', [OrderController::class, 'showOrder'])->name('details.order');
     Route::get('/site/notifications', [FrontController::class, 'notifications'])->name('site.notifications');
+    Route::get('/creator/new-orders', [CreatorController::class, 'newOrders'])->name('creator.newOrders');
+    Route::get('/creator/decline-order/{order_id}', [CreatorController::class, 'declineOrder'])->name('creator.decline_order');
+    Route::get('/creator/accept-order/{order_id}', [CreatorController::class, 'acceptOrder'])->name('creator.accept_order');
+    Route::get('/payment', [PaymentController::class, 'showPaymentForm'])->name('payment');
+    Route::post('/payment/process', [PaymentController::class, 'processPayment']);
+    Route::post('/payment/update-order-status', [PaymentController::class, 'updateOrderStatus']);
+    Route::post('/order/delete', [PaymentController::class, 'deleteOrder']);
+    //user wallet
+    Route::get('/my-wallet', [WalletController::class, 'index'])->name('user.wallet');
+    Route::get('/deposit/payment', [WalletController::class, 'showPayment'])->name('deposit.payment');
+    Route::post('/deposit/payment/process', [WalletController::class, 'processPaymentDeposit']);
+    Route::post('/deposit/payment/update-status', [WalletController::class, 'updateDepositStatus']);
+
+    //user withdraw request
+
+    Route::post('withdraw/bank-account',[WalletController::class,'withdrawRequestUser'])->name('withdraw.bankAccount');
+    Route::post('withdraw/spacerimit',[WalletController::class,'withdrawRequestUser'])->name('withdraw.spacerimit');
+    Route::post('withdraw/cryptocurrencies',[WalletController::class,'withdrawRequestUser'])->name('withdraw.cryptocurrencies');
+
+    //pay by wallet
+    Route::get('/show-wallet', [OrderController::class, 'showWallet'])->name('show.wallet');
+    Route::post('/pay-by-wallet/{order}', [OrderController::class, 'payByWallet'])->name('pay_by_wallet');
+
+
 
 });
 
-Route::get('/payment', [PaymentController::class, 'showPaymentForm'])->name('payment');
-Route::post('/payment/process', [PaymentController::class, 'processPayment']);
-Route::post('/payment/update-order-status', [PaymentController::class, 'updateOrderStatus']);
-Route::post('/order/delete', [PaymentController::class, 'deleteOrder']);
+
 
 Route::prefix('dashboard')->middleware(['auth', 'ActiveAccount', 'verified'])->name('user.')->group(function () {
     Route::get('/', [FrontendProfileController::class, 'dashboard'])->name('dashboard');
@@ -226,6 +251,14 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
             Route::post('/admin/gifts/accept/{gift_id}', [BackendGiftController::class, 'acceptGift'])->name('gifts.accept');
 
         });
+
+        //withdraw requests from users
+        Route::get('withdrawal_requests_users', [BackendWithdrawRequestUserController::class, 'index'])->name('withdrawal_requests_users.index');
+        Route::get('withdrawal_requests_users/{id}', [BackendWithdrawRequestUserController::class, 'show'])->name('withdrawal_requests_users.show');
+        Route::delete('withdrawal_requests_users/{id}', [BackendWithdrawRequestUserController::class, 'destroy'])->name('withdrawal_requests_users.destroy');
+
+        Route::post('withdrawal_requests_users/accept/{id}', [BackendWithdrawRequestUserController::class, 'accept'])->name('withdrawal_users.accept');
+        Route::post('withdrawal_requests_users/decline/{id}', [BackendWithdrawRequestUserController::class, 'decline'])->name('withdrawal_users.decline');
 
     });
     Route::prefix('data')->name('data.')->group(function () {

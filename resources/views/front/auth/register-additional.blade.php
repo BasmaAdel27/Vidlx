@@ -462,7 +462,7 @@
                                                 type="text"
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
-                                                name="instagram"
+                                                name="tiktok"
                                                 value="{{old('tiktok')}}"
                                             />
                                         </div>
@@ -484,7 +484,7 @@
                                                 type="text"
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
-                                                name="instagram"
+                                                name="facebook"
                                                 value="{{old('facebook')}}"
                                             />
                                         </div>
@@ -541,7 +541,6 @@
                                             {{$message}}
                                         </small>
                                         @enderror
-                                    </div>
 
 {{--                                    linkedin--}}
                                     <div class="form-icon mb-2">
@@ -574,6 +573,7 @@
                                     >
                                         <span> إستمر </span>
                                     </a>
+                                </div>
                                 </div>
 
                                 <div
@@ -680,6 +680,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
 </main>

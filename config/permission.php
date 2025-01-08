@@ -191,7 +191,8 @@ return [
             'categories'=>'c,r,u,d',
             'filming_locations'=>'c,r,u,d',
             'gifts'=>'r',
-            'galleries'=>'c,r,u,d'
+            'galleries'=>'c,r,u,d',
+            'withdraw_request_users'=>'r,d'
         ],
         'editor' => [
             'orders' => 'r,u',

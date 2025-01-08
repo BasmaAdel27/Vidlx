@@ -80,6 +80,7 @@
 @section('content')
 
 <main>
+
 <div id="payment-container">
     <h2>Vidlx</h2>
     <form id="payment-form">
@@ -88,7 +89,10 @@
             <input type="email" id="email" name="email" required>
         </div>
         <div id="card-element"></div> <!-- A Stripe Element will be inserted here. -->
-        <button id="submit"> $ {{$order->creator->creator->price}} ادفع الان </button>
+        <button id="submit"> $ {{$order->creator?->creator->price}} ادفع الان </button>
+        <?php
+        $creator=\App\Models\Creator::where('user_id',$order->creator->id)->first();
+        ?>
         <div id="error-message"></div>
     </form>
 </div>
@@ -168,9 +172,8 @@
                         order_id: {{$order->id}}, // Send order ID to delete it
                     }),
                 });
-                // Optionally redirect the user
-                window.location.href = '/all-orders';
-            });
+
+                window.location.href = `/order/{{$creator->id}}`;            });
 
         } else if (paymentIntent.status === 'succeeded') {
 

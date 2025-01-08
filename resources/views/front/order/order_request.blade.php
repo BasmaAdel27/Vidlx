@@ -69,7 +69,7 @@
                                 @endphp
                                 @foreach (['3:4', '2:1', '4:3', '16:9', '1:1', '9:16'] as $shot)
                                     <label class="aspect-ratio">
-                                        <input type="radio" name="video_shot" value="{{ $shot }}"
+                                        <input type="checkbox" name="video_shot" value="{{ $shot }}"
                                             {{ $shot === $selectedShots ? 'checked' : '' }}>
                                         <span>{{ $shot }}</span>
                                     </label>
@@ -249,103 +249,64 @@
                                 أوافق على نشر هذا الفيديو لدى صانع المحتوى
                             </label>
                         </div>
+                        <div class="row">
 
-                        <button
+                        <div class="col-6">
+                            <button
+                                type="submit"
+                                data-toggle="modal"
+                                class="custom-btn primary-btn"
+                                name="payment_method_type"
+                                value="wallet"
+                            >
+                                <span> الدفع عن طريق المحفظه </span>
+                            </button>
+                        </div>
+
+                            <div class="col-6">
+                            <button
                             type="submit"
                             data-toggle="modal"
-                            data-target="#orderDetailsModal"
                             class="custom-btn primary-btn"
+                            name="payment_method_type"
+                            value="payment"
                         >
-                            <span> إنشاء طلب ( السعر: ${{$creator->price}} ) </span>
+                            <span>الدفع عن طريق البطاقة </span>
                         </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </form>
     </main>
-    @if(session('order'))
-    <div
-        class="modal fade"
-        id="orderDetailsModal"
-        tabindex="-1"
-        aria-labelledby="orderDetailsModalLabel"
-        aria-hidden="true"
-    >
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1>تفاصيل الطلب</h1>
 
-                    <a
-                        href="#"
-                        type="button"
-                        class="close-popup"
-                        data-dismiss="modal"
-                        aria-label="Close"
-                    >
-                        <span aria-hidden="true">&times;</span>
-                    </a>
-                </div>
-
-                <div class="modal-body">
-                    <div class="contain">
-                        <div class="row">
-                            <div class="col-6 mb-2">
-                                <div class="data-contain">
-                                    <span class="name">مدة الفيديو: </span>
-
-                                    <span class="data"> {{session('order')->video_duration}} </span>
-                                </div>
-                            </div>
-
-                            <div class="col-6 mb-2">
-                                <div class="data-contain">
-                                    <span class="name"> نوع الفيديو: </span>
-
-                                    <span class="data">{{session('order')->video_type}} </span>
-                                </div>
-                            </div>
-
-                            <div class="col-12 mb-2">
-                                <div class="data-contain">
-                                    <span class="name"> تاريخ الإستلام: </span>
-
-                                    <span class="data"> {{session('order')->delivery_date}} </span>
-                                </div>
-                            </div>
-
-                            <div class="col-12 mb-2">
-                                <div class="data-contain">
-                                    <span class="name"> اجمالى التكلفة: </span>
-
-                                    <span class="data primary"> ${{$creator->price}}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <form class="form-control" method="get" action="{{route('payment')}}">
-                        <button type="submit" class="custom-btn primary-btn w-100">
-                              <span>
-                                إدفع الآن ( {{$creator->price}} $ )
-                              </span>
-                        </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    @endif
 @endsection
 @push('scripts')
-    @if(session('order_details'))
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @if(session('error'))
         <script>
-            $(document).ready(function() {
-                $('#orderDetailsModal').modal('show');
+            Swal.fire({
+                title: 'success!',
+                text: "{{ session('success') }}",
+                icon: 'success',
+                confirmButtonText: 'OK'
+            });
+        </script>
+    @endif
+    @if(session('error'))
+        <script>
+            Swal.fire({
+                title: 'Error!',
+                text: "{{ session('error') }}",
+                icon: 'error',
+                confirmButtonText: 'OK'
             });
         </script>
     @endif
 <script>
-    function handleFileChange(event, displayElementId) {
+
+function handleFileChange(event, displayElementId) {
         const fileInput = event.target;
         const fileNameDisplay = document.getElementById(displayElementId);
 

@@ -53,12 +53,24 @@
                 </li>
                 @if(auth()->user()?->type == 'client')
                     <li class="nav-item">
+                        <a href="{{ route('user.wallet') }}"
+                           class="nav-link {{ request()->routeIs('user.wallet') ? 'active' : '' }}">
+                            المحفظه
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="{{ route('get.allOrders') }}"
                            class="nav-link {{ request()->routeIs('get.allOrders') ? 'active' : '' }}">
                             الطلبات
                         </a>
                     </li>
                 @elseif(auth()->user()?->hasRole('creator') && auth()->user()?->creator?->step == '3')
+                    <li class="nav-item">
+                        <a href="{{ route('creator.newOrders') }}"
+                           class="nav-link {{ request()->routeIs('creator.newOrders') ? 'active' : '' }}">
+                            الطلبات
+                        </a>
+                    </li>
                     <li class="nav-item">
                         <a href="{{ route('admin.index') }}"
                            class="nav-link {{ request()->routeIs('admin.index') ? 'active' : '' }}">

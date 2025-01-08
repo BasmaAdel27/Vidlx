@@ -26,7 +26,7 @@ class BackendOrderController extends Controller
 
     public function index(Request $request)
     {
-        $query = Order::with(['creator', 'user'])
+        $query = Order::with(['creator', 'user'])->where('payment_status','succeeded')
             ->when($request->q, function ($q) use ($request) {
                 $q->where(function ($subQuery) use ($request) {
                     $subQuery->whereHas('user', function ($query) use ($request) {
@@ -147,7 +147,7 @@ class BackendOrderController extends Controller
 
     public function orders(Request $request){
         $user=auth()->user();
-        $query=Order::with(['creator', 'user','editor'])
+        $query=Order::with(['creator', 'user','editor'])->where('payment_status','succeeded')
             ->when($request->q, function ($q) use ($request) {
                 $q->where(function ($subQuery) use ($request) {
                     $subQuery->whereHas('user', function ($query) use ($request) {
