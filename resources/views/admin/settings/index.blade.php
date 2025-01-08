@@ -130,6 +130,22 @@
 		 		</div>
                 <div class="col-12 px-0 d-flex mb-3 row pb-3">
                     <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                       وصف صانع المحتوى
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <textarea name="settings[description_for_creator]" class="form-control" required>{{$settings['description_for_creator']}}</textarea>
+                    </div>
+                </div>
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                       وصف صاحب العلامه التجاريه
+                    </div>
+                    <div class="col-12 col-lg-9 px-2">
+                        <textarea name="settings[description_for_client]" class="form-control" required>{{$settings['description_for_client']}}</textarea>
+                    </div>
+                </div>
+                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
                         مدة إلغاء الطلب (بالدقائق)
                     </div>
                     <div class="col-12 col-lg-9 px-2">
