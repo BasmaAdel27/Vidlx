@@ -21,10 +21,18 @@ use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
-    public function showRegister(Request $request)
+    public function registerType()
     {
-        $type = $request->type ?? 'creator';
-        return view('front.auth.register', compact('type'));
+        return view('front.auth.register-type');
+    }
+    public function showRegisterUser()
+    {
+        return view('front.auth.register-user');
+    }
+
+    public function showRegisterCreator()
+    {
+        return view('front.auth.register-creator');
     }
 
 

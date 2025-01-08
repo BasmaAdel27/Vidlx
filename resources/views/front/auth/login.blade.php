@@ -122,7 +122,7 @@
                   </span>
                         </button>
 
-                        <a href="{{route('register-page',['type'=>'user'])}}" class="data-link">
+                        <a href="{{route('register-type')}}" class="data-link">
                             لا تمتلك حساب؟
 
                             <span>

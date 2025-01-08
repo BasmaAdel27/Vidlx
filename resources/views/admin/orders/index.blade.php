@@ -44,6 +44,7 @@
                             <th>رقم الطلب</th>
                             <th> المستخدم</th>
                             <th>صانع المحتوى</th>
+                            <th>طريقة الدفع</th>
                             <th>اسم المنتج</th>
                             <th>نوع الفيديو</th>
                             <th>نشر الفيديو لدى صانع المحتوى</th>
@@ -58,6 +59,7 @@
                                 <td>{{$order->id}}</td>
                                 <td>{{$order->user->name}}</td>
                                 <td>{{$order->creator->name}}</td>
+                                <td>{{$order->payment_method_type}}</td>
                                 <td>{{$order->product_name}}</td>
                                 <td>
                                     {{$order->video_type}}</td>

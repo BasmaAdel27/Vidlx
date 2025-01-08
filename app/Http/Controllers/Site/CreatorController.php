@@ -10,6 +10,9 @@ use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gift;
 use App\Models\Order;
 use App\Models\User;
+use App\Models\UserWallet;
+use App\Notifications\DeclineOrder;
+use App\Notifications\OrderAtCreator;
 use App\Notifications\SendGift;
 use App\Services\WhatsappService;
 use Illuminate\Http\Request;
@@ -58,5 +61,53 @@ class CreatorController extends Controller
     }
 
 
+    public function newOrders()
+    {
+        $current_orders=Order::where('creator_id',auth()->id())->wherein('status',[Order::NEW])
+            ->where('payment_status','succeeded')->orderBy('created_at','desc')->paginate('5');
+        $last_orders=Order::where('creator_id',auth()->id())
+            -> where('payment_status','succeeded')->wherein('status',[Order::CREATING , Order::DECLINED])->orderBy('created_at','desc')->paginate('5');
+        $count=count($current_orders) + count($last_orders);
 
+        return view('front.creator.new_orders',compact('current_orders','last_orders','current_orders','count'));
+    }
+
+    public function declineOrder($order_id)
+    {
+        $order=Order::find($order_id);
+        $order->status=Order::DECLINED;
+        $order->save();
+
+        $user_wallet=UserWallet::where('user_id',$order->user_id)->first();
+        if ($user_wallet)
+        {
+            $user_wallet->amount += $order->creator->creator->price;
+            $user_wallet->save();
+        }else{
+            UserWallet::create([
+               'user_id'=>$order->user_id,
+               'amount'=>$order->creator->creator->price
+            ]);
+        }
+
+        $user=User::find($order->user->id);
+        $user->notify(new DeclineOrder($order));
+
+        $phone= ltrim($user->phone, '+');
+        WhatsappService::sendMessage($phone,'لقد قام '. $order->creator->name . 'برفض طلبك المقدم من منصة vidlx');
+        return redirect()->back();
+    }
+    public function acceptOrder($order_id)
+    {
+        $order=Order::find($order_id);
+        $order->status=Order::CREATING;
+        $order->save();
+
+        $user=User::find($order->user->id);
+        $user->notify(new OrderAtCreator($order));
+
+        $phone= ltrim($user->phone, '+');
+        WhatsappService::sendMessage($phone,'جاري العمل على الطلب الخاص بك من صانع المحتوى '. $order->creator->name . 'يرجى الانتظار');
+        return redirect()->back();
+    }
 }

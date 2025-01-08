@@ -22,6 +22,7 @@ class StoreOrderRequest extends FormRequest
             'product_file' => 'required|file|mimes:jpeg,jpg,png,gif,pdf,docx',
             'product_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
 //            'delivery_date' => 'required|date|after:+7 days', // Delivery date should be at least a week ahead
+            'payment_method_type'=>'required'
         ];
 
         return $rules;
@@ -44,7 +45,7 @@ class StoreOrderRequest extends FormRequest
             'product_instructions.min' => 'تعليمات المنتج يجب أن تحتوي على الأقل على 3 أحرف.',
             'video_type.required' => 'يجب تحديد نوع الفيديو.',
            'add_video_to_creator.boolean' => 'يجب أن يكون خيار إضافة الفيديو إلى المبدع صحيحًا أو خاطئًا.',
-            'video_shot.required' => 'يجب تحديد لقطة الفيديو.',
+            'video_shot.required' => 'يجب تحديد ابعاد الفيديو.',
             'video_duration.required' => 'يجب تحديد مدة الفيديو.',
             'note.max' => 'الملاحظة يجب أن لا تتجاوز 255 حرفًا.',
             'note.min' => 'الملاحظة يجب أن تحتوي على الأقل على 3 أحرف.',

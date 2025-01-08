@@ -16,10 +16,14 @@ class PaymentController extends Controller
     public function showPaymentForm(Request $request)
     {
        $order=Order::find($request->order);
-        return response()
-            ->view('front.order.payment', compact('order'))
-            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')
-            ->header('Expires', '0');    }
+       if ($order) {
+           return response()
+               ->view('front.order.payment', compact('order'))
+               ->header('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')
+               ->header('Expires', '0');
+       }
+       return  redirect()->back();
+    }
 
 
 
@@ -62,7 +66,10 @@ class PaymentController extends Controller
             $order->payment_status = $request->status;
             $order->transaction_num=$request->transaction_id;
             $order->save();
-
+            $unpaid_orders=Order::where('payment_status',null)->get();
+            foreach ($unpaid_orders as $unpaid_order){
+                $unpaid_order->delete();
+            }
         $creator_phone= ltrim($order->creator->phone, '+');
         $user_phone= ltrim($order->user->phone, '+');
         WhatsappService::sendMessage($creator_phone,'لقد قام '. $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
@@ -89,5 +96,7 @@ class PaymentController extends Controller
             return response()->json(['success' => false, 'message' => 'Order not found.']);
         }
     }
+
+
 
 }

@@ -13,6 +13,8 @@ $messages = [
     'successful_process_canceled'=>'تم الغاء الطلب بنجاح',
     'successful_process_accepted'=>'تم قبول الطلب بنجاح',
     'successful_process_declined'=>'تم رفض الطلب بنجاح',
+    'successful_process_not_enough_amount'=>'رصيد المحفظة غير كافٍ لقبول الطلب',
+
 
 ];
 

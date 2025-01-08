@@ -75,12 +75,13 @@ class User extends Authenticatable implements HasMedia
         $birthDate = Carbon::parse($birthDate);
         return $birthDate->diffInYears(Carbon::now());
     }
-
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('videos'); // Change 'videos' to your specific collection name
     }
-
+    public function userWallet(){
+        return $this->hasOne(UserWallet::class,'user_id');
+    }
     public function country()
     {
         return $this->belongsTo(Country::class);

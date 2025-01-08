@@ -17,14 +17,27 @@ class BackendWithdrawalRequestController extends Controller
 
     public function index(Request $request)
     {
+        $statusTranslations = [
+            'قيد الانتظار' => 'pending',
+            'مقبول' => 'accepted',
+            'مرفوض' => 'declined',
+        ];
+
+        $translatedStatus = $statusTranslations[$request->q] ?? $request->q;
+
         $requests=WithdrawalRequest::with('user')
-            ->when($request->q, function ($q) use ($request) {
-                $q->where(function ($subQuery) use ($request) {
+            ->when($request->q, function ($q) use ($request, $translatedStatus) {
+                $q->where(function ($subQuery) use ($request, $translatedStatus) {
                     $subQuery->whereHas('user', function ($query) use ($request) {
                         $query->where('name', 'LIKE', '%' . $request->q . '%');
                     });
-                })->orWhere('id', 'LIKE', '%' . $request->q . '%');
-            })->orderBy('id', 'DESC')->paginate();
+                })->orWhere('id', 'LIKE', '%' . $request->q . '%')
+                    ->orWhere('status', 'LIKE', '%' . $translatedStatus . '%');;
+            })
+            ->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END") // Prioritize "pending" status
+            ->orderBy('id', 'DESC')
+            ->paginate();
+
         return view('admin.withdrawal_requests.index',compact('requests'));
     }
 
@@ -32,15 +45,19 @@ class BackendWithdrawalRequestController extends Controller
     public function accept($id)
     {
         $request = WithdrawalRequest::findOrFail($id);
-        $request->status = 'accepted';
-        $request->save();
         $creator_wallet=CreatorWallet::where('user_id',$request->user_id)->first();
-        $creator_wallet->amount=($creator_wallet->amount) - ($request->amount);
-        $creator_wallet->save();
-        toastr()->success(__('utils/toastr.successful_process_accepted'));
+        if ($creator_wallet && $creator_wallet->amount >= $request->amount) {
+            $request->status = 'accepted';
+            $request->save();
+
+            $creator_wallet->amount -= $request->amount;
+            $creator_wallet->save();
+
+            toastr()->success(__('utils/toastr.successful_process_accepted'));
+            return redirect()->route('admin.withdrawal_requests.index');
+        }
+        toastr()->success(__('utils/toastr.successful_process_not_enough_amount'));
         return redirect()->route('admin.withdrawal_requests.index');
-
-
     }
 
     public function decline($id)
