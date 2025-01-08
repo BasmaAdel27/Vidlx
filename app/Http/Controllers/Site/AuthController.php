@@ -10,6 +10,7 @@ use App\Models\Country\Country;
 use App\Models\Creator;
 use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gallery\Gallery;
+use App\Models\Setting;
 use App\Models\User;
 use App\Services\WhatsappService;
 use Carbon\Carbon;
@@ -23,7 +24,9 @@ class AuthController extends Controller
 {
     public function registerType()
     {
-        return view('front.auth.register-type');
+        $description_creator=Setting::where('key','description_for_creator')->first();
+        $description_user=Setting::where('key','description_for_client')->first();
+        return view('front.auth.register-type',compact('description_creator','description_user'));
     }
     public function showRegisterUser()
     {

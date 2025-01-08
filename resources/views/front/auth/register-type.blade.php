@@ -58,7 +58,7 @@
                                         </h2>
 
                                         <p>
-                                            Lorem ipsum dolor sit amet consectetur. Tortor vitae amet in quam viverra cursus arcu convallis vitae. Non senectus suspendisse feugiat etiam tempor donec elit. Quisque est aliquet nisl nisl felis in nam lectus. Massa sapien in aliquam et lobortis proin augue hac. At cras neque.
+                                            {{$description_user->value}}
                                         </p>
 
                                         <a href="{{route('register-user')}}" class="custom-btn primary-btn">
@@ -86,8 +86,7 @@
                                         </h2>
 
                                         <p>
-                                            Lorem ipsum dolor sit amet consectetur. Tortor vitae amet in quam viverra cursus arcu convallis vitae. Non senectus suspendisse feugiat etiam tempor donec elit. Quisque est aliquet nisl nisl felis in nam lectus. Massa sapien in aliquam et lobortis proin augue hac. At cras neque.
-                                        </p>
+                                            {{$description_creator->value}}                                        </p>
 
                                         <a href="{{route('register-creator')}}" class="custom-btn primary-btn">
                           <span>
