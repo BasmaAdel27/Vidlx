@@ -103,6 +103,7 @@
 
                 </div>
             </div>
+            {{ $withdraw_requests->links() }}
         </div>
     </section>
 </main>
