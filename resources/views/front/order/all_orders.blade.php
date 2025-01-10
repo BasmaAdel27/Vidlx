@@ -127,7 +127,7 @@
                                             </div>
                                         @else
                                             <div class="row empty">
-                                                <div class="col-lg-6 col-12 mx-auto">
+                                                <div class="col-lg-12 col-12 mx-auto">
                                                     <div class="empty-data">
                                                         <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />
                                                         <h2>لا يوجد بيانات لعرضها</h2>

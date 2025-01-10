@@ -16,7 +16,7 @@ class WalletController extends Controller
     public function index()
     {
         $wallet = UserWallet::where('user_id', auth()->id())->first();
-        $withdraw_requests = WithdrawRequestUser::where('user_id', auth()->id())->get();
+        $withdraw_requests = WithdrawRequestUser::where('user_id', auth()->id())->paginate(10);
         $countries = include database_path('init_data/country.php');
 
         return view('front.wallet.user_wallet', compact('countries', 'wallet', 'withdraw_requests'));

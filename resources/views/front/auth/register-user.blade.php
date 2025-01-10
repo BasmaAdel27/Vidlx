@@ -1,7 +1,14 @@
 @extends('front.auth.layouts.main')
 
 @section('title', 'إنشاء حساب')
-
+@push('styles')
+    <style>
+        #iti-0__dropdown-content{
+            width: 299px !important;
+            margin: 0px -246px;
+        }
+    </style>
+@endpush
 @section('content')
     <main>
         <section class="login-page">
@@ -204,8 +211,6 @@
         // Get the checkbox and submit button
         const checkbox = document.getElementById('remain');
         const submitButton = document.getElementById('submit-button');
-        const checkbox1 = document.getElementById('remain1');
-        const submitButton1 = document.getElementById('submit-button1');
 
         // Function to toggle the submit button
         checkbox.addEventListener('change', function () {
@@ -215,23 +220,15 @@
                 submitButton.disabled = true; // Disable the button
             }
         });
-        checkbox1.addEventListener('change', function () {
-            if (checkbox1.checked) {
-                submitButton1.disabled = false; // Enable the button
-            } else {
-                submitButton1.disabled = true; // Disable the button
-            }
-        });
+
 
         // Initialize the button state
         submitButton.disabled = true; // Ensure button is disabled initially
-        submitButton1.disabled = true; // Ensure button is disabled initially
 
 
         document.addEventListener("DOMContentLoaded", function () {
             // Initialize intlTelInput on both phone input fields
             const input = document.querySelector("#telephone");
-            const input2 = document.querySelector("#telephone2");
 
             const iti = intlTelInput(input, {
                 initialCountry: "jo",
@@ -243,31 +240,18 @@
                 containerClass: "form-control",
             });
 
-            const iti2 = intlTelInput(input2, {
-                initialCountry: "jo",
-                separateDialCode: true,
-                nationalMode: false,
-                utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
-                countrySearch: true,
-                formatAsYouType: true,
-                containerClass: "form-control",
-            });
 
             // Update the input field with the full phone number
             function updateFullPhone() {
                 input.value = iti.getNumber();
             }
 
-            function updateFullPhone2() {
-                input2.value = iti2.getNumber();
-            }
+
 
             // Trigger updates on input changes and country selection changes
             input.addEventListener("input", updateFullPhone);
             input.addEventListener("countrychange", updateFullPhone);
 
-            input2.addEventListener("input", updateFullPhone2);
-            input2.addEventListener("countrychange", updateFullPhone2);
         });
     </script>
 
