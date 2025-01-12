@@ -97,19 +97,35 @@ class FrontController extends Controller
             'birth_of_data.required' => 'تاريخ الميلاد مطلوب.',
             'birth_of_data.date' => 'يجب أن يكون تاريخ الميلاد تاريخًا صالحًا.',
         ]);
-
+         if ($user->hasRole('creator')){
+             $validator=Validator::make($request->all(),[
+                 'price'=>"required|numeric",
+             ],
+                 [
+                     'price.required' => 'حقل السعر مطلوب.',
+                     'price.numeric'=>'يجب ان يكون السعر رقما'
+                 ]);
+         }
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
         $data=$validator->validated();
-        $user->fill(Arr::except($data,'avatar'))->save();
+        $user->fill(Arr::except($data,['avatar','price']))->save();
 
-        if ($request->has('avatar')){
-            $user->clearMediaCollection('avatar');
-            $image = $user->addMedia($request->file('avatar'))->toMediaCollection('avatar');
-            $user->update(['avatar' => $image->id . '/' . $image->file_name]);
+        if ($user->hasRole('creator')) {
+            $creator=Creator::where('user_id',$user->id)->first();
+            $creator->price=$data['price'];
+            $creator->save();
         }
+
+            if ($request->has('avatar')){
+                $user->clearMediaCollection('avatar');
+                $image = $user->addMedia($request->file('avatar'))->toMediaCollection('avatar');
+                $user->update(['avatar' => $image->id . '/' . $image->file_name]);
+            }
+
         return redirect()->back()->with('password_changed', true);
+
     }
 
     public function changePassword(Request $request)

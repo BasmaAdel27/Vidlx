@@ -185,7 +185,36 @@
                                     @enderror
                                 </div>
                             </div>
+                            @if($user->hasRole('creator'))
+                            <div class="col-lg-12 col-12">
+                                <div class="form-group">
+                                    <label for="Name"> سعر الفيديو </label>
 
+                                    <div class="form-icon">
+                                        <img
+                                            src="{{asset('site/assets/images/icons/camera.svg')}}"
+                                            loading="lazy"
+                                            class="icon"
+                                            alt=""
+                                        />
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            placeholder="السعر"
+                                            id="price"
+                                            value="{{$user->creator->price}}"
+                                            name="price"
+                                            min="1"
+                                        />
+                                    </div>
+                                    @error('price')
+                                    <small class="error">
+                                        {{$message}}
+                                    </small>
+                                    @enderror
+                                </div>
+                            </div>
+                            @endif
                             <div class="col-lg-6 mx-auto mb-4">
                                 <button
                                     type="submit"
