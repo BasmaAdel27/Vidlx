@@ -1,7 +1,14 @@
 @extends('front.auth.layouts.main')
 
 @section('title', 'إنشاء حساب')
-
+@push('styles')
+    <style>
+        #iti-0__dropdown-content{
+            width: 299px !important;
+            margin: 0px -246px;
+        }
+    </style>
+@endpush
 @section('content')
     <main>
         <section class="login-page">
