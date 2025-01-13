@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OTPMail;
 use App\Models\User;
 use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -32,7 +34,10 @@ class PasswordResetController extends Controller
            'otp'=> $otp,
         ]);
         session(['email' => $request->email]);
-
+        $name=$user->name;
+        $otp=$user->otp;
+        $email=$request->email;
+        Mail::to($email)->send(new OTPMail($otp,$name));
         $phone= ltrim($user->phone, '+');
         WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
 
@@ -75,7 +80,10 @@ class PasswordResetController extends Controller
         }
         $user->otp = random_int(100000, 999999);
         $user->save();
-
+        $name=$user->name;
+        $otp=$user->otp;
+        $email=$user->email;
+        Mail::to($email)->send(new OTPMail($otp,$name));
         $phone= ltrim($user->phone, '+');
 
         WhatsappService::sendMessage($phone,'رمز التحقق الخاص بك لمنصه vidlx هو '.$user->otp);
