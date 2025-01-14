@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\CreatorRegisterRequest;
 use App\Http\Requests\Site\UserRegisterRequest;
+use App\Mail\OTPMail;
 use App\Models\Category\Category;
 use App\Models\Country\Country;
 use App\Models\Creator;
@@ -17,6 +18,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -48,7 +50,10 @@ class AuthController extends Controller
             'otp' => random_int(100000, 999999),
         ]);
         session(['user_id' => $user->id]);
-
+         $name=$user->name;
+         $otp=$user->otp;
+         $email=$user->email;
+        Mail::to($email)->send(new OTPMail($otp,$name));
         $phone = ltrim($user->phone, '+');
         WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصة vidlx هو ' . $user->otp);
         return redirect()->route('verification-code');
@@ -112,7 +117,10 @@ class AuthController extends Controller
         $user->otp = random_int(100000, 999999);
         $user->save();
         $phone = ltrim($user->phone, '+');
-
+        $name=$user->name;
+        $otp=$user->otp;
+        $email=$user->email;
+        Mail::to($email)->send(new OTPMail($otp,$name));
         WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصه vidlx هو ' . $user->otp);
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
