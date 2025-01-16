@@ -24,13 +24,16 @@
                             <div class="data">
                                 <div class="count" id="my_wallet">
                                     <h2>الرصيد الحالى</h2>
-
+                                    @if(auth()->user()->userWallet)
                                     <p>${{auth()->user()->userWallet->amount ?? 0}}</p>
+                                    @else
+                                        <p>$0</p>
+                                    @endif
                                 </div>
 
                                 <div class="button-contain">
                                     <a href="{{route('deposit.payment')}}" class="custom-btn primary-btn"
-                                       @if(auth()->user()->userWallet->amount >= $order->creator->creator->price)  style="pointer-events: none; opacity: 0.5;"@endif
+                                       @if(auth()->user()->userWallet?->amount >= $order->creator->creator->price)  style="pointer-events: none; opacity: 0.5;"@endif
                                     >
                                         <img
                                             src="{{asset('site/assets/images/wallet/down_arrow.svg')}}"
