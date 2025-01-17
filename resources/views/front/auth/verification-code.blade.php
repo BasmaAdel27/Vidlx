@@ -33,7 +33,7 @@
                     <form action="{{route('check.otp')}}"  method="get" class="form-contain">
                         <div class="heading">
                             <h1>
-                                لقد تم إرسال رمز التحقق على الواتساب
+                                لقد تم إرسال رمز التحقق إلى الواتساب و البريد الإلكتروني
 
                             </h1>
                         </div>

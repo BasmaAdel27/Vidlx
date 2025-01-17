@@ -19,7 +19,7 @@ class BackendVideoController extends Controller
     {
         $user=auth()->user();
         $videos=$user->getmedia('videos');
-        $orders=Order::where('creator_id',$user->id)->where('add_video_to_creator',true)
+        $orders=Order::where('creator_id',$user->id)->where('status','delivered')->where('add_video_to_creator',true)
             ->with('media')->get();
         return view('admin.videos.index', compact('orders','videos'));
 

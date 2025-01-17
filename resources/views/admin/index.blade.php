@@ -135,7 +135,7 @@
                     <div style="width: calc(100% - 80px)" class="px-2 py-2">
                         <a class="font-1" href="{{route('admin.orders.index',['status'=>'accepted'])}}"
                            style="color: #212529;">
-                            الطلبات المقبولة
+                            الطلبات المستلمه
                             <h6 class="font-3">{{$acceptedOrders->count()}}</h6>
                         </a>
                     </div>
