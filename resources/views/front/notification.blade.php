@@ -20,10 +20,15 @@
                                 alt=""
                             />
                         </div>
-
+                      @if(auth()->user()->type == 'client')
                         <a href="{{route('get.allOrders')}}">
                             {{$notification->data['message']}}
                         </a>
+                        @elseif(auth()->user()->type == 'creator')
+                            <a href="{{route('creator.newOrders')}}">
+                                {{$notification->data['message']}}
+                            </a>
+                        @endif
                         <div style=" display: inline-block;position: relative;font-size: 14px;color: #919191">
                             <div class="col-12  px-0  text-right text-md-right " style="color: #919191;font-size: 13px;padding: 1px 0px">
                                 <span class="fal fa-clock ml-1  font-small" aria-hidden="true"></span>

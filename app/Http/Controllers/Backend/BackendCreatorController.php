@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CreatorRequest;
+use App\Mail\AcceptCreator;
+use App\Mail\RejectCreator;
 use App\Models\Category\Category;
 use App\Models\City\City;
 use App\Models\Country\Country;
@@ -17,6 +19,7 @@ use App\Models\WithdrawalRequest;
 use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class BackendCreatorController extends Controller
@@ -292,6 +295,9 @@ class BackendCreatorController extends Controller
             $gallery->update(['video' => $video->id . '/' . $video->file_name]);
 
         }
+        $email=$user->email;
+        $name=$user->name;
+        Mail::to($email)->send(new AcceptCreator($name));
 
         $phone= ltrim($creator->user->phone, '+');
         WhatsappService::sendMessage($phone,'تم قبول حسابك بنجاح , مرحبا بك في vidlx');
@@ -310,6 +316,11 @@ class BackendCreatorController extends Controller
             'step' => '4',
             'reason_for_reject'=>$request->reason_for_reject,
         ]);
+
+        $email=$creator->user->email;
+        $name=$creator->user->name;
+        $reason=$creator->reason_for_reject;
+        Mail::to($email)->send(new RejectCreator($name,$reason));
 
         $phone= ltrim($creator->user->phone, '+');
         $reason = $creator->reason_for_reject;

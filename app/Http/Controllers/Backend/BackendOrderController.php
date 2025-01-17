@@ -43,6 +43,7 @@ class BackendOrderController extends Controller
             'creating' => Order::CREATING,
             'editing' => Order::EDITING,
             'delivered' => Order::DELIVERED,
+            'declined' => Order::DECLINED,
         ];
 
         $status = $statusMap[$request->status] ?? Order::CANCELED;

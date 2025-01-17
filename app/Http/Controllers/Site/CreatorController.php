@@ -27,7 +27,7 @@ class CreatorController extends Controller
         $categories=Category::wherein('id',json_decode($creator->categories))->get();
         $filming_locations=FilmingLocation::wherein('id',json_decode($creator->filming_locations))->get();
         $videos=$creator->user->getmedia('videos');
-        $orders=Order::where('creator_id',$creator->user->id)->where('add_video_to_creator',true)
+        $orders=Order::where('creator_id',$creator->user->id)->where('status','delivered')->where('add_video_to_creator',true)
             ->with('media')->get();
         return view('front.creatorProfile',compact('creator','categories','filming_locations','orders','videos'));
     }
@@ -63,7 +63,7 @@ class CreatorController extends Controller
 
     public function newOrders()
     {
-        $current_orders=Order::where('creator_id',auth()->id())->wherein('status',[Order::NEW])
+        $current_orders=Order::where('creator_id',auth()->id())->where('status',Order::NEW)
             ->where('payment_status','succeeded')->orderBy('created_at','desc')->paginate('5');
         $last_orders=Order::where('creator_id',auth()->id())
             -> where('payment_status','succeeded')->wherein('status',[Order::CREATING , Order::DECLINED])->orderBy('created_at','desc')->paginate('5');

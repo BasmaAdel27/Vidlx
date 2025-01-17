@@ -83,7 +83,7 @@
                                     @endcan
                                 @unlessrole('creator|editor')
                                         @can('orders-delete')
-                                        @if(in_array($order->status, ['delivered', 'declined']))
+                                        @if(in_array($order->status, ['delivered', 'declined','canceled']))
                                         <form method="POST" action="{{route('admin.orders.destroy',$order)}}"
                                               class="d-inline-block">@csrf @method("DELETE")
                                             <button class="btn  btn-outline-danger btn-sm font-small mx-1"
@@ -92,35 +92,88 @@
                                             </button>
                                         </form>
                                        @endif
-                                    @endcan
-                                @endunlessrole
-                                @hasrole('creator|editor')
-                                    @can('orders-update')
-                                        @if(in_array($order->status,['new','creating']))
-                                            <a href="{{route('admin.orders.edits',$order)}}">
-                                                <span class="btn  btn-outline-success btn-sm font-small mx-1">
-                                                    <span class="fas fa-wrench "></span> تعديل
-                                                </span>
-                                            </a>
-                                        @else
-                                            @role('editor')
-                                                @if(in_array($order->status,['editing']))
-                                                    <a href="{{route('admin.orders.edits',$order)}}">
-                                                <span class="btn  btn-outline-success btn-sm font-small mx-1">
-                                                    <span class="fas fa-wrench "></span> تعديل
-                                                </span>
-                                                    </a>
-                                                @endif
-                                            @endrole
-                                                <a href="{{$order->getFirstMediaUrl('product_video')}}" download>
+                                            @if(in_array($order->status,['editing','delivered']))
+                                            <a href="{{$order->getFirstMediaUrl('product_video')}}" download>
                                             <span class="btn  btn-primary btn-sm font-small mx-1">
                                                 تنزيل الفيديو
                                             </span>
-                                                </a>
-                                        @endif
+                                            </a>
+                                            @endif
                                     @endcan
-                                @endhasrole
+                                @endunlessrole
+                                        @can('orders-update')
+                                            @role('creator')
+                                            @if($order->status == 'new')
+                                                <div class="button-container" style="margin: 10px auto;">
+                                                    <a href="{{route('creator.accept_order', $order->id)}}"
+                                                       class="btn btn-outline-success btn-sm font-small mx-1">
+                                                        <span>قبول</span>
+                                                    </a>
+                                                    <a href="{{route('creator.decline_order', $order->id)}}"
+                                                       class="btn btn-outline-danger btn-sm font-small mx-1">
+                                                        <span>رفض</span>
+                                                    </a>
+                                                </div>
+                                            @elseif($order->status == 'creating')
+                                                <div class="button-container" style="margin: 10px auto;">
+                                                    <a href="#"
+                                                       data-bs-toggle="modal"
+                                                       data-bs-target="#uploadVideoModal_{{ $order->id }}"
+                                                       class="btn btn-outline-success btn-sm font-small mx-1">
+                                                        <span>تنفيذ الخدمة</span>
+                                                    </a>
+                                                </div>
+                                            @endif
+                                            @endrole
 
+                                            @role('editor')
+                                            @if($order->status == 'editing')
+                                                <div class="button-container" style="margin: 10px auto;">
+                                                    <a href="#"
+                                                       data-bs-toggle="modal"
+                                                       data-bs-target="#uploadVideoModal_{{ $order->id }}"
+                                                       class="btn btn-outline-success btn-sm font-small mx-1">
+                                                        <span>تنفيذ الخدمة</span>
+                                                    </a>
+                                                    <a href="{{ $order->getFirstMediaUrl('product_video') }}" download>
+                                                        <span class="btn btn-primary btn-sm font-small mx-1">تنزيل الفيديو</span>
+                                                    </a>
+                                                </div>
+                                            @endif
+                                            @endrole
+
+                                            <div class="modal fade" id="uploadVideoModal_{{ $order->id }}" tabindex="-1"
+                                                 aria-labelledby="uploadVideoModalLabel_{{ $order->id }}" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="uploadVideoModalLabel_{{ $order->id }}">رفع الفيديو</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <form action="{{ route('admin.orders.updates', $order) }}" method="post" enctype="multipart/form-data">
+                                                            @csrf
+                                                            @method('put')
+                                                            @if($order->status == 'creating')
+                                                                <input type="hidden" name="status" value="editing">
+                                                            @elseif($order->status == 'editing')
+                                                                <input type="hidden" name="status" value="delivered">
+                                                            @endif
+                                                            <div class="modal-body">
+                                                                <div class="form-group">
+                                                                    <label for="videoFile_{{ $order->id }}">اختر الفيديو:</label>
+                                                                    <input type="file" class="form-control" id="videoFile_{{ $order->id }}"
+                                                                           name="product_video" accept="video/*" required>
+                                                                </div>
+                                                            </div>
+                                                            <div class="modal-footer" style="margin: 20px">
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                                                                <button type="submit" class="btn btn-success">رفع الفيديو</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endcan
                                 </td>
                             </tr>
                         @empty

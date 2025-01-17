@@ -135,6 +135,10 @@ class OrderController extends Controller
             foreach ($unpaid_orders as $unpaid_order){
                 $unpaid_order->delete();
             }
+            $creator = User::find( $order->creator->id);
+
+            $creator->notify(new CreateOrder($order));
+
             return redirect()->route('get.allOrders')->with('success', 'تم الدفع من خلال المحفظه بنجاح');
 
         }
