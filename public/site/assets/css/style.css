@@ -3267,6 +3267,21 @@ footer .contain .qr-contain img {
   align-content: center;
   align-items: center;
   gap: 10px;
+  align-items: flex-end;
+  align-content: flex-end;
+}
+.aspect-ratios-container .data {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0px;
+  text-align: center;
+}
+.aspect-ratios-container .data p {
+  color: var(--gray-color);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0px;
 }
 
 .aspect-ratio {
@@ -3276,7 +3291,7 @@ footer .contain .qr-contain img {
   width: 36px;
   height: 64px;
   background-color: #f4f4f2;
-  border: 1px solid #989c9f;
+  border: 1px solid #f4f4f2;
   border-radius: 10px;
   font-size: 14px;
   overflow: hidden;
@@ -3289,12 +3304,43 @@ footer .contain .qr-contain img {
   justify-content: center;
   text-align: center;
 }
+.aspect-ratio.tiktok {
+  width: 36px;
+  height: 64px;
+}
+.aspect-ratio.instagram {
+  width: 50px;
+  height: 50px;
+}
+.aspect-ratio.youtube-big {
+  width: 64px;
+  height: 36px;
+}
+.aspect-ratio.youtube-small {
+  width: 40px;
+  height: 30px;
+}
+.aspect-ratio.big-frame {
+  width: 44px;
+  height: 32px;
+}
+.aspect-ratio.frame {
+  width: 41px;
+  height: 48px;
+}
 .aspect-ratio input[type=checkbox] {
   display: none;
 }
 .aspect-ratio span {
   display: block;
   text-align: center;
+}
+.aspect-ratio span img {
+  width: 16px;
+  height: 16px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  filter: var(--gray-filter);
 }
 .aspect-ratio input[type=checkbox]:checked + span {
   background-color: #6970ff;
@@ -3306,6 +3352,9 @@ footer .contain .qr-contain img {
   align-items: center;
   align-content: center;
   justify-content: center;
+}
+.aspect-ratio input[type=checkbox]:checked + span img {
+  filter: var(--light-filter);
 }
 
 .upload-box {
@@ -3438,6 +3487,12 @@ footer .contain .qr-contain img {
   transition: all 0.3s linear;
   align-items: flex-start;
   align-content: flex-start;
+}
+@media (max-width: 992px) {
+  .login-page .type-box {
+    justify-content: center;
+    text-align: center;
+  }
 }
 .login-page .type-box .image-contain {
   width: 140px;
