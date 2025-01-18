@@ -91,7 +91,7 @@
                             <div class="aspect-ratios-container">
                                 <div class="data">
                                     <label class="aspect-ratio tiktok">
-                                        <input type="checkbox" class="video-shot" name="video_shot" value="3:4"/>
+                                        <input type="checkbox" class="video-shot" name="video_shot" value="9:16"/>
                                         <span>
                         <img
                             src="{{asset('site/assets/images/aspeact/tiktok.svg')}}"
@@ -106,7 +106,7 @@
 
                                 <div class="data">
                                     <label class="aspect-ratio instagram">
-                                        <input type="checkbox" class="video-shot" name="video_shot" value="2:1"/>
+                                        <input type="checkbox" class="video-shot" name="video_shot" value="1:1"/>
                                         <span>
                         <img
                             src="{{ asset('site/assets/images/aspeact/instgram.svg') }}"
@@ -121,7 +121,7 @@
 
                                 <div class="data">
                                     <label class="aspect-ratio youtube-big">
-                                        <input type="checkbox"  class="video-shot" name="video_shot" value="4:3"/>
+                                        <input type="checkbox"  class="video-shot" name="video_shot" value="16:9"/>
                                         <span>
                         <img
                             src="{{ asset('site/assets/images/aspeact/youtube.svg') }}"
@@ -135,7 +135,7 @@
 
                                 <div class="data">
                                     <label class="aspect-ratio youtube-small">
-                                        <input type="checkbox" class="video-shot" name="video_shot" value="16:9"/>
+                                        <input type="checkbox" class="video-shot" name="video_shot" value="4:3"/>
                                         <span>
                         <img
                             src="{{asset('site/assets/images/aspeact/youtube.svg')}}"
@@ -150,7 +150,7 @@
 
                                 <div class="data">
                                     <label class="aspect-ratio big-frame">
-                                        <input type="checkbox" class="video-shot" name="video_shot" value="1:1"/>
+                                        <input type="checkbox" class="video-shot" name="video_shot" value="2:1"/>
                                         <span>
                         <img
                             src="{{ asset('site/assets/images/aspeact/big-frame.svg') }}"
@@ -165,7 +165,7 @@
 
                                 <div class="data">
                                     <label class="aspect-ratio frame">
-                                        <input type="checkbox" class="video-shot" name="video_shot" value="9:16"/>
+                                        <input type="checkbox" class="video-shot" name="video_shot" value="3:4"/>
                                         <span>
                         <img
                             src="{{ asset('site/assets/images/aspeact/frame.svg') }}"
