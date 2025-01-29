@@ -173,14 +173,14 @@
                                                         </ul>
                                                     </div>
 
-                                                    @if($last_order->status == 'delivered')
-                                                        <a
-                                                            href="{{route('details.order',$last_order->id)}}"
-                                                            class="custom-btn primary-btn small-btn"
-                                                        >
-                                                            <span> عرض الطلب </span>
-                                                        </a>
-                                                    @endif
+{{--                                                    @if($last_order->status == 'delivered' || $last_order->status == 'completed')--}}
+{{--                                                        <a--}}
+{{--                                                            href="{{route('details.order',$last_order->id)}}"--}}
+{{--                                                            class="custom-btn primary-btn small-btn"--}}
+{{--                                                        >--}}
+{{--                                                            <span> عرض الطلب </span>--}}
+{{--                                                        </a>--}}
+{{--                                                    @endif--}}
                                                 </div>
                                             @endforeach
                                             <div class="col-12">

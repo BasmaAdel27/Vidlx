@@ -26,12 +26,19 @@ class DeclineOrder extends Notification
 
     public function toDatabase($notifiable)
     {
-        return [
+        $data= [
             'order_id' => $this->order->id,
             'user_id'=>$this->order->user->id,
             'creator_id'=>$this->order->creator->id,
             'amount' => $this->order->price,
-            'message'=>'لقد قام '. $this->order->creator->name . ' برفض الطلب الخاص بك'
+
         ];
+        if (auth()->user()->hasRole('creator')) {
+        $data['message']='لقد قام '. $this->order->creator->name . ' برفض الطلب الخاص بك';
+        }else{
+            $data['message']='لقد قام مسئول منصة vidlx برفض طلبك المقدم';
+
+        }
+        return $data ;
     }
 }

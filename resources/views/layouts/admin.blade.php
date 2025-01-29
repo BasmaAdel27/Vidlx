@@ -355,6 +355,8 @@
                                                 <span class="fal fa-edit px-2" style="width: 28px;font-size: 15px;"></span> الطلبات لدى مصمم الفيديو</a></li>
                                         <li><a href="{{route('admin.orders.index',['status'=>'delivered'])}}" style="font-size: 14px;">
                                                 <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات المستلمه</a></li>
+                                    <li><a href="{{route('admin.orders.index',['status'=>'completed'])}}" style="font-size: 14px;">
+                                                <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات المنتهيه</a></li>
                                         <li><a href="{{route('admin.orders.index',['status'=>'canceled'])}}" style="font-size: 14px;">
                                                 <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الطلبات الملغيه </a></li>
                                     <li><a href="{{route('admin.orders.index',['status'=>'declined'])}}" style="font-size: 14px;">

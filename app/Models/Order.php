@@ -22,8 +22,9 @@ class Order extends Model implements HasMedia
     const DECLINED = 'declined';
     const CANCELED = 'canceled';
     const ACCEPTED = 'accepted';
+    const COMPLETED = 'completed';
     const STATUSES = [self::DECLINED, self::NEW, self::ACCEPTED
-        , self::CREATING, self::EDITING, self::DELIVERED, self::CANCELED];
+        , self::CREATING, self::EDITING, self::DELIVERED, self::CANCELED ,self::COMPLETED];
 
 
     const ANNOUNCEMENT = 'announcement';
@@ -32,7 +33,7 @@ class Order extends Model implements HasMedia
 
     const VIDEO_TYPES = [self::PRODUCT_SHOW, self::REVIEW, self::ANNOUNCEMENT];
 
-    public function getProductFile($type = 'thumb')
+    public function getProductFile($type = 'original')
     {
         if ($this->product_file == null)
             return env('DEFAULT_IMAGE');
@@ -42,11 +43,28 @@ class Order extends Model implements HasMedia
 
     public function getProductLogo($type = 'thumb')
     {
-        if ($this->product_logo == null)
+        // If product logo is null, return the default image
+        if ($this->product_logo == null) {
             return env('DEFAULT_IMAGE');
-        else
-            return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->product_logo, $type);
+        }
+
+        // If product_logo is a Media object, use its getUrl() method
+        if (is_object($this->product_logo) && method_exists($this->product_logo, 'getUrl')) {
+            // If the type is 'original', return the original image URL without conversion
+            if ($type == 'original') {
+                return env("STORAGE_URL") . '/' . $this->product_logo->getUrl(); // Get the original file URL
+            }
+
+            // Handle conversions for other types like 'thumb', 'tiny', etc.
+            $conversionUrl = \MainHelper::get_conversion($this->product_logo, $type);
+            return env("STORAGE_URL") . '/' . $conversionUrl;
+        }
+
+        // If it's a string (i.e., the file path is stored as a string)
+        // Just return the string URL path directly
+        return env("STORAGE_URL") . '/' . $this->product_logo;
     }
+
 
 
     public function registerMediaConversions(Media $media = null): void
@@ -55,24 +73,22 @@ class Order extends Model implements HasMedia
             ->addMediaConversion('tiny')
             ->fit(Fit::Max, 120, 120)
             ->width(120)
-            ->format('webp')
             ->nonQueued();
 
         $this
             ->addMediaConversion('thumb')
             ->fit(Fit::Max, 350, 1000)
             ->width(350)
-            ->format('webp')
             ->nonQueued();
 
         $this
             ->addMediaConversion('original')
             ->fit(Fit::Max, 1200, 10000)
             ->width(1200)
-            ->format('webp')
             ->nonQueued();
-
     }
+
+
 
     public function user()
     {

@@ -44,6 +44,7 @@ class BackendOrderController extends Controller
             'editing' => Order::EDITING,
             'delivered' => Order::DELIVERED,
             'declined' => Order::DECLINED,
+            'completed' => Order::COMPLETED,
         ];
 
         $status = $statusMap[$request->status] ?? Order::CANCELED;
@@ -98,20 +99,7 @@ class BackendOrderController extends Controller
              $user->notify(new OrderAtCreator($order));
          }
         elseif ($order->status == 'editing'){
-            $creator_wallet=CreatorWallet::where('user_id',$order->creator->id)->first();
-            $profit_ratio=Setting::where('key','profit_ratio')->first();
-            $profit_value=$order->creator->creator->price * ($profit_ratio->value / 100);
-            if (!$creator_wallet) {
-                $wallet = CreatorWallet::create([
-                    'user_id' => $order->creator->id,
-                    'amount' => $order->creator->creator->price - $profit_value,
-                ]);
-            }else {
-                $creator_wallet->update([
-                    'amount' =>$creator_wallet->amount + ($order->creator->creator->price - $profit_value)  ,
 
-                ]);
-            }
 
             $phone= ltrim($order->user->phone, '+');
             WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب من قبل صانع المحتوى '. $order->creator->name . ' وجاري العمل على تحسينه من قبل المصمم , منصه vidlx  ');
