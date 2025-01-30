@@ -26,7 +26,7 @@ class BackendWithdrawRequestUserController extends Controller
 
         $translatedStatus = $statusTranslations[$request->q] ?? $request->q;
 
-        $requests = WithdrawRequestUser::with('user')->where('status','!=',null)
+        $requests = WithdrawRequestUser::with('user')->where('user_type','client')->where('status','!=',null)
             ->when($request->q, function ($q) use ($request, $translatedStatus) {
                 $q->where(function ($subQuery) use ($request, $translatedStatus) {
                     $subQuery->whereHas('user', function ($query) use ($request) {

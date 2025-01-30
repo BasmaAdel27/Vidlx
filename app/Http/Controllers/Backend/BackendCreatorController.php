@@ -16,6 +16,7 @@ use App\Models\Gallery\Gallery;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
+use App\Models\WithdrawRequestUser;
 use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -209,29 +210,32 @@ class BackendCreatorController extends Controller
     }
 
     public function withdrawal_requests(Request $request){
-        $requests=WithdrawalRequest::where('user_id',auth()->id())->with('user')
+        $requests=WithdrawRequestUser::where('user_id',auth()->id())->with('user')
             ->Where('id', 'LIKE', '%' . $request->q . '%')
             ->orderBy('id', 'DESC')->paginate();
         $creator_wallet=CreatorWallet::where('user_id',auth()->id())->first();
-        return view('admin.creators.withdrawal_requests',compact('requests','creator_wallet'));
+        $countries = include database_path('init_data/country.php');
+
+        return view('admin.creators.withdrawal_requests',compact('countries','requests','creator_wallet'));
 
     }
 
-    public function withdrawal_balance(Request $request)
-    {
-        $creator_wallet=CreatorWallet::where('user_id',auth()->id())->first();
-        WithdrawalRequest::create([
-            'user_id' => auth()->id(),
-            'status' => 'pending',
-            'amount'=>$creator_wallet->amount
-        ]);
-        toastr()->success(__('utils/toastr.successful_process_request'));
-        return redirect()->route('admin.creator.withdrawal_requests');
-    }
+//    public function withdrawal_balance(Request $request)
+//    {
+//        $creator_wallet=CreatorWallet::where('user_id',auth()->id())->first();
+//        WithdrawRequestUser::create([
+//            'user_id' => auth()->id(),
+//            'status' => 'pending',
+//            'user_type'=>auth()->user()->type,
+//            'amount'=>$creator_wallet->amount
+//        ]);
+//        toastr()->success(__('utils/toastr.successful_process_request'));
+//        return redirect()->route('admin.creator.withdrawal_requests');
+//    }
 
     public function canceled_request($id)
     {
-        $withdrawal_request=WithdrawalRequest::findOrFail($id);
+        $withdrawal_request=WithdrawRequestUser::findOrFail($id);
         $withdrawal_request->update([
             'status'=>'canceled',
         ]);

@@ -2,11 +2,15 @@
 @section('content')
     <div class=" p-3">
         <x-bread-crumb :breads="[
-            ['url' => url('/admin') , 'title' => 'لوحة التحكم' , 'isactive' => false],
-            ['url' => route('admin.creators.index') , 'title' => 'طلبات سحب رصيد المستخدمين' , 'isactive' => false],
-            ['url' => '#' , 'title' =>  $withdrawRequestUser->user->name, 'isactive' => true],
-        ]">
+    ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
+    ['url' => $withdrawRequestUser->user_type == 'client' ? route('admin.withdrawal_requests_users.index') : route('admin.withdrawal_requests.index'),
+     'title' => $withdrawRequestUser->user_type == 'client' ? 'طلبات سحب رصيد المستخدميين' : 'طلبات سحب رصيد صناع المحتوى ',
+     'isactive' => false],
+    ['url' => '#', 'title' => $withdrawRequestUser->user->name, 'isactive' => true],
+]">
         </x-bread-crumb>
+
+
     </div>
     <div class="col-12 py-5 rounded-2" style="text-align: center;background: var(--background-1);margin-top: -5px;">
         <div class="col-12" style="display:flex;justify-content: center;">
@@ -16,7 +20,9 @@
             الاسم : {{$withdrawRequestUser->user->name}} <br>
             البريد الالكتروني : {{$withdrawRequestUser->user->email}}<br>
             رقم الجوال : {{$withdrawRequestUser->user->phone}}<br>
-            رصيد المحفظه : {{$withdrawRequestUser->user->userWallet->amount}}<br>
+            رصيد المحفظه :
+            {{ $withdrawRequestUser->user_type == 'client' ? $withdrawRequestUser->user->userWallet->amount : $withdrawRequestUser->user->creatorWallet->amount }}
+            <br>
         </div>
     </div>
     <div class="col-12 py-0 px-3 row">
@@ -95,12 +101,12 @@
                             @endif
                         @endif
                             @if($withdrawRequestUser->status == 'pending')
-                                <form action="{{ route('admin.withdrawal_users.accept', $withdrawRequestUser->id) }}" method="POST" style="display:inline-block;">
+                                <form action="{{$withdrawRequestUser->user_type == 'client'? route('admin.withdrawal_users.accept', $withdrawRequestUser->id) :route('admin.withdrawal.accept', $withdrawRequestUser->id)}}" method="POST" style="display:inline-block;">
                                     @csrf
                                     <button type="submit" class="btn btn-outline-success btn-sm">قبول</button>
                                 </form>
 
-                                <form action="{{ route('admin.withdrawal_users.decline', $withdrawRequestUser->id) }}" method="POST" style="display:inline-block;">
+                                <form action="{{$withdrawRequestUser->user_type == 'client'? route('admin.withdrawal_users.decline', $withdrawRequestUser->id) :route('admin.withdrawal.decline', $withdrawRequestUser->id)}}" method="POST" style="display:inline-block;">
                                     @csrf
                                     <button type="submit" class="btn btn-outline-danger btn-sm">رفض</button>
                                 </form>
