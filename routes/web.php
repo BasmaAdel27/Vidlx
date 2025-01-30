@@ -120,6 +120,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/show-wallet', [OrderController::class, 'showWallet'])->name('show.wallet');
     Route::post('/pay-by-wallet/{order}', [OrderController::class, 'payByWallet'])->name('pay_by_wallet');
 
+    //accept video
+    Route::get('/accept-video/{order_id}',[OrderController::class, 'AcceptVideo'])->name('accept.video');
+    Route::post('/modification-video/{order_id}',[OrderController::class, 'modificationVideo'])->name('modification.video');
 
 
 });

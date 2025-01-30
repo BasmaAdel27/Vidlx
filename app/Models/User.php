@@ -82,6 +82,9 @@ class User extends Authenticatable implements HasMedia
     public function userWallet(){
         return $this->hasOne(UserWallet::class,'user_id');
     }
+    public function creatorWallet(){
+        return $this->hasOne(CreatorWallet::class,'user_id');
+    }
     public function country()
     {
         return $this->belongsTo(Country::class);

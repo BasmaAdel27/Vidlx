@@ -206,6 +206,11 @@
                                             name="price"
                                             min="1"
                                         />
+                                        <?php
+                                            $value=\App\Models\Setting::where('key','profit_ratio')->first();
+                                            ?>
+                                        <p style="color: red"> سوف يتم خصم قيمة {{$value->value}} %من قيمة سعر الفيديو لعمولة موقع vidlx </p>
+
                                     </div>
                                     @error('price')
                                     <small class="error">

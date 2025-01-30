@@ -48,7 +48,10 @@
                             <th>اسم المنتج</th>
                             <th>نوع الفيديو</th>
                             <th>نشر الفيديو لدى صانع المحتوى</th>
+                            <th>ملاحظات العميل</th>
                             <th>الحالة</th>
+                            <th>تاريخ الإنشاء</th>
+                            <th>تاريخ التعديل</th>
                             <th>تحكم</th>
                         </tr>
                         </thead>
@@ -70,9 +73,17 @@
                                         لا
                                     @endif
                                 </td>
+                                <td>
+                                    @if($order->modification_note)
+                                        <button type="button" class="btn btn-outline-danger"  data-bs-toggle="modal" data-bs-target="#Modal_{{$order->id}}">
+                                            الملاحظات
+                                        </button>
+                                    @endif
+                                </td>
                                 <td>{{__('lang.'.$order->status)}}</td>
 
-
+                                <td>{{$order->created_at}}</td>
+                                <td>{{$order->updated_at}}</td>
                                 <td>
                                     @can('orders-read')
                                         <a href="{{route('admin.orders.show',[$order,'status'=>$order->status])}}">
@@ -82,8 +93,16 @@
                                         </a>
                                     @endcan
                                 @unlessrole('creator|editor')
+                                        @if($order->status == 'new')
+                                            <div class="button-container" style="margin: 10px auto;">
+                                                <a href="{{route('creator.decline_order', $order->id)}}"
+                                                   class="btn btn-outline-danger btn-sm font-small mx-1">
+                                                    <span>رفض</span>
+                                                </a>
+                                            </div>
+                                        @endif
                                         @can('orders-delete')
-                                        @if(in_array($order->status, ['delivered', 'declined','canceled']))
+                                        @if(in_array($order->status, ['delivered', 'declined','canceled','completed']))
                                         <form method="POST" action="{{route('admin.orders.destroy',$order)}}"
                                               class="d-inline-block">@csrf @method("DELETE")
                                             <button class="btn  btn-outline-danger btn-sm font-small mx-1"
@@ -175,10 +194,25 @@
                                             </div>
                                         @endcan
                                 </td>
+
                             </tr>
-                        @empty
+                            <div class="modal fade" id="Modal_{{$order->id}}" tabindex="-1" role="dialog" aria-labelledby="addRecordModalLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            {{$order->modification_note}}
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="margin: 20px;">إغلاق</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>                        @empty
                             <tr>
-                                <td colspan="8" class="text-center">لا يوجد بيانات</td>
+                                <td colspan="12" class="text-center">لا يوجد بيانات</td>
                             </tr>
                             @endforelse
 

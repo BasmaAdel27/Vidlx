@@ -59,7 +59,8 @@
                                 @endif
                                 @if(auth()->user()->hasRole('creator'))
                                     <a href="{{ route('show.profile',$creator->user->id) }}"
-                                       class="custom-btn dark-btn small-btn">
+                                       class="custom-btn dark-btn small-btn" style="padding: 25px;
+                                            margin-bottom: 62px;width: 200px !important;">
                                         <img src="{{ asset('site/assets/images/icons/user.svg') }}" loading="lazy"
                                              alt=""/>
                                         <span> تعديل الملف الشخصي </span>
@@ -232,6 +233,7 @@
                                 @endforeach
                                 @if($orders->isNotEmpty())
                                     @foreach($orders as $order)
+                                     @if($order->status == 'completed')
                                         @if($order->hasMedia('product_video'))
                                             @foreach($order->getMedia('product_video') as $order_video)
 
@@ -257,6 +259,7 @@
                                             @endforeach
 
                                         @endif
+                                            @endif
                                     @endforeach
                                 @endif
                             </ul>

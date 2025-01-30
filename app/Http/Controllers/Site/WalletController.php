@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\WithdrawRequestUserRequest;
+use App\Models\CreatorWallet;
 use App\Models\Order;
 use App\Models\UserWallet;
 use App\Models\WithdrawRequestUser;
@@ -93,6 +94,7 @@ class WalletController extends Controller
     {
         $data = $request->validated();
         $data['user_id'] = auth()->id();
+        $data['user_type']=auth()->user()->type;
         $data['status'] = 'pending';
         if ($request->withdraw_type == 'spacerimit') {
             $data['amount'] = $request->amount1;
@@ -102,15 +104,21 @@ class WalletController extends Controller
             unset($data['amount2']);
         }
         $withdraw_request = WithdrawRequestUser::where('user_id', auth()->id())->where('status', 'pending')->first();
-        $wallet = UserWallet::where('user_id', auth()->id())->first();
+        $wallet = auth()->user()->type == 'client'
+            ? UserWallet::where('user_id', auth()->id())->first()
+            : CreatorWallet::where('user_id', auth()->id())->first();
+
+        // Check wallet balance
         if (!$withdraw_request) {
-            if ($wallet && $wallet->amount >= $data['amount'] ) {
+
+            if ($wallet && $wallet->amount >= $data['amount']) {
                 WithdrawRequestUser::create($data);
                 return redirect()->back()->with('success_modal', true);
             }
             return redirect()->back()->with('error', 'رصيدك لا يكفي في المحفظه');
 
         }
+
         return redirect()->back()->with('error', 'لديك بالفعل طلب سحب قيد الانتظار');
 
     }

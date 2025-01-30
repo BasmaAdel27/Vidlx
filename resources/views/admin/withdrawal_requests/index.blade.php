@@ -5,7 +5,7 @@
         @php
             $breads = [
                 ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
-                ['url' => '#', 'title' => 'طلبات سحب الرصيد', 'isactive' => true],
+                ['url' => '#', 'title' => 'طلبات سحب الرصيد(صناع المحتوى)', 'isactive' => true],
             ];
         @endphp
 
@@ -40,6 +40,7 @@
                         <tr>
                             <th>#</th>
                             <th>اسم صانع المحتوى</th>
+                            <th>طريقه السحب</th>
                             <th>القيمه</th>
                             <th>تاريخ الطلب</th>
                             <th>الحالة</th>
@@ -51,6 +52,7 @@
                             <tr>
                                 <td>{{$request->id}}</td>
                                 <td>{{$request->user->name}}</td>
+                                <td>{{$request->withdraw_type}}</td>
                                 <td>{{$request->amount}}</td>
                                 <td>{{$request->created_at}}</td>
                                 <td>{{__('lang.'.$request->status)}}</td>
@@ -76,7 +78,13 @@
                                             </form>
                                         @endcan
                                     @endif
-
+                                        @can('withdraw_request_users-read')
+                                            <a href="{{route('admin.withdrawal_requests_users.show',$request->id)}}">
+                                        <span class="btn  btn-outline-primary btn-sm font-small mx-1">
+                                            <span class="fas fa-search "></span> عرض
+                                        </span>
+                                            </a>
+                                        @endcan
                                 </td>
                             </tr>
                         @empty

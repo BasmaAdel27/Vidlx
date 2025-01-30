@@ -3,11 +3,15 @@
     <div class=" p-3">
         @php
             $breads = [
-                ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
-                ['url' => route('admin.orders.index',['status'=>$status]), 'title' => 'الطلبات ' . '(' . __('lang.' . $status) . ')', 'isactive' => false],
-                ['url' => '#', 'title' => $order->product_name, 'isactive' => true],
+    ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
+    // Conditionally add the 'الطلبات' breadcrumb if the user has the 'admin' role
+    auth()->user()->hasRole('admin') ?
+    ['url' => route('admin.orders.index', ['status' => $status]), 'title' => 'الطلبات (' . __('lang.' . $status) . ')', 'isactive' => false] : null,
+    ['url' => '#', 'title' => $order->product_name, 'isactive' => true],
+];
 
-            ];
+$breads = array_filter($breads, fn($bread) => $bread !== null);
+
         @endphp
 
         <x-bread-crumb :breads="$breads"></x-bread-crumb>
@@ -103,7 +107,7 @@
                             @if($order->product_logo)
                                 <tr>
                                     <th>لوجو المنتج</th>
-                                    <td><img src="{{$order->getProductLogo()}}" style="width:40px"></td>
+                                    <td><a href="{{$order->getProductLogo('original')}}" target="_blank"><img src="{{$order->getProductLogo('original')}}" style="width:40px"></a></td>
                                 </tr>
                             @endif
 {{--                            @if($order->product_link)--}}
@@ -151,7 +155,7 @@
                                 <th> الحاله</th>
                                 <td>{{ __('lang.'.$order->status) }}</td>
                             </tr>
-                            @if(in_array($order->status,['delivered','declined']))
+                            @if(in_array($order->status,['delivered','completed']))
                             <tr>
                                 <th> مصمم الفيديو</th>
                                 <td> {{$order->editor->name}}</td>

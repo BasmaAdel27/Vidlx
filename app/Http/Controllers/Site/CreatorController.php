@@ -27,7 +27,7 @@ class CreatorController extends Controller
         $categories=Category::wherein('id',json_decode($creator->categories))->get();
         $filming_locations=FilmingLocation::wherein('id',json_decode($creator->filming_locations))->get();
         $videos=$creator->user->getmedia('videos');
-        $orders=Order::where('creator_id',$creator->user->id)->where('status','delivered')->where('add_video_to_creator',true)
+        $orders=Order::where('creator_id',$creator->user->id)->where('status','completed')->where('add_video_to_creator',true)
             ->with('media')->get();
         return view('front.creatorProfile',compact('creator','categories','filming_locations','orders','videos'));
     }
@@ -94,7 +94,11 @@ class CreatorController extends Controller
         $user->notify(new DeclineOrder($order));
 
         $phone= ltrim($user->phone, '+');
-        WhatsappService::sendMessage($phone,'لقد قام '. $order->creator->name . 'برفض طلبك المقدم من منصة vidlx');
+        if (auth()->user()->hasRole('creator')) {
+            WhatsappService::sendMessage($phone, 'لقد قام ' . $order->creator->name . 'برفض طلبك المقدم من منصة vidlx');
+        }else{
+            WhatsappService::sendMessage($phone, 'لقد قام مسئول منصة vidlx برفض طلبك المقدم');
+        }
         return redirect()->back();
     }
     public function acceptOrder($order_id)

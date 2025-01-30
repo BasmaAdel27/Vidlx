@@ -7,28 +7,26 @@
                     <div class="col-lg-6 col-12 mb-3">
                         <div class="image-contain">
 
-                            <video class="img-gallery" controls>
-                                <source src="{{ $order->getFirstMediaUrl('product_video') }}"
-                                        type="video/mp4">
+                            <video class="img-gallery" controls oncontextmenu="return false;" controlslist="nodownload">
+                                <source src="{{ $order->getFirstMediaUrl('product_video') }}" type="video/mp4">
                                 Your browser does not support the video tag.
                             </video>
 
 
-                            <a
-                                href="{{ $order->getFirstMediaUrl('product_video')}}"
-                                data-fancy
-                                class="video-icon"
-                            >
-                            </a>
+                            {{--                            <a--}}
+{{--                                href="{{ $order->getFirstMediaUrl('product_video')}}"--}}
+{{--                                data-fancy--}}
+{{--                                class="video-icon"--}}
+{{--                            >--}}
+{{--                            </a>--}}
                         </div>
                     </div>
 
                     <div class="col-lg-6 col-12 mb-3">
                         <div class="contain">
                             <h1>قام صانع المحتوى {{$order->creator->name}} بالإنتهاء من طلبك</h1>
-
+                            @if($order->status == 'delivered')
                             <p>ملحوظة: لا يمكن تحميل الفيديو إلا فى حالة قبول الطلب.</p>
-
                             <div class="button-contain">
                                 <a
                                     href="#"
@@ -39,16 +37,27 @@
                                 >
                                     <span> قبول الطلب </span>
                                 </a>
-
-{{--                                <a--}}
-{{--                                    href="#"--}}
-{{--                                    type="button"--}}
-{{--                                    data-toggle="modal"--}}
-{{--                                    data-target="#filterModal"--}}
-{{--                                    class="custom-btn dark-btn"--}}
-{{--                                >--}}
-{{--                                    <span> طلب تعديل </span>--}}
-{{--                                </a>--}}
+                                <a
+                                    href="#"
+                                    type="button"
+                                    data-toggle="modal"
+                                    data-target="#filterModal"
+                                    class="custom-btn dark-btn"
+                                >
+                                    <span> طلب تعديل </span>
+                                </a>
+                                @endif
+                                @if($order->status == 'completed')
+                                    <a
+                                        href="#"
+                                        type="button"
+                                        data-toggle="modal"
+                                        data-target="#orderDetailsModal"
+                                        class="custom-btn primary-btn"
+                                    >
+                                        <span> تفاصيل الطلب </span>
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -57,51 +66,52 @@
         </section>
     </main>
 
-{{--    <div--}}
-{{--        class="modal fade"--}}
-{{--        id="filterModal"--}}
-{{--        tabindex="-1"--}}
-{{--        aria-labelledby="filterModalLabel"--}}
-{{--        aria-hidden="true"--}}
-{{--    >--}}
-{{--        <div class="modal-dialog modal-dialog-centered">--}}
-{{--            <div class="modal-content">--}}
-{{--                <div class="modal-body">--}}
-{{--                    <div class="contain">--}}
-{{--                        <h1>إرسال طلب تعديل</h1>--}}
+    <div
+        class="modal fade"
+        id="filterModal"
+        tabindex="-1"
+        aria-labelledby="filterModalLabel"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="contain">
+                        <h1>إرسال طلب تعديل</h1>
 
-{{--                        <form class="form-contain mt-3">--}}
-{{--                            <div class="form-group">--}}
-{{--                                <label for=""> إضافة تعديل </label>--}}
-{{--                                <div class="form-icon text-area">--}}
-{{--                    <textarea--}}
-{{--                        name=""--}}
-{{--                        class="form-control px-2"--}}
-{{--                        placeholder="أدخل تفاصيل التعديل"--}}
-{{--                        id=""--}}
-{{--                    ></textarea>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
+                        <form class="form-contain mt-3" method="post" action="{{route('modification.video',$order)}}">
+                            @csrf
+                            <div class="form-group">
+                                <label for=""> إضافة تعديل </label>
+                                <div class="form-icon text-area">
+                    <textarea
+                        name="modification_note"
+                        class="form-control px-2"
+                        placeholder="أدخل تفاصيل التعديل"
+                        id=""
+                    ></textarea>
+                                </div>
+                            </div>
 
-{{--                            <div class="button-contain">--}}
-{{--                                <a--}}
-{{--                                    href="#"--}}
-{{--                                    data-dismiss="modal"--}}
-{{--                                    class="primary-btn custom-btn"--}}
-{{--                                >--}}
-{{--                                    <span> الرجوع </span>--}}
-{{--                                </a>--}}
+                            <div class="button-contain">
+                                <a
+                                    href="#"
+                                    data-dismiss="modal"
+                                    class="primary-btn custom-btn"
+                                >
+                                    <span> الرجوع </span>
+                                </a>
 
-{{--                                <a href="#" class="dark-btn custom-btn">--}}
-{{--                                    <span> إرسال طلب تعديل </span>--}}
-{{--                                </a>--}}
-{{--                            </div>--}}
-{{--                        </form>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
+                                <button type="submit" name="submit" class="dark-btn custom-btn">
+                                    <span> إرسال طلب تعديل </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div
         class="modal fade"
@@ -236,7 +246,7 @@
 
                             <div class="col-12 mb-2">
                                 <div class="data-contain">
-                                    <span class="name"> لهدية: </span>
+                                    <span class="name"> الملاحظات: </span>
 
                                     <p class="desc">
                                         {{$order->note}}
@@ -246,7 +256,7 @@
 
                             <div class="col-12 mb-2">
                                 <p class="price">
-                                    <span> اكمالى التكلفة: </span>
+                                    <span> اجمالى التكلفة: </span>
 
                                     <span class="primary"> ${{$order->creator->creator->price}} </span>
                                 </p>
@@ -254,10 +264,20 @@
 
                             <div class="col-lg-6 col-12 mb-2">
                                 <div class="data-contain between-data">
-                                    <a type="button"   class="custom-btn primary-btn"
-                                       href="{{$order->getFirstMediaUrl('product_video')}}"  download>
-                                        <span> قبول الطلب  </span>
-                                    </a>
+                                    @if($order->status == 'delivered')
+                                        <a type="button"   class="custom-btn primary-btn"
+                                           href="{{ route('accept.video', $order) }}"
+                                           id="download-button"
+                                          >
+                                            <span> قبول الطلب  </span>
+                                        </a>
+                                    @elseif($order->status == 'completed')
+                                        <a type="button"   class="custom-btn primary-btn"
+                                           href="{{$order->getFirstMediaUrl('product_video')}}"  download>
+                                            <span> تحميل الفيديو </span>
+                                        </a>
+                                    @endif
+
                                 </div>
                             </div>
                         </div>
@@ -268,3 +288,26 @@
     </div>
 
 @endsection
+@push('scripts')
+        @if(session('fileUrl'))
+        <script>
+        // Wait for the page to load and then trigger the download
+        window.onload = function() {
+            var fileUrl = "{{ session('fileUrl') }}"; // Get the file URL from the session
+
+            // Create an invisible link element
+            var link = document.createElement('a');
+            link.href = fileUrl;
+            link.download = fileUrl.split('/').pop();  // Extract filename from the URL
+            document.body.appendChild(link);
+            link.click();  // Trigger the download
+
+            // Refresh the page after download
+            setTimeout(function() {
+            window.location.reload();  // Reload the page
+        }, 500); // Give some time for the download to start before refreshing
+        };
+    </script>
+    @endif
+
+@endpush

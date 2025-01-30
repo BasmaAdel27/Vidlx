@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('withdraw_request_users', function (Blueprint $table) {
-            $table->enum('status',['pending','accepted','rejected'])->after('user_id')->nullable();
+            $table->enum('status',['pending','accepted','rejected','canceled'])->after('user_id')->nullable();
         });
     }
 

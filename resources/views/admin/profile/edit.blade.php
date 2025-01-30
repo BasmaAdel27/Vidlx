@@ -23,7 +23,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-      
+
         <div class="col-12 p-2" style="background: #fff;overflow: hidden;position: relative;max-width: 100%!important">
             <div class="col-12 ltr">
                 <img class="my-image" src="" id="avatar-image-selector" style="z-index: 45454" />
@@ -35,7 +35,7 @@
             </div>
         </div>
 
-      </div> 
+      </div>
     </div>
   </div>
 </div>
@@ -85,12 +85,26 @@
                                     <textarea class="form-control" name="bio" style="min-height:150px">{{auth()->user()->bio}}</textarea>
                                 </div>
                             </div>
-							
+                         @if(auth()->user()->type =='creator')
+                            <div class="col-12 p-2">
+                                <div class="col-12">
+                                    سعر الفيديو
+                                </div>
+                                <div class="col-12 pt-3">
+                                    <input type="number" name="price" required min="1"  class="form-control" value="{{auth()->user()->creator->price}}" accept="image/*">
+                                        <?php
+                                        $value=\App\Models\Setting::where('key','profit_ratio')->first();
+                                        ?>
+                                    <p style="color: red"> سوف يتم خصم قيمة {{$value->value}} %من قيمة سعر الفيديو لعمولة موقع vidlx </p>
 
+                                </div>
+
+                            </div>
+                            @endif
 							<div class="col-12 p-2">
 								<div class="col-12 pt-3">
 									<button class="btn btn-primary">حفظ البيانات</button>
-									
+
 								</div>
 							</div>
 
@@ -141,7 +155,7 @@
                             <div class="col-12 p-2">
                                 <div class="col-12 pt-3">
                                     <button class="btn btn-primary">تغيير البريد الالكتروني</button>
-                                    
+
                                 </div>
                             </div>
 
@@ -199,7 +213,7 @@
                             <div class="col-12 p-2">
                                 <div class="col-12 pt-3">
                                     <button class="btn btn-primary">تغيير كلمة المرور</button>
-                                    
+
                                 </div>
                             </div>
 
@@ -216,7 +230,7 @@
 @section('scripts')
 <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.4/croppie.min.js"></script>
 <script type="module">
-$(document).ready(function() { 
+$(document).ready(function() {
     //$('body').css({'background':"#333"});
 
 
@@ -232,26 +246,26 @@ $(document).ready(function() {
                 height: 350
             },
             enableExif: true
-        }); 
+        });
 
-        function readFile(input) { 
+        function readFile(input) {
             if (input.files && input.files[0]) {
-                var reader = new FileReader(); 
+                var reader = new FileReader();
                 reader.onload = function (e) {
                     $('#changeAvatarBtn').click();
                     $uploadCrop.croppie('bind', {
                         url: e.target.result
-                    }).then(function(){  
-                        
-                    }); 
-                }          
-                reader.readAsDataURL(input.files[0]); 
+                    }).then(function(){
+
+                    });
+                }
+                reader.readAsDataURL(input.files[0]);
                 $('.cr-image').css(
                      {
                         'transform':'translate3d(0px, 0px, 0px) scale(0.9787)',
                         'transform-origin':'0px 0px'
                      }
-                 ); 
+                 );
                  $('.cr-overlay').css(
                     {
                         'width':'667.8px',
@@ -261,20 +275,20 @@ $(document).ready(function() {
                         'cr-overlay':'5'
                     }
                  );
-                 $('.cr-slider').attr({'min':0.1, 'max':1.5}); 
+                 $('.cr-slider').attr({'min':0.1, 'max':1.5});
             }
-            else { 
+            else {
             }
         }
-        function popupResult(result) { 
+        function popupResult(result) {
         	$('#getUserAvatar').attr('src',result.src);
         	$('#changeAvatar .btn-close').click();
         	$('#encoded_image').val(result.src);
 
-        } 
+        }
 
-        $('#avatar-image').on('change', function () { 
-            readFile(this); 
+        $('#avatar-image').on('change', function () {
+            readFile(this);
         });
         $('.save-image').on('click', function (ev) {
             $uploadCrop.croppie('result', {
