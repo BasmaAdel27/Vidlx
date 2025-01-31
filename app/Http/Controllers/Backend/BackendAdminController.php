@@ -37,9 +37,15 @@ class BackendAdminController extends Controller
             $wallet = CreatorWallet::where('user_id', auth()->id())->first();
             $creatorWallet = $wallet ? $wallet->amount : 0;
 
+            $orders = Order::where('creator_id', auth()->id())
+                ->where('status', Order::COMPLETED)
+                ->where('add_video_to_creator', true)
+                ->with('media')
+                ->get();
+
             return view('admin.index', compact('userCount', 'creatorCount',
                 'notificationCount', 'newOrders', 'creatingOrders', 'creatorWallet','creatorNewOrders',
-                'editingOrders', 'acceptedOrders', 'canceledOrders', 'creatorOrders', 'withdrawalRequests'));
+                'editingOrders', 'acceptedOrders', 'canceledOrders', 'creatorOrders', 'withdrawalRequests','orders'));
         }
         return redirect()->back();
     }
