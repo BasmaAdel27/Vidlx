@@ -49,7 +49,7 @@ use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
 
-Auth::routes();
+Auth::routes(['register' => false]);
 Route::get('/', [FrontController::class, 'index'])->name('home');
 
 
