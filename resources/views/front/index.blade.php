@@ -258,18 +258,21 @@
                             <div class="row" id="gallery">
                                 @foreach($galleries as $gallery)
                                     <div class="col-lg-3 col-6 mb-3">
-                                        <a
-                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"
-                                            data-fancybox="images"
-                                            class="gallery-box"
-                                            target="_blank">
+                                        <div class="gallery-box">
                                             <video class="gallery-img" controls>
                                                 <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
                                                         type="video/mp4">
                                                 Your browser does not support the video tag.
                                             </video>
+                                        </div>
+                                        {{--                                        <a--}}
+{{--                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"--}}
+{{--                                            data-fancybox="images"--}}
+{{--                                            class="gallery-box"--}}
+{{--                                            target="_blank">--}}
 
-                                        </a>
+
+{{--                                        </a>--}}
                                     </div>
 
                                 @endforeach
@@ -539,20 +542,13 @@
                             response.forEach(function (item) {
                                 let slideHtml = `
                                 <div class="col-lg-3 col-6 mb-3">
-                                    <a
-                                        href="${item.mediaUrl}"
-                                                data-fancybox="images"
-                                                class="gallery-box"
-                                                target="_blank">
-                                                <video class="gallery-img" controls>
-                                                    <source src="${item.mediaUrl}"
-                                                            type="video/mp4">
-                                                    Your browser does not support the video tag.
-                                                </video>
-
-                                            </a>
-                                        </div>
-            `;
+                                    <div class="gallery-box">
+                                        <video class="gallery-img" controls>
+                                            <source src="${item.mediaUrl}"
+                                                    type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div></div>`;
                                 // Append the new slide to the gallery container
                                 $('#gallery').append(slideHtml);
                             });
