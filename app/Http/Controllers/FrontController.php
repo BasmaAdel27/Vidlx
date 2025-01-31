@@ -181,7 +181,7 @@ class FrontController extends Controller
     }
 
 
-    public function notifications()
+    public function getNotifications()
     {
         $user = auth()->user();
         $notifications = $user->notifications()->latest()->paginate('10');

@@ -96,7 +96,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/all-orders', [OrderController::class, 'allOrders'])->name('get.allOrders');
     Route::get('/decline-order/{order_id}', [OrderController::class, 'declineOrder'])->name('decline.order');
     Route::get('/order-details/{order_id}', [OrderController::class, 'showOrder'])->name('details.order');
-    Route::get('/site/notifications', [FrontController::class, 'notifications'])->name('site.notifications');
+    Route::get('/site/user/notifications', [FrontController::class, 'getNotifications'])->name('user.notifications');
     Route::get('/creator/new-orders', [CreatorController::class, 'newOrders'])->name('creator.newOrders');
     Route::get('/creator/decline-order/{order_id}', [CreatorController::class, 'declineOrder'])->name('creator.decline_order');
     Route::get('/creator/accept-order/{order_id}', [CreatorController::class, 'acceptOrder'])->name('creator.accept_order');
@@ -292,10 +292,10 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
 
 });
 
-Route::get('/login/google/redirect', [LoginController::class, 'redirect_google']);
-Route::get('/login/google/callback', [LoginController::class, 'callback_google']);
-Route::get('/login/facebook/redirect', [LoginController::class, 'redirect_facebook']);
-Route::get('/login/facebook/callback', [LoginController::class, 'callback_facebook']);
+//Route::get('/login/google/redirect', [LoginController::class, 'redirect_google']);
+//Route::get('/login/google/callback', [LoginController::class, 'callback_google']);
+//Route::get('/login/facebook/redirect', [LoginController::class, 'redirect_facebook']);
+//Route::get('/login/facebook/callback', [LoginController::class, 'callback_facebook']);
 
 
 Route::get('blocked', [BackendHelperController::class, 'blocked_user'])->name('blocked');
