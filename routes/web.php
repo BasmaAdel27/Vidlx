@@ -282,13 +282,13 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::put('/update-email', [BackendProfileController::class, 'update_email'])->name('update-email');
     });
 
-    Route::prefix('notifications')->name('notifications.')->group(function () {
-        Route::get('/', [BackendNotificationsController::class, 'index'])->name('index');
-        Route::get('/ajax', [BackendNotificationsController::class, 'ajax'])->name('ajax');
-        Route::post('/see', [BackendNotificationsController::class, 'see'])->name('see');
-        Route::get('/create', [BackendNotificationsController::class, 'create'])->name('create');
-        Route::post('/create', [BackendNotificationsController::class, 'store'])->name('store');
-    });
+//    Route::prefix('notifications')->name('notifications.')->group(function () {
+//        Route::get('/', [BackendNotificationsController::class, 'index'])->name('index');
+//        Route::get('/ajax', [BackendNotificationsController::class, 'ajax'])->name('ajax');
+//        Route::post('/see', [BackendNotificationsController::class, 'see'])->name('see');
+//        Route::get('/create', [BackendNotificationsController::class, 'create'])->name('create');
+//        Route::post('/create', [BackendNotificationsController::class, 'store'])->name('store');
+//    });
 
 });
 
