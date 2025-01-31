@@ -346,7 +346,7 @@
                             <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
                                 Stripe Key
                             </div>
-                            <div class="col-12 col-lg-12 px-2">
+                            <div class="col-12 col-lg-9 px-2">
                                 <input type="text" name="settings[STRIPE_KEY]" class="form-control"
                                        value="{{$settings['STRIPE_KEY']}}">
                             </div>
@@ -355,7 +355,7 @@
                             <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
                                 Stripe Secret
                             </div>
-                            <div class="col-12 col-lg-12 px-2">
+                            <div class="col-12 col-lg-9 px-2">
                                 <input type="text" name="settings[STRIPE_SECRET]" class="form-control"
                                        value="{{$settings['STRIPE_SECRET']}}">
                             </div>
