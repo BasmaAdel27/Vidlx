@@ -29,100 +29,99 @@ class FrontController extends Controller
 
         $creators = Creator::whereHas('user', function ($query) use ($request) {
 
-                $query->where('blocked',false)->where('type','creator');
+            $query->where('blocked', false)->where('type', 'creator');
 
-        })->where('step','3')->get();
+        })->where('step', '3')->get();
 
-        $services=Service::with('translations')->where('is_active',true)->get();
+        $services = Service::with('translations')->where('is_active', true)->get();
 
-        $galleries=Gallery::where('is_active',true)->get();
-        $categories=Category::with('translations')->where('status',true)->get();
-        $countries=Country::with('translations')->wherehas('cities')->get();
+        $galleries = Gallery::where('is_active', true)->get();
+        $categories = Category::with('translations')->where('status', true)->get();
+        $countries = Country::with('translations')->wherehas('cities')->get();
 
 
-        return view('front.index',compact('services','creators','galleries','categories','countries'));
+        return view('front.index', compact('services', 'creators', 'galleries', 'categories', 'countries'));
     }
 
 
     public function static_page($slug)
     {
-        $page=Page::where('slug',$slug)->where('home',true)->first();
-        return view('front.privacy_policy',compact('page'));
+        $page = Page::where('slug', $slug)->where('home', true)->first();
+        return view('front.privacy_policy', compact('page'));
     }
-
 
 
     public function searchCreator(Request $request)
     {
 
-            $creators = User::where('blocked',false)->where('type','creator')
-                ->wherehas('roles',function ($q){
-                    $q->where('name','creator');
-                })->wherehas('creator')->filter()->paginate(15);
-        $categories=Category::with('translations')->where('status',true)->get();
-        $countries=Country::with('translations')->wherehas('cities')->get();
+        $creators = User::where('blocked', false)->where('type', 'creator')
+            ->wherehas('roles', function ($q) {
+                $q->where('name', 'creator');
+            })->wherehas('creator')->filter()->paginate(15);
+        $categories = Category::with('translations')->where('status', true)->get();
+        $countries = Country::with('translations')->wherehas('cities')->get();
 
-        return view('front.search_result', compact('creators','categories','countries'));
+        return view('front.search_result', compact('creators', 'categories', 'countries'));
     }
 
     public function showProfile($id)
     {
-        $user=User::find($id);
-        return view('front.edit_profile',compact('user'));
+        $user = User::find($id);
+        return view('front.edit_profile', compact('user'));
     }
 
     public function editProfile(Request $request)
     {
-    $user=User::find(auth()->id());
-        $validator=Validator::make($request->all(),[
-            'name'=>"required|string|min:2",
-            'phone'=>"required|unique:users,phone,".$user->id,
-            'email'=>"required|unique:users,email,".$user->id,
-            'avatar'=> 'nullable|image|max:10000',
+        $user = User::find(auth()->id());
+        $validator = Validator::make($request->all(), [
+            'name' => "required|string|min:2",
+            'phone' => "required|unique:users,phone," . $user->id,
+            'email' => "required|unique:users,email," . $user->id,
+            'avatar' => 'nullable|image|max:10000',
             'gender' => 'required',
             'birth_of_date' => 'required|date',
 
         ],
             [
-            'name.required' => 'حقل الاسم مطلوب.',
-            'name.string' => 'يجب أن يكون الاسم نصاً.',
-            'name.min' => 'يجب أن يكون الاسم على الأقل 2 حرفاً.',
-            'phone.required' => 'رقم الهاتف مطلوب.',
-            'phone.unique' => 'رقم الهاتف مسجل مسبقاً.',
-            'email.required' => 'عنوان البريد الإلكتروني مطلوب.',
-            'email.unique' => 'عنوان البريد الإلكتروني مسجل مسبقاً.',
-            'avatar.image' => 'يجب أن تكون الصورة الرمزية ملف صورة.',
-            'avatar.max' => 'يجب أن لا يتجاوز حجم الصورة الرمزية 10 ميجابايت.',
-            'gender.required' => 'يرجى اختيار الجنس.',
-            'birth_of_data.required' => 'تاريخ الميلاد مطلوب.',
-            'birth_of_data.date' => 'يجب أن يكون تاريخ الميلاد تاريخًا صالحًا.',
-        ]);
-         if ($user->hasRole('creator')){
-             $validator=Validator::make($request->all(),[
-                 'price'=>"required|numeric",
-             ],
-                 [
-                     'price.required' => 'حقل السعر مطلوب.',
-                     'price.numeric'=>'يجب ان يكون السعر رقما'
-                 ]);
-         }
+                'name.required' => 'حقل الاسم مطلوب.',
+                'name.string' => 'يجب أن يكون الاسم نصاً.',
+                'name.min' => 'يجب أن يكون الاسم على الأقل 2 حرفاً.',
+                'phone.required' => 'رقم الهاتف مطلوب.',
+                'phone.unique' => 'رقم الهاتف مسجل مسبقاً.',
+                'email.required' => 'عنوان البريد الإلكتروني مطلوب.',
+                'email.unique' => 'عنوان البريد الإلكتروني مسجل مسبقاً.',
+                'avatar.image' => 'يجب أن تكون الصورة الرمزية ملف صورة.',
+                'avatar.max' => 'يجب أن لا يتجاوز حجم الصورة الرمزية 10 ميجابايت.',
+                'gender.required' => 'يرجى اختيار الجنس.',
+                'birth_of_data.required' => 'تاريخ الميلاد مطلوب.',
+                'birth_of_data.date' => 'يجب أن يكون تاريخ الميلاد تاريخًا صالحًا.',
+            ]);
+        if ($user->hasRole('creator')) {
+            $validator = Validator::make($request->all(), [
+                'price' => "required|numeric",
+            ],
+                [
+                    'price.required' => 'حقل السعر مطلوب.',
+                    'price.numeric' => 'يجب ان يكون السعر رقما'
+                ]);
+        }
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
-        $data=$validator->validated();
-        $user->fill(Arr::except($data,['avatar','price']))->save();
+        $data = $validator->validated();
+        $user->fill(Arr::except($data, ['avatar', 'price']))->save();
 
         if ($user->hasRole('creator')) {
-            $creator=Creator::where('user_id',$user->id)->first();
-            $creator->price=$data['price'];
+            $creator = Creator::where('user_id', $user->id)->first();
+            $creator->price = $data['price'];
             $creator->save();
         }
 
-            if ($request->has('avatar')){
-                $user->clearMediaCollection('avatar');
-                $image = $user->addMedia($request->file('avatar'))->toMediaCollection('avatar');
-                $user->update(['avatar' => $image->id . '/' . $image->file_name]);
-            }
+        if ($request->has('avatar')) {
+            $user->clearMediaCollection('avatar');
+            $image = $user->addMedia($request->file('avatar'))->toMediaCollection('avatar');
+            $user->update(['avatar' => $image->id . '/' . $image->file_name]);
+        }
 
         return redirect()->back()->with('password_changed', true);
 
@@ -142,7 +141,7 @@ class FrontController extends Controller
                 'regex:/[@$!%*?&]/',// At least one special character
                 'confirmed,'
             ],
-            ], [
+        ], [
             'password.required' => 'كلمة المرور مطلوبة',
             'password.string' => 'يجب أن تكون كلمة المرور نصًا',
             'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل',
@@ -169,9 +168,9 @@ class FrontController extends Controller
 
         // Fetch items that belong to the selected category
         if ($categoryId) {
-            $galleries = Gallery::whereJsonContains('categories', $categoryId)->where('is_active',true)->get();
-        }else{
-            $galleries = Gallery::where('is_active',true)->get();
+            $galleries = Gallery::whereJsonContains('categories', $categoryId)->where('is_active', true)->get();
+        } else {
+            $galleries = Gallery::where('is_active', true)->get();
 
         }
         return response()->json($galleries->map(function ($gallery) {
@@ -185,13 +184,10 @@ class FrontController extends Controller
     public function notifications()
     {
         $user = auth()->user();
-        $notifications = $user->notifications()->orderBy('created_at','DESC')->paginate('10');
+        $notifications = $user->notifications()->latest()->paginate('10');
         $user->unreadNotifications->markAsRead();
-        return view('front.notification',compact('notifications'));
+        return view('front.notification', compact('notifications'));
     }
-
-
-
 
 
 
