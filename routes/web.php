@@ -112,21 +112,20 @@ Route::middleware(['auth'])->group(function () {
 
     //user withdraw request
 
-    Route::post('withdraw/bank-account',[WalletController::class,'withdrawRequestUser'])->name('withdraw.bankAccount');
-    Route::post('withdraw/spacerimit',[WalletController::class,'withdrawRequestUser'])->name('withdraw.spacerimit');
-    Route::post('withdraw/cryptocurrencies',[WalletController::class,'withdrawRequestUser'])->name('withdraw.cryptocurrencies');
+    Route::post('withdraw/bank-account', [WalletController::class, 'withdrawRequestUser'])->name('withdraw.bankAccount');
+    Route::post('withdraw/spacerimit', [WalletController::class, 'withdrawRequestUser'])->name('withdraw.spacerimit');
+    Route::post('withdraw/cryptocurrencies', [WalletController::class, 'withdrawRequestUser'])->name('withdraw.cryptocurrencies');
 
     //pay by wallet
     Route::get('/show-wallet', [OrderController::class, 'showWallet'])->name('show.wallet');
     Route::post('/pay-by-wallet/{order}', [OrderController::class, 'payByWallet'])->name('pay_by_wallet');
 
     //accept video
-    Route::get('/accept-video/{order_id}',[OrderController::class, 'AcceptVideo'])->name('accept.video');
-    Route::post('/modification-video/{order_id}',[OrderController::class, 'modificationVideo'])->name('modification.video');
+    Route::get('/accept-video/{order_id}', [OrderController::class, 'AcceptVideo'])->name('accept.video');
+    Route::post('/modification-video/{order_id}', [OrderController::class, 'modificationVideo'])->name('modification.video');
 
 
 });
-
 
 
 Route::prefix('dashboard')->middleware(['auth', 'ActiveAccount', 'verified'])->name('user.')->group(function () {
@@ -282,13 +281,13 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::put('/update-email', [BackendProfileController::class, 'update_email'])->name('update-email');
     });
 
-//    Route::prefix('notifications')->name('notifications.')->group(function () {
-//        Route::get('/', [BackendNotificationsController::class, 'index'])->name('index');
-//        Route::get('/ajax', [BackendNotificationsController::class, 'ajax'])->name('ajax');
-//        Route::post('/see', [BackendNotificationsController::class, 'see'])->name('see');
-//        Route::get('/create', [BackendNotificationsController::class, 'create'])->name('create');
-//        Route::post('/create', [BackendNotificationsController::class, 'store'])->name('store');
-//    });
+    Route::prefix('notifications')->name('notifications.')->group(function () {
+        Route::get('/', [BackendNotificationsController::class, 'index'])->name('index');
+        Route::get('/ajax', [BackendNotificationsController::class, 'ajax'])->name('ajax');
+        Route::post('/see', [BackendNotificationsController::class, 'see'])->name('see');
+        Route::get('/create', [BackendNotificationsController::class, 'create'])->name('create');
+        Route::post('/create', [BackendNotificationsController::class, 'store'])->name('store');
+    });
 
 });
 
@@ -316,11 +315,11 @@ Route::post('contact', [FrontController::class, 'contact_post'])->name('contact-
 Route::post('comment', [FrontController::class, 'comment_post'])->name('comment-post');
 
 
-Route::get('test_whatsapp',function (){
-    \App\Services\WhatsappService::sendMessage('48516023096','test from karem');
+Route::get('test_whatsapp', function () {
+    \App\Services\WhatsappService::sendMessage('48516023096', 'test from karem');
 });
 
-Route::get('test_email',function (){
+Route::get('test_email', function () {
     Mail::to('m.karem456@gmail.com')->send(new \App\Mail\TestMail);
 });
 
