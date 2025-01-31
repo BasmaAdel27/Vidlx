@@ -87,7 +87,7 @@ $flat_colors = collect([
                     </div>
                     @if(auth()->user()->type == 'creator')
                     <div class="col-4 d-flex justify-content-center align-items-center mb-3 py-2">
-                        <a href="{{route('site.notifications')}}" style="color:inherit;">
+                        <a href="{{route('user.notifications')}}" style="color:inherit;">
                             <div class="col-12 p-0 text-center">
 
                                 <img src="/images/icons/notification.png" style="width:30px;height: 30px">
