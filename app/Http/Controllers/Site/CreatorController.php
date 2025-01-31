@@ -23,95 +23,98 @@ class CreatorController extends Controller
 {
     public function show($creator_id)
     {
-        $creator=Creator::find($creator_id);
-        $categories=Category::wherein('id',json_decode($creator->categories))->get();
-        $filming_locations=FilmingLocation::wherein('id',json_decode($creator->filming_locations))->get();
-        $videos=$creator->user->getmedia('videos');
-        $orders=Order::where('creator_id',$creator->user->id)->where('status','completed')->where('add_video_to_creator',true)
+        $creator = Creator::find($creator_id);
+        $categories = [];
+        if ($creator->categories) {
+            $categories = Category::wherein('id', json_decode($creator->categories))->get();
+        }
+        $filming_locations = FilmingLocation::wherein('id', json_decode($creator->filming_locations))->get();
+        $videos = $creator->user->getmedia('videos');
+        $orders = Order::where('creator_id', $creator->user->id)->where('status', 'completed')->where('add_video_to_creator', true)
             ->with('media')->get();
-        return view('front.creatorProfile',compact('creator','categories','filming_locations','orders','videos'));
+        return view('front.creatorProfile', compact('creator', 'categories', 'filming_locations', 'orders', 'videos'));
     }
 
-    public function sendGift(Request $request,Gift $gift)
+    public function sendGift(Request $request, Gift $gift)
     {
-        $validator=Validator::make($request->all(),[
-            'gift_details'=>'required|string|min:20'
+        $validator = Validator::make($request->all(), [
+            'gift_details' => 'required|string|min:20'
         ], [
-                'gift_details.required' => 'وصف الهدية مطلوب.',
-                'gift_details.string' => 'يجب أن يكون وصف الهدية نصًا.',
-                'gift_details.min' => 'يجب أن يحتوي وصف الهدية على الأقل 20 حرفًا.',
+            'gift_details.required' => 'وصف الهدية مطلوب.',
+            'gift_details.string' => 'يجب أن يكون وصف الهدية نصًا.',
+            'gift_details.min' => 'يجب أن يحتوي وصف الهدية على الأقل 20 حرفًا.',
         ]);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $data=$validator->validated();
+        $data = $validator->validated();
         $gift->fill($data);
-        $gift->creator_id=$request->user_id;
-        $gift->user_id=auth()->id();
+        $gift->creator_id = $request->user_id;
+        $gift->user_id = auth()->id();
         $gift->save();
 
-        $phone= ltrim($gift->creator->phone, '+');
-        WhatsappService::sendMessage($phone,'لقد تم إرسال هدية لك من '.$gift->user->name. ' من خلال منصة vidlx ');
+        $phone = ltrim($gift->creator->phone, '+');
+        WhatsappService::sendMessage($phone, 'لقد تم إرسال هدية لك من ' . $gift->user->name . ' من خلال منصة vidlx ');
 
-        $creator=User::find($gift->creator->id);
+        $creator = User::find($gift->creator->id);
         $creator->notify(new SendGift($gift));
 
-        return redirect()->back()->with('send_gift',true);
+        return redirect()->back()->with('send_gift', true);
     }
 
 
     public function newOrders()
     {
-        $current_orders=Order::where('creator_id',auth()->id())->where('status',Order::NEW)
-            ->where('payment_status','succeeded')->orderBy('created_at','desc')->paginate('5');
-        $last_orders=Order::where('creator_id',auth()->id())
-            -> where('payment_status','succeeded')->wherein('status',[Order::CREATING , Order::DECLINED])->orderBy('created_at','desc')->paginate('5');
-        $count=count($current_orders) + count($last_orders);
+        $current_orders = Order::where('creator_id', auth()->id())->where('status', Order::NEW)
+            ->where('payment_status', 'succeeded')->orderBy('created_at', 'desc')->paginate('5');
+        $last_orders = Order::where('creator_id', auth()->id())
+            ->where('payment_status', 'succeeded')->wherein('status', [Order::CREATING, Order::DECLINED])->orderBy('created_at', 'desc')->paginate('5');
+        $count = count($current_orders) + count($last_orders);
 
-        return view('front.creator.new_orders',compact('current_orders','last_orders','current_orders','count'));
+        return view('front.creator.new_orders', compact('current_orders', 'last_orders', 'current_orders', 'count'));
     }
 
     public function declineOrder($order_id)
     {
-        $order=Order::find($order_id);
-        $order->status=Order::DECLINED;
+        $order = Order::find($order_id);
+        $order->status = Order::DECLINED;
         $order->save();
 
-        $user_wallet=UserWallet::where('user_id',$order->user_id)->first();
-        if ($user_wallet)
-        {
+        $user_wallet = UserWallet::where('user_id', $order->user_id)->first();
+        if ($user_wallet) {
             $user_wallet->amount += $order->creator->creator->price;
             $user_wallet->save();
-        }else{
+        } else {
             UserWallet::create([
-               'user_id'=>$order->user_id,
-               'amount'=>$order->creator->creator->price
+                'user_id' => $order->user_id,
+                'amount' => $order->creator->creator->price
             ]);
         }
 
-        $user=User::find($order->user->id);
+        $user = User::find($order->user->id);
         $user->notify(new DeclineOrder($order));
 
-        $phone= ltrim($user->phone, '+');
+        $phone = ltrim($user->phone, '+');
         if (auth()->user()->hasRole('creator')) {
             WhatsappService::sendMessage($phone, 'لقد قام ' . $order->creator->name . 'برفض طلبك المقدم من منصة vidlx');
-        }else{
+        } else {
             WhatsappService::sendMessage($phone, 'لقد قام مسئول منصة vidlx برفض طلبك المقدم');
         }
         return redirect()->back();
     }
+
     public function acceptOrder($order_id)
     {
-        $order=Order::find($order_id);
-        $order->status=Order::CREATING;
+        $order = Order::find($order_id);
+        $order->status = Order::CREATING;
         $order->save();
 
-        $user=User::find($order->user->id);
+        $user = User::find($order->user->id);
         $user->notify(new OrderAtCreator($order));
 
-        $phone= ltrim($user->phone, '+');
-        WhatsappService::sendMessage($phone,'جاري العمل على الطلب الخاص بك من صانع المحتوى '. $order->creator->name . 'يرجى الانتظار');
+        $phone = ltrim($user->phone, '+');
+        WhatsappService::sendMessage($phone, 'جاري العمل على الطلب الخاص بك من صانع المحتوى ' . $order->creator->name . 'يرجى الانتظار');
         return redirect()->back();
     }
 }
