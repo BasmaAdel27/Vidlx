@@ -32,7 +32,8 @@
                 </div>
 
                 <div class="col-lg-6 col-12 order-mobile-0 px-0">
-                    <form action="{{route('check.login')}}" method="get" class="form-contain">
+                    <form action="{{route('check.login')}}" method="post" class="form-contain">
+                        @csrf
                         <div class="heading">
                             <h1>
                                 تسجيل
