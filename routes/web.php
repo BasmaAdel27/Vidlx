@@ -65,7 +65,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/check-otp', [AuthController::class, 'checkOtp'])->name('check.otp');
     Route::get('/resend-otp', [AuthController::class, 'ResendOtp'])->name('resend.otp');
     Route::get('/login-page', [AuthController::class, 'showLogin'])->name('show.login');
-    Route::get('/login-site', [AuthController::class, 'login'])->name('check.login');
+    Route::post('/login-site', [AuthController::class, 'login'])->name('check.login');
     Route::get('/register-additional', [AuthController::class, 'additionalRegister'])->name('register-additional');
     Route::post('/creator-register', [AuthController::class, 'CreatorRegister'])->name('creator-register');
     Route::post('/creator-register/updateVideo', [AuthController::class, 'updateVideo'])->name('creator.updateVideo');
