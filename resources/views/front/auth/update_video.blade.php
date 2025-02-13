@@ -7,7 +7,7 @@
         <div class="container-fluid">
             <div class="row">
                 <!-- Left Content -->
-                <div class="col-lg-6 col-12 order-mobile-1 px-0">
+                <!-- <div class="col-lg-6 col-12 order-mobile-1 px-0">
                     <div class="contain">
                         <h1>
                             مكان واحد حيث يلتقي <span> الإبداع </span> مع النجاح.
@@ -15,13 +15,12 @@
                         <p>
                             مرحباً بكم في Vidlx، المنصة الرائدة في الحصول على إعلانات UGC.
                             نحن نقدم حلولاً مبتكرة لتعزيز علامتك التجارية من خلال محتوى إبداعي، فريد، ومؤثر من صنع مستخدميكم.
-                            <!-- More content here -->
                         </p>
                     </div>
-                </div>
+                </div> -->
 
                 <!-- Right Content - Form -->
-                <div class="col-lg-6 col-12 order-mobile-0 px-0">
+                <div class="col-lg-6 col-12 order-mobile-0 px-0 mx-auto">
                     <div class="form-contain">
                         <div class="heading">
                             <h1>إنشاء حساب <span> كصانع محتوى </span></h1>

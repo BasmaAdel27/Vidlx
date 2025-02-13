@@ -4,10 +4,10 @@
 
 @section('content')
 <main>
-    <section class="login-page">
+    <section class="login-page login-shape-mobilee">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-lg-7 col-12 order-mobile-1 px-0">
+                <!-- <div class="col-lg-7 col-12 order-mobile-1 px-0">
                     <div class="contain">
                         <h1>
                             مكان واحد حيث يلتقي
@@ -29,9 +29,9 @@
                             أصيلة، وعصرية.
                         </p>
                     </div>
-                </div>
+                </div> -->
 
-                <div class="col-lg-5 col-12 order-mobile-0 px-0">
+                <div class="col-lg-6 col-12 order-mobile-0 px-0 mx-auto">
                     <div class="form-contain">
                         <div class="heading">
                             <h1>
@@ -42,7 +42,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-12 mb-3">
+                            <div class="col-lg-6 col-12 mb-3">
                                 <div class="type-box">
                                     <div class="image-contain">
                                         <img
@@ -57,20 +57,24 @@
                                             صاحب علامة تجاريه
                                         </h2>
 
-                                        <p>
+                                        <!-- <p>
                                             {{$description_user->value}}
+                                        </p> -->
+
+                                        <p>
+                                        حقق دخل إضافي بسهولة! صوّر فيديوهات إعلانية من موبايلك لأصحاب العلامات التجارية وابدأ بالكسب اليوم.
                                         </p>
 
                                         <a href="{{route('register-user')}}" class="custom-btn primary-btn">
-                          <span>
-                            إستمر كصاحب علامة تجاريه
-                          </span>
+                                            <span>
+                                                إستمر كصاحب علامة تجاريه
+                                            </span>
                                         </a>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="col-12 mb-3">
+                            <div class="col-lg-6 col-12 mb-3">
                                 <div class="type-box">
                                     <div class="image-contain">
                                         <img
@@ -86,7 +90,11 @@
                                         </h2>
 
                                         <p>
-                                            {{$description_creator->value}}                                        </p>
+                                        اطلب فيديوهات إعلانية مميزة من صُنّاع المحتوى لاستخدامها في صفحاتك وزيادة مبيعاتك، ابتداءً من 5$ لكل دقيقة!
+                                        </p>
+
+                                        <!-- <p>
+                                            {{$description_creator->value}}                                        </p> -->
 
                                         <a href="{{route('register-creator')}}" class="custom-btn primary-btn">
                           <span>

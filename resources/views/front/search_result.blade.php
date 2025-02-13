@@ -7,9 +7,7 @@
                 <div class="flex-buttons">
                     <div class="heading">
                         <h1>
-                            باقة من أفضل
-
-                            <span> المؤثرين </span>
+                            جميع المؤثرين
                         </h1>
                     </div>
 
@@ -50,13 +48,19 @@
                 <div class="flex-contain-boxes">
                     @foreach($creators as $creator)
                     <div class="flex-box-data">
-                        <a href="{{route('creator.profile',$creator->creator->id)}}" class="influencer-box">
-                            <div class="image-contain">
+                        <div class="influencer-box">
+                            <a href="{{route('creator.profile',$creator->creator->id)}}" class="image-contain">
                                 <img
                                     src="{{ $creator->getUserAvatar()}}"
                                     loading="lazy"
                                     alt=""
                                 />
+                            </a>
+
+                            <div class="tag">
+                                <img src="{{ asset('site/assets/images/icons/tag.svg') }}" 
+                                class="tag-img"
+                                loading="lazy"  alt="" />
                             </div>
 
                             <h2>{{$creator->name}}</h2>
@@ -66,7 +70,29 @@
 
                                 للفيديو
                             </p>
-                        </a>
+
+                            <ul class="list">
+                                <li>
+                                تجميل
+                                </li>
+
+                                <li>
+                                منتجات
+                                </li>
+
+                                <li>
+                                مطاعم 
+                                </li>
+
+                                <li>
+                                منتجات
+                                </li>
+
+                                <li>
+                                مطاعم 
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                     @endforeach
 
@@ -96,12 +122,21 @@
         aria-hidden="true"
     >
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">فلاتر البحث</h5>
+                <a
+                    href="#"
+                    class="close-popup"
+                    data-dismiss="modal"
+                    aria-label="Close"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </a>
+            </div>
+
                 <div class="modal-body">
                     <div class="contain">
-                        <h1>مرشح البحث</h1>
-
-                        <form class="form-contain mt-3" method="get" action="{{route('creator.search')}}">
+                        <form class="form-contain" method="get" action="{{route('creator.search')}}">
                             <div class="form-group">
                                 <div class="form-icon">
                                     <img

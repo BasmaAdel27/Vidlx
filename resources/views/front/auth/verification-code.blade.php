@@ -5,7 +5,7 @@
     <section class="login-page">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-lg-6 col-12 order-mobile-1 px-0">
+                <!-- <div class="col-lg-6 col-12 order-mobile-1 px-0">
                     <div class="contain">
                         <h1>
                             مكان واحد حيث يلتقي
@@ -27,9 +27,9 @@
                             أصيلة، وعصرية.
                         </p>
                     </div>
-                </div>
+                </div> -->
 
-                <div class="col-lg-6 col-12 order-mobile-0 px-0">
+                <div class="col-lg-6 col-12 order-mobile-0 px-0 mx-auto">
                     <form action="{{route('check.otp')}}"  method="get" class="form-contain">
                         <div class="heading">
                             <h1>

@@ -7,31 +7,20 @@
     <section class="login-page">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-lg-6 col-12 order-mobile-1 px-0">
+                <!-- <div class="col-lg-6 col-12 order-mobile-1 px-0">
                     <div class="contain">
-                        <h1>
-                            مكان واحد حيث يلتقي
-                            <span> الإبداع </span>
-                            مع النجاح.
-                        </h1>
-
-                        <p>
-                            مرحباً بكم في Vidlx، المنصة الرائدة في الحصول على إعلانات UGC
-                            . نحن نقدم حلولاً مبتكرة لتعزيز علامتك التجارية من خلال محتوى
-                            إبداعي، فريد، ومؤثر من صنع مستخدميكم. تقوم منصتنا بربطكم
-                            بجمهور واسع من صناع المحتوى يساهم في ترويج منتجاتكم وخدماتكم
-                            بشكل طبيعي وموثوق. في Vidlx، نعمل على تمكينك من الوصول إلى
-                            عملاء جدد وبناء علاقات قوية مع الجمهور المستهدف سواء لمنتجك أو
-                            علامتك التجارية أو موقعك الإلكترونى. نقدم دعم كامل و مجانى
-                            لمونتاج الفيديوهات لكى تصل لجمهورك بشكل جذاب. انضموا إلى Vidlx
-                            الآن واكتشفوا كيف يمكن لإعلانات المحتوى الذي ينشئه المستخدمون
-                            أن تحوّل مسار علامتكم التجارية نحو النجاح، بطرق إبداعية،
-                            أصيلة، وعصرية.
-                        </p>
+                    <a href="/" class="brand-name">
+                <img
+                    src="{{ asset('site/assets/images/logo/logo.svg') }}"
+                    class="brand-img"
+                    loading="lazy"
+                    alt=""
+                />
+            </a>
                     </div>
-                </div>
+                </div> -->
 
-                <div class="col-lg-6 col-12 order-mobile-0 px-0">
+                <div class="col-lg-6 col-12 order-mobile-0 mx-auto px-0">
                     <form action="{{route('check.login')}}" method="post" class="form-contain">
                         @csrf
                         <div class="heading">

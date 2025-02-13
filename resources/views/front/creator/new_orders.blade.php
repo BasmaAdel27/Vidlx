@@ -231,6 +231,7 @@
                     <div class="modal-body">
                         <div class="contain">
                             <img src="{{asset('site/assets/images/icons/empty.svg')}}" loading="lazy" alt="" />
+                            
                             <p>هل انت متأكد من قبول هذا الطلب؟</p>
 
                             <div class="button-contain">

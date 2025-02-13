@@ -10,23 +10,23 @@
                     <div class="col-lg-6 col-12">
                         <div class="contain">
                             <h1>
-                                مكان واحد حيث يلتقي
-                                <span> الإبداع </span>
-                                مع النجاح.
+                                حقق نمو فى المبيعات يصل إلى 
+                                <span>
+                                5 أضعاف
+                                </span>
+                                من خلال التعمال مع 
+                                <span>
+                                المؤثريين
+                                </span>
+                                و
+                                <span>
+                                صناع المحتوى
+                                </span>
+                                .
                             </h1>
 
                             <p>
-                                مرحباً بكم في Vidlx، المنصة الرائدة في الحصول على إعلانات UGC
-                                . نحن نقدم حلولاً مبتكرة لتعزيز علامتك التجارية من خلال محتوى
-                                إبداعي، فريد، ومؤثر من صنع مستخدميكم. تقوم منصتنا بربطكم
-                                بجمهور واسع من صناع المحتوى يساهم في ترويج منتجاتكم وخدماتكم
-                                بشكل طبيعي وموثوق. في Vidlx، نعمل على تمكينك من الوصول إلى
-                                عملاء جدد وبناء علاقات قوية مع الجمهور المستهدف سواء لمنتجك أو
-                                علامتك التجارية أو موقعك الإلكترونى. نقدم دعم كامل و مجانى
-                                لمونتاج الفيديوهات لكى تصل لجمهورك بشكل جذاب. انضموا إلى Vidlx
-                                الآن واكتشفوا كيف يمكن لإعلانات المحتوى الذي ينشئه المستخدمون
-                                أن تحوّل مسار علامتكم التجارية نحو النجاح، بطرق إبداعية،
-                                أصيلة، وعصرية.
+                            قم ببناء علامة تجارية يثق بها عملائك ويوصون بها لتحقيق اهدافك في المبيعات. أثبتت الدراسات أن 79٪ من العملاء يتشجعون على الشراء عندما يكون الفيديو مصنوع من قبل المؤثرين او صناع المحتوى الـ UGC.
                             </p>
 
 
@@ -35,12 +35,7 @@
                                 <div class="button-contain">
                                     <a href="{{ route('register-type') }}"
                                        class="custom-btn primary-btn">
-                                        <img
-                                            src="{{  asset('site/assets/images/icons/application.svg') }}"
-                                            loading="lazy"
-                                            alt=""
-                                        />
-                                        <span> سجل معنا الآن </span>
+                                        <span> انضم إلينا الآن </span>
                                     </a>
                                 </div>
                             @endguest
@@ -60,28 +55,31 @@
                     </h1>
                 </div>
                 @if($services->isNotEmpty())
-                    <div class="row">
-                        @foreach($services as $service)
-                            <div class="col-lg-4 col-12 mb-3">
-                                <div class="box">
-                                    <div class="image-contain">
-                                        <img
-                                            src="{{$service->getServiceImage()}}"
-                                            loading="lazy"
-                                            alt=""
-                                        />
-                                    </div>
+                    <div class="swiper swiper-about">
+                        <div class="swiper-wrapper">
+                            @foreach($services as $service)
+                                <div class="swiper-slide">
+                                    <div class="box">
+                                        <div class="image-contain">
+                                            <img
+                                                src="{{$service->getServiceImage()}}"
+                                                loading="lazy"
+                                                alt=""
+                                            />
+                                        </div>
 
-                                    <div class="contain">
-                                        <h2>{{$service->title}}</h2>
+                                        <div class="contain">
+                                            <h2>{{$service->title}}</h2>
 
-                                        <p>
-                                            {{$service->description}}
-                                        </p>
+                                            <p>
+                                                {{$service->description}}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        @endforeach
+                            @endforeach
+                        </div>
+                        <div class="swiper-pagination"></div>
                     </div>
                 @else
                     <div class="row empty">
@@ -99,7 +97,7 @@
         </section>
         @else
             <header>
-                <div style="padding-top: 150px">
+                <div class="single-page">
                     <div class="row">
 
                     </div>
@@ -117,7 +115,13 @@
                         </h1>
                     </div>
 
-                    <form action="{{route('creator.search')}}" class="form-contain" method="get">
+                    <a href="#" class="custom-btn primary-btn semi-btn">
+                        <span>
+                        عرض جميع المؤثرين
+                        </span>
+                    </a>
+
+                    <!-- <form action="{{route('creator.search')}}" class="form-contain" method="get">
                         <div class="form-group">
                             <div class="form-icon">
                                 <img
@@ -150,20 +154,26 @@
                                 </a>
                             </div>
                         </div>
-                    </form>
+                    </form> -->
                 </div>
                 @if($creators->isNotEmpty())
                     <div class="swiper swiper-influencers">
                         <div class="swiper-wrapper">
                             @foreach($creators as $creator)
                                 <div class="swiper-slide">
-                                    <a href="{{route('creator.profile',$creator->id)}}" class="influencer-box">
-                                        <div class="image-contain">
+                                    <div class="influencer-box">
+                                        <a href="{{route('creator.profile',$creator->id)}}" class="image-contain">
                                             <img
                                                 src="{{ $creator->user->getUserAvatar()}}"
                                                 loading="lazy"
                                                 alt=""
                                             />
+                                        </a>
+
+                                        <div class="tag">
+                                            <img src="{{ asset('site/assets/images/icons/tag.svg') }}" 
+                                            class="tag-img"
+                                            loading="lazy"  alt="" />
                                         </div>
 
                                         <h2>{{$creator->user->name}}</h2>
@@ -173,10 +183,33 @@
 
                                             للفيديو
                                         </p>
-                                    </a>
+
+                                        <ul class="list">
+                                            <li>
+                                            تجميل
+                                            </li>
+
+                                            <li>
+                                            منتجات
+                                            </li>
+
+                                            <li>
+                                            مطاعم 
+                                            </li>
+
+                                            <li>
+                                            منتجات
+                                            </li>
+
+                                            <li>
+                                            مطاعم 
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </div>
                             @endforeach
                         </div>
+                        <div class="swiper-pagination"></div>
                     </div>
                 @else
                     <div class="row">
@@ -205,6 +238,12 @@
                             <span> Vidlex </span>
                         </h1>
                     </div>
+
+                    <a href="#" class="custom-btn primary-btn semi-btn">
+                        <span>
+                        إطلب فيديو الآن
+                        </span>
+                    </a>
                 </div>
 
                 <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -328,11 +367,21 @@
     >
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
+            <div class="modal-header">
+                    <h5 class="modal-title">فلاتر البحث</h5>
+                    <a
+                        href="#"
+                        class="close-popup"
+                        data-dismiss="modal"
+                        aria-label="Close"
+                    >
+                        <span aria-hidden="true">&times;</span>
+                    </a>
+                </div>
+
                 <div class="modal-body">
                     <div class="contain">
-                        <h1>مرشح البحث</h1>
-
-                        <form class="form-contain mt-3" method="get" action="{{route('creator.search')}}">
+                        <form class="form-contain" method="get" action="{{route('creator.search')}}">
                             <div class="form-group">
                                 <div class="form-icon">
                                     <img
