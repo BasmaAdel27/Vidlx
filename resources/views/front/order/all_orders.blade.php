@@ -57,6 +57,8 @@
                                         @foreach($current_orders as $current_order)
                                         <div class="order-box mb-3">
                                             <div class="contain">
+<!--add class yellow for waiting-->
+
                                                 <div class="badge green">{{__('lang.'.$current_order->status)}}</div>
 
                                                 <h2>{{$current_order->video_duration}}</h2>
@@ -150,6 +152,7 @@
                                         @foreach($last_orders as $last_order)
                                         <div class="order-box mb-3">
                                             <div class="contain">
+<!--add class yellow for waiting-->
                                                 <div class="badge green">{{__('lang.'.$last_order->status)}}</div>
 
                                                 <h2>{{$last_order->video_duration}}</h2>
@@ -238,6 +241,7 @@
                         <span aria-hidden="true">&times;</span>
                     </a>
                 </div>
+
                 <div class="modal-body">
                     <div class="contain">
                         <img src="{{asset('site/assets/images/icons/empty.svg')}}" loading="lazy" alt="" />
@@ -248,7 +252,7 @@
                                 <span> الرجوع </span>
                             </a>
                             @if(isset($current_order))
-                            <a href="{{route('decline.order',$current_order->id)}}" class="custom-btn dark-btn">
+                            <a href="{{route('decline.order',$current_order->id)}}" class="custom-btn danger-btn">
                                 <span> إلغاء الطلب </span>
                             </a>
                             @endif

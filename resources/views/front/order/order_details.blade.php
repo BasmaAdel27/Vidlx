@@ -75,11 +75,22 @@
     >
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
+            <div class="modal-header">
+                    <h1>إرسال طلب تعديل</h1>
+
+                    <a
+                        href="#"
+                        class="close-popup"
+                        data-dismiss="modal"
+                        aria-label="Close"
+                    >
+                        <span aria-hidden="true">&times;</span>
+                    </a>
+                </div>
+
                 <div class="modal-body">
                     <div class="contain">
-                        <h1>إرسال طلب تعديل</h1>
-
-                        <form class="form-contain mt-3" method="post" action="{{route('modification.video',$order)}}">
+                        <form class="form-contain" method="post" action="{{route('modification.video',$order)}}">
                             @csrf
                             <div class="form-group">
                                 <label for=""> إضافة تعديل </label>
@@ -94,17 +105,17 @@
                             </div>
 
                             <div class="button-contain">
+                                <button type="submit" name="submit" class="primary-btn custom-btn">
+                                    <span> إرسال طلب تعديل </span>
+                                </button>
+
                                 <a
                                     href="#"
                                     data-dismiss="modal"
-                                    class="primary-btn custom-btn"
+                                    class="danger-btn custom-btn"
                                 >
                                     <span> الرجوع </span>
                                 </a>
-
-                                <button type="submit" name="submit" class="dark-btn custom-btn">
-                                    <span> إرسال طلب تعديل </span>
-                                </button>
                             </div>
                         </form>
                     </div>

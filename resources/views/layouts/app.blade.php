@@ -95,9 +95,17 @@
 
             @guest
                 @if (Route::has('login'))
-                <a href="{{route('show.login')}}" class="custom-btn primary-btn mobile-button">
+                <div class="buttons-contain mobile-none">
+
+               
+                <a href="{{route('show.login')}}" class="custom-btn light-btn mobile-button">
                     <span> تسجيل دخول </span>
                 </a>
+
+                <a href="{{route('show.login')}}" class="custom-btn primary-btn mobile-button">
+                    <span> انضم الينا الان </span>
+                </a>
+                </div>
                 @endif
 
             @else
@@ -114,6 +122,16 @@
 
                             <span> {{count(auth()->user()->unreadNotifications)}} </span>
                         </a>
+
+                        <a href="#" class="icons">
+                            <img
+                            src="{{asset('site/assets/images/icons/heart.svg')}}"
+                            class="light-filter"
+                            loading="lazy"
+                            alt="المفضلة"
+                            title="المفضلة"
+                            />
+                        </a>
                 @endif
                 <a href="{{route('logout-site')}}" class="icons">
                         <img
@@ -123,6 +141,18 @@
                           title="تسجيل الخروج"
                         />
                      </a>
+
+                     
+
+                     <a href="#" class="icons">
+                            <img
+                            src="{{asset('site/assets/images/icons/heart.svg')}}"
+                            class="light-filter"
+                            loading="lazy"
+                            alt="المفضلة"
+                            title="المفضلة"
+                            />
+                        </a>
                     @if(auth()->user()->hasRole('creator'))
                       <a href="{{route('creator.profile',auth()->user()->creator->id)}}" class="custom-btn primary-btn">
                         <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt="" />

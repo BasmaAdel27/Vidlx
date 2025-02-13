@@ -26,6 +26,10 @@ $(document).ready(function () {
         $('body').toggleClass('overflowNone')
     });
 
+    $('.tag').click(function () {
+        $(this).toggleClass('active-tag');
+    });
+
     var swiper = new Swiper(".swiper-header", {
         loop: true,
         autoplay: {
@@ -35,6 +39,29 @@ $(document).ready(function () {
         pagination: {
             el: ".swiper-pagination",
             clickable: true,
+        },
+
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+            300: {
+                slidesPerView: 2,
+                spaceBetween: 18,
+            },
+            640: {
+                slidesPerView: 2,
+                spaceBetween: 18,
+            },
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 18,
+            },
+            1024: {
+                slidesPerView: 2,
+                spaceBetween: 18,
+            },
         },
     });
 
@@ -68,6 +95,38 @@ $(document).ready(function () {
             },
         },
     });
+
+    var swiper = new Swiper(".swiper-about", {
+        spaceBetween: 10,
+        loop: false,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        breakpoints: {
+            300: {
+                slidesPerView: 1,
+                spaceBetween: 10,
+            },
+            640: {
+                slidesPerView: 1,
+                spaceBetween: 18,
+            },
+            768: {
+                slidesPerView: 1,
+                spaceBetween: 18,
+            },
+            1024: {
+                slidesPerView: 3,
+                spaceBetween: 18,
+            },
+        },
+    });
+
 
     var swiper = new Swiper(".swiper-gallery", {
         spaceBetween: 10,
@@ -172,5 +231,3 @@ document.getElementById('product-upload').addEventListener('change', function ()
     const fileName = this.files[0].name;
     document.getElementById('product-upload-box').querySelector('p').textContent = fileName;
 });
-
-

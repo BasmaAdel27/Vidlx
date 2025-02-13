@@ -81,10 +81,10 @@ button {
     justify-content: center;
 
     .swiper-pagination-bullet {
-      width: 33px;
-      height: 3px;
+      width: 10px;
+      height: 10px;
       background-color: rgba($color: #6970FF, $alpha: 0.50);
-      border-radius: 2px;
+      border-radius: 50%;
 
       &.swiper-pagination-bullet-active {
         opacity: 1 !important;
@@ -101,4 +101,61 @@ input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+
+
+.swiper-button-next, .swiper-button-prev {
+    // top: unset;
+    // transform: translateY(0px);
+    top: 43% !important;
+    width: 40px;
+    height: 40px;
+    border: 0px;
+    border: 1px solid #EBF1FF;
+    background-color: transparent;
+    // bottom: 0;
+    border-radius: 50%;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-color: #EBF1FF;
+        transition: all .3s linear;
+    }
+
+    &::after {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: calc(50% - 10px);
+        left: calc(50% - 10px);
+        z-index: 9;
+        background: url('../images/icons/right_arrow_slide.svg') center / contain no-repeat;
+        color: transparent;
+        filter: var(--primary-filter);
+    }
+}
+
+
+.swiper-button-prev {
+    // left: calc(50% - 55px) !important;
+    // right: unset !important;
+
+    &::after {
+        transform: scaleX(1) !important;
+    }
+}
+
+.swiper-button-next {
+    // left: unset !important;
+    // right: calc(50% - 55px) !important;
+
+    &::after {
+        transform: scaleX(-1);
+    }
 }
