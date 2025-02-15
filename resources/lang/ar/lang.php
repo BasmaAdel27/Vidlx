@@ -40,10 +40,10 @@ return [
 
 
     //order status
-    'new' => 'حديث',
-    'creating' => 'لدى صانع المحتوى',
-    'editing' => 'لدى مصمم الفيديو',
-    'delivered' => 'تم التسليم',
+    'new' => 'قيد الانتظار',
+    'creating' => 'جاري التنفيذ',
+    'editing' => 'جاري التعديل',
+    'delivered' => 'تم الانتهاء',
 
 
     'landscape' => 'عرضي',

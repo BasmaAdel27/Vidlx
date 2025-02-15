@@ -36,10 +36,10 @@
                                     <img src="{{ asset('site/assets/images/icons/bag.svg') }}" loading="lazy" alt=""/>
                                     <span> طلب الخدمة </span>
                                 </a>
-                                <a href="{{ route('show.login') }}" class="custom-btn dark-btn small-btn">
-                                    <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy" alt=""/>
-                                    <span> إرسال المنتج كهدية </span>
-                                </a>
+{{--                                <a href="{{ route('show.login') }}" class="custom-btn dark-btn small-btn">--}}
+{{--                                    <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy" alt=""/>--}}
+{{--                                    <span> إرسال المنتج كهدية </span>--}}
+{{--                                </a>--}}
                             @else
                                 @if(auth()->user()->type == 'client')
                                     <a href="{{route('order.page',$creator->id)}}"
@@ -48,14 +48,14 @@
                                              alt=""/>
                                         <span> طلب الخدمة </span>
                                     </a>
-                                    @if($creator->accept_gifts == true)
-                                        <a href="#" data-toggle="modal" data-target="#giftModal"
-                                           class="custom-btn dark-btn small-btn">
-                                            <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy"
-                                                 alt=""/>
-                                            <span> إرسال المنتج كهدية </span>
-                                        </a>
-                                    @endif
+{{--                                    @if($creator->accept_gifts == true)--}}
+{{--                                        <a href="#" data-toggle="modal" data-target="#giftModal"--}}
+{{--                                           class="custom-btn dark-btn small-btn">--}}
+{{--                                            <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy"--}}
+{{--                                                 alt=""/>--}}
+{{--                                            <span> إرسال المنتج كهدية </span>--}}
+{{--                                        </a>--}}
+{{--                                    @endif--}}
                                 @endif
                                 @if(auth()->user()->hasRole('creator'))
                                     <a href="{{ route('show.profile',$creator->user->id) }}"
@@ -69,9 +69,9 @@
                             @endguest
 
                             <div class="tag">
-                                <img src="{{ asset('site/assets/images/icons/tag.svg') }}" 
-                                class="tag-img"
-                                loading="lazy"  alt="" />
+                                <img src="{{ asset('site/assets/images/icons/tag.svg') }}"
+                                     class="tag-img"
+                                     loading="lazy" alt=""/>
                             </div>
                         </div>
 
@@ -210,112 +210,55 @@
 
                             <div class="swiper swiper-header">
                                 <div class="swiper-wrapper">
-                                    <div class="swiper-slide">
-                                        <div class="icon-img">
-                                        <video loading="lazy"
-                                                       class="gallery-img"
-                                                       alt="" controls>
-                                                    <source
-                                                        src="#" type="video/mp4"
-                                                    >
-                                                    Your browser does not support the video tag.
-                                                </video>
-                                        </div>
-                                    </div>
+                                    @foreach($videos as $video)
+                                        @if($video)
+                                            <div class="swiper-slide">
+                                                <div class="icon-img">
+                                                    <video loading="lazy"
+                                                           class="gallery-img"
+                                                           alt="" controls>
+                                                        <source
+                                                            src="{{ $video->getUrl() }}" type="video/mp4"
+                                                        >
+                                                        Your browser does not support the video tag.
+                                                    </video>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                    @if($orders->isNotEmpty())
+                                        @foreach($orders as $order)
+                                            @if($order->status == 'completed')
+                                                @if($order->hasMedia('product_video'))
+                                                    @foreach($order->getMedia('product_video') as $order_video)
 
-                                    <div class="swiper-slide">
-                                        <div class="icon-img">
-                                        <video loading="lazy"
-                                                       class="gallery-img"
-                                                       alt="" controls>
-                                                    <source
-                                                        src="#" type="video/mp4"
-                                                    >
-                                                    Your browser does not support the video tag.
-                                                </video>
-                                        </div>
-                                    </div>
+                                                                @if($order_video)
+                                                                <div class="swiper-slide">
+                                                                    <div class="icon-img">
+                                                                        <video loading="lazy"
+                                                                               class="gallery-img"
+                                                                               alt="" controls>
+                                                                            <source
+                                                                                src="{{ $order_video->getUrl() }}" type="video/mp4"
+                                                                            >
+                                                                            Your browser does not support the video tag.
+                                                                        </video>
+                                                                    </div>
+                                                                </div>
+                                                                @endif
+                                                    @endforeach
 
-                                    <div class="swiper-slide">
-                                        <div class="icon-img">
-                                        <video loading="lazy"
-                                                       class="gallery-img"
-                                                       alt="" controls>
-                                                    <source
-                                                        src="#" type="video/mp4"
-                                                    >
-                                                    Your browser does not support the video tag.
-                                                </video>
-                                        </div>
-                                    </div>
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    @endif
+
                                 </div>
 
                                 <div class="swiper-button-next"></div>
                                 <div class="swiper-button-prev"></div>
                                 <div class="swiper-pagination"></div>
                             </div>
-
-                            <ul class="scrolled-img">
-                                @foreach($videos as $video)
-                                    <li>
-                                        <a
-                                            href="{{$video->geturl()}}"
-                                            data-fancybox
-                                            class="icon-img"
-                                        >
-                                            @if($video)
-                                                <video loading="lazy"
-                                                       class="gallery-img"
-                                                       alt="" controls>
-                                                    <source
-                                                        src="{{ $video->getUrl() }}" type="video/mp4"
-                                                    >
-                                                    Your browser does not support the video tag.
-                                                </video>
-                                            @endif
-
-                                            {{--                                    <div class="video-icon">--}}
-                                            {{--                                        <img--}}
-                                            {{--                                            src="{{asset('site/assets/images/icons/video.svg')}}"--}}
-                                            {{--                                            loading="lazy"--}}
-                                            {{--                                            alt=""--}}
-                                            {{--                                        />--}}
-                                            {{--                                    </div>--}}
-                                        </a>
-                                    </li>
-                                @endforeach
-                                @if($orders->isNotEmpty())
-                                    @foreach($orders as $order)
-                                     @if($order->status == 'completed')
-                                        @if($order->hasMedia('product_video'))
-                                            @foreach($order->getMedia('product_video') as $order_video)
-
-                                                <li>
-                                                    <a
-                                                        href="{{$order_video->geturl()}}"
-                                                        data-fancybox
-                                                        class="icon-img"
-                                                    >
-                                                        @if($order_video)
-                                                            <video loading="lazy"
-                                                                   class="gallery-img"
-                                                                   alt="" controls>
-                                                                <source
-                                                                    src="{{ $order_video->getUrl() }}" type="video/mp4"
-                                                                >
-                                                                Your browser does not support the video tag.
-                                                            </video>
-                                                        @endif
-
-                                                    </a>
-                                                </li>
-                                            @endforeach
-
-                                        @endif
-                                            @endif
-                                    @endforeach
-                                @endif
-                            </ul>
                         </div>
                     </div>
                 </div>
