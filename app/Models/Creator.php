@@ -35,5 +35,7 @@ class Creator extends Model
             return env("STORAGE_URL") . '/' . \MainHelper::get_conversion($this->avatar, $type);
     }
 
-
+    public function isFavorite($creator_id){
+        return Favorite::where('user_id', auth()->id())->where('creator_id', $creator_id)->exists();
+    }
 }

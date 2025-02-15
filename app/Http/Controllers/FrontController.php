@@ -10,6 +10,7 @@ use App\Models\Category\Category;
 use App\Models\Contact;
 use App\Models\Country\Country;
 use App\Models\Creator;
+use App\Models\Favorite;
 use App\Models\Gallery\Gallery;
 use App\Models\Page;
 use App\Models\Service\Service;
@@ -53,7 +54,6 @@ class FrontController extends Controller
 
     public function searchCreator(Request $request)
     {
-
         $creators = User::where('blocked', false)->where('type', 'creator')
             ->wherehas('roles', function ($q) {
                 $q->where('name', 'creator');
@@ -187,6 +187,31 @@ class FrontController extends Controller
         $notifications = $user->notifications()->latest()->paginate('10');
         $user->unreadNotifications->markAsRead();
         return view('front.notification', compact('notifications'));
+    }
+
+    public function toggleFavorite($creator_id)
+    {
+        $user = auth()->user();
+        $favorite = Favorite::where('user_id', $user->id)->where('creator_id', $creator_id)->first();
+        if ($favorite) {
+            $favorite->delete();
+        } else {
+            Favorite::create([
+                'user_id' => $user->id,
+                'creator_id' => $creator_id
+            ]);
+        }
+        return redirect()->back()->with('success', 'تم التعديل بنجاح');
+    }
+
+    public function listFavorites()
+    {
+        $user = auth()->user();
+        $favorites = Favorite::where('user_id', $user->id)->pluck('creator_id')->toArray();
+        $creators = User::whereIn('id', $favorites)->paginate(10);
+        $categories = Category::with('translations')->where('status', true)->get();
+        $countries = Country::with('translations')->wherehas('cities')->get();
+        return view('front.favorite', compact('creators','categories','countries'));
     }
 
 

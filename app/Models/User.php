@@ -9,6 +9,7 @@ use App\Models\City\City;
 use App\Models\Country\Country;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -75,16 +76,22 @@ class User extends Authenticatable implements HasMedia
         $birthDate = Carbon::parse($birthDate);
         return $birthDate->diffInYears(Carbon::now());
     }
+
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('videos'); // Change 'videos' to your specific collection name
     }
-    public function userWallet(){
-        return $this->hasOne(UserWallet::class,'user_id');
+
+    public function userWallet()
+    {
+        return $this->hasOne(UserWallet::class, 'user_id');
     }
-    public function creatorWallet(){
-        return $this->hasOne(CreatorWallet::class,'user_id');
+
+    public function creatorWallet()
+    {
+        return $this->hasOne(CreatorWallet::class, 'user_id');
     }
+
     public function country()
     {
         return $this->belongsTo(Country::class);
@@ -196,4 +203,8 @@ class User extends Authenticatable implements HasMedia
     }
 
 
+    public function getFavorites(): BelongsTo
+    {
+        return Favorite::where('user_id', $this->id)->get();
+    }
 }

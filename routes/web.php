@@ -125,6 +125,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/modification-video/{order_id}', [OrderController::class, 'modificationVideo'])->name('modification.video');
 
 
+    // favorites
+    Route::get('toggle-favorite/{creator}', [FrontController::class, 'toggleFavorite'])->name('toggle.favorite');
+    Route::get('list-favorites', [FrontController::class, 'listFavorites'])->name('list.favorites');
 });
 
 

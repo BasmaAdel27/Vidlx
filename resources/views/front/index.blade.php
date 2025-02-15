@@ -4,97 +4,99 @@
     <main>
         @guest
 
-        <header>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-6 col-12">
-                        <div class="contain">
-                            <h1>
-                                حقق نمو فى المبيعات يصل إلى 
-                                <span>
+            <header>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 col-12">
+                            <div class="contain">
+                                <h1>
+                                    حقق نمو فى المبيعات يصل إلى
+                                    <span>
                                 5 أضعاف
                                 </span>
-                                من خلال التعمال مع 
-                                <span>
+                                    من خلال التعمال مع
+                                    <span>
                                 المؤثريين
                                 </span>
-                                و
-                                <span>
+                                    و
+                                    <span>
                                 صناع المحتوى
                                 </span>
-                                .
-                            </h1>
+                                    .
+                                </h1>
 
-                            <p>
-                            قم ببناء علامة تجارية يثق بها عملائك ويوصون بها لتحقيق اهدافك في المبيعات. أثبتت الدراسات أن 79٪ من العملاء يتشجعون على الشراء عندما يكون الفيديو مصنوع من قبل المؤثرين او صناع المحتوى الـ UGC.
-                            </p>
+                                <p>
+                                    قم ببناء علامة تجارية يثق بها عملائك ويوصون بها لتحقيق اهدافك في المبيعات. أثبتت
+                                    الدراسات أن 79٪ من العملاء يتشجعون على الشراء عندما يكون الفيديو مصنوع من قبل
+                                    المؤثرين او صناع المحتوى الـ UGC.
+                                </p>
 
 
-                            <!--appear only when user is browsing -->
-                            @guest
-                                <div class="button-contain">
-                                    <a href="{{ route('register-type') }}"
-                                       class="custom-btn primary-btn">
-                                        <span> انضم إلينا الآن </span>
-                                    </a>
-                                </div>
-                            @endguest
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </header>
-        <section class="about general-section patterns">
-            <div class="container">
-                <div class="heading">
-                    <h1>
-                        ماذا نقدم فى
-
-                        <span> Vidlx </span>
-                    </h1>
-                </div>
-                @if($services->isNotEmpty())
-                    <div class="swiper swiper-about">
-                        <div class="swiper-wrapper">
-                            @foreach($services as $service)
-                                <div class="swiper-slide">
-                                    <div class="box">
-                                        <div class="image-contain">
-                                            <img
-                                                src="{{$service->getServiceImage()}}"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                        </div>
-
-                                        <div class="contain">
-                                            <h2>{{$service->title}}</h2>
-
-                                            <p>
-                                                {{$service->description}}
-                                            </p>
-                                        </div>
+                                <!--appear only when user is browsing -->
+                                @guest
+                                    <div class="button-contain">
+                                        <a href="{{ route('register-type') }}"
+                                           class="custom-btn primary-btn">
+                                            <span> انضم إلينا الآن </span>
+                                        </a>
                                     </div>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div class="swiper-pagination"></div>
-                    </div>
-                @else
-                    <div class="row empty">
-                        <div class="col-lg-6 col-12 mx-auto">
-                            <div class="empty-data">
-                                <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt=""/>
-                                <h2>لا يوجد بيانات لعرضها</h2>
+                                @endguest
                             </div>
                         </div>
+
                     </div>
+                </div>
+            </header>
+            <section class="about general-section patterns">
+                <div class="container">
+                    <div class="heading">
+                        <h1>
+                            ماذا نقدم فى
 
-                @endif
+                            <span> Vidlx </span>
+                        </h1>
+                    </div>
+                    @if($services->isNotEmpty())
+                        <div class="swiper swiper-about">
+                            <div class="swiper-wrapper">
+                                @foreach($services as $service)
+                                    <div class="swiper-slide">
+                                        <div class="box">
+                                            <div class="image-contain">
+                                                <img
+                                                        src="{{$service->getServiceImage()}}"
+                                                        loading="lazy"
+                                                        alt=""
+                                                />
+                                            </div>
 
-            </div>
-        </section>
+                                            <div class="contain">
+                                                <h2>{{$service->title}}</h2>
+
+                                                <p>
+                                                    {{$service->description}}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    @else
+                        <div class="row empty">
+                            <div class="col-lg-6 col-12 mx-auto">
+                                <div class="empty-data">
+                                    <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt=""/>
+                                    <h2>لا يوجد بيانات لعرضها</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                    @endif
+
+                </div>
+            </section>
         @else
             <header>
                 <div class="single-page">
@@ -115,10 +117,8 @@
                         </h1>
                     </div>
 
-                    <a href="#" class="custom-btn primary-btn semi-btn">
-                        <span>
-                        عرض جميع المؤثرين
-                        </span>
+                    <a href="{{ route('creator.search') }}" class="custom-btn primary-btn semi-btn">
+                        <span>عرض جميع المؤثرين</span>
                     </a>
 
                     <!-- <form action="{{route('creator.search')}}" class="form-contain" method="get">
@@ -164,16 +164,17 @@
                                     <div class="influencer-box">
                                         <a href="{{route('creator.profile',$creator->id)}}" class="image-contain">
                                             <img
-                                                src="{{ $creator->user->getUserAvatar()}}"
-                                                loading="lazy"
-                                                alt=""
+                                                    src="{{ $creator->user->getUserAvatar()}}"
+                                                    loading="lazy"
+                                                    alt=""
                                             />
                                         </a>
-
-                                        <div class="tag">
-                                            <img src="{{ asset('site/assets/images/icons/tag.svg') }}" 
-                                            class="tag-img"
-                                            loading="lazy"  alt="" />
+                                        <div class="tag {{ $creator->isFavorite($creator->user->id) ? 'active-tag' : '' }}">
+                                            <a href="{{  route('toggle.favorite',$creator->user->id)}}">
+                                                <img src="{{ asset('site/assets/images/icons/tag.svg') }}"
+                                                     class="tag-img {{ $creator->isFavorite($creator->user->id) ? 'active' : '' }}"
+                                                     loading="lazy" alt=""/>
+                                            </a>
                                         </div>
 
                                         <h2>{{$creator->user->name}}</h2>
@@ -186,23 +187,23 @@
 
                                         <ul class="list">
                                             <li>
-                                            تجميل
+                                                تجميل
                                             </li>
 
                                             <li>
-                                            منتجات
+                                                منتجات
                                             </li>
 
                                             <li>
-                                            مطاعم 
+                                                مطاعم
                                             </li>
 
                                             <li>
-                                            منتجات
+                                                منتجات
                                             </li>
 
                                             <li>
-                                            مطاعم 
+                                                مطاعم
                                             </li>
                                         </ul>
                                     </div>
@@ -216,9 +217,9 @@
                         <div class="col-lg-6 col-12 mx-auto">
                             <div class="empty-data">
                                 <img
-                                    src="{{asset('site/assets/images/icons/empty.svg')}}"
-                                    loading="lazy"
-                                    alt=""
+                                        src="{{asset('site/assets/images/icons/empty.svg')}}"
+                                        loading="lazy"
+                                        alt=""
                                 />
 
                                 <h2>لا يوجد بيانات لعرضها</h2>
@@ -250,22 +251,22 @@
                     <li class="icon-contain">
                         <div class="icon">
                             <img
-                                src="{{  asset('site/assets/images/forms/setting.svg') }}"
-                                loading="lazy"
-                                alt=""
+                                    src="{{  asset('site/assets/images/forms/setting.svg') }}"
+                                    loading="lazy"
+                                    alt=""
                             />
                         </div>
                     </li>
 
                     <li class="nav-item" role="presentation">
                         <a
-                            class="nav-link active category-link"
-                            id="home-tab"
-                            data-toggle="tab"
-                            href="#home"
-                            role="tab"
-                            aria-controls="home"
-                            aria-selected="true"
+                                class="nav-link active category-link"
+                                id="home-tab"
+                                data-toggle="tab"
+                                href="#home"
+                                role="tab"
+                                aria-controls="home"
+                                aria-selected="true"
                         >
                             الكل
                         </a>
@@ -273,12 +274,12 @@
                     @foreach($categories as $category)
                         <li class="nav-item" role="presentation">
                             <a
-                                class="nav-link category-link"
-                                id="category-{{$category->id}}"
-                                data-category-id="{{$category->id}}"
-                                data-toggle="tab"
-                                role="tab"
-                                aria-selected="false"
+                                    class="nav-link category-link"
+                                    id="category-{{$category->id}}"
+                                    data-category-id="{{$category->id}}"
+                                    data-toggle="tab"
+                                    role="tab"
+                                    aria-selected="false"
                             >
                                 {{$category->name}}
                             </a>
@@ -288,10 +289,10 @@
 
                 <div class="tab-content" id="myTabContent">
                     <div
-                        class="tab-pane fade show active"
-                        id="home"
-                        role="tabpanel"
-                        aria-labelledby="home-tab"
+                            class="tab-pane fade show active"
+                            id="home"
+                            role="tabpanel"
+                            aria-labelledby="home-tab"
                     >
                         @if($galleries->isNotEmpty())
                             <div class="row" id="gallery">
@@ -305,13 +306,13 @@
                                             </video>
                                         </div>
                                         {{--                                        <a--}}
-{{--                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"--}}
-{{--                                            data-fancybox="images"--}}
-{{--                                            class="gallery-box"--}}
-{{--                                            target="_blank">--}}
+                                        {{--                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"--}}
+                                        {{--                                            data-fancybox="images"--}}
+                                        {{--                                            class="gallery-box"--}}
+                                        {{--                                            target="_blank">--}}
 
 
-{{--                                        </a>--}}
+                                        {{--                                        </a>--}}
                                     </div>
 
                                 @endforeach
@@ -342,9 +343,9 @@
                                 <div class="col-lg-6 col-12 mx-auto">
                                     <div class="empty-data">
                                         <img
-                                            src="{{asset('site/assets/images/icons/empty.svg')}}"
-                                            loading="lazy"
-                                            alt=""
+                                                src="{{asset('site/assets/images/icons/empty.svg')}}"
+                                                loading="lazy"
+                                                alt=""
                                         />
 
                                         <h2>لا يوجد بيانات لعرضها</h2>
@@ -359,21 +360,21 @@
         </section>
     </main>
     <div
-        class="modal fade"
-        id="filterModal"
-        tabindex="-1"
-        aria-labelledby="filterModalLabel"
-        aria-hidden="true"
+            class="modal fade"
+            id="filterModal"
+            tabindex="-1"
+            aria-labelledby="filterModalLabel"
+            aria-hidden="true"
     >
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-            <div class="modal-header">
+                <div class="modal-header">
                     <h5 class="modal-title">فلاتر البحث</h5>
                     <a
-                        href="#"
-                        class="close-popup"
-                        data-dismiss="modal"
-                        aria-label="Close"
+                            href="#"
+                            class="close-popup"
+                            data-dismiss="modal"
+                            aria-label="Close"
                     >
                         <span aria-hidden="true">&times;</span>
                     </a>
@@ -385,17 +386,17 @@
                             <div class="form-group">
                                 <div class="form-icon">
                                     <img
-                                        src="{{  asset('site/assets/images/forms/search.svg') }}"
-                                        loading="lazy"
-                                        alt=""
-                                        class="icon"
+                                            src="{{  asset('site/assets/images/forms/search.svg') }}"
+                                            loading="lazy"
+                                            alt=""
+                                            class="icon"
                                     />
 
                                     <input
-                                        type="text"
-                                        class="form-control"
-                                        placeholder="ابحث عن صانع المحتوى"
-                                        name="name"
+                                            type="text"
+                                            class="form-control"
+                                            placeholder="ابحث عن صانع المحتوى"
+                                            name="name"
                                     />
                                 </div>
                             </div>
@@ -407,10 +408,10 @@
                                     <div class="col-6 px-2">
                                         <div class="form-icon">
                                             <input
-                                                type="text"
-                                                class="form-control px-2"
-                                                placeholder="من"
-                                                name="priceMin"
+                                                    type="text"
+                                                    class="form-control px-2"
+                                                    placeholder="من"
+                                                    name="priceMin"
                                             />
 
                                             <span class="data"> $ </span>
@@ -420,10 +421,10 @@
                                     <div class="col-6 px-2">
                                         <div class="form-icon">
                                             <input
-                                                type="text"
-                                                class="form-control px-2"
-                                                placeholder="إلى"
-                                                name="price_max"
+                                                    type="text"
+                                                    class="form-control px-2"
+                                                    placeholder="إلى"
+                                                    name="price_max"
                                             />
 
                                             <span class="data"> $ </span>
@@ -442,7 +443,7 @@
                                         </option>
                                         @foreach($categories as $category)
                                             <option
-                                                value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
+                                                    value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -469,10 +470,10 @@
                                             <div class="col-6 px-2">
                                                 <div class="form-icon">
                                                     <input
-                                                        type="text"
-                                                        class="form-control px-2"
-                                                        placeholder="من"
-                                                        name="ageFrom"
+                                                            type="text"
+                                                            class="form-control px-2"
+                                                            placeholder="من"
+                                                            name="ageFrom"
                                                     />
                                                 </div>
                                             </div>
@@ -480,10 +481,10 @@
                                             <div class="col-6 px-2">
                                                 <div class="form-icon">
                                                     <input
-                                                        type="text"
-                                                        class="form-control px-2"
-                                                        placeholder="الي"
-                                                        name="ageTo"
+                                                            type="text"
+                                                            class="form-control px-2"
+                                                            placeholder="الي"
+                                                            name="ageTo"
                                                     />
                                                 </div>
                                             </div>
