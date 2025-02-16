@@ -188,6 +188,26 @@
         }
     }
 
+    &.green-btn {
+        background-color: #EBFEFF;
+        border-color: #EBFEFF !important;
+
+        &::after,
+        &::before {
+            background-color: #EBFEFF;
+        }
+
+        span {
+            color: #34C759;
+        }
+
+        &:hover {
+            border-color: #34C759 !important;
+            background-color: transparent;
+            box-shadow: 0px 0px 10px rgba($color: #34C759, $alpha: 0.1);
+        }
+    }
+
     &.gray-btn {
         background-color: #e5e7e7;
         border-color: #e5e7e7 !important;
