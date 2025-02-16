@@ -332,6 +332,15 @@
                             <label for="">
                                 هل يوجد هدية أو خصم مقدم من صاحب المنتج؟ ( إختيارى )
                             </label>
+
+                            <p class="details-text">
+                            <span>
+                            ملاحظة: 
+                            </span>
+                            
+                            ارسال المنتج لصانع المحتوى يزيد من ثقة المستخدمين بكلام المؤثر.
+                            </p>
+
                             <div class="form-icon text-area">
                   <textarea
                       name="note"
