@@ -286,6 +286,42 @@ class AuthController extends Controller
 
     }
 
+    public function editEmail(Request $request, User $user)
+    {
+        $validator = Validator::make($request->all(), [
+            'email' => "required|email|unique:users,email," . $user->id,
+        ], [
+            'email.required' => 'عنوان البريد الإلكتروني مطلوب.',
+            'email.email' => 'يرجى إدخال بريد إلكتروني صالح.',
+            'email.unique' => 'عنوان البريد الإلكتروني مسجل مسبقاً.',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $data = $validator->validated();
+        if ($request->email !== $user->email) {
+            $user->email = $data['email'];
+            $user->otp = random_int(100000, 999999);
+            $user->save();
+
+            $name = $user->name;
+            $otp = $user->otp;
+            Mail::to($user->email)->send(new OTPMail($otp, $name));
+
+            $phone = ltrim($user->phone, '+');
+            WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصة vidlx هو ' . $user->otp);
+
+            return redirect()->route('verification-code');
+        }
+
+        return redirect()->back()->with('error', 'لم يتم تعديل البريد الإلكتروني.');
+    }
+
+
+
+
 
     public function logout(Request $request)
     {

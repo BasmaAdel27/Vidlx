@@ -69,6 +69,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/register-additional', [AuthController::class, 'additionalRegister'])->name('register-additional');
     Route::post('/creator-register', [AuthController::class, 'CreatorRegister'])->name('creator-register');
     Route::post('/creator-register/updateVideo', [AuthController::class, 'updateVideo'])->name('creator.updateVideo');
+    Route::post('/edit/email/{user}',[AuthController::class, 'editEmail'])->name('edit.email');
 });
 Route::get('/logout-site', [AuthController::class, 'logout'])->name('logout-site');
 //reset password in site
