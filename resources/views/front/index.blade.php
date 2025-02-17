@@ -246,7 +246,6 @@
                         </span>
                     </a>
                 </div>
-
                 <ul class="nav nav-tabs" id="myTab" role="tablist">
                     <li class="icon-contain">
                         <div class="icon">

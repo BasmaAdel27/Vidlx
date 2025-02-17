@@ -69,7 +69,7 @@ class CreatorController extends Controller
         $current_orders = Order::where('creator_id', auth()->id())->where('status', Order::NEW)
             ->where('payment_status', 'succeeded')->orderBy('created_at', 'desc')->paginate('5');
         $last_orders = Order::where('creator_id', auth()->id())
-            ->where('payment_status', 'succeeded')->wherein('status', [Order::CREATING, Order::DECLINED])->orderBy('created_at', 'desc')->paginate('5');
+            ->where('payment_status', 'succeeded')->wherein('status', [Order::CREATING, Order::DECLINED,Order::DELIVERED,Order::CANCELED,Order::COMPLETED])->orderBy('created_at', 'desc')->paginate('5');
         $count = count($current_orders) + count($last_orders);
 
         return view('front.creator.new_orders', compact('current_orders', 'last_orders', 'current_orders', 'count'));

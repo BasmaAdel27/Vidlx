@@ -72,9 +72,9 @@ class OrderController extends Controller
     public function allOrders()
     {
         $current_orders=Order::where('user_id',auth()->id())
-            ->where('payment_status','succeeded')->wherein('status',[Order::NEW , Order::CREATING , Order::EDITING])->orderBy('created_at','desc')->paginate('5');
+            ->where('payment_status','succeeded')->wherein('status',[Order::NEW , Order::CREATING , Order::EDITING,Order::DELIVERED])->orderBy('created_at','desc')->paginate('5');
         $last_orders=Order::where('user_id',auth()->id())
-            ->where('payment_status','succeeded')->wherein('status',[Order::DELIVERED , Order::DECLINED, Order::CANCELED , Order::COMPLETED])->orderBy('created_at','desc')->paginate('5');
+            ->where('payment_status','succeeded')->wherein('status',[ Order::DECLINED, Order::CANCELED , Order::COMPLETED])->orderBy('created_at','desc')->paginate('5');
         $count=count($current_orders) + count($last_orders);
 
         return view('front.order.all_orders',compact('current_orders','last_orders','current_orders','count'));
