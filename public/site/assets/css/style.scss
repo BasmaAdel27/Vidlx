@@ -74,7 +74,7 @@
     border: 1px solid !important;
     @include flexCenter();
     gap: 10px;
-    border-radius: 12px;
+    border-radius: 60px;
     position: relative;
     z-index: 9;
 
@@ -189,22 +189,22 @@
     }
 
     &.green-btn {
-        background-color: #EBFEFF;
-        border-color: #EBFEFF !important;
+        background-color: #ebfeff;
+        border-color: #ebfeff !important;
 
         &::after,
         &::before {
-            background-color: #EBFEFF;
+            background-color: #ebfeff;
         }
 
         span {
-            color: #34C759;
+            color: #34c759;
         }
 
         &:hover {
-            border-color: #34C759 !important;
+            border-color: #34c759 !important;
             background-color: transparent;
-            box-shadow: 0px 0px 10px rgba($color: #34C759, $alpha: 0.1);
+            box-shadow: 0px 0px 10px rgba($color: #34c759, $alpha: 0.1);
         }
     }
 
@@ -259,7 +259,7 @@
 
         &:hover {
             border-color: var(--secondary-color) !important;
-            background-color: transparent;
+            background-color: var(--light-color);
             box-shadow: 0px 0px 10px rgba($color: #3f3f3f, $alpha: 0.1);
 
             img {
@@ -1530,10 +1530,11 @@ header {
             gap: 10px;
             width: 100%;
             margin-top: 16px;
+            padding-bottom: 10px;
 
             &::-webkit-scrollbar {
                 width: 4px;
-                height: 2px;
+                height: 4px;
             }
 
             &::-webkit-scrollbar-track {
@@ -1541,7 +1542,8 @@ header {
             }
 
             &::-webkit-scrollbar-thumb {
-                background: transparent;
+                background: rgba($color: #000000, $alpha: 0.5);
+width: 4px !important;
                 border-radius: 8px;
             }
 
@@ -1591,7 +1593,7 @@ header {
     }
 
     .nav {
-        width: fit-content;
+        width: 100%;
         padding: 4px;
         background-color: #f4f4f2;
         border: 1px solid #e5e7e7;
