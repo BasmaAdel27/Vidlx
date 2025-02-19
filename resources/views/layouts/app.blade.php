@@ -102,7 +102,7 @@
                             <span> تسجيل دخول </span>
                         </a>
 
-                        <a href="{{route('show.login')}}" class="custom-btn primary-btn mobile-button">
+                        <a href="{{ route('register-type') }}" class="custom-btn primary-btn mobile-button">
                             <span> انضم الينا الان </span>
                         </a>
                     </div>
