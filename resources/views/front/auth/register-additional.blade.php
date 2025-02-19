@@ -163,7 +163,7 @@
 
                                                 <div class="form-icon">
                                                     <input
-                                                        readonly
+                                                    
                                                         type="text"
                                                         class="form-control px-2"
                                                         id="nationality"
