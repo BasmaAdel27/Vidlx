@@ -81,6 +81,9 @@
                                     </div>
                                 @endforeach
                             </div>
+
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
                             <div class="swiper-pagination"></div>
                         </div>
                     @else
@@ -210,6 +213,8 @@
                                 </div>
                             @endforeach
                         </div>
+                        <!-- <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div> -->
                         <div class="swiper-pagination"></div>
                     </div>
                 @else
@@ -294,9 +299,10 @@
                             aria-labelledby="home-tab"
                     >
                         @if($galleries->isNotEmpty())
-                            <div class="row" id="gallery">
+                        <div class="swiper swiper-gallery">
+                            <div class="swiper-wrapper" id="gallery">
                                 @foreach($galleries as $gallery)
-                                    <div class="col-lg-3 col-6 mb-3">
+                                    <div class="swiper-slide">
                                         <div class="gallery-box">
                                             <video class="gallery-img" controls>
                                                 <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
@@ -316,27 +322,11 @@
 
                                 @endforeach
                             </div>
-                            {{--                            <div class="swiper swiper-gallery">--}}
-                            {{--                                <div class="swiper-wrapper" id="gallery">--}}
-                            {{--                                    @foreach($galleries as $gallery)--}}
-                            {{--                                        <div class="swiper-slide">--}}
-                            {{--                                            <a--}}
-                            {{--                                                href="{{ $gallery->getFirstMediaUrl('galleries')}}"--}}
-                            {{--                                                data-fancybox="images"--}}
-                            {{--                                                class="gallery-box"--}}
-                            {{--                                                target="_blank">--}}
-                            {{--                                                <video class="gallery-img" controls>--}}
-                            {{--                                                    <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"--}}
-                            {{--                                                            type="video/mp4">--}}
-                            {{--                                                    Your browser does not support the video tag.--}}
-                            {{--                                                </video>--}}
-
-                            {{--                                            </a>--}}
-                            {{--                                        </div>--}}
-
-                            {{--                                    @endforeach--}}
-                            {{--                                </div>--}}
-                            {{--                            </div>--}}
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                            
                         @else
                             <div class="row empty">
                                 <div class="col-lg-6 col-12 mx-auto">
@@ -534,108 +524,127 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
+    var getCitiesBaseUrl = "{{ route('admin.get.cities', ['country_id' => 'PLACEHOLDER']) }}";
+    
+    // تحميل المدن عند تغيير الدولة
+    $('#country_id').on('change', function () {
+        var countryId = $(this).val();
+        var getCitiesUrl = getCitiesBaseUrl.replace('PLACEHOLDER', countryId);
+        
+        if (countryId) {
+            $.ajax({
+                url: getCitiesUrl,
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var citySelect = $('#city_id');
+                    citySelect.empty().append('<option value="">مدينة الإقامة</option>');
+                    $.each(data, function (key, value) {
+                        citySelect.append('<option value="' + key + '">' + value + '</option>');
+                    });
+                },
+                error: function () {
+                    alert('Error loading cities.');
+                }
+            });
+        } else {
+            $('#city_id').empty().append('<option value="">مدينة الإقامة</option>');
+        }
+    });
 
-            var getCitiesBaseUrl = "{{ route('admin.get.cities', ['country_id' => 'PLACEHOLDER']) }}";
-            $('#country_id').on('change', function () {
-                var countryId = $(this).val();
-                var getCitiesUrl = getCitiesBaseUrl.replace('PLACEHOLDER', countryId);
-                if (countryId) {
-                    $.ajax({
-
-                        url: getCitiesUrl,
-                        type: "GET",
-                        dataType: "json",
-                        success: function (data) {
-                            $('#city_id').empty();
-                            $('#city_id').append('<option value="" >مدينة الإقامة</option>');
-
-                            // Populate cities dropdown with the response data
-                            $.each(data, function (key, value) {
-                                $('#city_id').append('<option value="' + key + '">' + value + '</option>');
-                            });
-                        },
-                        error: function () {
-                            alert('Error loading cities.');
-                        }
+    // تفعيل أول تاب تلقائيًا عند تحميل الصفحة
+    $('.category-link').first().addClass('active').trigger('click');
+    
+    $('.category-link').on('click', function (event) {
+        event.preventDefault();
+        
+        let categoryId = $(this).data('category-id');
+        if ($(this).attr('id') === 'home-tab') {
+            categoryId = null; 
+        }
+        
+        $.ajax({
+            url: "{{ route('fetchCategoryData') }}",
+            type: "GET",
+            data: { category_id: categoryId },
+            dataType: "json",
+            success: function (response) {
+                var gallery = $('#gallery');
+                gallery.empty();
+                
+                if (response.length > 0) {
+                    response.forEach(function (item) {
+                        let slideHtml = `
+                            <div class="swiper-slide">
+                                <div class="gallery-box">
+                                    <video class="gallery-img" controls>
+                                        <source src="${item.mediaUrl}" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>`;
+                        gallery.append(slideHtml);
                     });
                 } else {
-                    // If no country is selected, reset the city dropdown
-                    $('#city_id').empty();
-                    $('#city_id').append('<option value="" >مدينة الإقامة</option>');
+                    gallery.append(`
+                        <div class="row empty">
+                            <div class="col-lg-6 col-12 mx-auto">
+                                <div class="empty-data">
+                                    <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />
+                                    <h2>لا يوجد بيانات لعرضها</h2>
+                                </div>
+                            </div>
+                        </div>
+                    `);
                 }
-            });
-
-
-            $('.category-link').on('click', function (event) {
-                event.preventDefault(); // Prevent the default link behavior
-
-                let categoryId = $(this).data('category-id');
-                if ($(this).attr('id') === 'home-tab') {
-                    categoryId = null; // Set categoryId to null if 'home' tab is clicked
-                }
-                console.log(categoryId);
-
-                $.ajax({
-                    url: "{{ route('fetchCategoryData') }}",
-                    type: "GET",
-                    data: {
-                        category_id: categoryId,
-                    },
-                    success: function (response) {
-                        // Clear the current gallery content
-                        $('#gallery').empty();
-                        $('.empty').remove();
-                        // Check if there are items in the response
-                        if (response.length > 0) {
-                            // Loop through each item and append it to the gallery
-                            response.forEach(function (item) {
-                                let slideHtml = `
-                                <div class="col-lg-3 col-6 mb-3">
-                                    <div class="gallery-box">
-                                        <video class="gallery-img" controls>
-                                            <source src="${item.mediaUrl}"
-                                                    type="video/mp4">
-                                            Your browser does not support the video tag.
-                                        </video>
-                                    </div></div>`;
-                                // Append the new slide to the gallery container
-                                $('#gallery').append(slideHtml);
-                            });
-                        } else {
-                            $('.empty').remove();
-
-                            // If no data is available, show the "no data" message
-                            let noDataHtml = `
-            <div class="row empty">
-                <div class="col-lg-6 col-12 mx-auto">
-                    <div class="empty-data">
-                        <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />
-                        <h2>لا يوجد بيانات لعرضها</h2>
-                    </div>
-                </div>
-            </div>
-        `;
-                            // Append the "no data" message
-                            $('#home').append(noDataHtml);
-                        }
-                    },
-                    error: function (xhr, status, error) {
-                        console.error("Error fetching category data:", error);
+                
+                // إعادة تهيئة Swiper
+                setTimeout(function () {
+                    if (window.mySwiper) {
+                        window.mySwiper.destroy(true, true);
                     }
-                });
-            });
-
-
-            document.querySelector('form').addEventListener('submit', function (event) {
-                const inputs = this.querySelectorAll('input, select');
-                inputs.forEach(input => {
-                    if (!input.value) {
-                        input.setAttribute('disabled', 'disabled');
-                    }
-                });
-            });
-
+                    window.mySwiper = new Swiper(".swiper-gallery", {
+                        spaceBetween: 10,
+                        loop: true,
+                        autoplay: { delay: 5000, disableOnInteraction: false },
+                        pagination: { el: ".swiper-pagination", clickable: true },
+                        navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+                        breakpoints: {
+                            300: {
+                                slidesPerView: 2,
+                                spaceBetween: 10,
+                            },
+                            640: {
+                                slidesPerView: 2,
+                                spaceBetween: 18,
+                            },
+                            768: {
+                                slidesPerView: 2,
+                                spaceBetween: 18,
+                            },
+                            1024: {
+                                slidesPerView: 5,
+                                spaceBetween: 18,
+                            },
+                        },
+                    });
+                }, 100);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching category data:", error);
+            }
         });
+    });
+
+    // تعطيل الحقول الفارغة قبل إرسال الفورم
+    $('form').on('submit', function () {
+        $(this).find('input, select').each(function () {
+            if (!$(this).val()) {
+                $(this).prop('disabled', true);
+            }
+        });
+    });
+});
 
     </script>
 @endpush
