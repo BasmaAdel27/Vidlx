@@ -341,7 +341,7 @@
                                             <?php
                                             $value=\App\Models\Setting::where('key','profit_ratio')->first();
                                             ?>
-                                        <p style="color: #BB0100; margin-top: 10px;"> 
+                                        <p style="color: #868989; margin-top: 10px;"> 
                                         عمولة الموقع هي   
                                         {{$value->value}} %من قيمة سعر الفيديو لعمولة موقع vidlx </p>
 
