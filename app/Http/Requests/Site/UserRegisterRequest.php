@@ -47,7 +47,7 @@ class UserRegisterRequest extends FormRequest
             'password.required' => 'كلمة المرور مطلوبة',
             'password.string' => 'يجب أن تكون كلمة المرور نصًا',
             'password.min' => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل',
-            'password.regex' => 'يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم، ورمز خاص',
+            'password.regex' => 'يجب أن تحتوي كلمة المرور على حروف وارقام',
         ];
     }
 
