@@ -343,7 +343,7 @@
                                             ?>
                                         <p style="color: #868989; margin-top: 10px;"> 
                                         عمولة الموقع هي   
-                                        {{$value->value}} %من قيمة سعر الفيديو لعمولة موقع vidlx </p>
+                                        {{$value->value}} % </p>
 
                                         @error('price')
                                         <small class="error">
