@@ -17,97 +17,76 @@ class SettingsSeeder extends Seeder
 
 
         # General
-        \App\Models\Setting::create(['key'=>'website_name','value'=>"اسم الموقع هنا"]);
-        \App\Models\Setting::create(['key'=>'website_bio','value'=>"هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق"]);
-        \App\Models\Setting::create(['key'=>'website_logo','value'=>""]);
-        \App\Models\Setting::create(['key'=>'website_wide_logo','value'=>""]);
-        \App\Models\Setting::create(['key'=>'website_icon','value'=>""]);
-        \App\Models\Setting::create(['key'=>'website_icon_base64','value'=>""]);
-        \App\Models\Setting::create(['key'=>'website_cover','value'=>""]);
-        \App\Models\Setting::create(['key'=>'address','value'=>""]);
+        \App\Models\Setting::create(['key' => 'website_name', 'value' => "اسم الموقع هنا"]);
+        \App\Models\Setting::create(['key' => 'website_bio', 'value' => "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق"]);
+        \App\Models\Setting::create(['key' => 'website_logo', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'website_wide_logo', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'website_icon', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'website_icon_base64', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'website_cover', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'address', 'value' => ""]);
 
         # Appearance
-        \App\Models\Setting::create(['key'=>'main_color','value'=>"#0194fe"]);
-        \App\Models\Setting::create(['key'=>'hover_color','value'=>"#2196f3"]);
-        \App\Models\Setting::create(['key'=>'dashboard_dark_mode','value'=>0]);
+        \App\Models\Setting::create(['key' => 'main_color', 'value' => "#0194fe"]);
+        \App\Models\Setting::create(['key' => 'hover_color', 'value' => "#2196f3"]);
+        \App\Models\Setting::create(['key' => 'dashboard_dark_mode', 'value' => 0]);
 
         # Links
-        \App\Models\Setting::create(['key'=>'contact_email','value'=>"info@vidlx.com"]);
-        \App\Models\Setting::create(['key'=>'phone','value'=>"+962780776868"]);
+        \App\Models\Setting::create(['key' => 'contact_email', 'value' => "info@vidlx.com"]);
+        \App\Models\Setting::create(['key' => 'phone', 'value' => "+962780776868"]);
 //        \App\Models\Setting::create(['key'=>'phone2','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'whatsapp_phone','value'=>""]);
-        \App\Models\Setting::create(['key'=>'facebook_link','value'=>"https://facebook.com"]);
+        \App\Models\Setting::create(['key' => 'facebook_link', 'value' => "https://facebook.com"]);
 //        \App\Models\Setting::create(['key'=>'telegram_link','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'whatsapp_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'twitter_link','value'=>"https://x.com"]);
-        \App\Models\Setting::create(['key'=>'instagram_link','value'=>"https://instagram.com"]);
-        \App\Models\Setting::create(['key'=>'snap_link','value'=>"https://snapchat.com"]);
+        \App\Models\Setting::create(['key' => 'twitter_link', 'value' => "https://x.com"]);
+        \App\Models\Setting::create(['key' => 'instagram_link', 'value' => "https://instagram.com"]);
+        \App\Models\Setting::create(['key' => 'snap_link', 'value' => "https://snapchat.com"]);
 //        \App\Models\Setting::create(['key'=>'youtube_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'tiktok_link','value'=>"https://tiktok.com"]);
+        \App\Models\Setting::create(['key' => 'tiktok_link', 'value' => "https://tiktok.com"]);
 //        \App\Models\Setting::create(['key'=>'upwork_link','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'nafezly_link','value'=>""]);
-        \App\Models\Setting::create(['key'=>'linkedin_link','value'=>"https://linkedin.com"]);
+        \App\Models\Setting::create(['key' => 'linkedin_link', 'value' => "https://linkedin.com"]);
+        \App\Models\Setting::create(['key' => 'qr_code', 'value' => ""]);
 //        \App\Models\Setting::create(['key'=>'github_link','value'=>""]);
 //        \App\Models\Setting::create(['key'=>'another_link1','value'=>""]);
-//        \App\Models\Setting::create(['key'=>'another_link2','value'=>""]);
+//        \App\Models\Setting::create(['key'=>'another_link2','value'=>""]);F
 //        \App\Models\Setting::create(['key'=>'another_link3','value'=>""]);
 
         # Pages
-        \App\Models\Setting::create(['key'=>'contact_page','value'=>""]);
+        \App\Models\Setting::create(['key' => 'contact_page', 'value' => ""]);
 
 
         # Code
-        \App\Models\Setting::create(['key'=>'header_code','value'=>""]);
-        \App\Models\Setting::create(['key'=>'footer_code','value'=>""]);
-        \App\Models\Setting::create(['key'=>'robots_txt','value'=>"User-agent: *\nSitemap: ".env('APP_URL')."/sitemap.xml\nAllow: /"]);
+        \App\Models\Setting::create(['key' => 'header_code', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'footer_code', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'robots_txt', 'value' => "User-agent: *\nSitemap: " . env('APP_URL') . "/sitemap.xml\nAllow: /"]);
 
 
-         #duration of permission to cancel the order
-        \App\Models\Setting::create(['key'=>'duration_to_cancel','value'=>"15"]);
+        #duration of permission to cancel the order
+        \App\Models\Setting::create(['key' => 'duration_to_cancel', 'value' => "15"]);
 
         # duration for delivered time
-        \App\Models\Setting::create(['key'=>'delivered_time','value'=>"2"]);
+        \App\Models\Setting::create(['key' => 'delivered_time', 'value' => "2"]);
 
         #profit ratio
-        \App\Models\Setting::create(['key'=>'profit_ratio','value'=>"20"]);
+        \App\Models\Setting::create(['key' => 'profit_ratio', 'value' => "20"]);
 
         #strip values
-        \App\Models\Setting::create(['key'=>'STRIPE_KEY','value'=>""]);
-        \App\Models\Setting::create(['key'=>'STRIPE_SECRET','value'=>""]);
+        \App\Models\Setting::create(['key' => 'STRIPE_KEY', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'STRIPE_SECRET', 'value' => ""]);
 
         #whatsapp values
-        \App\Models\Setting::create(['key'=>'WHATSAPP_CLIENT_ID','value'=>""]);
-        \App\Models\Setting::create(['key'=>'WHATSAPP_TOKEN','value'=>""]);
+        \App\Models\Setting::create(['key' => 'WHATSAPP_CLIENT_ID', 'value' => ""]);
+        \App\Models\Setting::create(['key' => 'WHATSAPP_TOKEN', 'value' => ""]);
 
         //description for creator & user
-        \App\Models\Setting::create(['key'=>'description_for_creator','value'=>"Lorem ipsum dolor sit amet consectetur.
+        \App\Models\Setting::create(['key' => 'description_for_creator', 'value' => "Lorem ipsum dolor sit amet consectetur.
         Tortor vitae amet in quam viverra cursus arcu convallis vitae. Non senectus suspendisse feugiat etiam tempor donec elit.
          Quisque est aliquet nisl nisl felis in nam lectus."]);
-        \App\Models\Setting::create(['key'=>'description_for_client','value'=>"Lorem ipsum dolor sit amet consectetur.
+        \App\Models\Setting::create(['key' => 'description_for_client', 'value' => "Lorem ipsum dolor sit amet consectetur.
         Tortor vitae amet in quam viverra cursus arcu convallis vitae. Non senectus suspendisse feugiat etiam tempor donec elit.
          Quisque est aliquet nisl nisl felis in nam lectus."]);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
         /*$settings = \App\Models\Setting::count();

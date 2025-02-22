@@ -290,6 +290,18 @@
                                 <input type="url" name="settings[instagram_link]" class="form-control"
                                        value="{{$settings['instagram_link']}}">
                             </div>
+
+                            <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                                <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                                    كود qr
+                                </div>
+                                <div class="col-12 col-lg-9 px-2">
+                                    <input type="file" name="settings[qr_code]" class="filepond">
+                                    <div class="col-12 p-2">
+                                        <img src="{{$settings['qr_code']}}" style="width:100px;max-height: 100px;">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         {{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
                         {{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
@@ -333,13 +345,17 @@
                         {{--	 			</div>--}}
                         {{--	 		</div>--}}
                         {{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
-                        <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-                            رابط لينكد ان
+
+                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                                رابط لينكدان
+                            </div>
+                            <div class="col-12 col-lg-9 px-2">
+                                <input type="url" name="settings[linkedin_link]" class="form-control"
+                                       value="{{$settings['linkedin_link']}}">
+                            </div>
                         </div>
-                        <div class="col-12 col-lg-9 px-2">
-                            <input type="url" name="settings[linkedin_link]" class="form-control"
-                                   value="{{$settings['linkedin_link']}}">
-                        </div>
+
                     </div>
                     <div class="col-12 row p-0 taber" id="strip-tab">
                         <div class="col-12 px-0 d-flex mb-3 row pb-3">
