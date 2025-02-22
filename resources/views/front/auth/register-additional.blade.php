@@ -341,7 +341,9 @@
                                             <?php
                                             $value=\App\Models\Setting::where('key','profit_ratio')->first();
                                             ?>
-                                        <p style="color: red"> سوف يتم خصم قيمة {{$value->value}} %من قيمة سعر الفيديو لعمولة موقع vidlx </p>
+                                        <p style="color: #868989; margin-top: 10px;"> 
+                                        عمولة الموقع هي   
+                                        {{$value->value}} % </p>
 
                                         @error('price')
                                         <small class="error">
@@ -372,7 +374,7 @@
                                         <label for=""> أماكن التصوير </label>
 
                                         <div class="form-icon select-data">
-                                            <select name="filming_locations[]" class="form-control px-2" id="" multiple>
+                                            <select name="filming_locations[]" class="form-control px-2  multi-select" id="" multiple>
                                                 <option disabled>
                                                     إختر اماكن التصوير
                                                 </option>
@@ -397,7 +399,7 @@
                                         <label for="categories"> مواضيع تفضل العمل بها </label>
 
                                         <div class="form-icon select-data">
-                                            <select name="categories[]" class="form-control px-2" id="" multiple>
+                                            <select name="categories[]" class="form-control px-2 multi-select" id="" multiple>
                                                 <option disabled>مواضيع تفضل العمل بها</option>
                                                 @foreach($categories as $category)
                                                 <option value="{{$category->id}}"

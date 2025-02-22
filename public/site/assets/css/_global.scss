@@ -94,7 +94,12 @@ button {
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-    display: none;
+   width: 20px;
+   height: 20px;
+   background: transparent;
+}
+input[type="date"] {
+    padding-inline-start: 16px !important;
 }
 
 input[type="number"]::-webkit-inner-spin-button,

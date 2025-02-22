@@ -76,6 +76,11 @@ $(document).ready(function () {
             el: ".swiper-pagination",
             clickable: true,
         },
+
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
         breakpoints: {
             300: {
                 slidesPerView: 2,
@@ -107,6 +112,11 @@ $(document).ready(function () {
             el: ".swiper-pagination",
             clickable: true,
         },
+
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
         breakpoints: {
             300: {
                 slidesPerView: 1,
@@ -127,7 +137,6 @@ $(document).ready(function () {
         },
     });
 
-
     var swiper = new Swiper(".swiper-gallery", {
         spaceBetween: 10,
         loop: false,
@@ -138,6 +147,11 @@ $(document).ready(function () {
         pagination: {
             el: ".swiper-pagination",
             clickable: true,
+        },
+
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
         },
         breakpoints: {
             300: {
@@ -195,6 +209,22 @@ $(document).ready(function () {
     $("#imageUpload").change(function () {
         readURL(this);
     });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('input[type="date"]').forEach(function (dateInput) {
+            dateInput.addEventListener("focus", function () {
+                this.showPicker();
+            });
+        });
+    });
+
+    $(".multi-select").select2({
+        placeholder: "إختر ---",
+        allowClear: true,
+        tags: true, 
+        width: '100%' 
+    });
+    
     //
     // var input = document.querySelector("#telephone");
     // window.intlTelInput(input, {
@@ -231,3 +261,11 @@ document.getElementById('product-upload').addEventListener('change', function ()
     const fileName = this.files[0].name;
     document.getElementById('product-upload-box').querySelector('p').textContent = fileName;
 });
+
+
+
+// $('a[data-toggle="tab"]').on('shown.bs.tab', function () {
+//     if (window.mySwiper) {
+//         window.mySwiper.update();
+//     }
+// });

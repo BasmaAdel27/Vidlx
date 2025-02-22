@@ -18,7 +18,9 @@
     <link rel="stylesheet" href="{{ asset('site/assets/css/lib/swiper-bundle.min.css') }}"/>
     <link rel="stylesheet" href="{{ asset('site/assets/css/lib/jquery.fancybox.css') }}"/>
     <link rel="stylesheet" href="{{ asset('site/assets/css/lib/intlTelInput.min.css') }}"/>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('site/assets/css/style.css') }}"/>
+    
 
     @stack('styles') <!-- For additional styles if needed -->
 </head>
@@ -34,6 +36,7 @@
 <script src="{{ asset('site/assets/js/lib/swiper-bundle.min.js') }}"></script>
 <script src="{{ asset('site/assets/js/lib/jquery.fancybox.js') }}"></script>
 <script src="{{ asset('site/assets/js/lib/intlTelInput.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
 <script src="{{ asset('site/assets/js/main.js') }}"></script>
 @stack('scripts') <!-- For additional scripts if needed -->
 </body>
