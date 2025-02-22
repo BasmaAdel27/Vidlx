@@ -25,7 +25,7 @@ class CreatorController extends Controller
     {
         $creator = Creator::find($creator_id);
         $categories = [];
-        if ($creator->categories) {
+        if ($creator?->categories) {
             $categories = Category::wherein('id', json_decode($creator->categories))->get();
         }
         $filming_locations = FilmingLocation::wherein('id', json_decode($creator->filming_locations))->get();
