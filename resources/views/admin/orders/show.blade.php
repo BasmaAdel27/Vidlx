@@ -98,7 +98,7 @@ $breads = array_filter($breads, fn($bread) => $bread !== null);
 
                                         <td>
                                             @if(in_array(pathinfo($order->product_file, PATHINFO_EXTENSION), ['jpeg', 'jpg', 'png', 'gif']))
-                                                <a href="{{$order->getProductFile()}}" target="_blank"><img
+                                                <a href="{{ url($order->getProductFile()) }}" target="_blank"><img
                                                         src="{{ url($order->getProductFile()) }}" alt="Uploaded Image"
                                                         width="40"/></a>
                                             @else
