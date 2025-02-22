@@ -293,7 +293,7 @@
                     <h2 class="mt-3">أو إمسح الكود</h2>
 
                     <div class="qr-contain">
-                        <img src="{{ $settings->getFirstMediaUrl('qr_code') }}" loading="lazy" alt=""/>
+                        <img src="{{ url($settings['qr_code']) }}" loading="lazy" alt=""/>
                     </div>
                 </div>
             </div>

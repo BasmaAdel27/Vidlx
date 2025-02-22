@@ -351,8 +351,7 @@
                             <div class="col-12 col-lg-9 px-2">
                                 <input type="file" name="settings[qr_code]" class="filepond">
                                 <div class="col-12 p-2">
-                                    <img src="{{ $settings->getFirstMediaUrl('qr_code') }}"
-                                         style="width:100px;max-height: 100px;">
+                                    <img src="{{ url($settings['qr_code']) }}" style="width:100px;max-height: 100px;">
                                 </div>
                             </div>
                         </div>
