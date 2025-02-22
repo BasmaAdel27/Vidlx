@@ -97,9 +97,11 @@ $breads = array_filter($breads, fn($bread) => $bread !== null);
                                         <th>صورة المنتج</th>
 
                                         <td>
-                                            @if(in_array(pathinfo($order->product_file, PATHINFO_EXTENSION), ['jpeg', 'jpg', 'png', 'gif']))
-                                                <a href="{{ url($order->getProductFile()) }}" target="_blank"><img
-                                                        src="{{ url($order->getProductFile()) }}" alt="Uploaded Image"
+                                            @if(in_array(pathinfo($order->product_file, PATHINFO_EXTENSION), ['jpeg', 'jpg', 'png', 'gif','webp']))
+                                                <a href="{{ url($order->getProductFile()) ?? url($order->product_file) }}"
+                                                   target="_blank"><img
+                                                        src="{{ url($order->getProductFile()) ?? url($order->product_file) }}"
+                                                        alt="Uploaded Image"
                                                         width="40"/></a>
                                             @else
                                                 <a href="{{ $order->getFirstMediaUrl('product_file') }}" target="_blank"
