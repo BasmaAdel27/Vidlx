@@ -14,7 +14,7 @@ use App\Models\User;
 use App\Models\UserWallet;
 use App\Notifications\CancelOrder;
 use App\Notifications\CreateOrder;
-use App\Notifications\modificationVideo;
+use App\Notifications\ModificationVideo;
 use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -211,7 +211,7 @@ class OrderController extends Controller
                 $order->status = Order::CREATING;
                 $order->save();
                 $creator = User::find($order->creator->id);
-                $creator->notify(new modificationVideo($order));
+                $creator->notify(new ModificationVideo($order));
                 $phone = ltrim($creator->phone, '+');
                 WhatsappService::sendMessage($phone, 'لقد قام ' . $order->user->name . 'بإرسال ملاحظات لتعديل طلب ' . $order->product_name . 'الخاص به');
                 return redirect()->route('get.allOrders')->with('success', 'تم إرسال التعديل بنجاح');
