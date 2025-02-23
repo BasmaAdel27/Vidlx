@@ -78,15 +78,15 @@
                         </a>
                     </li>
                 @endif
-                {{--                <li class="nav-item">--}}
-                {{--                    <a href="{{ route('page.show', ['slug' => 'privacy']) }}"--}}
-                {{--                       class="nav-link {{ request()->is('page/privacy') ? 'active' : '' }}">--}}
-                {{--                        سياسة الخصوصية--}}
-                {{--                    </a>--}}
-                {{--                </li>--}}
-                {{--                <li class="nav-item">--}}
-                {{--                    <a href="#footer-section" class="nav-link"> الدعم الفنى </a>--}}
-                {{--                </li>--}}
+                <li class="nav-item">
+                    <a href="{{ route('page.show', ['slug' => 'privacy']) }}"
+                       class="nav-link {{ request()->is('page/privacy') ? 'active' : '' }}">
+                        سياسة الخصوصية
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#footer-section" class="nav-link"> الدعم الفنى </a>
+                </li>
             </ul>
 
             <!--
@@ -293,7 +293,7 @@
                     <h2 class="mt-3">أو إمسح الكود</h2>
 
                     <div class="qr-contain">
-                        <img src="{{ asset('site/assets/images/footer/qr.svg') }}" loading="lazy" alt=""/>
+                        <img src="{{ url('storage/'.$settings["qr_code"]) }}" loading="lazy" alt=""/>
                     </div>
                 </div>
             </div>

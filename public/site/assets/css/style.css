@@ -88,7 +88,13 @@ button {
 }
 
 input[type=date]::-webkit-calendar-picker-indicator {
-  display: none;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+}
+
+input[type=date] {
+  padding-inline-start: 16px !important;
 }
 
 input[type=number]::-webkit-inner-spin-button,
@@ -856,7 +862,7 @@ input[type=number]::-webkit-outer-spin-button {
 .heading .list li {
   padding-inline-start: 15px;
   color: var(--dark-color);
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 500;
   position: relative;
   z-index: 9;
@@ -952,6 +958,11 @@ input[type=number]::-webkit-outer-spin-button {
   align-items: center;
   align-content: center;
   justify-content: space-between;
+}
+@media (max-width: 992px) {
+  .navbar .contain {
+    flex-direction: row-reverse;
+  }
 }
 .navbar .contain .hamburger {
   display: none;
@@ -1244,7 +1255,8 @@ header .contain p {
     font-size: 14px;
     font-weight: 500;
     margin: 20px 0px;
-    color: var(--dark-color);
+    color: var(--gray-color);
+    text-align: justify;
   }
 }
 header .contain .button-contain {
@@ -1466,8 +1478,9 @@ html[dir=rtl] .form-contain .form-group .show_hide_password.select-data::after {
 .form-contain .form-group .show_hide_password.select-data:hover::after {
   transform: rotate(180deg);
 }
-.form-contain .form-group .form-icon.select-data .form-control,
-.form-contain .form-group .show_hide_password.select-data .form-control {
+.form-contain .form-group .form-icon.select-data .form-control, .form-contain .form-group .form-icon.select-data .multi-select,
+.form-contain .form-group .show_hide_password.select-data .form-control,
+.form-contain .form-group .show_hide_password.select-data .multi-select {
   -webkit-appearance: none !important;
      -moz-appearance: none !important;
           appearance: none !important;
@@ -1505,11 +1518,26 @@ html[dir=rtl] .form-contain .form-group .show_hide_password .icon {
   z-index: 9;
   pointer-events: none;
 }
+.form-contain .form-group .form-icon .select2-container .select2-selection--multiple,
+.form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple,
+.form-contain .form-group .show_hide_password .select2-container .select2-selection--multiple,
+.form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple {
+  min-height: 50px;
+  border: 1px solid #e5e7e7;
+  border-radius: 10px;
+}
+.form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple,
+.form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple {
+  padding-inline-start: 10px !important;
+}
+.form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple,
 .form-contain .form-group .form-icon .select2-container--default .select2-selection--single,
-.form-contain .form-group .form-icon .form-control,
+.form-contain .form-group .form-icon .form-control, .form-contain .form-group .form-icon .multi-select,
 .form-contain .form-group .form-icon #Specialization,
+.form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple,
 .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single,
 .form-contain .form-group .show_hide_password .form-control,
+.form-contain .form-group .show_hide_password .multi-select,
 .form-contain .form-group .show_hide_password #Specialization {
   width: 100%;
   height: 100%;
@@ -1522,28 +1550,34 @@ html[dir=rtl] .form-contain .form-group .show_hide_password .icon {
   font-size: 15px;
   font-weight: 500;
 }
-.form-contain .form-group .form-icon .select2-container--default .select2-selection--single::-moz-placeholder, .form-contain .form-group .form-icon .form-control::-moz-placeholder, .form-contain .form-group .form-icon #Specialization::-moz-placeholder, .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single::-moz-placeholder, .form-contain .form-group .show_hide_password .form-control::-moz-placeholder, .form-contain .form-group .show_hide_password #Specialization::-moz-placeholder {
+.form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple::-moz-placeholder, .form-contain .form-group .form-icon .select2-container--default .select2-selection--single::-moz-placeholder, .form-contain .form-group .form-icon .form-control::-moz-placeholder, .form-contain .form-group .form-icon .multi-select::-moz-placeholder, .form-contain .form-group .form-icon #Specialization::-moz-placeholder, .form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple::-moz-placeholder, .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single::-moz-placeholder, .form-contain .form-group .show_hide_password .form-control::-moz-placeholder, .form-contain .form-group .show_hide_password .multi-select::-moz-placeholder, .form-contain .form-group .show_hide_password #Specialization::-moz-placeholder {
   color: #7f7f7f;
   font-size: 15px;
   font-weight: 500;
   text-transform: capitalize;
 }
+.form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple::placeholder,
 .form-contain .form-group .form-icon .select2-container--default .select2-selection--single::placeholder,
-.form-contain .form-group .form-icon .form-control::placeholder,
+.form-contain .form-group .form-icon .form-control::placeholder, .form-contain .form-group .form-icon .multi-select::placeholder,
 .form-contain .form-group .form-icon #Specialization::placeholder,
+.form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple::placeholder,
 .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single::placeholder,
 .form-contain .form-group .show_hide_password .form-control::placeholder,
+.form-contain .form-group .show_hide_password .multi-select::placeholder,
 .form-contain .form-group .show_hide_password #Specialization::placeholder {
   color: #7f7f7f;
   font-size: 15px;
   font-weight: 500;
   text-transform: capitalize;
 }
+.form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple:hover,
 .form-contain .form-group .form-icon .select2-container--default .select2-selection--single:hover,
-.form-contain .form-group .form-icon .form-control:hover,
+.form-contain .form-group .form-icon .form-control:hover, .form-contain .form-group .form-icon .multi-select:hover,
 .form-contain .form-group .form-icon #Specialization:hover,
+.form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple:hover,
 .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single:hover,
 .form-contain .form-group .show_hide_password .form-control:hover,
+.form-contain .form-group .show_hide_password .multi-select:hover,
 .form-contain .form-group .show_hide_password #Specialization:hover {
   -webkit-appearance: none !important;
      -moz-appearance: none !important;
@@ -1694,6 +1728,11 @@ html[dir=rtl] .form-contain .form-group .show_hide_password .icon {
   font-size: 16px;
   font-weight: 700;
 }
+@media (max-width: 992px) {
+  .form-contain .wrapper .radio-title .link {
+    font-size: 11px;
+  }
+}
 .form-contain .profile-avatar {
   width: 100px;
   height: 100px;
@@ -1830,6 +1869,30 @@ html[dir=rtl] .form-contain .error::after {
 .form-contain .underline {
   color: var(--primary-color);
   text-decoration: underline;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background-color: rgba(105, 112, 255, 0.08);
+  border-color: rgba(105, 112, 255, 0.1);
+  color: var(--primary-color);
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice span {
+  color: var(--danger-color);
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__clear {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  border: 1px solid var(--danger-color);
+  margin: 7px 10px;
+  color: var(--danger-color);
+  font-size: 12px;
+  margin-inline-start: 0px;
 }
 
 .influencer {
@@ -3802,10 +3865,15 @@ footer .contain .qr-contain img {
 
 .login-page {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 40px 0px;
   position: relative;
   z-index: 9;
   overflow: hidden;
+}
+.login-page .data-link {
+  margin-top: 20px;
+  display: block;
 }
 @media (max-width: 992px) {
   .login-page.login-shape-mobilee {

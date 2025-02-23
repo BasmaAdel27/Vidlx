@@ -14,7 +14,7 @@ use App\Models\User;
 use App\Models\UserWallet;
 use App\Notifications\CancelOrder;
 use App\Notifications\CreateOrder;
-use App\Notifications\modificationVideo;
+use App\Notifications\ModificationVideo;
 use App\Services\WhatsappService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -61,9 +61,9 @@ class OrderController extends Controller
             $order->update(['product_logo' => $image->id . '/' . $image->file_name]);
         }
 
-      if ($order->payment_method_type == 'payment') {
-          return redirect()->route('payment', ['order' => $order->id]);
-      }
+        if ($order->payment_method_type == 'payment') {
+            return redirect()->route('payment', ['order' => $order->id]);
+        }
         return redirect()->route('show.wallet', ['order' => $order->id]);
 
     }
@@ -71,44 +71,43 @@ class OrderController extends Controller
 
     public function allOrders()
     {
-        $current_orders=Order::where('user_id',auth()->id())
-            ->where('payment_status','succeeded')->wherein('status',[Order::NEW , Order::CREATING , Order::EDITING,Order::DELIVERED])->orderBy('created_at','desc')->paginate('5');
-        $last_orders=Order::where('user_id',auth()->id())
-            ->where('payment_status','succeeded')->wherein('status',[ Order::DECLINED, Order::CANCELED , Order::COMPLETED])->orderBy('created_at','desc')->paginate('5');
-        $count=count($current_orders) + count($last_orders);
+        $current_orders = Order::where('user_id', auth()->id())
+            ->where('payment_status', 'succeeded')->wherein('status', [Order::NEW, Order::CREATING, Order::EDITING, Order::DELIVERED])->orderBy('created_at', 'desc')->paginate('5');
+        $last_orders = Order::where('user_id', auth()->id())
+            ->where('payment_status', 'succeeded')->wherein('status', [Order::DECLINED, Order::CANCELED, Order::COMPLETED])->orderBy('created_at', 'desc')->paginate('5');
+        $count = count($current_orders) + count($last_orders);
 
-        return view('front.order.all_orders',compact('current_orders','last_orders','current_orders','count'));
+        return view('front.order.all_orders', compact('current_orders', 'last_orders', 'current_orders', 'count'));
 
     }
 
     public function declineOrder($order_id)
     {
-        $order=Order::find($order_id);
-        $order->status=Order::CANCELED;
+        $order = Order::find($order_id);
+        $order->status = Order::CANCELED;
         $order->save();
-        $user_wallet=UserWallet::where('user_id',$order->user_id)->first();
-        if ($user_wallet)
-        {
+        $user_wallet = UserWallet::where('user_id', $order->user_id)->first();
+        if ($user_wallet) {
             $user_wallet->amount += $order->creator->creator->price;
             $user_wallet->save();
-        }else{
+        } else {
             UserWallet::create([
-                'user_id'=>$order->user_id,
-                'amount'=>$order->creator->price
+                'user_id' => $order->user_id,
+                'amount' => $order->creator->price
             ]);
         }
-        $creator=User::find($order->creator->id);
+        $creator = User::find($order->creator->id);
         $creator->notify(new CancelOrder($order));
 
-        $phone= ltrim($creator->phone, '+');
-        WhatsappService::sendMessage($phone,'لقد قام '. $order->user->name . 'بإلغاء الطلب المقدم من منصة vidlx');
+        $phone = ltrim($creator->phone, '+');
+        WhatsappService::sendMessage($phone, 'لقد قام ' . $order->user->name . 'بإلغاء الطلب المقدم من منصة vidlx');
         return redirect()->back();
     }
 
 
     public function showOrder($order_id)
     {
-        $order=Order::find($order_id);
+        $order = Order::find($order_id);
         if ($order->status == 'delivered' || $order->status == 'completed') {
             return view('front.order.order_details', compact('order'));
         }
@@ -117,37 +116,36 @@ class OrderController extends Controller
 
     public function showWallet(Request $request)
     {
-        $order=Order::find($request->order);
+        $order = Order::find($request->order);
         if ($order) {
             return view('front.order.pay_wallet', compact('order'));
         }
-        return  redirect()->back();
+        return redirect()->back();
     }
 
-    public function payByWallet(Request $request,Order $order)
+    public function payByWallet(Request $request, Order $order)
     {
-        $user_wallet=UserWallet::where('user_id',auth()->id())->first();
+        $user_wallet = UserWallet::where('user_id', auth()->id())->first();
         if (!$order) {
             return redirect()->back();
         }
-        if( $user_wallet && $user_wallet->amount >= $order->creator->creator->price)
-        {
+        if ($user_wallet && $user_wallet->amount >= $order->creator->creator->price) {
 
-            $user_wallet->amount -=$order->creator->creator->price;
+            $user_wallet->amount -= $order->creator->creator->price;
             $user_wallet->save();
-            $order->payment_status='succeeded';
+            $order->payment_status = 'succeeded';
             $order->save();
-            $unpaid_orders=Order::where('payment_status',null)->get();
-            foreach ($unpaid_orders as $unpaid_order){
+            $unpaid_orders = Order::where('payment_status', null)->get();
+            foreach ($unpaid_orders as $unpaid_order) {
                 $unpaid_order->delete();
             }
-            $creator = User::find( $order->creator->id);
+            $creator = User::find($order->creator->id);
 
             $creator->notify(new CreateOrder($order));
-            $creator_phone= ltrim($order->creator->phone, '+');
-            $user_phone= ltrim($order->user->phone, '+');
-            WhatsappService::sendMessage($creator_phone,'لقد قام '. $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
-            WhatsappService::sendMessage($user_phone,'تم تقديم الطلب لصانع المحتوى '. $order->creator->name . ' من منصة vidlx برجاء الانتظار حتى يتم فحص الطلب والعمل عليه');
+            $creator_phone = ltrim($order->creator->phone, '+');
+            $user_phone = ltrim($order->user->phone, '+');
+            WhatsappService::sendMessage($creator_phone, 'لقد قام ' . $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
+            WhatsappService::sendMessage($user_phone, 'تم تقديم الطلب لصانع المحتوى ' . $order->creator->name . ' من منصة vidlx برجاء الانتظار حتى يتم فحص الطلب والعمل عليه');
 
             return redirect()->route('get.allOrders')->with('success', 'تم الدفع من خلال المحفظه بنجاح');
 
@@ -190,12 +188,12 @@ class OrderController extends Controller
         if ($fileUrl && file_exists(public_path($fileUrl))) {
             return redirect()->route('details.order', ['order_id' => $order->id])
                 ->with('fileUrl', $fileUrl); // Passing file URL to view
-                    }
+        }
 
         return redirect()->back()->with('error', 'File not found.');
     }
 
-    public function modificationVideo(Request $request ,$order_id)
+    public function modificationVideo(Request $request, $order_id)
     {
         $validator = Validator::make($request->all(), [
             'modification_note' => 'nullable|string|min:10|max:500',
@@ -206,17 +204,20 @@ class OrderController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $order=Order::findOrFail($order_id);
+        $order = Order::findOrFail($order_id);
         if ($order) {
-            $order->modification_note=$request->modification_note;
-            $order->status=Order::CREATING;
-            $order->save();
-            $creator=User::find($order->creator->id);
-            $creator->notify(new modificationVideo($order));
-
-            $phone= ltrim($creator->phone, '+');
-            WhatsappService::sendMessage($phone,'لقد قام '. $order->user->name . 'بإرسال ملاحظات لتعديل طلب '. $order->product_name .'الخاص به');
-            return redirect()->route('get.allOrders')->with('success', 'تم إرسال التعديل بنجاح');
+            try {
+                $order->modification_note = $request->modification_note;
+                $order->status = Order::CREATING;
+                $order->save();
+                $creator = User::find($order->creator->id);
+                $creator->notify(new ModificationVideo($order));
+                $phone = ltrim($creator->phone, '+');
+                WhatsappService::sendMessage($phone, 'لقد قام ' . $order->user->name . 'بإرسال ملاحظات لتعديل طلب ' . $order->product_name . 'الخاص به');
+                return redirect()->route('get.allOrders')->with('success', 'تم إرسال التعديل بنجاح');
+            } catch (\Exception $e) {
+                return redirect()->back()->with('error', 'حدث خطاء غير متوقع.');
+            }
         }
         return redirect()->back()->with('error', 'هذا الطلب خاطئ');
 
