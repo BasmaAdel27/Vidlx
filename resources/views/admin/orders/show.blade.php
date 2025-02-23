@@ -98,11 +98,20 @@ $breads = array_filter($breads, fn($bread) => $bread !== null);
 
                                         <td>
                                             @if(in_array(pathinfo($order->product_file, PATHINFO_EXTENSION), ['jpeg', 'jpg', 'png', 'gif','webp']))
-                                                <a href="{{ url($order->getProductFile()) ?? url($order->product_file) }}"
-                                                   target="_blank"><img
-                                                        src="{{ url($order->getProductFile()) ?? url($order->product_file) }}"
-                                                        alt="Uploaded Image"
-                                                        width="40"/></a>
+                                                <a href="{{ $order->getFirstMediaUrl('product_file') }}"
+                                                   class="custom-btn dark-btn small-btn"
+                                                   target="_blank"
+                                                   download>
+                                                    <img src="{{ asset('site/assets/images/icons/download.svg') }}" loading="lazy" alt="" />
+                                                    <span> تحميل الصورة </span>
+                                                </a>
+
+
+                                                {{--                                                <a href="{{ url($order->getProductFile()) ?? url($order->product_file) }}"--}}
+{{--                                                   target="_blank"><img--}}
+{{--                                                        src="{{ url($order->getProductFile()) ?? url($order->product_file) }}"--}}
+{{--                                                        alt="Uploaded Image"--}}
+{{--                                                        width="40"/></a>--}}
                                             @else
                                                 <a href="{{ $order->getFirstMediaUrl('product_file') }}" target="_blank"
                                                    download>تحميل الملف</a>
