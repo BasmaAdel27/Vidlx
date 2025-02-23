@@ -185,7 +185,7 @@ class FrontController extends Controller
     {
         $user = auth()->user();
         $notifications = $user->notifications()->latest()->paginate('10');
-        $user->unreadNotifications->markAsRead();
+        $user->unreadNotifications->each->markAsRead();
         return view('front.notification', compact('notifications'));
     }
 

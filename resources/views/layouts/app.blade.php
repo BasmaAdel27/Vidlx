@@ -123,7 +123,7 @@
                     @endif
                     @if(auth()->user()->type == 'creator' || auth()->user()->type =='client')
 
-                        <a href="{{route('site.notifications')}}" class="notifications icons">
+                        <a href="{{route('all.notifications')}}" class="notifications icons">
                             <img
                                 src="{{asset('site/assets/images/icons/notification.svg')}}"
                                 loading="lazy"
