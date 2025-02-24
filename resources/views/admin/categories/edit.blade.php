@@ -15,7 +15,8 @@
         <div class="col-12 col-lg-12 p-0 ">
 
 
-            <form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.categories.update',$category)}}">
+            <form id="validate-form" class="row" enctype="multipart/form-data" method="POST"
+                  action="{{route('admin.categories.update',$category)}}">
                 @csrf
                 @method("PUT")
                 <div class="col-12  p-0 main-box">
@@ -31,7 +32,8 @@
                                     الاسم_{{$locale}}
                                 </div>
                                 <div class="col-12 pt-3">
-                                    <input type="text" name="{{$locale}}[name]" required minlength="5"   class="form-control" value="{{$category->translate($locale)->name}}" >
+                                    <input type="text" name="{{$locale}}[name]" required minlength="5"
+                                           class="form-control" value="{{$category->translate($locale)->name}}">
                                 </div>
                             </div>
                         @endforeach
@@ -48,6 +50,22 @@
                                 </select>
                             </div>
                         </div>
+
+                        <div class="col-12 col-lg-6 p-2">
+                            <div class="col-12">
+                                الصورة
+                            </div>
+                            <div class="col-12 pt-3">
+                                <input type="file" name="category_image" class="filepond" accept="image/*">
+                            </div>
+                            <div class="col-12 p-0">
+                                @if ($category->getCategoryImage('category_image'))
+                                    <img src="{{ $category->getFirstMediaUrl('category_image') }}" alt="category_image"
+                                         style="width: 100px; height: auto;">
+                                @endif
+                            </div>
+                        </div>
+
                     </div>
 
                 </div>

@@ -16,6 +16,7 @@ class CreateCategoriesTable extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->boolean('status')->default(false);
+            $table->string('category_image')->nullable();
             $table->timestamps();
         });
         Schema::create('category_translations', function (Blueprint $table) {

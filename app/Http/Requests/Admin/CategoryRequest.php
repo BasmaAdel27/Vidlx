@@ -18,9 +18,8 @@ class CategoryRequest extends FormRequest
     public function rules(): array
     {
         $rules= [
-
             'status'=>'required|in:0,1',
-
+            'category_image' => 'nullable|image|max:10000',
         ];
 
         foreach (config('translatable.locales') as $locale) {

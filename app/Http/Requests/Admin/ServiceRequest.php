@@ -17,20 +17,14 @@ class ServiceRequest extends FormRequest
 
     public function rules(): array
     {
-        $rules= [
-
-            'is_active'=>'required|in:0,1',
-
+        $rules = [
+            'is_active' => 'required|in:0,1',
+            'service_image' => 'nullable|image|max:10000',
         ];
-        if (!$this->isMethod('PUT')) {
-            $rules['service_image'] = 'nullable|image|max:10000';
-        }else{
-            $rules['service_image'] = 'nullable|image|max:10000';
 
-        }
         foreach (config('translatable.locales') as $locale) {
-            $rules["$locale"]       = 'required|array';
-            $rules["$locale.title"] = 'required|string|unique:service_translations,title,' . @$this->service?->id  . ',service_id';
+            $rules["$locale"] = 'required|array';
+            $rules["$locale.title"] = 'required|string|unique:service_translations,title,' . @$this->service?->id . ',service_id';
             $rules["$locale.description"] = 'required|string';
         }
 
