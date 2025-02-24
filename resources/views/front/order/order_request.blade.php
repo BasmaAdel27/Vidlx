@@ -490,12 +490,13 @@
 
         // Remove file from selection and update the file input
         function removeFileFromSelection(fileToRemove, fileInput, allFiles) {
-            // Filter out the file to remove
-            allFiles = allFiles.filter(file => file.name !== fileToRemove.name || file.size !== fileToRemove.size);
-
+            // Filter out the file to remove from the original array
+            const index = allFiles.findIndex(file => file.name === fileToRemove.name && file.size === fileToRemove.size);
+            if (index !== -1) {
+                allFiles.splice(index, 1); // Remove the file from the original array
+            }
             // Update the file input's files
             updateFileInput(fileInput, allFiles);
-
             // Update the file name display
             const fileNameDisplay = document.getElementById('file-name-display');
             if (allFiles.length > 0) {
