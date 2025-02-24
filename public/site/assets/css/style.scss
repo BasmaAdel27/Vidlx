@@ -905,8 +905,8 @@ header {
         }
 
         .details-text {
-            font-size: 14px;
-            font-weight: 700;
+            font-size: 12px;
+            font-weight: 900;
             color: var(--secondary-color);
             margin-bottom: 12px;
 
@@ -1650,6 +1650,33 @@ width: 4px !important;
             border: 0px;
             padding: 0px;
             border-radius: 0px;
+            overflow-x: scroll;
+            flex-wrap: nowrap;
+            overflow-y: hidden;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+
+            &::-webkit-scrollbar {
+                width: 4px !important;
+                height: 2px !important;
+            }
+
+            &::-webkit-scrollbar-track {
+                background-color: transparent !important;
+                width: 4px;
+                height: 2px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: rgba($color: #000000, $alpha: 0.5);
+                width: 4px !important;
+                height: 2px !important;
+                border-radius: 8px;
+            }
+
+            &::-webkit-scrollbar-thumb:hover {
+                background: rgba($color: #000000, $alpha: 0.5);
+            }
         }
 
         .icon-contain {
@@ -1705,10 +1732,26 @@ width: 4px !important;
                 height: 50px;
                 @include flexCenter();
                 border-radius: 50px;
+                gap: 10px;
                 border: 0px;
 
+                img {
+                    width: 20px;
+                    height: 20px;
+                    object-fit: contain;
+                    filter: var(--gray-filter);
+
+                    @include media() {
+                        width: 15px;
+                        height: 15px;
+                    }
+                }
+
                 @include media() {
-                    width: 100%;
+                    width: 105px;
+                    padding: 0px;
+                    height: 40px;
+                    gap: 5px;
                     min-width: unset;
                     background-color: var(--light-color);
                     border: 1px solid var(--primary-color);
@@ -1721,6 +1764,10 @@ width: 4px !important;
                     color: var(--light-color);
                     border: 0px;
                     border-radius: 50px;
+
+                    img {
+                        filter: var(--light-filter);
+                    }
                 }
             }
         }
@@ -2918,8 +2965,10 @@ footer {
         background-color: var(--light-color);
 
         @include media() {
-            align-items: flex-start;
-            align-content: flex-start;
+            align-items: center;
+            align-content: center;
+            flex-wrap: nowrap !important;
+            gap: 5px;
         }
 
         .image-contain {
@@ -2929,8 +2978,8 @@ footer {
             overflow: hidden;
 
             @include media() {
-                width: 100px;
-                height: 100px;
+                width: 50px;
+                height: 50px;
             }
 
             img {
@@ -2945,7 +2994,7 @@ footer {
             width: calc(100% - 180px);
 
             @include media() {
-                width: calc(100% - 120px);
+                width: calc(100% - 55px);
             }
 
             h2 {
@@ -2995,6 +3044,34 @@ footer {
                     font-size: 15px;
                     font-weight: 700;
                 }
+            }
+        }
+    }
+
+    .mobile-none {
+        @include media() {
+            display: none !important;
+        }
+    }
+
+    .mobile-only {
+        @media (min-width: 992px) {
+            display: none;
+        }
+
+        .list {
+            @include flexData();
+            gap: 12px;
+            flex-wrap: wrap;
+
+            li {
+                width: fit-content;
+                padding: 10px 16px;
+                background-color: #f4f4f2;
+                border-radius: 8px;
+                color: var(--primary-color);
+                font-size: 15px;
+                font-weight: 700;
             }
         }
     }

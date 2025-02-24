@@ -14,7 +14,7 @@
                                     <span>
                                 5 أضعاف
                                 </span>
-                                    من خلال التعمال مع
+                                    من خلال التعامل مع
                                     <span>
                                 المؤثريين
                                 </span>
@@ -271,7 +271,9 @@
                                 role="tab"
                                 aria-controls="home"
                                 aria-selected="true"
-                        >
+                        >   
+                        <img src="{{  asset('site/assets/images/forms/all.svg') }}" 
+                        loading="lazy" alt="" />
                             الكل
                         </a>
                     </li>
@@ -284,7 +286,9 @@
                                     data-toggle="tab"
                                     role="tab"
                                     aria-selected="false"
-                            >
+                            >   
+                                <img src="{{  asset('site/assets/images/forms/setting.svg') }}" 
+                                loading="lazy" alt="" />
                                 {{$category->name}}
                             </a>
                         </li>
