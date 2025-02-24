@@ -64,9 +64,9 @@
                                         <div class="box">
                                             <div class="image-contain">
                                                 <img
-                                                        src="{{$service->getServiceImage()}}"
-                                                        loading="lazy"
-                                                        alt=""
+                                                    src="{{$service->getServiceImage()}}"
+                                                    loading="lazy"
+                                                    alt=""
                                                 />
                                             </div>
 
@@ -167,12 +167,13 @@
                                     <div class="influencer-box">
                                         <a href="{{route('creator.profile',$creator->id)}}" class="image-contain">
                                             <img
-                                                    src="{{ $creator->user->getUserAvatar()}}"
-                                                    loading="lazy"
-                                                    alt=""
+                                                src="{{ $creator->user->getUserAvatar()}}"
+                                                loading="lazy"
+                                                alt=""
                                             />
                                         </a>
-                                        <div class="tag {{ $creator->isFavorite($creator->user->id) ? 'active-tag' : '' }}">
+                                        <div
+                                            class="tag {{ $creator->isFavorite($creator->user->id) ? 'active-tag' : '' }}">
                                             <a href="{{  route('toggle.favorite',$creator->user->id)}}">
                                                 <img src="{{ asset('site/assets/images/icons/tag.svg') }}"
                                                      class="tag-img {{ $creator->isFavorite($creator->user->id) ? 'active' : '' }}"
@@ -222,9 +223,9 @@
                         <div class="col-lg-6 col-12 mx-auto">
                             <div class="empty-data">
                                 <img
-                                        src="{{asset('site/assets/images/icons/empty.svg')}}"
-                                        loading="lazy"
-                                        alt=""
+                                    src="{{asset('site/assets/images/icons/empty.svg')}}"
+                                    loading="lazy"
+                                    alt=""
                                 />
 
                                 <h2>لا يوجد بيانات لعرضها</h2>
@@ -255,40 +256,41 @@
                     <li class="icon-contain">
                         <div class="icon">
                             <img
-                                    src="{{  asset('site/assets/images/forms/setting.svg') }}"
-                                    loading="lazy"
-                                    alt=""
+                                src="{{  asset('site/assets/images/forms/setting.svg') }}"
+                                loading="lazy"
+                                alt=""
                             />
                         </div>
                     </li>
 
                     <li class="nav-item" role="presentation">
                         <a
-                                class="nav-link active category-link"
-                                id="home-tab"
-                                data-toggle="tab"
-                                href="#home"
-                                role="tab"
-                                aria-controls="home"
-                                aria-selected="true"
-                        >   
-                        <img src="{{  asset('site/assets/images/forms/all.svg') }}" 
-                        loading="lazy" alt="" />
+                            class="nav-link active category-link"
+                            id="home-tab"
+                            data-toggle="tab"
+                            href="#home"
+                            role="tab"
+                            aria-controls="home"
+                            aria-selected="true"
+                        >
+                            <img src="{{  asset('site/assets/images/forms/all.svg') }}"
+                                 loading="lazy" alt=""/>
                             الكل
                         </a>
                     </li>
                     @foreach($categories as $category)
                         <li class="nav-item" role="presentation">
                             <a
-                                    class="nav-link category-link"
-                                    id="category-{{$category->id}}"
-                                    data-category-id="{{$category->id}}"
-                                    data-toggle="tab"
-                                    role="tab"
-                                    aria-selected="false"
-                            >   
-                                <img src="{{  asset('site/assets/images/forms/setting.svg') }}" 
-                                loading="lazy" alt="" />
+                                class="nav-link category-link"
+                                id="category-{{$category->id}}"
+                                data-category-id="{{$category->id}}"
+                                data-toggle="tab"
+                                role="tab"
+                                aria-selected="false"
+                            >
+                                <img src="{{ $category->getCategoryImage('category_image')
+                                ? $category->getFirstMediaUrl('category_image') :  asset('site/assets/images/forms/setting.svg') }}"
+                                     loading="lazy" alt=""/>
                                 {{$category->name}}
                             </a>
                         </li>
@@ -297,48 +299,48 @@
 
                 <div class="tab-content" id="myTabContent">
                     <div
-                            class="tab-pane fade show active"
-                            id="home"
-                            role="tabpanel"
-                            aria-labelledby="home-tab"
+                        class="tab-pane fade show active"
+                        id="home"
+                        role="tabpanel"
+                        aria-labelledby="home-tab"
                     >
                         @if($galleries->isNotEmpty())
-                        <div class="swiper swiper-gallery">
-                            <div class="swiper-wrapper" id="gallery">
-                                @foreach($galleries as $gallery)
-                                    <div class="swiper-slide">
-                                        <div class="gallery-box">
-                                            <video class="gallery-img" controls>
-                                                <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
-                                                        type="video/mp4">
-                                                Your browser does not support the video tag.
-                                            </video>
+                            <div class="swiper swiper-gallery">
+                                <div class="swiper-wrapper" id="gallery">
+                                    @foreach($galleries as $gallery)
+                                        <div class="swiper-slide">
+                                            <div class="gallery-box">
+                                                <video class="gallery-img" controls>
+                                                    <source src="{{ $gallery->getFirstMediaUrl('galleries') }}"
+                                                            type="video/mp4">
+                                                    Your browser does not support the video tag.
+                                                </video>
+                                            </div>
+                                            {{--                                        <a--}}
+                                            {{--                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"--}}
+                                            {{--                                            data-fancybox="images"--}}
+                                            {{--                                            class="gallery-box"--}}
+                                            {{--                                            target="_blank">--}}
+
+
+                                            {{--                                        </a>--}}
                                         </div>
-                                        {{--                                        <a--}}
-                                        {{--                                            href="{{ $gallery->getFirstMediaUrl('galleries')}}"--}}
-                                        {{--                                            data-fancybox="images"--}}
-                                        {{--                                            class="gallery-box"--}}
-                                        {{--                                            target="_blank">--}}
 
-
-                                        {{--                                        </a>--}}
-                                    </div>
-
-                                @endforeach
+                                    @endforeach
+                                </div>
+                                <div class="swiper-button-next"></div>
+                                <div class="swiper-button-prev"></div>
+                                <div class="swiper-pagination"></div>
                             </div>
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                            <div class="swiper-pagination"></div>
-                        </div>
-                            
+
                         @else
                             <div class="row empty">
                                 <div class="col-lg-6 col-12 mx-auto">
                                     <div class="empty-data">
                                         <img
-                                                src="{{asset('site/assets/images/icons/empty.svg')}}"
-                                                loading="lazy"
-                                                alt=""
+                                            src="{{asset('site/assets/images/icons/empty.svg')}}"
+                                            loading="lazy"
+                                            alt=""
                                         />
 
                                         <h2>لا يوجد بيانات لعرضها</h2>
@@ -353,21 +355,21 @@
         </section>
     </main>
     <div
-            class="modal fade"
-            id="filterModal"
-            tabindex="-1"
-            aria-labelledby="filterModalLabel"
-            aria-hidden="true"
+        class="modal fade"
+        id="filterModal"
+        tabindex="-1"
+        aria-labelledby="filterModalLabel"
+        aria-hidden="true"
     >
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">فلاتر البحث</h5>
                     <a
-                            href="#"
-                            class="close-popup"
-                            data-dismiss="modal"
-                            aria-label="Close"
+                        href="#"
+                        class="close-popup"
+                        data-dismiss="modal"
+                        aria-label="Close"
                     >
                         <span aria-hidden="true">&times;</span>
                     </a>
@@ -379,17 +381,17 @@
                             <div class="form-group">
                                 <div class="form-icon">
                                     <img
-                                            src="{{  asset('site/assets/images/forms/search.svg') }}"
-                                            loading="lazy"
-                                            alt=""
-                                            class="icon"
+                                        src="{{  asset('site/assets/images/forms/search.svg') }}"
+                                        loading="lazy"
+                                        alt=""
+                                        class="icon"
                                     />
 
                                     <input
-                                            type="text"
-                                            class="form-control"
-                                            placeholder="ابحث عن صانع المحتوى"
-                                            name="name"
+                                        type="text"
+                                        class="form-control"
+                                        placeholder="ابحث عن صانع المحتوى"
+                                        name="name"
                                     />
                                 </div>
                             </div>
@@ -401,10 +403,10 @@
                                     <div class="col-6 px-2">
                                         <div class="form-icon">
                                             <input
-                                                    type="text"
-                                                    class="form-control px-2"
-                                                    placeholder="من"
-                                                    name="priceMin"
+                                                type="text"
+                                                class="form-control px-2"
+                                                placeholder="من"
+                                                name="priceMin"
                                             />
 
                                             <span class="data"> $ </span>
@@ -414,10 +416,10 @@
                                     <div class="col-6 px-2">
                                         <div class="form-icon">
                                             <input
-                                                    type="text"
-                                                    class="form-control px-2"
-                                                    placeholder="إلى"
-                                                    name="price_max"
+                                                type="text"
+                                                class="form-control px-2"
+                                                placeholder="إلى"
+                                                name="price_max"
                                             />
 
                                             <span class="data"> $ </span>
@@ -436,7 +438,7 @@
                                         </option>
                                         @foreach($categories as $category)
                                             <option
-                                                    value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
+                                                value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -463,10 +465,10 @@
                                             <div class="col-6 px-2">
                                                 <div class="form-icon">
                                                     <input
-                                                            type="text"
-                                                            class="form-control px-2"
-                                                            placeholder="من"
-                                                            name="ageFrom"
+                                                        type="text"
+                                                        class="form-control px-2"
+                                                        placeholder="من"
+                                                        name="ageFrom"
                                                     />
                                                 </div>
                                             </div>
@@ -474,10 +476,10 @@
                                             <div class="col-6 px-2">
                                                 <div class="form-icon">
                                                     <input
-                                                            type="text"
-                                                            class="form-control px-2"
-                                                            placeholder="الي"
-                                                            name="ageTo"
+                                                        type="text"
+                                                        class="form-control px-2"
+                                                        placeholder="الي"
+                                                        name="ageTo"
                                                     />
                                                 </div>
                                             </div>
@@ -528,57 +530,57 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-    var getCitiesBaseUrl = "{{ route('admin.get.cities', ['country_id' => 'PLACEHOLDER']) }}";
-    
-    // تحميل المدن عند تغيير الدولة
-    $('#country_id').on('change', function () {
-        var countryId = $(this).val();
-        var getCitiesUrl = getCitiesBaseUrl.replace('PLACEHOLDER', countryId);
-        
-        if (countryId) {
-            $.ajax({
-                url: getCitiesUrl,
-                type: "GET",
-                dataType: "json",
-                success: function (data) {
-                    var citySelect = $('#city_id');
-                    citySelect.empty().append('<option value="">مدينة الإقامة</option>');
-                    $.each(data, function (key, value) {
-                        citySelect.append('<option value="' + key + '">' + value + '</option>');
+            var getCitiesBaseUrl = "{{ route('admin.get.cities', ['country_id' => 'PLACEHOLDER']) }}";
+
+            // تحميل المدن عند تغيير الدولة
+            $('#country_id').on('change', function () {
+                var countryId = $(this).val();
+                var getCitiesUrl = getCitiesBaseUrl.replace('PLACEHOLDER', countryId);
+
+                if (countryId) {
+                    $.ajax({
+                        url: getCitiesUrl,
+                        type: "GET",
+                        dataType: "json",
+                        success: function (data) {
+                            var citySelect = $('#city_id');
+                            citySelect.empty().append('<option value="">مدينة الإقامة</option>');
+                            $.each(data, function (key, value) {
+                                citySelect.append('<option value="' + key + '">' + value + '</option>');
+                            });
+                        },
+                        error: function () {
+                            alert('Error loading cities.');
+                        }
                     });
-                },
-                error: function () {
-                    alert('Error loading cities.');
+                } else {
+                    $('#city_id').empty().append('<option value="">مدينة الإقامة</option>');
                 }
             });
-        } else {
-            $('#city_id').empty().append('<option value="">مدينة الإقامة</option>');
-        }
-    });
 
-    // تفعيل أول تاب تلقائيًا عند تحميل الصفحة
-    $('.category-link').first().addClass('active').trigger('click');
-    
-    $('.category-link').on('click', function (event) {
-        event.preventDefault();
-        
-        let categoryId = $(this).data('category-id');
-        if ($(this).attr('id') === 'home-tab') {
-            categoryId = null; 
-        }
-        
-        $.ajax({
-            url: "{{ route('fetchCategoryData') }}",
-            type: "GET",
-            data: { category_id: categoryId },
-            dataType: "json",
-            success: function (response) {
-                var gallery = $('#gallery');
-                gallery.empty();
-                
-                if (response.length > 0) {
-                    response.forEach(function (item) {
-                        let slideHtml = `
+            // تفعيل أول تاب تلقائيًا عند تحميل الصفحة
+            $('.category-link').first().addClass('active').trigger('click');
+
+            $('.category-link').on('click', function (event) {
+                event.preventDefault();
+
+                let categoryId = $(this).data('category-id');
+                if ($(this).attr('id') === 'home-tab') {
+                    categoryId = null;
+                }
+
+                $.ajax({
+                    url: "{{ route('fetchCategoryData') }}",
+                    type: "GET",
+                    data: {category_id: categoryId},
+                    dataType: "json",
+                    success: function (response) {
+                        var gallery = $('#gallery');
+                        gallery.empty();
+
+                        if (response.length > 0) {
+                            response.forEach(function (item) {
+                                let slideHtml = `
                             <div class="swiper-slide">
                                 <div class="gallery-box">
                                     <video class="gallery-img" controls>
@@ -587,10 +589,10 @@
                                     </video>
                                 </div>
                             </div>`;
-                        gallery.append(slideHtml);
-                    });
-                } else {
-                    gallery.append(`
+                                gallery.append(slideHtml);
+                            });
+                        } else {
+                            gallery.append(`
                         <div class="row empty">
                             <div class="col-lg-6 col-12 mx-auto">
                                 <div class="empty-data">
@@ -601,7 +603,7 @@
                         </div>
                     `);
                 }
-                
+
                 // إعادة تهيئة Swiper
                 setTimeout(function () {
                     if (window.mySwiper) {
