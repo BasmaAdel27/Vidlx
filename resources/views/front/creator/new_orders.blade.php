@@ -394,16 +394,13 @@
 
                                 <div class="col-lg-6 col-12 mb-2">
                                     <div class="data-contain between-data">
-                                        <span class="name"> صورة المنتج: </span>
+                                        <span class="name"> صور المنتج: </span>
 
-                                        <a href="{{$current_order->getFirstMediaUrl('product_file')}}" class="custom-btn dark-btn small-btn" download>
-                                            <img
-                                                src="{{asset('site/assets/images/icons/download.svg')}}"
-                                                loading="lazy"
-                                                alt=""
-                                            />
-                                            <span> تحميل الملف </span>
-                                        </a>
+                                        @foreach($current_order->getMedia('product_file') as $image)
+                                            <a href="{{$image->getUrl()}}" target="_blank" download><img
+                                                    src="{{$image->getUrl()}}" style="width:100px"></a>
+                                        @endforeach
+
                                     </div>
                                 </div>
 

@@ -6,7 +6,6 @@
                 <div class="heading text-center">
                     <h1>
                         الطلبات
-
                         <span> ({{$count}}) </span>
                     </h1>
                 </div>

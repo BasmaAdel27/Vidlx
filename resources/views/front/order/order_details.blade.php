@@ -14,11 +14,11 @@
 
 
                             {{--                            <a--}}
-{{--                                href="{{ $order->getFirstMediaUrl('product_video')}}"--}}
-{{--                                data-fancy--}}
-{{--                                class="video-icon"--}}
-{{--                            >--}}
-{{--                            </a>--}}
+                            {{--                                href="{{ $order->getFirstMediaUrl('product_video')}}"--}}
+                            {{--                                data-fancy--}}
+                            {{--                                class="video-icon"--}}
+                            {{--                            >--}}
+                            {{--                            </a>--}}
                         </div>
                     </div>
 
@@ -26,28 +26,8 @@
                         <div class="contain">
                             <h1>قام صانع المحتوى {{$order->creator->name}} بالإنتهاء من طلبك</h1>
                             @if($order->status == 'delivered')
-                            <p>ملحوظة: لا يمكن تحميل الفيديو إلا فى حالة قبول الطلب.</p>
-                            <div class="button-contain">
-                                <a
-                                    href="#"
-                                    type="button"
-                                    data-toggle="modal"
-                                    data-target="#orderDetailsModal"
-                                    class="custom-btn primary-btn"
-                                >
-                                    <span> قبول الطلب </span>
-                                </a>
-                                <a
-                                    href="#"
-                                    type="button"
-                                    data-toggle="modal"
-                                    data-target="#filterModal"
-                                    class="custom-btn dark-btn"
-                                >
-                                    <span> طلب تعديل </span>
-                                </a>
-                                @endif
-                                @if($order->status == 'completed')
+                                <p>ملحوظة: لا يمكن تحميل الفيديو إلا فى حالة قبول الطلب.</p>
+                                <div class="button-contain">
                                     <a
                                         href="#"
                                         type="button"
@@ -55,10 +35,30 @@
                                         data-target="#orderDetailsModal"
                                         class="custom-btn primary-btn"
                                     >
-                                        <span> تفاصيل الطلب </span>
+                                        <span> قبول الطلب </span>
                                     </a>
-                                @endif
-                            </div>
+                                    <a
+                                        href="#"
+                                        type="button"
+                                        data-toggle="modal"
+                                        data-target="#filterModal"
+                                        class="custom-btn dark-btn"
+                                    >
+                                        <span> طلب تعديل </span>
+                                    </a>
+                                    @endif
+                                    @if($order->status == 'completed')
+                                        <a
+                                            href="#"
+                                            type="button"
+                                            data-toggle="modal"
+                                            data-target="#orderDetailsModal"
+                                            class="custom-btn primary-btn"
+                                        >
+                                            <span> تفاصيل الطلب </span>
+                                        </a>
+                                    @endif
+                                </div>
                         </div>
                     </div>
                 </div>
@@ -75,7 +75,7 @@
     >
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-            <div class="modal-header">
+                <div class="modal-header">
                     <h1>إرسال طلب تعديل</h1>
 
                     <a
@@ -199,43 +199,42 @@
                                 </div>
                             </div>
 
+
                             <div class="col-6 mb-2">
                                 <div class="data-contain">
-                                    <span class="name"> إسم الشركه: </span>
+                                    <span class="name"> إسم الشركة: </span>
 
-                                    <span class="data">  {{$order->company_name}} </span>
+                                    <span class="data"> {{$order->company_name}} </span>
                                 </div>
                             </div>
+
 
                             <div class="col-lg-6 col-12 mb-2">
                                 <div class="data-contain between-data">
-                                    <span class="name"> صورة المنتج: </span>
+                                    <span class="name"> صور المنتج: </span>
 
-                                    <a href="{{$order->getFirstMediaUrl('product_file')}}" class="custom-btn dark-btn small-btn" download>
-                                        <img
-                                            src="{{asset('site/assets/images/icons/download.svg')}}"
-                                            loading="lazy"
-                                            alt=""
-                                        />
-                                        <span> تحميل الملف </span>
-                                    </a>
+                                    @foreach($order->getMedia('product_file') as $image)
+                                        <a href="{{$image->getUrl()}}" target="_blank" download><img
+                                                src="{{$image->getUrl()}}" style="width: 100px"></a>
+                                    @endforeach
                                 </div>
                             </div>
-                        @if($order->getFirstMediaUrl('product_logo'))
-                            <div class="col-lg-6 col-12 mb-2">
-                                <div class="data-contain between-data">
-                                    <span class="name"> الشعار: </span>
+                            @if($order->getFirstMediaUrl('product_logo'))
+                                <div class="col-lg-6 col-12 mb-2">
+                                    <div class="data-contain between-data">
+                                        <span class="name"> الشعار: </span>
 
-                                    <a href="{{$order->getFirstMediaUrl('product_logo')}}" class="custom-btn dark-btn small-btn" download>
-                                        <img
-                                            src="{{asset('site/assets/images/icons/download.svg')}}"
-                                            loading="lazy"
-                                            alt=""
-                                        />
-                                        <span> تحميل الملف </span>
-                                    </a>
+                                        <a href="{{$order->getFirstMediaUrl('product_logo')}}"
+                                           class="custom-btn dark-btn small-btn" download>
+                                            <img
+                                                src="{{asset('site/assets/images/icons/download.svg')}}"
+                                                loading="lazy"
+                                                alt=""
+                                            />
+                                            <span> تحميل الملف </span>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
                             @endif
                             <div class="col-12 mb-2">
                                 <div class="data-contain">
@@ -276,15 +275,15 @@
                             <div class="col-lg-6 col-12 mb-2">
                                 <div class="data-contain between-data">
                                     @if($order->status == 'delivered')
-                                        <a type="button"   class="custom-btn primary-btn"
+                                        <a type="button" class="custom-btn primary-btn"
                                            href="{{ route('accept.video', $order) }}"
                                            id="download-button"
-                                          >
+                                        >
                                             <span> قبول الطلب  </span>
                                         </a>
                                     @elseif($order->status == 'completed')
-                                        <a type="button"   class="custom-btn primary-btn"
-                                           href="{{$order->getFirstMediaUrl('product_video')}}"  download>
+                                        <a type="button" class="custom-btn primary-btn"
+                                           href="{{$order->getFirstMediaUrl('product_video')}}" download>
                                             <span> تحميل الفيديو </span>
                                         </a>
                                     @endif
@@ -300,25 +299,25 @@
 
 @endsection
 @push('scripts')
-        @if(session('fileUrl'))
+    @if(session('fileUrl'))
         <script>
-        // Wait for the page to load and then trigger the download
-        window.onload = function() {
-            var fileUrl = "{{ session('fileUrl') }}"; // Get the file URL from the session
+            // Wait for the page to load and then trigger the download
+            window.onload = function () {
+                var fileUrl = "{{ session('fileUrl') }}"; // Get the file URL from the session
 
-            // Create an invisible link element
-            var link = document.createElement('a');
-            link.href = fileUrl;
-            link.download = fileUrl.split('/').pop();  // Extract filename from the URL
-            document.body.appendChild(link);
-            link.click();  // Trigger the download
+                // Create an invisible link element
+                var link = document.createElement('a');
+                link.href = fileUrl;
+                link.download = fileUrl.split('/').pop();  // Extract filename from the URL
+                document.body.appendChild(link);
+                link.click();  // Trigger the download
 
-            // Refresh the page after download
-            setTimeout(function() {
-            window.location.reload();  // Reload the page
-        }, 500); // Give some time for the download to start before refreshing
-        };
-    </script>
+                // Refresh the page after download
+                setTimeout(function () {
+                    window.location.reload();  // Reload the page
+                }, 500); // Give some time for the download to start before refreshing
+            };
+        </script>
     @endif
 
 @endpush

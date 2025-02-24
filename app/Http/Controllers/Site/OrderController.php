@@ -31,8 +31,8 @@ class OrderController extends Controller
 
     public function storeOrder(StoreOrderRequest $request, Order $order)
     {
-
         $data = $request->validated();
+
         $add_video_to_creator = $request->has('add_video_to_creator') ? true : false;
 
         $order->fill(Arr::except($data, ['product_file', 'product_logo', 'creator_id']));
@@ -48,11 +48,19 @@ class OrderController extends Controller
         $order->delivery_date = Carbon::parse($order->created_at)->add($delivered_days);
         $order->save();
 
-        if ($request->hasFile('product_file') && $request->file('product_file')->isValid()) {
-            // Copy the file to a custom temp directory
-            $tempPath = $request->file('product_file')->store('temp_files');
-            $file = $order->addMedia(storage_path('app/' . $tempPath))->toMediaCollection('product_file');
-            $order->update(['product_file' => $file->id . '/' . $file->file_name]);
+        if ($request->hasFile('product_file')) {
+            if ($request->removed_images) {
+                $removedIds = json_decode($request->removed_images, true);
+                foreach ($removedIds as $id) {
+                    $order->media()->find($id)?->delete();
+                }
+            }
+            // Upload New Images
+            if ($request->hasFile('product_file')) {
+                foreach ($request->file('product_file') as $file) {
+                    $order->addMedia($file)->toMediaCollection('product_file');
+                }
+            }
         }
 
         if ($request->hasFile('product_logo') && $request->file('product_logo')->isValid()) {

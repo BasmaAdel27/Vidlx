@@ -92,32 +92,15 @@ $breads = array_filter($breads, fn($bread) => $bread !== null);
                                     <th>وصف المنتج</th>
                                     <td>{{$order->product_description}}</td>
                                 </tr>
-                                @if($order->product_file)
-                                    <tr>
-                                        <th>صورة المنتج</th>
 
-                                        <td>
-                                            @if(in_array(pathinfo($order->product_file, PATHINFO_EXTENSION), ['jpeg', 'jpg', 'png', 'gif','webp']))
-                                                <a href="{{ $order->getFirstMediaUrl('product_file') }}"
-                                                   class="custom-btn dark-btn small-btn"
-                                                   target="_blank"
-                                                   download>
-                                                    <img src="{{ asset('site/assets/images/icons/download.svg') }}" loading="lazy" alt="" />
-                                                    <span> تحميل الصورة </span>
-                                                </a>
-
-
-                                                {{--                                                <a href="{{ url($order->getProductFile()) ?? url($order->product_file) }}"--}}
-{{--                                                   target="_blank"><img--}}
-{{--                                                        src="{{ url($order->getProductFile()) ?? url($order->product_file) }}"--}}
-{{--                                                        alt="Uploaded Image"--}}
-{{--                                                        width="40"/></a>--}}
-                                            @else
-                                                <a href="{{ $order->getFirstMediaUrl('product_file') }}" target="_blank"
-                                                   download>تحميل الملف</a>
-                                        @endif
-                                    </tr>
-                                @endif
+                                <tr>
+                                    <th>صور المنتج</th>
+                                    <td>
+                                        @foreach($product_images as $image)
+                                            <a href="{{$image->getUrl()}}" target="_blank" download><img
+                                                    src="{{$image->getUrl()}}" style="width:100px"></a>
+                                    @endforeach
+                                </tr>
 
                                 @if($order->product_logo)
                                     <tr>

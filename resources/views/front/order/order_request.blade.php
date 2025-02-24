@@ -121,7 +121,7 @@
 
                                 <div class="data">
                                     <label class="aspect-ratio youtube-big">
-                                        <input type="checkbox"  class="video-shot" name="video_shot" value="16:9"/>
+                                        <input type="checkbox" class="video-shot" name="video_shot" value="16:9"/>
                                         <span>
                         <img
                             src="{{ asset('site/assets/images/aspeact/youtube.svg') }}"
@@ -194,14 +194,15 @@
 
                             <div class="col-lg-6 col-12">
                                 <div class="form-group">
-                                    <label for=""> صورة المنتج </label>
+                                    <label for=""> صور المنتج </label>
 
                                     <div class="upload-box text-center" id="logo-upload-box">
                                         <input
                                             type="file"
                                             id="logo-upload"
                                             hidden
-                                            name="product_file"
+                                            multiple
+                                            name="product_file[]"
                                         />
                                         <label for="logo-upload" class="upload-label">
                                             <img
@@ -209,7 +210,7 @@
                                                 alt="Upload Icon"
                                             />
                                             <p id="file-name-display">
-                                                {{ old('product_file') ? old('product_file') : 'تحميل ملف يحتوى على صور للمنتج' }}
+                                                {{ old('product_file') ?: 'يمكنك اختيار اكثر من صورة للمنتج' }}
                                             </p>
                                         </label>
                                     </div>
@@ -249,6 +250,10 @@
                                     {{$message}}
                                 </small>
                                 @enderror
+                            </div>
+
+                            <div class="col-lg-12 col-12">
+                                <div class="image-preview" id="image-preview"></div>
                             </div>
 
                             <div class="col-lg-6 col-12">
@@ -335,10 +340,10 @@
 
                             <p class="details-text">
                             <span>
-                            ملاحظة: 
+                            ملاحظة:
                             </span>
-                            
-                            ارسال المنتج لصانع المحتوى يزيد من ثقة المستخدمين بكلام المؤثر.
+
+                                ارسال المنتج لصانع المحتوى يزيد من ثقة المستخدمين بكلام المؤثر.
                             </p>
 
                             <div class="form-icon text-area">
@@ -395,30 +400,118 @@
     </main>
 
 @endsection
+
 @push('scripts')
-
     <script>
-        // Select all checkboxes with the class "video-shot"
-        const checkboxes = document.querySelectorAll('.video-shot');
+        // Ensure only one video dimension checkbox is selected at a time
+        document.addEventListener('DOMContentLoaded', function () {
+            const videoShotCheckboxes = document.querySelectorAll('.video-shot');
 
-        // Add a click event listener to each checkbox
-        checkboxes.forEach(checkbox => {
-            checkbox.addEventListener('click', () => {
-                // Uncheck all checkboxes except the one clicked
-                checkboxes.forEach(box => {
-                    if (box !== checkbox) {
-                        box.checked = false;
+            videoShotCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function () {
+                    if (this.checked) {
+                        videoShotCheckboxes.forEach(cb => {
+                            if (cb !== this) cb.checked = false;
+                        });
                     }
                 });
             });
         });
+
+        // Handle file upload and preview
+        document.addEventListener('DOMContentLoaded', function () {
+            const fileInput = document.getElementById('logo-upload');
+            const previewContainer = document.getElementById('image-preview');
+            const fileNameDisplay = document.getElementById('file-name-display');
+
+            if (fileInput && previewContainer) {
+                // Initialize an array to keep track of all selected files
+                let allFiles = [];
+
+                fileInput.addEventListener('change', function (event) {
+                    const newFiles = Array.from(event.target.files);
+
+                    if (newFiles.length > 0) {
+                        // Add new files to the existing list
+                        allFiles = [...allFiles, ...newFiles];
+
+                        // Update the file input's files with the combined list
+                        updateFileInput(fileInput, allFiles);
+
+                        // Update the file name display
+                        fileNameDisplay.textContent = `${allFiles.length} file(s) selected`;
+
+                        // Display all files in the preview container
+                        newFiles.forEach(file => {
+                            const reader = new FileReader();
+                            reader.onload = function (e) {
+                                const imgContainer = document.createElement('div');
+                                imgContainer.className = 'image-container position-relative d-inline-block m-2';
+
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.className = 'img-thumbnail';
+                                img.style.width = '100px';
+                                img.style.height = '100px';
+                                img.style.borderRadius = '5px';
+                                img.style.margin = '5px';
+
+                                const removeBtn = document.createElement('div');
+                                removeBtn.className = 'remove-image btn btn-danger btn-sm position-absolute';
+                                removeBtn.innerHTML = '✖';
+                                removeBtn.style.top = '5px';
+                                removeBtn.style.right = '5px';
+                                removeBtn.style.cursor = 'pointer';
+                                removeBtn.style.fontSize = '16px';
+                                removeBtn.style.padding = '5px';
+
+                                removeBtn.addEventListener('click', function () {
+                                    imgContainer.remove();
+                                    removeFileFromSelection(file, fileInput, allFiles);
+                                });
+
+                                imgContainer.appendChild(img);
+                                imgContainer.appendChild(removeBtn);
+                                previewContainer.appendChild(imgContainer);
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                    }
+                });
+            }
+        });
+
+        // Update the file input's files with the current list of files
+        function updateFileInput(fileInput, files) {
+            const dataTransfer = new DataTransfer();
+            files.forEach(file => dataTransfer.items.add(file));
+            fileInput.files = dataTransfer.files;
+        }
+
+        // Remove file from selection and update the file input
+        function removeFileFromSelection(fileToRemove, fileInput, allFiles) {
+            // Filter out the file to remove
+            allFiles = allFiles.filter(file => file.name !== fileToRemove.name || file.size !== fileToRemove.size);
+
+            // Update the file input's files
+            updateFileInput(fileInput, allFiles);
+
+            // Update the file name display
+            const fileNameDisplay = document.getElementById('file-name-display');
+            if (allFiles.length > 0) {
+                fileNameDisplay.textContent = `${allFiles.length} file(s) selected`;
+            } else {
+                fileNameDisplay.textContent = 'يمكنك اختيار اكثر من صورة للمنتج';
+            }
+        }
     </script>
 
+    <!-- SweetAlert2 for success/error messages -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    @if(session('error'))
+    @if(session('success'))
         <script>
             Swal.fire({
-                title: 'success!',
+                title: 'Success!',
                 text: "{{ session('success') }}",
                 icon: 'success',
                 confirmButtonText: 'OK'
@@ -435,19 +528,4 @@
             });
         </script>
     @endif
-<script>
-
-function handleFileChange(event, displayElementId) {
-        const fileInput = event.target;
-        const fileNameDisplay = document.getElementById(displayElementId);
-
-        if (fileInput.files.length > 0) {
-            fileNameDisplay.textContent = fileInput.files[0].name; // Display the uploaded file name
-        } else {
-            fileNameDisplay.textContent = 'تحميل ملف يحتوى على صور للمنتج'; // Default placeholder
-        }
-    }
-
-</script>
-
 @endpush

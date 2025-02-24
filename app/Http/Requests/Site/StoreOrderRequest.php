@@ -8,7 +8,7 @@ class StoreOrderRequest extends FormRequest
 {
     public function rules()
     {
-        $rules= [
+        $rules = [
             'creator_id' => 'required|exists:users,id',
             'product_name' => 'required|max:255|min:3',
             'company_name' => 'nullable|max:255|min:3',
@@ -19,18 +19,19 @@ class StoreOrderRequest extends FormRequest
             'video_shot' => 'required',
             'video_duration' => 'required',
             'note' => 'nullable|max:255|min:3',
-            'product_file' => 'required|file|mimes:jpeg,jpg,png,gif,pdf,docx',
+            'product_file' => 'sometimes|array',
+            'product_file.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'product_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
-//            'delivery_date' => 'required|date|after:+7 days', // Delivery date should be at least a week ahead
-            'payment_method_type'=>'required'
+            'payment_method_type' => 'required'
         ];
 
         return $rules;
     }
+
     public function messages()
     {
 
-        $messages= [
+        $messages = [
             'creator_id.required' => 'يجب تحديد معرف المبدع.',
             'creator_id.exists' => 'المبدع الذي تم تحديده غير موجود في النظام.',
             'product_name.required' => 'اسم المنتج مطلوب.',
@@ -44,15 +45,15 @@ class StoreOrderRequest extends FormRequest
             'product_instructions.max' => 'تعليمات المنتج يجب أن لا تتجاوز 255 حرفًا.',
             'product_instructions.min' => 'تعليمات المنتج يجب أن تحتوي على الأقل على 3 أحرف.',
             'video_type.required' => 'يجب تحديد نوع الفيديو.',
-           'add_video_to_creator.boolean' => 'يجب أن يكون خيار إضافة الفيديو إلى المبدع صحيحًا أو خاطئًا.',
+            'add_video_to_creator.boolean' => 'يجب أن يكون خيار إضافة الفيديو إلى المبدع صحيحًا أو خاطئًا.',
             'video_shot.required' => 'يجب تحديد ابعاد الفيديو.',
             'video_duration.required' => 'يجب تحديد مدة الفيديو.',
             'note.max' => 'الملاحظة يجب أن لا تتجاوز 255 حرفًا.',
             'note.min' => 'الملاحظة يجب أن تحتوي على الأقل على 3 أحرف.',
-            'product_file.required' => 'ملف المنتج مطلوب.',
-            'product_file.file' => 'يجب أن يكون الملف عبارة عن ملف صالح.',
-            'product_file.mimes' => 'نوع الملف يجب أن يكون من الأنواع التالية: jpeg, jpg, png, gif, pdf, docx.',
-            'product_file.max' => 'حجم الملف يجب أن لا يتجاوز 2 ميجابايت.',
+            'product_file.required' => 'صورة المنتج مطلوبة.',
+            'product_file.*.file' => 'يجب أن يكون الملف عبارة عن ملف صالح.',
+            'product_file.*.mimes' => 'نوع الملف يجب أن يكون من الأنواع التالية: jpeg, jpg, png, gif.',
+            'product_file.*.max' => 'حجم الملف يجب أن لا يتجاوز 10 ميجابايت.',
             'product_logo.image' => 'الشعار يجب أن يكون صورة.',
             'product_logo.mimes' => 'الشعار يجب أن يكون من الأنواع التالية: jpeg, png, jpg, gif, svg.',
             'product_logo.max' => 'حجم الشعار يجب أن لا يتجاوز 2 ميجابايت.',

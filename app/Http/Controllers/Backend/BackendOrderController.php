@@ -60,7 +60,8 @@ class BackendOrderController extends Controller
     public function show(Request $request, Order $order)
     {
         $status = $request->status;
-        return view('admin.orders.show', compact('status', 'order'));
+        $product_images = $order->getMedia('product_file');
+        return view('admin.orders.show', compact('status', 'order','product_images'));
     }
 
     public function edit(Order $order)
