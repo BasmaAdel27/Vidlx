@@ -5,7 +5,7 @@
         <section class="influencer-profile general-section large-section">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-6 col-12 mb-3">
+                    <div class="col-lg-6 col-6 mb-3">
                         <div class="profile-data">
                             <div class="image-contain">
                                 <img
@@ -18,8 +18,8 @@
                             <div class="data">
                                 <h2>{{$creator->user->name}}</h2>
 
-                                <br>
-                                <ul class="list">
+                                <br class="mobile-none">
+                                <ul class="list mobile-none">
                                     @foreach($categories as $category)
                                         <li>{{$category->name}}</li>
                                     @endforeach
@@ -29,7 +29,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-6 col-12 mb-3">
+                    <div class="col-lg-6 col-6 mb-3">
                         <div class="button-contain">
                             @guest
                                 <a href="{{ route('show.login') }}" class="custom-btn primary-btn small-btn">
@@ -76,6 +76,15 @@
                         </div>
 
                     </div>
+
+<div class="col-12 mobile-only mb-3">
+<ul class="list">
+            @foreach($categories as $category)
+                <li>{{$category->name}}</li>
+            @endforeach
+
+        </ul>
+</div>
 
                 </div>
 
