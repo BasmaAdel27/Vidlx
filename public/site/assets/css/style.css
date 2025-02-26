@@ -1478,7 +1478,8 @@ html[dir=rtl] .form-contain .form-group .show_hide_password.select-data::after {
 .form-contain .form-group .show_hide_password.select-data:hover::after {
   transform: rotate(180deg);
 }
-.form-contain .form-group .form-icon.select-data .form-control, .form-contain .form-group .form-icon.select-data .multi-select,
+.form-contain .form-group .form-icon.select-data .form-control,
+.form-contain .form-group .form-icon.select-data .multi-select,
 .form-contain .form-group .show_hide_password.select-data .form-control,
 .form-contain .form-group .show_hide_password.select-data .multi-select {
   -webkit-appearance: none !important;
@@ -1532,7 +1533,8 @@ html[dir=rtl] .form-contain .form-group .show_hide_password .icon {
 }
 .form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple,
 .form-contain .form-group .form-icon .select2-container--default .select2-selection--single,
-.form-contain .form-group .form-icon .form-control, .form-contain .form-group .form-icon .multi-select,
+.form-contain .form-group .form-icon .form-control,
+.form-contain .form-group .form-icon .multi-select,
 .form-contain .form-group .form-icon #Specialization,
 .form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple,
 .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single,
@@ -1558,7 +1560,8 @@ html[dir=rtl] .form-contain .form-group .show_hide_password .icon {
 }
 .form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple::placeholder,
 .form-contain .form-group .form-icon .select2-container--default .select2-selection--single::placeholder,
-.form-contain .form-group .form-icon .form-control::placeholder, .form-contain .form-group .form-icon .multi-select::placeholder,
+.form-contain .form-group .form-icon .form-control::placeholder,
+.form-contain .form-group .form-icon .multi-select::placeholder,
 .form-contain .form-group .form-icon #Specialization::placeholder,
 .form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple::placeholder,
 .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single::placeholder,
@@ -1572,7 +1575,8 @@ html[dir=rtl] .form-contain .form-group .show_hide_password .icon {
 }
 .form-contain .form-group .form-icon .select2-container--default.select2-container--focus .select2-selection--multiple:hover,
 .form-contain .form-group .form-icon .select2-container--default .select2-selection--single:hover,
-.form-contain .form-group .form-icon .form-control:hover, .form-contain .form-group .form-icon .multi-select:hover,
+.form-contain .form-group .form-icon .form-control:hover,
+.form-contain .form-group .form-icon .multi-select:hover,
 .form-contain .form-group .form-icon #Specialization:hover,
 .form-contain .form-group .show_hide_password .select2-container--default.select2-container--focus .select2-selection--multiple:hover,
 .form-contain .form-group .show_hide_password .select2-container--default .select2-selection--single:hover,
@@ -4438,6 +4442,28 @@ footer .contain .qr-contain img {
   .single-page {
     padding-top: 60px;
   }
+}
+
+.flex-image {
+  width: 100%;
+  display: flex;
+  align-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.flex-image a {
+  width: 100px;
+  display: block;
+  height: 100px;
+  border-radius: 10px;
+}
+.flex-image a img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 999px) {
