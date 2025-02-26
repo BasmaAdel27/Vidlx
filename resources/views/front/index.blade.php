@@ -593,7 +593,7 @@
                             });
                         } else {
                             gallery.append(`
-                        <div class="row empty">
+                        <div class="row empty w-100">
                             <div class="col-lg-6 col-12 mx-auto">
                                 <div class="empty-data">
                                     <img src="{{ asset('site/assets/images/icons/empty.svg') }}" loading="lazy" alt="" />

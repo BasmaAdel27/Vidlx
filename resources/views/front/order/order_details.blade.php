@@ -213,10 +213,14 @@
                                 <div class="data-contain between-data">
                                     <span class="name"> صور المنتج: </span>
 
+                                    <div class="flex-image">
+
+                                    
                                     @foreach($order->getMedia('product_file') as $image)
                                         <a href="{{$image->getUrl()}}" target="_blank" download><img
-                                                src="{{$image->getUrl()}}" style="width: 100px"></a>
+                                                src="{{$image->getUrl()}}"></a>
                                     @endforeach
+                                    </div>
                                 </div>
                             </div>
                             @if($order->getFirstMediaUrl('product_logo'))
