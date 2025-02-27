@@ -20,13 +20,6 @@
                                     class="icon"
                                     alt=""
                                 />
-
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    placeholder="ابحث عن صانع المحتوى"
-                                />
-
                                 <a
                                     href="#"
                                     type="button"
@@ -34,6 +27,11 @@
                                     data-toggle="modal"
                                     data-target="#filterModal"
                                 >
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        placeholder="ابحث عن صانع المحتوى"
+                                    />
                                     <img
                                         src="{{asset('site/assets/images/forms/setting.svg')}}"
                                         loading="lazy"
@@ -124,166 +122,166 @@
         aria-hidden="true"
     >
         <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">فلاتر البحث</h5>
-                <a
-                    href="#"
-                    class="close-popup"
-                    data-dismiss="modal"
-                    aria-label="Close"
-                >
-                    <span aria-hidden="true">&times;</span>
-                </a>
-            </div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">فلاتر البحث</h5>
+                    <a
+                        href="#"
+                        class="close-popup"
+                        data-dismiss="modal"
+                        aria-label="Close"
+                    >
+                        <span aria-hidden="true">&times;</span>
+                    </a>
+                </div>
 
-            <div class="modal-body">
-                <div class="contain">
-                    <form class="form-contain" method="get" action="{{route('creator.search')}}">
-                        <div class="form-group">
-                            <div class="form-icon">
-                                <img
-                                    src="{{  asset('site/assets/images/forms/search.svg') }}"
-                                    loading="lazy"
-                                    alt=""
-                                    class="icon"
-                                />
+                <div class="modal-body">
+                    <div class="contain">
+                        <form class="form-contain" method="get" action="{{route('creator.search')}}">
+                            <div class="form-group">
+                                <div class="form-icon">
+                                    <img
+                                        src="{{  asset('site/assets/images/forms/search.svg') }}"
+                                        loading="lazy"
+                                        alt=""
+                                        class="icon"
+                                    />
 
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    placeholder="ابحث عن صانع المحتوى"
-                                    name="name"
-                                />
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        placeholder="ابحث عن صانع المحتوى"
+                                        name="name"
+                                    />
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="form-group">
-                            <label for=""> السعر </label>
+                            <div class="form-group">
+                                <label for=""> السعر </label>
+
+                                <div class="row">
+                                    <div class="col-6 px-2">
+                                        <div class="form-icon">
+                                            <input
+                                                type="text"
+                                                class="form-control px-2"
+                                                placeholder="من"
+                                                name="priceMin"
+                                            />
+
+                                            <span class="data"> $ </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6 px-2">
+                                        <div class="form-icon">
+                                            <input
+                                                type="text"
+                                                class="form-control px-2"
+                                                placeholder="إلى"
+                                                name="price_max"
+                                            />
+
+                                            <span class="data"> $ </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for=""> التصنيف </label>
+
+                                <div class="form-icon select-data">
+                                    <select name="categories[]" class="form-control px-2" id="categorySelect" multiple>
+                                        <option value="all" {{ request('categories') == 'all' ? 'selected' : '' }}>الكل
+                                        </option>
+                                        @foreach($categories as $category)
+                                            <option
+                                                value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for=""> الجنس </label>
+
+                                <div class="form-icon select-data">
+                                    <select name="gender[]" class="form-control px-2" id="" multiple>
+
+                                        <option value="female">أنثى</option>
+                                        <option value="male">ذكر</option>
+                                    </select>
+                                </div>
+                            </div>
 
                             <div class="row">
-                                <div class="col-6 px-2">
-                                    <div class="form-icon">
-                                        <input
-                                            type="text"
-                                            class="form-control px-2"
-                                            placeholder="من"
-                                            name="priceMin"
-                                        />
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for=""> السن </label>
 
-                                        <span class="data"> $ </span>
-                                    </div>
-                                </div>
+                                        <div class="row">
+                                            <div class="col-6 px-2">
+                                                <div class="form-icon">
+                                                    <input
+                                                        type="text"
+                                                        class="form-control px-2"
+                                                        placeholder="من"
+                                                        name="ageFrom"
+                                                    />
+                                                </div>
+                                            </div>
 
-                                <div class="col-6 px-2">
-                                    <div class="form-icon">
-                                        <input
-                                            type="text"
-                                            class="form-control px-2"
-                                            placeholder="إلى"
-                                            name="price_max"
-                                        />
-
-                                        <span class="data"> $ </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for=""> التصنيف </label>
-
-                            <div class="form-icon select-data">
-                                <select name="categories[]" class="form-control px-2" id="categorySelect" multiple>
-                                    <option value="all" {{ request('categories') == 'all' ? 'selected' : '' }}>الكل
-                                    </option>
-                                    @foreach($categories as $category)
-                                        <option
-                                            value="{{ $category->id }}" {{ in_array($category->id, (array)request('categories', [])) ? 'selected' : '' }}>{{ $category->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for=""> الجنس </label>
-
-                            <div class="form-icon select-data">
-                                <select name="gender[]" class="form-control px-2" id="" multiple>
-
-                                    <option value="female">أنثى</option>
-                                    <option value="male">ذكر</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for=""> السن </label>
-
-                                    <div class="row">
-                                        <div class="col-6 px-2">
-                                            <div class="form-icon">
-                                                <input
-                                                    type="text"
-                                                    class="form-control px-2"
-                                                    placeholder="من"
-                                                    name="ageFrom"
-                                                />
+                                            <div class="col-6 px-2">
+                                                <div class="form-icon">
+                                                    <input
+                                                        type="text"
+                                                        class="form-control px-2"
+                                                        placeholder="الي"
+                                                        name="ageTo"
+                                                    />
+                                                </div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
 
-                                        <div class="col-6 px-2">
-                                            <div class="form-icon">
-                                                <input
-                                                    type="text"
-                                                    class="form-control px-2"
-                                                    placeholder="الي"
-                                                    name="ageTo"
-                                                />
-                                            </div>
+                                <div class="col-6 px-2">
+                                    <div class="form-group">
+                                        <label for=""> الدولة </label>
+
+                                        <div class="form-icon select-data">
+                                            <select name="country_id" class="form-control px-2" id="country_id">
+                                                <option selected disabled>إختر الدولة</option>
+                                                @foreach($countries as $country)
+                                                    <option value="{{$country->id}}">{{$country->name}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 px-2">
+                                    <div class="form-group">
+                                        <label for=""> المدينة </label>
+
+                                        <div class="form-icon select-data">
+                                            <select name="city_id" class="form-control px-2" id="city_id">
+                                                <option selected disabled>إختر المدينة</option>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="col-6 px-2">
-                                <div class="form-group">
-                                    <label for=""> الدولة </label>
-
-                                    <div class="form-icon select-data">
-                                        <select name="country_id" class="form-control px-2" id="country_id">
-                                            <option selected disabled>إختر الدولة</option>
-                                            @foreach($countries as $country)
-                                                <option value="{{$country->id}}">{{$country->name}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-6 px-2">
-                                <div class="form-group">
-                                    <label for=""> المدينة </label>
-
-                                    <div class="form-icon select-data">
-                                        <select name="city_id" class="form-control px-2" id="city_id">
-                                            <option selected disabled>إختر المدينة</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="custom-btn primary-btn w-100 mt-3">
+                            <button type="submit" class="custom-btn primary-btn w-100 mt-3">
                   <span>
                     عرض النتائج
                   </span>
-                        </button>
-                    </form>
+                            </button>
+                        </form>
+                    </div>
                 </div>
-            </div>
             </div>
         </div>
     </div>
