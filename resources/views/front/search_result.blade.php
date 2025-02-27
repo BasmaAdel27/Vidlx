@@ -11,7 +11,7 @@
                         </h1>
                     </div>
 
-                    <form action="{{route('creator.search')}}" method="get" class="form-contain">
+                    <form action="{{route('creator.search')}}" method="get" class="form-contain" id="searchForm">
                         <div class="form-group">
                             <div class="form-icon">
                                 <img
@@ -26,7 +26,7 @@
                                     class="form-control"
                                     placeholder="ابحث عن صانع المحتوى"
                                     name="name"
-                                    oninput="this.form.submit()"
+                                    id="searchInput"
                                 />
 
                                 <a
@@ -290,4 +290,19 @@
         </div>
     </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script>
+        let timeout;
+        const searchInput = document.getElementById('searchInput');
+        const searchForm = document.getElementById('searchForm');
+
+        searchInput.addEventListener('input', function () {
+            clearTimeout(timeout); // Clear the previous timeout
+            timeout = setTimeout(() => {
+                searchForm.submit(); // Submit the form after 500ms of inactivity
+            }, 500); // Adjust the delay as needed
+        });
+    </script>
 @endsection
