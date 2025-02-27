@@ -123,8 +123,7 @@
         id="filterModal"
         tabindex="-1"
         aria-labelledby="filterModalLabel"
-        aria-hidden="true"
-    >
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
@@ -289,7 +288,8 @@
             </div>
         </div>
     </div>
-    </div>
+
+
 @endsection
 
 @section('scripts')
