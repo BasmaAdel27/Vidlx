@@ -25,7 +25,7 @@
                                     type="text"
                                     class="form-control"
                                     placeholder="ابحث عن صانع المحتوى"
-                                    oninput="this.form.submit()"
+                                    onkeypress="if(event.key === 'Enter') this.form.submit();"
                                 />
 
                                 <a
