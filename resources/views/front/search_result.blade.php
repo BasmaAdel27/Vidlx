@@ -25,7 +25,7 @@
                                     type="text"
                                     class="form-control"
                                     placeholder="ابحث عن صانع المحتوى"
-                                    onkeypress="if(event.key === 'Enter') this.form.submit();"
+                                    onkeydown="if(event.key === 'Enter') { event.preventDefault(); this.form.submit(); }"
                                 />
 
                                 <a
