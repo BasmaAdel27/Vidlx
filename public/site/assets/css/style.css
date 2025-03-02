@@ -1224,15 +1224,15 @@ header .container::before {
 @media (max-width: 992px) {
   header .container::before {
     width: 100%;
-    height: 400px !important;
-    top: 50px;
+    height: 451px;
+    top: 0px;
   }
 }
 header .contain {
   width: 100%;
 }
 header .contain h1 {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 900;
   color: var(--secondary-color);
   margin: 0px;
@@ -1244,24 +1244,26 @@ header .contain h1 {
 }
 @media (max-width: 992px) {
   header .contain h1 {
-    font-size: 20px;
+    font-size: 15px;
   }
 }
 header .contain h1 span {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 900;
   color: var(--primary-color);
 }
 @media (max-width: 992px) {
   header .contain h1 span {
-    font-size: 20px;
+    font-size: 15px;
+    display: block;
+    margin-top: 10px;
   }
 }
 header .contain p {
   color: var(--gray-color);
   font-size: 15px;
   font-weight: 500;
-  margin: 60px 0px 50px;
+  margin: 30px 0px;
 }
 @media (max-width: 992px) {
   header .contain p {
