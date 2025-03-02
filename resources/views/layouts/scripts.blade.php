@@ -8,8 +8,8 @@
 
     tinymce.init({
         selector: '.editor, #editor', // Target elements with class .editor or ID #editor
-        plugins: 'advlist image media autolink code codesample directionality table wordcount quickbars link lists emoticons', // Add 'emoticons' plugin
-        toolbar: 'emoticons | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media | codesample code', // Add emoji button to the toolbar
+        plugins: 'advlist image media autolink code codesample directionality table wordcount quickbars link lists emoticons textcolor colorpicker contextmenu autolink', // Add 'emoticons' plugin
+        toolbar: 'emoticons | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media | codesample code| forecolor backcolor', // Add emoji button to the toolbar
         images_upload_url: "{{route('admin.upload.image',['_token' => csrf_token() ])}}&temp_file_selector=" + temp_file_selector,
         file_picker_types: 'file image media',
         image_caption: true,
@@ -20,6 +20,33 @@
         entity_encoding: "raw",
         verify_html: false,
         object_resizing: 'img',
+        textcolor_map: [
+            "000000", "Black",
+            "FFFFFF", "White",
+            "FFFF00", "Yellow",
+            "FF0000", "Red",
+            "00FF00", "Green",
+            "0000FF", "Blue",
+            "800080", "Purple",
+            "FFC0CB", "Pink",
+            "808080", "Gray",
+            "C0C0C0", "Silver",
+            "FFA500", "Orange",
+            "FFD700", "Gold",
+            "008000", "Green",
+            "000080", "Navy",
+            "800000", "Maroon",
+            "FF00FF", "Fuchsia",
+            "FFC0CB", "Pink",
+            "808080", "Gray",
+            "C0C0C0", "Silver",
+            "FFA500", "Orange",
+            "FFD700", "Gold",
+            "008000", "Green",
+            "000080", "Navy",
+            "800000", "Maroon",
+            "FF00FF", "Fuchsia",
+        ],
         emoticons_database: 'emojis', // Use the default emoji database
         emoticons_append: {
             custom_emojis: {
@@ -63,6 +90,7 @@
                     {code: '🍐', desc: 'Pear'},
                     {code: '🍑', desc: 'Peach'},
                     {code: '🍒', desc: 'Cherries'},
+                    {code: '🍓', desc: 'Strawberry'},
                 ]
             }
         }
