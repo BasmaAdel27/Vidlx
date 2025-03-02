@@ -1,6 +1,6 @@
 @auth
-    <script type="text/javascript" src="{{ asset('js/tinymce/tinymce.min.js') }}"></script>
-    <script type="text/javascript" src=" {{ asset('js/tinymce/ar.js) }}"></script>
+    <script type="text/javascript" src="/js/tinymce/tinymce.min.js"></script>
+    <script type="text/javascript" src="/js/tinymce/ar.js"></script>
 @endauth
 <script>
     @if(auth()->check())
