@@ -162,7 +162,6 @@
     </div>
 </nav>
 
-
 @yield('content')
 
 

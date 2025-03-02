@@ -237,7 +237,7 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         //gifts
         Route::resource('gifts', BackendGiftController::class)->except(['create', 'store', 'update', 'show']);
 
-        //galleries for vidlex
+        //galleries for Vidlx
         Route::resource('galleries', BackendGalleryController::class);
         Route::post('gallery/change_status', [BackendGalleryController::class, 'changeStatus'])->name('gallery.change_status');
 

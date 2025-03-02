@@ -5,7 +5,7 @@
         @php
             $breads = [
                 ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
-                ['url' => route('admin.galleries.index'), 'title' => 'معرض أعمال (vidlex)', 'isactive' => false],
+                ['url' => route('admin.galleries.index'), 'title' => 'معرض أعمال (Vidlx)', 'isactive' => false],
                 ['url' => '#', 'title' => 'تعديل', 'isactive' => true],
             ];
         @endphp
