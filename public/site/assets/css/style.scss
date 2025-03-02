@@ -450,7 +450,7 @@
     left: 0;
     z-index: 999;
     background-color: var(--secondary-color);
-    border-radius: 0px 0px 20px 20px;
+    // border-radius: 0px 0px 20px 20px;
     box-shadow: 0px 0px 20px rgba($color: #fff, $alpha: 0.1);
     transition: all 0.3s linear;
 
@@ -665,6 +665,10 @@
             }
 
             .custom-btn {
+
+                &.primary-btn {
+                    width: 150px !important;
+                }
                 .icon {
                     @media (min-width: 992px) {
                         display: none;
@@ -700,8 +704,8 @@ header {
 
     .message {
         width: 100%;
-        position: absolute;
-        top: 70px;
+        position: relative;
+        margin-top: 70px;
         left: 0;
         z-index: 99;
         padding: 20px 10px;
@@ -807,7 +811,7 @@ header {
             gap: 10px;
 
             .custom-btn {
-                width: 116px;
+                width: 145px;
             }
         }
     }

@@ -103,7 +103,7 @@
                         </a>
 
                         <a href="{{ route('register-type') }}" class="custom-btn primary-btn mobile-button">
-                            <span> انضم الينا الان </span>
+                            <span> أنشئ حسابك الآن  </span>
                         </a>
                     </div>
                 @endif

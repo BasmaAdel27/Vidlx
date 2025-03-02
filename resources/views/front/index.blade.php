@@ -43,7 +43,7 @@
                                     <div class="button-contain">
                                         <a href="{{ route('register-type') }}"
                                            class="custom-btn primary-btn">
-                                            <span> انضم إلينا الآن </span>
+                                            <span> أنشئ حسابك الآن  </span>
                                         </a>
                                     </div>
                                 @endguest
