@@ -928,7 +928,7 @@ input[type=number]::-webkit-outer-spin-button {
 
 .navbar {
   width: 100%;
-  padding: 28px 0px;
+  padding: 15px 0px;
   position: fixed;
   top: 0;
   left: 0;
@@ -999,7 +999,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 .navbar .contain .brand-name img {
   width: 180px;
-  height: 40px;
+  height: 30px;
   -o-object-fit: contain;
      object-fit: contain;
 }
@@ -1170,6 +1170,17 @@ header {
   width: 100%;
   position: relative;
   z-index: 9;
+}
+header .message {
+  width: 100%;
+  position: absolute;
+  top: 70px;
+  left: 0;
+  z-index: 99;
+  padding: 20px 10px;
+}
+header .message p {
+  margin: 0px;
 }
 header .container {
   padding-top: 200px;

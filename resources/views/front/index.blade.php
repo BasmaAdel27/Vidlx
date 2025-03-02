@@ -5,6 +5,12 @@
         @guest
 
             <header>
+                <div class="message" style="background-color: var(--primary-color);">
+                    <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
+                        هنا يوجد الرسالة
+                    </p>
+                </div>
+
                 <div class="container">
                     <div class="row">
                         <div class="col-lg-6 col-12">
@@ -242,7 +248,7 @@
                     <div class="heading">
                         <h1>
                             معرض أعمال
-                            <span> Vidlex </span>
+                            <span> Vidlx </span>
                         </h1>
                     </div>
 

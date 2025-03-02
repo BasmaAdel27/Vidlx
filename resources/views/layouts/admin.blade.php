@@ -508,7 +508,7 @@
                                 <span class="fal fa-list font-2"> </span>
                             </div>
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
-                                معرض أعمال (vidlex)
+                                معرض أعمال (Vidlx)
                             </div>
                         </div>
                     </a>

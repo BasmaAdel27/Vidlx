@@ -4,7 +4,7 @@
         <!-- breadcrumb -->
         <x-bread-crumb :breads="[
 			['url' => url('/admin') , 'title' => 'لوحة التحكم' , 'isactive' => false],
-			['url' => '#' , 'title' => 'معرض أعمال (vidlex)' , 'isactive' => true],
+			['url' => '#' , 'title' => 'معرض أعمال (Vidlx)' , 'isactive' => true],
 		]">
         </x-bread-crumb>
         <!-- /breadcrumb -->
@@ -12,7 +12,7 @@
             <div class="col-12 px-0">
                 <div class="col-12 p-0 row">
                     <div class="col-12 col-lg-4 py-3 px-3">
-                        <span class="fas fa-list"></span>	(vidlex) معرض أعمال
+                        <span class="fas fa-list"></span>	(Vidlx) معرض أعمال
                     </div>
                     <div class="col-12 col-lg-4 p-0">
                     </div>
