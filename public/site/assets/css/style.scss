@@ -450,7 +450,7 @@
     left: 0;
     z-index: 999;
     background-color: var(--secondary-color);
-    border-radius: 0px 0px 20px 20px;
+    // border-radius: 0px 0px 20px 20px;
     box-shadow: 0px 0px 20px rgba($color: #fff, $alpha: 0.1);
     transition: all 0.3s linear;
 
@@ -665,6 +665,9 @@
             }
 
             .custom-btn {
+                &.primary-btn {
+                    width: 150px !important;
+                }
                 .icon {
                     @media (min-width: 992px) {
                         display: none;
@@ -700,8 +703,8 @@ header {
 
     .message {
         width: 100%;
-        position: absolute;
-        top: 70px;
+        position: relative;
+        margin-top: 70px;
         left: 0;
         z-index: 99;
         padding: 20px 10px;
@@ -753,8 +756,8 @@ header {
 
             @include media() {
                 width: 100%;
-                height: 400px !important;
-                top: 50px;
+                height: 451px;
+                top: 0px;
             }
         }
     }
@@ -763,7 +766,7 @@ header {
         width: 100%;
 
         h1 {
-            font-size: 32px;
+            font-size: 24px;
             font-weight: 900;
             color: var(--secondary-color);
             margin: 0px;
@@ -773,16 +776,18 @@ header {
             }
 
             @include media() {
-                font-size: 20px;
+                font-size: 15px;
             }
 
             span {
-                font-size: 32px;
+                font-size: 24px;
                 font-weight: 900;
                 color: var(--primary-color);
 
                 @include media() {
-                    font-size: 20px;
+                font-size: 15px;
+                display: block;
+                margin-top: 10px;
                 }
             }
         }
@@ -791,7 +796,7 @@ header {
             color: var(--gray-color);
             font-size: 15px;
             font-weight: 500;
-            margin: 60px 0px 50px;
+            margin: 30px 0px;
 
             @include media() {
                 font-size: 14px;
@@ -807,7 +812,7 @@ header {
             gap: 10px;
 
             .custom-btn {
-                width: 116px;
+                width: 145px;
             }
         }
     }
