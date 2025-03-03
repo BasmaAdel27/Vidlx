@@ -193,8 +193,8 @@
 
                     Swal.fire({
                         icon: 'success',
-                        title: 'Payment Successful!',
-                        text: 'Your deposit has been added successfully.',
+                        title: 'تم الدفع بنجاح!',
+                        text: 'لقد تم إضافة إيداعك بنجاح.',
                     }).then(() => {
                         window.location = document.referrer;
                     });
@@ -205,8 +205,8 @@
                 // Display the error message to the user
                 Swal.fire({
                     icon: 'error',
-                    title: 'Payment Failed',
-                    text: err.message || 'Your payment could not be processed. Please try again.',
+                    title: 'فشل الدفع',
+                    text: err.message || 'لم يتم معالجة الدفع الخاص بك. يرجى المحاولة مرة أخرى.',
                 });
 
                 // Re-enable the submit button
