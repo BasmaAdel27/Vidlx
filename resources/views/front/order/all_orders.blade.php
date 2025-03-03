@@ -408,7 +408,7 @@
 
                                     <div class="flex-image">
 
-                                    
+
                                     @foreach($current_order->getMedia('product_file') as $image)
                                         <a href="{{$image->getUrl()}}" target="_blank" download><img
                                                 src="{{$image->getUrl()}}" ></a>
@@ -501,12 +501,12 @@
 
                     <div class="button-contain">
                         @if(isset($current_order))
-                            <a href="{{route('decline.order',$current_order->id)}}" class="custom-btn primary-btn">
+                            <a href="{{route('decline.order',$current_order->id)}}" class="custom-btn danger-btn">
                                 <span> إلغاء الطلب </span>
                             </a>
                         @endif
 
-                        <a href="#" data-dismiss="modal" class="custom-btn danger-btn">
+                        <a href="#" data-dismiss="modal" class="custom-btn primary-btn">
                             <span> الرجوع </span>
                         </a>
                     </div>

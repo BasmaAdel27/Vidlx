@@ -157,8 +157,8 @@
             // Optional: Confirm with the user before deleting the order
             Swal.fire({
                 icon: 'error',
-                title: 'Payment Failed',
-                text: 'Your payment could not be processed. The order will be deleted.',
+                title: 'فشل الدفع',
+                text: 'لم يتم معالجة الدفع الخاص بك. سيتم حذف الطلب.',
                 confirmButtonText: 'OK',
             }).then(async () => {
                 // Delete the order
@@ -179,8 +179,8 @@
 
             Swal.fire({
                 icon: 'success',
-                title: 'Payment Successful!',
-                text: 'Your payment was processed successfully.',
+                title: 'تم الدفع بنجاح!',
+                text: 'لقد تمت معالجة الدفع الخاص بك بنجاح.',
                 confirmButtonText: 'OK',
             });
             const updateResponse = await fetch('/payment/update-order-status', {

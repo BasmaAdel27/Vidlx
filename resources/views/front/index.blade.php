@@ -198,26 +198,17 @@
                                             للفيديو
                                         </p>
 
+                                            <?php
+                                                $categories = [];
+                                                if ($creator?->categories) {
+                                                    $categories = \App\Models\Category\Category::wherein('id', json_decode($creator->categories))->get();
+                                                }
+                                                ?>
                                         <ul class="list">
-                                            <li>
-                                                تجميل
-                                            </li>
+                                            @foreach($categories as $category)
+                                                <li>{{$category->name}}</li>
+                                            @endforeach
 
-                                            <li>
-                                                منتجات
-                                            </li>
-
-                                            <li>
-                                                مطاعم
-                                            </li>
-
-                                            <li>
-                                                منتجات
-                                            </li>
-
-                                            <li>
-                                                مطاعم
-                                            </li>
                                         </ul>
                                     </div>
                                 </div>

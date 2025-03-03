@@ -80,6 +80,8 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key' => 'WHATSAPP_CLIENT_ID', 'value' => ""]);
         \App\Models\Setting::create(['key' => 'WHATSAPP_TOKEN', 'value' => ""]);
 
+        \App\Models\Setting::create(['key' => 'intro_message', 'value' => ""]);
+
         //description for creator & user
         \App\Models\Setting::create(['key' => 'description_for_creator', 'value' => "Lorem ipsum dolor sit amet consectetur.
         Tortor vitae amet in quam viverra cursus arcu convallis vitae. Non senectus suspendisse feugiat etiam tempor donec elit.

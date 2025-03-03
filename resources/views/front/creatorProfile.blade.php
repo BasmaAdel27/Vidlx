@@ -58,6 +58,7 @@
 {{--                                    @endif--}}
                                 @endif
                                 @if(auth()->user()->hasRole('creator'))
+                                    @if(auth()->id() == $creator->user->id)
                                     <a href="{{ route('show.profile',$creator->user->id) }}"
                                        class="custom-btn dark-btn small-btn" style="padding: 25px;
                                             margin-bottom: 62px;width: 200px !important;">
@@ -65,6 +66,7 @@
                                              alt=""/>
                                         <span> تعديل الملف الشخصي </span>
                                     </a>
+                                        @endif
                                 @endif
                             @endguest
 
