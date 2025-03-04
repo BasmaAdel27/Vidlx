@@ -269,7 +269,7 @@
                                 </a>
                             </li>
                         @endif
-                        @if($settings['linkedin_link'])
+{{--                        @if($settings['linkedin_link'])--}}
                             <li>
                                 <a href="{{$settings['linkedin_link']}}">
                                     <img
