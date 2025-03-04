@@ -345,11 +345,11 @@
                     <ul class="links">
 
                         <li>
-                            <a href="tel:{{$settings['phone']}}">{{$settings['phone']}}  </a>
+                            <a href="https://api.whatsapp.com/send?phone={{$settings['phone']}}" target="_blank">{{$settings['phone']}}  </a>
                         </li>
 
                         <li>
-                            <a href="mailto:{{$settings['contact_email']}}"> {{$settings['contact_email']}} </a>
+                            <a href="mailto:{{$settings['contact_email']}}" target="_blank"> {{$settings['contact_email']}} </a>
                         </li>
                     </ul>
 
