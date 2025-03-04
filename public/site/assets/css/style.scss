@@ -610,6 +610,14 @@
                         }
                     }
                 }
+
+                &.mobile-only {
+                    display: none;
+
+                    @include media() {
+                        display: block !important;
+                    }
+                }
             }
         }
 
@@ -665,9 +673,10 @@
             }
 
             .custom-btn {
-                &.primary-btn {
-                    width: 150px !important;
-                }
+                width: fit-content !important;
+                padding: 8px 24px;
+                height: unset;
+
                 .icon {
                     @media (min-width: 992px) {
                         display: none;
@@ -675,11 +684,12 @@
                 }
 
                 @include media() {
-                    width: 45px;
-                    height: 45px;
+                    width: fit-content !important;
+                    padding: 8px 24px;
+                    height: unset;
 
                     span {
-                        display: none;
+                        font-size: 12px !important;
                     }
                 }
             }
@@ -688,10 +698,6 @@
         .mobile-button {
             width: 120px !important;
             height: 45px;
-
-            @include media() {
-                display: none;
-            }
         }
     }
 }
@@ -707,16 +713,26 @@ header {
         margin-top: 70px;
         left: 0;
         z-index: 99;
-        padding: 20px 10px;
+        padding: 23px 10px;
+
+        @include media() {
+            padding: 14px 5px;
+            margin-top: 65px;
+        }
 
         p {
             margin: 0px;
+
+            @include media() {
+                font-size: 10px !important;
+                line-height: 20px;
+            }
         }
     }
 
     .container {
-        padding-top: 200px;
-        padding-bottom: 100px;
+        padding-top: 80px;
+        padding-bottom: 80px;
         position: relative;
         z-index: 9;
 
@@ -767,7 +783,7 @@ header {
 
         h1 {
             font-size: 24px;
-            font-weight: 900;
+            font-weight: 700;
             color: var(--secondary-color);
             margin: 0px;
 
@@ -781,13 +797,13 @@ header {
 
             span {
                 font-size: 24px;
-                font-weight: 900;
+                font-weight: 700;
                 color: var(--primary-color);
 
                 @include media() {
-                font-size: 15px;
-                display: block;
-                margin-top: 10px;
+                    font-size: 15px;
+                    display: block;
+                    margin-top: 10px;
                 }
             }
         }
@@ -3561,7 +3577,7 @@ $hover-color: #d9d9d9;
 
     &.login-shape-mobilee {
         @include media() {
-            padding: 500px 0px 40px;
+            padding: 50px 0px 40px;
         }
     }
 
@@ -4080,6 +4096,13 @@ $hover-color: #d9d9d9;
             display: block;
         }
     }
+}
+
+@include media() {
+    #iti-0__dropdown-content {
+        margin: 0px !important;
+    }
+            
 }
 
 @import "media";

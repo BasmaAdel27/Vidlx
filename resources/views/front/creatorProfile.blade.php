@@ -29,8 +29,8 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-6 col-6 mb-3">
-                        <div class="button-contain">
+                    <div class="col-lg-6 col-6 mb-3" style="padding: 0px 0px 10px 4px">
+                        <div class="button-contain" style="gap: 4px;">
                             @guest
                                 <a href="{{ route('show.login') }}" class="custom-btn primary-btn small-btn">
                                     <img src="{{ asset('site/assets/images/icons/bag.svg') }}" loading="lazy" alt=""/>
@@ -60,10 +60,7 @@
                                 @if(auth()->user()->hasRole('creator'))
                                     @if(auth()->id() == $creator->user->id)
                                         <a href="{{ route('show.profile',$creator->user->id) }}"
-                                           class="custom-btn dark-btn small-btn" style="padding: 25px;
-                                            margin-bottom: 62px;width: 200px !important;">
-                                            <img src="{{ asset('site/assets/images/icons/user.svg') }}" loading="lazy"
-                                                 alt=""/>
+                                           class="custom-btn dark-btn small-btn">
                                             <span> تعديل الملف الشخصي </span>
                                         </a>
                                     @endif

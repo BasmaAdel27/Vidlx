@@ -87,6 +87,73 @@
                 <li class="nav-item">
                     <a href="#footer-section" class="nav-link"> الدعم الفنى </a>
                 </li>
+
+                <li class="nav-item mobile-only">
+                @guest
+                @if (Route::has('login'))
+                    <div class="buttons-contain">
+
+
+                        <a href="{{route('show.login')}}" class="custom-btn light-btn mobile-button">
+                            <span> تسجيل دخول </span>
+                        </a>
+
+                        <a href="{{ route('register-type') }}" class="custom-btn primary-btn mobile-button">
+                            <span> أنشئ حسابك الآن  </span>
+                        </a>
+                    </div>
+                @endif
+
+            @else
+                <div class="buttons-contain">
+                    @if(auth()->user()->type =='client')
+                        <a href="{{route('list.favorites')}}" class="icons">
+                            <img
+                                src="{{asset('site/assets/images/icons/heart.svg')}}"
+                                class="light-filter"
+                                loading="lazy"
+                                alt="المفضلة"
+                                title="المفضلة"
+                            />
+                        </a>
+                    @endif
+                    @if(auth()->user()->type == 'creator' || auth()->user()->type =='client')
+
+                        <a href="{{route('all.notifications')}}" class="notifications icons">
+                            <img
+                                src="{{asset('site/assets/images/icons/notification.svg')}}"
+                                loading="lazy"
+                                alt=""
+                            />
+
+                            <span> {{count(auth()->user()->unreadNotifications)}} </span>
+                        </a>
+
+                    @endif
+                    <a href="{{route('logout-site')}}" class="icons">
+                        <img
+                            src="{{asset('site/assets/images/icons/logout.svg')}}"
+                            loading="lazy"
+                            alt="تسجيل الخروج"
+                            title="تسجيل الخروج"
+                        />
+                    </a>
+
+
+                    @if(auth()->user()->hasRole('creator'))
+                        <a href="{{route('creator.profile',auth()->user()->creator->id)}}"
+                           class="custom-btn primary-btn">
+                            <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
+                        </a>
+                    @else
+                        <a href="{{route('show.profile',auth()->user()->id)}}" class="custom-btn primary-btn">
+                            <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
+                        </a>
+                    @endif
+                    @endguest
+                </li>
             </ul>
 
             <!--
@@ -109,7 +176,7 @@
                 @endif
 
             @else
-                <div class="buttons-contain">
+                <div class="buttons-contain mobile-none">
                     @if(auth()->user()->type =='client')
                         <a href="{{route('list.favorites')}}" class="icons">
                             <img
