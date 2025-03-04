@@ -28,7 +28,7 @@ class CreatorController extends Controller
         if ($creator?->categories) {
             $categories = Category::wherein('id', json_decode($creator->categories))->get();
         }
-        $filming_locations = FilmingLocation::wherein('id', json_decode($creator->filming_locations))->get();
+        $filming_locations = FilmingLocation::wherein('id', json_decode($creator?->filming_locations))->get();
         $videos = $creator->user->getmedia('videos');
         $orders = Order::where('creator_id', $creator->user->id)->where('status', 'completed')->where('add_video_to_creator', true)
             ->with('media')->get();
