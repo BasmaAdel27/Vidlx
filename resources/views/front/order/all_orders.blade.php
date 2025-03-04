@@ -501,7 +501,8 @@
 
                     <div class="button-contain">
                         @if(isset($current_order))
-                            <a href="{{route('decline.order',$current_order->id)}}" class="custom-btn danger-btn">
+                            <a href="{{route('decline.order',$current_order->id)}}" 
+                            class="custom-btn danger-btn">
                                 <span> إلغاء الطلب </span>
                             </a>
                         @endif

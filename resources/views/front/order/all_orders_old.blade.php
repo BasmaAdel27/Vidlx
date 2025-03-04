@@ -247,14 +247,15 @@
                             <p>هل انت متأكد من إلغاء هذا الطلب؟</p>
 
                             <div class="button-contain">
-                                <a href="#" data-dismiss="modal" class="custom-btn primary-btn">
-                                    <span> الرجوع </span>
-                                </a>
                                 @if(isset($current_order))
                                     <a href="{{route('decline.order',$current_order->id)}}" class="custom-btn danger-btn">
                                         <span> إلغاء الطلب </span>
                                     </a>
                                 @endif
+                                
+                                <a href="#" data-dismiss="modal" class="custom-btn primary-btn">
+                                    <span> الرجوع </span>
+                                </a>
                             </div>
                         </div>
                     </div>

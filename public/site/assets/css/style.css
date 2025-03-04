@@ -1085,6 +1085,14 @@ input[type=number]::-webkit-outer-spin-button {
 .navbar .contain .navbar-nav .nav-item .nav-link:hover::after, .navbar .contain .navbar-nav .nav-item .nav-link.active::after {
   transform: scaleX(1);
 }
+.navbar .contain .navbar-nav .nav-item.mobile-only {
+  display: none;
+}
+@media (max-width: 992px) {
+  .navbar .contain .navbar-nav .nav-item.mobile-only {
+    display: block !important;
+  }
+}
 .navbar .contain .buttons-contain {
   display: flex;
   align-content: center;
@@ -1097,27 +1105,21 @@ input[type=number]::-webkit-outer-spin-button {
   }
 }
 .navbar .contain .buttons-contain .icons {
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   background-color: #666b6e;
   border: 1px solid #666b6e;
   display: flex;
   align-items: center;
   align-content: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 50%;
   position: relative;
   z-index: 9;
 }
-@media (max-width: 992px) {
-  .navbar .contain .buttons-contain .icons {
-    width: 45px;
-    height: 45px;
-  }
-}
 .navbar .contain .buttons-contain .icons img {
-  width: 50%;
-  height: 50%;
+  width: 40%;
+  height: 40%;
   -o-object-fit: contain;
      object-fit: contain;
 }
@@ -1125,11 +1127,11 @@ input[type=number]::-webkit-outer-spin-button {
   filter: var(--light-filter);
 }
 .navbar .contain .buttons-contain .icons span {
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
   background-color: var(--blue-color);
   position: absolute;
-  top: 0;
+  top: -7px;
   right: 0;
   z-index: 9;
   display: flex;
@@ -1138,11 +1140,14 @@ input[type=number]::-webkit-outer-spin-button {
   justify-content: center;
   border-radius: 50%;
   color: var(--dark-color);
-  font-size: 15px;
+  font-size: 10px;
   font-weight: 500;
 }
-.navbar .contain .buttons-contain .custom-btn.primary-btn {
-  width: 150px !important;
+.navbar .contain .buttons-contain .custom-btn {
+  width: -moz-fit-content !important;
+  width: fit-content !important;
+  padding: 8px 24px;
+  height: unset;
 }
 @media (min-width: 992px) {
   .navbar .contain .buttons-contain .custom-btn .icon {
@@ -1151,21 +1156,18 @@ input[type=number]::-webkit-outer-spin-button {
 }
 @media (max-width: 992px) {
   .navbar .contain .buttons-contain .custom-btn {
-    width: 45px;
-    height: 45px;
+    width: -moz-fit-content !important;
+    width: fit-content !important;
+    padding: 8px 24px;
+    height: unset;
   }
   .navbar .contain .buttons-contain .custom-btn span {
-    display: none;
+    font-size: 12px !important;
   }
 }
 .navbar .contain .mobile-button {
   width: 120px !important;
   height: 45px;
-}
-@media (max-width: 992px) {
-  .navbar .contain .mobile-button {
-    display: none;
-  }
 }
 
 header {
@@ -1179,14 +1181,26 @@ header .message {
   margin-top: 70px;
   left: 0;
   z-index: 99;
-  padding: 20px 10px;
+  padding: 23px 10px;
+}
+@media (max-width: 992px) {
+  header .message {
+    padding: 14px 5px;
+    margin-top: 65px;
+  }
 }
 header .message p {
   margin: 0px;
 }
+@media (max-width: 992px) {
+  header .message p {
+    font-size: 10px !important;
+    line-height: 20px;
+  }
+}
 header .container {
-  padding-top: 200px;
-  padding-bottom: 100px;
+  padding-top: 80px;
+  padding-bottom: 80px;
   position: relative;
   z-index: 9;
 }
@@ -1233,7 +1247,7 @@ header .contain {
 }
 header .contain h1 {
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 700;
   color: var(--secondary-color);
   margin: 0px;
 }
@@ -1249,7 +1263,7 @@ header .contain h1 {
 }
 header .contain h1 span {
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 700;
   color: var(--primary-color);
 }
 @media (max-width: 992px) {
@@ -3968,7 +3982,7 @@ footer .contain .qr-contain img {
 }
 @media (max-width: 992px) {
   .login-page.login-shape-mobilee {
-    padding: 500px 0px 40px;
+    padding: 50px 0px 40px;
   }
 }
 @media (max-width: 992px) {
@@ -4481,6 +4495,11 @@ footer .contain .qr-contain img {
   display: block;
 }
 
+@media (max-width: 992px) {
+  #iti-0__dropdown-content {
+    margin: 0px !important;
+  }
+}
 @media (max-width: 999px) {
   .order-mobile-0 {
     order: 0;
