@@ -270,16 +270,16 @@
                             </li>
                         @endif
 {{--                        @if($settings['linkedin_link'])--}}
-                            <li>
-                                <a href="{{$settings['linkedin_link']}}">
-                                    <img
-                                        src="{{ asset('site/assets/images/footer/linked.svg') }}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
-                                </a>
-                            </li>
-                        @endif
+{{--                            <li>--}}
+{{--                                <a href="{{$settings['linkedin_link']}}">--}}
+{{--                                    <img--}}
+{{--                                        src="{{ asset('site/assets/images/footer/linked.svg') }}"--}}
+{{--                                        loading="lazy"--}}
+{{--                                        alt=""--}}
+{{--                                    />--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                        @endif--}}
                         {{--                        @if($settings['snap_link'])--}}
                         {{--                        <li>--}}
                         {{--                            <a href="{{$settings['snap_link']}}">--}}
