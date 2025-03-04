@@ -1105,27 +1105,21 @@ input[type=number]::-webkit-outer-spin-button {
   }
 }
 .navbar .contain .buttons-contain .icons {
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   background-color: #666b6e;
   border: 1px solid #666b6e;
   display: flex;
   align-items: center;
   align-content: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 50%;
   position: relative;
   z-index: 9;
 }
-@media (max-width: 992px) {
-  .navbar .contain .buttons-contain .icons {
-    width: 45px;
-    height: 45px;
-  }
-}
 .navbar .contain .buttons-contain .icons img {
-  width: 50%;
-  height: 50%;
+  width: 40%;
+  height: 40%;
   -o-object-fit: contain;
      object-fit: contain;
 }
@@ -1133,11 +1127,11 @@ input[type=number]::-webkit-outer-spin-button {
   filter: var(--light-filter);
 }
 .navbar .contain .buttons-contain .icons span {
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
   background-color: var(--blue-color);
   position: absolute;
-  top: 0;
+  top: -7px;
   right: 0;
   z-index: 9;
   display: flex;
@@ -1146,7 +1140,7 @@ input[type=number]::-webkit-outer-spin-button {
   justify-content: center;
   border-radius: 50%;
   color: var(--dark-color);
-  font-size: 15px;
+  font-size: 10px;
   font-weight: 500;
 }
 .navbar .contain .buttons-contain .custom-btn {

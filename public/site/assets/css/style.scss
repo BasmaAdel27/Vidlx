@@ -632,23 +632,18 @@
             }
 
             .icons {
-                width: 50px;
-                height: 50px;
+                width: 40px;
+                height: 40px;
                 background-color: #666b6e;
                 border: 1px solid #666b6e;
                 @include flexCenter();
-                border-radius: 10px;
+                border-radius: 50%;
                 position: relative;
                 z-index: 9;
 
-                @include media() {
-                    width: 45px;
-                    height: 45px;
-                }
-
                 img {
-                    width: 50%;
-                    height: 50%;
+                    width: 40%;
+                    height: 40%;
                     object-fit: contain;
 
                     &.light-filter {
@@ -657,17 +652,17 @@
                 }
 
                 span {
-                    width: 25px;
-                    height: 25px;
+                    width: 20px;
+                    height: 20px;
                     background-color: var(--blue-color);
                     position: absolute;
-                    top: 0;
+                    top: -7px;
                     right: 0;
                     z-index: 9;
                     @include flexCenter();
                     border-radius: 50%;
                     color: var(--dark-color);
-                    font-size: 15px;
+                    font-size: 10px;
                     font-weight: 500;
                 }
             }
