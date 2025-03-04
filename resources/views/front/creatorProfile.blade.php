@@ -36,10 +36,10 @@
                                     <img src="{{ asset('site/assets/images/icons/bag.svg') }}" loading="lazy" alt=""/>
                                     <span> طلب الخدمة </span>
                                 </a>
-{{--                                <a href="{{ route('show.login') }}" class="custom-btn dark-btn small-btn">--}}
-{{--                                    <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy" alt=""/>--}}
-{{--                                    <span> إرسال المنتج كهدية </span>--}}
-{{--                                </a>--}}
+                                {{--                                <a href="{{ route('show.login') }}" class="custom-btn dark-btn small-btn">--}}
+                                {{--                                    <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy" alt=""/>--}}
+                                {{--                                    <span> إرسال المنتج كهدية </span>--}}
+                                {{--                                </a>--}}
                             @else
                                 @if(auth()->user()->type == 'client')
                                     <a href="{{route('order.page',$creator->id)}}"
@@ -48,25 +48,25 @@
                                              alt=""/>
                                         <span> طلب الخدمة </span>
                                     </a>
-{{--                                    @if($creator->accept_gifts == true)--}}
-{{--                                        <a href="#" data-toggle="modal" data-target="#giftModal"--}}
-{{--                                           class="custom-btn dark-btn small-btn">--}}
-{{--                                            <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy"--}}
-{{--                                                 alt=""/>--}}
-{{--                                            <span> إرسال المنتج كهدية </span>--}}
-{{--                                        </a>--}}
-{{--                                    @endif--}}
+                                    {{--                                    @if($creator->accept_gifts == true)--}}
+                                    {{--                                        <a href="#" data-toggle="modal" data-target="#giftModal"--}}
+                                    {{--                                           class="custom-btn dark-btn small-btn">--}}
+                                    {{--                                            <img src="{{ asset('site/assets/images/icons/gift.svg') }}" loading="lazy"--}}
+                                    {{--                                                 alt=""/>--}}
+                                    {{--                                            <span> إرسال المنتج كهدية </span>--}}
+                                    {{--                                        </a>--}}
+                                    {{--                                    @endif--}}
                                 @endif
                                 @if(auth()->user()->hasRole('creator'))
                                     @if(auth()->id() == $creator->user->id)
-                                    <a href="{{ route('show.profile',$creator->user->id) }}"
-                                       class="custom-btn dark-btn small-btn" style="padding: 25px;
+                                        <a href="{{ route('show.profile',$creator->user->id) }}"
+                                           class="custom-btn dark-btn small-btn" style="padding: 25px;
                                             margin-bottom: 62px;width: 200px !important;">
-                                        <img src="{{ asset('site/assets/images/icons/user.svg') }}" loading="lazy"
-                                             alt=""/>
-                                        <span> تعديل الملف الشخصي </span>
-                                    </a>
-                                        @endif
+                                            <img src="{{ asset('site/assets/images/icons/user.svg') }}" loading="lazy"
+                                                 alt=""/>
+                                            <span> تعديل الملف الشخصي </span>
+                                        </a>
+                                    @endif
                                 @endif
                             @endguest
 
@@ -79,14 +79,14 @@
 
                     </div>
 
-<div class="col-12 mobile-only mb-3">
-<ul class="list">
-            @foreach($categories as $category)
-                <li>{{$category->name}}</li>
-            @endforeach
+                    <div class="col-12 mobile-only mb-3">
+                        <ul class="list">
+                            @foreach($categories as $category)
+                                <li>{{$category->name}}</li>
+                            @endforeach
 
-        </ul>
-</div>
+                        </ul>
+                    </div>
 
                 </div>
 
@@ -235,6 +235,12 @@
                                                     </video>
                                                 </div>
                                             </div>
+                                        @else
+                                            <div class="swiper-slide">
+                                                <div class="icon-img">
+                                                    لا يوجد اعمال حاليا
+                                                </div>
+                                            </div>
                                         @endif
                                     @endforeach
                                     @if($orders->isNotEmpty())
@@ -243,27 +249,34 @@
                                                 @if($order->hasMedia('product_video'))
                                                     @foreach($order->getMedia('product_video') as $order_video)
 
-                                                                @if($order_video)
-                                                                <div class="swiper-slide">
-                                                                    <div class="icon-img">
-                                                                        <video loading="lazy"
-                                                                               class="gallery-img"
-                                                                               alt="" controls>
-                                                                            <source
-                                                                                src="{{ $order_video->getUrl() }}" type="video/mp4"
-                                                                            >
-                                                                            Your browser does not support the video tag.
-                                                                        </video>
-                                                                    </div>
+                                                        @if($order_video)
+                                                            <div class="swiper-slide">
+                                                                <div class="icon-img">
+                                                                    <video loading="lazy"
+                                                                           class="gallery-img"
+                                                                           alt="" controls>
+                                                                        <source
+                                                                            src="{{ $order_video->getUrl() }}"
+                                                                            type="video/mp4"
+                                                                        >
+                                                                        Your browser does not support the video tag.
+                                                                    </video>
                                                                 </div>
-                                                                @endif
+                                                            </div>
+                                                        @endif
                                                     @endforeach
 
                                                 @endif
                                             @endif
                                         @endforeach
-                                    @endif
 
+                                    @else
+                                        <div class="swiper-slide">
+                                            <div class="icon-img">
+                                                لا يوجد اعمال حاليا
+                                            </div>
+                                        </div>
+                                    @endif
                                 </div>
 
                                 <div class="swiper-button-next"></div>
