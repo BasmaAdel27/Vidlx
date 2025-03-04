@@ -148,12 +148,12 @@
                         <a href="{{route('creator.profile',auth()->user()->creator->id)}}"
                            class="custom-btn primary-btn">
                             <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
-                            <span> {{auth()->user()->name}} </span>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
                         </a>
                     @else
                         <a href="{{route('show.profile',auth()->user()->id)}}" class="custom-btn primary-btn">
                             <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
-                            <span> {{auth()->user()->name}} </span>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
                         </a>
                     @endif
                     @endguest
@@ -175,7 +175,8 @@
                     </a>
 
                     <p>
-                      قم ببناء علامة تجارية يثق بها عملائك ويوصون بها لتحقيق اهدافك في المبيعات. أثبتت الدراسات أن 79٪ من العملاء يتشجعون على الشراء عندما يكون الفيديو مصنوع من قبل المؤثرين او صناع المحتوى الـ UGC.
+                        قم ببناء علامة تجارية يثق بها عملائك ويوصون بها لتحقيق اهدافك في المبيعات. أثبتت الدراسات أن 79٪
+                        من العملاء يتشجعون على الشراء عندما يكون الفيديو مصنوع من قبل المؤثرين او صناع المحتوى الـ UGC.
                     </p>
 
                     <ul class="socail">

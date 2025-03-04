@@ -163,7 +163,7 @@
 
                                                 <div class="form-icon">
                                                     <input
-                                                    
+
                                                         type="text"
                                                         class="form-control px-2"
                                                         id="nationality"
@@ -331,7 +331,7 @@
                                             <input
                                                 type="text"
                                                 class="form-control px-2"
-                                                placeholder="من"
+                                                placeholder="0.0"
                                                 name="price"
                                                 value="{{old('price')}}"
                                             />
@@ -341,8 +341,8 @@
                                             <?php
                                             $value=\App\Models\Setting::where('key','profit_ratio')->first();
                                             ?>
-                                        <p style="color: #868989; margin-top: 10px;"> 
-                                        عمولة الموقع هي   
+                                        <p style="color: #868989; margin-top: 10px;">
+                                        عمولة الموقع هي
                                         {{$value->value}} % </p>
 
                                         @error('price')
