@@ -85,7 +85,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#footer-section" class="nav-link"> الدعم الفنى </a>
+                    <a href="https://api.whatsapp.com/send?phone={{$settings['phone']}}" target="_blank" class="nav-link"> الدعم الفنى </a>
                 </li>
 
                 <li class="nav-item mobile-only">
