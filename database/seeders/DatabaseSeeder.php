@@ -15,17 +15,17 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             //TagSeeder::class,
-//            UsersSeeder::class,
+            UsersSeeder::class,
             SettingsSeeder::class,
-//            PagesSeeder::class,
+            PagesSeeder::class,
 ////            MenusSeeder::class,
-//            PermissionsSeeder::class,
+            PermissionsSeeder::class,
 ////            ContentSeeder::class,
-//            AttachSuperAdminPermissions::class,
-//            CountrySeeder::class,
-//            CitySeeder::class,
-//            CategorySeeder::class,
-//            FilmingLocationSeeder::class
+            AttachSuperAdminPermissions::class,
+            CountrySeeder::class,
+            CitySeeder::class,
+            CategorySeeder::class,
+            FilmingLocationSeeder::class
         ]);
     }
 }
