@@ -43,6 +43,7 @@ class BackendGalleryController extends Controller
 
     public function store(GalleryRequest $galleryRequest,Gallery $gallery)
     {
+
         $data=$galleryRequest->validated();
         $gallery->fill(Arr::except($data,['video','categories']))->save();
         if ($galleryRequest->hasFile('video')){
@@ -70,6 +71,12 @@ class BackendGalleryController extends Controller
         $data = $galleryRequest->validated();
         $gallery->fill(Arr::except($data, ['video', 'categories']))->save();
         if ($galleryRequest->hasFile('video')) {
+            $oldVideo = $gallery->getFirstMedia('galleries');
+
+            // Delete the old video if it exists
+            if ($oldVideo) {
+                $oldVideo->delete();
+            }
             $video = $gallery->addMedia($galleryRequest->file('video'))->toMediaCollection('galleries');
             $gallery->update(['avatar' => $video->id . '/' . $video->file_name]);
         }
@@ -83,6 +90,11 @@ class BackendGalleryController extends Controller
 
     public function destroy(Gallery $gallery)
     {
+        $oldVideo = $gallery->getFirstMedia('galleries');
+
+        if ($oldVideo) {
+            $oldVideo->delete();
+        }
         $gallery->delete();
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.galleries.index');
