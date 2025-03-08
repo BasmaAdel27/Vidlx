@@ -87,15 +87,11 @@
                 <li class="nav-item">
                     <a href="#footer-section" class="nav-link"> الدعم الفنى </a>
                 </li>
-            </ul>
 
-            <!--
-              if user is logged in well appear this div
-            -->
-
-            @guest
+                <li class="nav-item mobile-only">
+                @guest
                 @if (Route::has('login'))
-                    <div class="buttons-contain mobile-none">
+                    <div class="buttons-contain">
 
 
                         <a href="{{route('show.login')}}" class="custom-btn light-btn mobile-button">
@@ -148,12 +144,83 @@
                         <a href="{{route('creator.profile',auth()->user()->creator->id)}}"
                            class="custom-btn primary-btn">
                             <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
-                            <span> {{auth()->user()->name}} </span>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
                         </a>
                     @else
                         <a href="{{route('show.profile',auth()->user()->id)}}" class="custom-btn primary-btn">
                             <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
-                            <span> {{auth()->user()->name}} </span>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
+                        </a>
+                    @endif
+                    @endguest
+                </li>
+            </ul>
+
+            <!--
+              if user is logged in well appear this div
+            -->
+
+            @guest
+                @if (Route::has('login'))
+                    <div class="buttons-contain mobile-none">
+
+
+                        <a href="{{route('show.login')}}" class="custom-btn light-btn mobile-button">
+                            <span> تسجيل دخول </span>
+                        </a>
+
+                        <a href="{{ route('register-type') }}" class="custom-btn primary-btn mobile-button">
+                            <span> أنشئ حسابك الآن  </span>
+                        </a>
+                    </div>
+                @endif
+
+            @else
+                <div class="buttons-contain mobile-none">
+                    @if(auth()->user()->type =='client')
+                        <a href="{{route('list.favorites')}}" class="icons">
+                            <img
+                                src="{{asset('site/assets/images/icons/heart.svg')}}"
+                                class="light-filter"
+                                loading="lazy"
+                                alt="المفضلة"
+                                title="المفضلة"
+                            />
+                        </a>
+                    @endif
+                    @if(auth()->user()->type == 'creator' || auth()->user()->type =='client')
+
+                        <a href="{{route('all.notifications')}}" class="notifications icons">
+                            <img
+                                src="{{asset('site/assets/images/icons/notification.svg')}}"
+                                loading="lazy"
+                                alt=""
+                            />
+
+                            <span> {{count(auth()->user()->unreadNotifications)}} </span>
+                        </a>
+
+                    @endif
+                    <a href="{{route('logout-site')}}" class="icons">
+                        <img
+                            src="{{asset('site/assets/images/icons/logout.svg')}}"
+                            loading="lazy"
+                            alt="تسجيل الخروج"
+                            title="تسجيل الخروج"
+                        />
+                    </a>
+
+
+                    @if(auth()->user()->hasRole('creator'))
+                        <a href="{{route('creator.profile',auth()->user()->creator->id)}}"
+                           class="custom-btn primary-btn">
+                            <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
+                        </a>
+                    @else
+                        <a href="{{route('show.profile',auth()->user()->id)}}" class="custom-btn primary-btn">
+                            <img src="{{asset('site/assets/images/icons/user.svg')}}" loading="lazy" alt=""/>
+                            <span> {{ explode(" ", auth()->user()->name)[0] }} </span>
                         </a>
                     @endif
                     @endguest
@@ -175,7 +242,8 @@
                     </a>
 
                     <p>
-                      قم ببناء علامة تجارية يثق بها عملائك ويوصون بها لتحقيق اهدافك في المبيعات. أثبتت الدراسات أن 79٪ من العملاء يتشجعون على الشراء عندما يكون الفيديو مصنوع من قبل المؤثرين او صناع المحتوى الـ UGC.
+                        قم ببناء علامة تجارية يثق بها عملائك ويوصون بها لتحقيق اهدافك في المبيعات. أثبتت الدراسات أن 79٪
+                        من العملاء يتشجعون على الشراء عندما يكون الفيديو مصنوع من قبل المؤثرين او صناع المحتوى الـ UGC.
                     </p>
 
                     <ul class="socail">
@@ -201,17 +269,17 @@
                                 </a>
                             </li>
                         @endif
-                        @if($settings['linkedin_link'])
-                            <li>
-                                <a href="{{$settings['linkedin_link']}}">
-                                    <img
-                                        src="{{ asset('site/assets/images/footer/linked.svg') }}"
-                                        loading="lazy"
-                                        alt=""
-                                    />
-                                </a>
-                            </li>
-                        @endif
+{{--                        @if($settings['linkedin_link'])--}}
+{{--                            <li>--}}
+{{--                                <a href="{{$settings['linkedin_link']}}">--}}
+{{--                                    <img--}}
+{{--                                        src="{{ asset('site/assets/images/footer/linked.svg') }}"--}}
+{{--                                        loading="lazy"--}}
+{{--                                        alt=""--}}
+{{--                                    />--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
+{{--                        @endif--}}
                         {{--                        @if($settings['snap_link'])--}}
                         {{--                        <li>--}}
                         {{--                            <a href="{{$settings['snap_link']}}">--}}
@@ -277,11 +345,11 @@
                     <ul class="links">
 
                         <li>
-                            <a href="tel:{{$settings['phone']}}">{{$settings['phone']}}  </a>
+                            <a href="https://api.whatsapp.com/send?phone={{$settings['phone']}}" target="_blank">{{$settings['phone']}}  </a>
                         </li>
 
                         <li>
-                            <a href="mailto:{{$settings['contact_email']}}"> {{$settings['contact_email']}} </a>
+                            <a href="mailto:{{$settings['contact_email']}}" target="_blank"> {{$settings['contact_email']}} </a>
                         </li>
                     </ul>
 

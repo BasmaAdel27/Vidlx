@@ -18,18 +18,18 @@ class UserRegisterRequest extends FormRequest
     public function rules(): array
     {
 
-        $rules= [
-            'name' => ['required', 'string','min:2','max:20', 'regex:/^[a-zA-Z\s]+$/'],
-            'type'=>'required',
-            'phone'=>"required|unique:users,phone",
-            'email'=>"required|unique:users,email",
+        $rules = [
+            'name' => ['required', 'string', 'min:2', 'max:20', 'regex:/^[a-zA-Z\s]+$/'],
+            'type' => 'required',
+            'phone' => "required|unique:users,phone",
+            'email' => "required|email:rfc,dns|unique:users,email",
             'password' => [
                 'required',
                 'string',
                 'min:8', // Minimum length
                 'regex:/^[a-zA-Z0-9]+$/', // Only letters and numbers
             ],
-            ];
+        ];
         return $rules;
     }
 
