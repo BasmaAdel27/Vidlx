@@ -32,11 +32,17 @@
 <nav class="navbar">
     <div class="container">
         <div class="contain">
-            <div class="hamburger">
-                <span class="line"></span>
-                <span class="line"></span>
-                <span class="line"></span>
-            </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
 
             <a href="/" class="brand-name">
                 <img
@@ -87,6 +93,13 @@
                 <li class="nav-item">
                     <a href="https://api.whatsapp.com/send?phone={{$settings['phone']}}" class="nav-link"> الدعم الفنى </a>
                 </li>
+
+                <li class="nav-item">
+                        <a href="#"
+                           class="nav-link">
+                            المدونة
+                        </a>
+                    </li>
 
                 <li class="nav-item mobile-only">
                 @guest

@@ -478,46 +478,109 @@
         }
 
         .hamburger {
-            display: none;
-
-            @include media() {
-                display: block;
+            width: 30px;
+            height: 30px;
+            position: relative;
+            transition: 0.1s;
+            cursor: pointer;
+            display: block;
+      
+            @media (min-width: 992px) {
+              display: none;
             }
-
-            .line {
-                width: 30px;
-                height: 2px;
-                background: var(--primary-color);
-                display: block;
-                margin: 8px auto;
-                transition: all 0.3s ease-in-out;
+      
+            span {
+              width: 5px;
+              height: 5px;
+              background-color: var(--primary-color);
+              display: block;
+              border-radius: 50%;
+              position: absolute;
+      
+              &:nth-child(1) {
+                left: 0;
+                top: 0;
+              }
+      
+              &:nth-child(2) {
+                left: 12px;
+                top: 0;
+              }
+      
+              &:nth-child(3) {
+                right: 0;
+                top: 0;
+              }
+      
+              &:nth-child(4) {
+                left: 0;
+                top: 12px;
+              }
+      
+              &:nth-child(5) {
+                left: 12px;
+                top: 12px;
+              }
+      
+              &:nth-child(6) {
+                right: 0px;
+                top: 12px;
+              }
+      
+              &:nth-child(7) {
+                left: 0px;
+                bottom: 0px;
+              }
+      
+              &:nth-child(8) {
+                position: absolute;
+                left: 12px;
+                bottom: 0px;
+              }
+      
+              &:nth-child(9) {
+                right: 0px;
+                bottom: 0px;
+              }
+      
+              &:hover {
+                transform: scale(1.2);
+                transition: 350ms cubic-bezier(0.8, 0.5, 0.2, 1.4);
+              }
             }
-
+      
             &.active {
-                transition: all 0.3s ease-in-out;
-                transition-delay: 0.6s;
-                transform: rotate(45deg);
-
-                .line {
-                    &:nth-child(2) {
-                        width: 0px;
-                    }
-
-                    &:nth-child(1),
-                    &:nth-child(3) {
-                        transition-delay: 0.3s;
-                    }
-
-                    &:nth-child(1) {
-                        transform: translateY(6.5px);
-                    }
-
-                    &:nth-child(3) {
-                        transform: translateY(-15px) rotate(90deg);
-                    }
+              transform: rotate(180deg);
+              cursor: pointer;
+              transition: 0.2s cubic-bezier(0.8, 0.5, 0.2, 1.4);
+      
+              span {
+                border-radius: 50%;
+                transition-delay: 200ms;
+                transition: 0.5s cubic-bezier(0.8, 0.5, 0.2, 1.4);
+      
+                &:nth-child(2) {
+                  left: 6px;
+                  top: 6px;
                 }
+      
+                &:nth-child(4) {
+                  left: 6px;
+                  top: 18px;
+                }
+      
+                &:nth-child(6) {
+                  right: 6px;
+                  top: 6px;
+                }
+      
+                &:nth-child(8) {
+                  left: 18px;
+                  bottom: 6px;
+                }
+              }
             }
-        }
+          }
 
         .brand-name img {
             width: 180px;
@@ -549,8 +612,22 @@
                 gap: 0px;
                 transition: all 0.3s linear;
 
+                
+
                 &.active-nav {
                     right: 0px;
+
+                    .nav-item {
+                        opacity: 0;
+                        transform: translateY(10px);
+                        animation: fadeInSlide 0.5s ease-out forwards;
+            
+                        @for $i from 1 through 10 {
+                          &:nth-child(#{$i}) {
+                            animation-delay: #{$i * 0.1}s;
+                          }
+                        }
+                      }
                 }
             }
 
@@ -4092,6 +4169,164 @@ $hover-color: #d9d9d9;
         }
     }
 }
+
+.blogs {
+    .blog-box {
+      width: 100%;
+      position: relative;
+      z-index: 9;
+      overflow: hidden;
+      border-radius: 12px 12px 12px 40px;
+      box-shadow: 0px 12px 32px rgba($color: #7090B0, $alpha: 0.120), 0px -12px 32px rgba($color: #7090B0, $alpha: 0.120);
+      transition: all .3s linear;
+  
+      @include media() {
+        border-radius: 12px !important;
+      }
+      
+      .contain {
+        width: 100%;
+        padding: 24px 20px;
+  
+        @include media() {
+          padding: 15px 10px;
+        }
+  
+        .date {
+          width: fit-content;
+          padding: 12px;
+          background-color: #EBF1FF;
+          color: var(--primary-color);
+          font-size: 12px;
+          font-weight: 700;
+          border-radius: 60px;
+  
+          @include media() {
+            padding: 10px 12px;
+          }
+        }
+  
+        h2 {
+          color: var(--secondary-color);
+          font-size: 20px;
+          font-weight: 700;
+          margin: 16px 0px;
+          display: -webkit-box;
+          -webkit-line-clamp: 1; /* يحدد عدد الأسطر */
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+  
+          @include media() {
+            font-size: 17px;
+          }
+        }
+  
+        p {
+          display: -webkit-box;
+          -webkit-line-clamp: 2; /* يحدد عدد الأسطر */
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          font-size: 16px;
+          font-weight: 500;
+          margin-bottom: 16px;
+  
+          @include media() {
+            font-size: 14px;
+          }
+        }
+  
+        .see-more {
+          @include flexData();
+          gap: 10px;
+  
+          span {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+          }
+  
+          img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+          }
+        }
+      }
+  
+      .image-contain {
+        width: 100%;
+        height: 200px;
+        position: relative;
+        z-index: 9;
+        overflow: hidden;
+        border-radius: 12px;
+  
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+        }
+      }
+  
+      &:hover {
+        transform: translateY(-10px);
+  
+        h2 {
+          color: var(--primary-color);
+        }
+      }
+    }
+  }
+  
+  .single-blog {
+    .image-contain {
+      width: 100%;
+      height: 625px;
+      border-radius: 24px;
+      overflow: hidden;
+  
+      @include media() {
+        height: 165px;
+        border-radius: 16px;
+      }
+  
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  
+    .date {
+      width: fit-content;
+      padding: 12px;
+      background-color: #EBF1FF;
+      color: var(--primary-color);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 60px;
+      margin-top: 40px;
+  
+      @include media() {
+        padding: 10px 12px;
+        margin-top: 24px;
+      }
+    }
+  
+    h2 {
+      color: var(--secondary-color);
+      font-size: 36px;
+      font-weight: 900;
+      margin: 40px 0px;
+  
+      @include media() {
+        font-size: 24px;
+        margin: 24px 0px
+      }
+    }
+  }
 
 @include media() {
     #iti-0__dropdown-content {
