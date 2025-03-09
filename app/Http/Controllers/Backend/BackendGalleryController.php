@@ -48,7 +48,6 @@ class BackendGalleryController extends Controller
         $gallery->fill(Arr::except($data,['video','categories']))->save();
         if ($galleryRequest->hasFile('video')){
             $video= $gallery->addMedia($galleryRequest->file('video'))->toMediaCollection('galleries');
-            chmod($video->getPath(), 0644);
             $gallery->update(['video' => $video->id . '/' . $video->file_name]);
         }
 
@@ -79,7 +78,6 @@ class BackendGalleryController extends Controller
                 $oldVideo->delete();
             }
             $video = $gallery->addMedia($galleryRequest->file('video'))->toMediaCollection('galleries');
-            chmod($video->getPath(), 0644);
             $gallery->update(['avatar' => $video->id . '/' . $video->file_name]);
         }
 

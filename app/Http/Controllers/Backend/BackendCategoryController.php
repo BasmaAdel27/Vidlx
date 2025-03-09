@@ -70,7 +70,6 @@ class BackendCategoryController extends Controller
         if ($categoryRequest->hasFile('category_image')){
             $category->clearMediaCollection('category_image');
             $image = $category->addMedia($categoryRequest->file('category_image'))->toMediaCollection('category_image');
-            chmod($image->getPath(), 0644);
             $category->update(['category_image' => $image->id . '/' . $image->file_name]);
         }
         toastr()->success(__('utils/toastr.successful_process_message'));

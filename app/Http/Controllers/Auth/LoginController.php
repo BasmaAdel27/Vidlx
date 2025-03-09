@@ -166,7 +166,6 @@ class LoginController extends Controller
             $created_user->assignRole("user");
             if($user->user['picture']!=null){
                 $avatar = $created_user->addMediaFromUrl(strtok($user->user['picture'],'='))->toMediaCollection('avatar');
-                chmod($avatar->getPath(), 0644);
                 $created_user->update(['avatar'=>$avatar->id .'/'.$avatar->file_name]);
             }
             auth()->loginUsingId($created_user->id, true);
