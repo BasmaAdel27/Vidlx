@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class GalleryRequest extends FormRequest
 {
@@ -17,6 +18,7 @@ class GalleryRequest extends FormRequest
 
     public function rules(): array
     {
+
         $rules= [
             'is_active'=>'required',
             'categories'=>'required'
@@ -32,6 +34,7 @@ class GalleryRequest extends FormRequest
 
 
         }
+
 
         foreach (config('translatable.locales') as $locale) {
             $rules["$locale"]       = 'required|array';

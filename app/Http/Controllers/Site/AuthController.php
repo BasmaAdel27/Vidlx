@@ -26,10 +26,11 @@ class AuthController extends Controller
 {
     public function registerType()
     {
-        $description_creator=Setting::where('key','description_for_creator')->first();
-        $description_user=Setting::where('key','description_for_client')->first();
-        return view('front.auth.register-type',compact('description_creator','description_user'));
+        $description_creator = Setting::where('key', 'description_for_creator')->first();
+        $description_user = Setting::where('key', 'description_for_client')->first();
+        return view('front.auth.register-type', compact('description_creator', 'description_user'));
     }
+
     public function showRegisterUser()
     {
         return view('front.auth.register-user');
@@ -50,12 +51,16 @@ class AuthController extends Controller
             'otp' => random_int(100000, 999999),
         ]);
         session(['user_id' => $user->id]);
-         $name=$user->name;
-         $otp=$user->otp;
-         $email=$user->email;
-        Mail::to($email)->send(new OTPMail($otp,$name));
+        $name = $user->name;
+        $otp = $user->otp;
+        $email = $user->email;
         $phone = ltrim($user->phone, '+');
-        WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصة vidlx هو ' . $user->otp);
+        try {
+            Mail::to($email)->send(new OTPMail($otp, $name));
+            WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصة vidlx هو ' . $user->otp);
+        } catch (\Exception $e) {
+            //
+        }
         return redirect()->route('verification-code');
     }
 
@@ -117,11 +122,15 @@ class AuthController extends Controller
         $user->otp = random_int(100000, 999999);
         $user->save();
         $phone = ltrim($user->phone, '+');
-        $name=$user->name;
-        $otp=$user->otp;
-        $email=$user->email;
-        Mail::to($email)->send(new OTPMail($otp,$name));
-        WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصه vidlx هو ' . $user->otp);
+        $name = $user->name;
+        $otp = $user->otp;
+        $email = $user->email;
+        try {
+            Mail::to($email)->send(new OTPMail($otp, $name));
+            WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصه vidlx هو ' . $user->otp);
+        } catch (\Exception $e) {
+            //
+        }
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
     }
@@ -318,9 +327,6 @@ class AuthController extends Controller
 
         return redirect()->back()->with('error', 'لم يتم تعديل البريد الإلكتروني.');
     }
-
-
-
 
 
     public function logout(Request $request)
