@@ -45,6 +45,8 @@ use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PasswordResetController;
 use App\Http\Controllers\Site\PaymentController;
 use App\Http\Controllers\Site\WalletController;
+use App\Mail\TestMail;
+use App\Services\WhatsappService;
 use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
@@ -324,7 +326,11 @@ Route::get('test_whatsapp', function () {
 });
 
 Route::get('test_email', function () {
-    Mail::to('m.karem456@gmail.com')->send(new \App\Mail\TestMail);
+    Mail::to('m.karem456@gmail.com')->send(new TestMail);
+});
+
+Route::get('test_whatsapp', function () {
+    WhatsappService::sendMessage('0201010529966', 'مرحبا بك في منصة فيدلكس');
 });
 
 
