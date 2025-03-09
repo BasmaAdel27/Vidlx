@@ -330,7 +330,7 @@ Route::get('test_email', function () {
 });
 
 Route::get('test_whatsapp', function () {
-    WhatsappService::sendMessage('0201010529966', 'مرحبا بك في منصة فيدلكس');
+    WhatsappService::sendMessage('201010529966', 'مرحبا بك في منصة فيدلكس');
 });
 
 
