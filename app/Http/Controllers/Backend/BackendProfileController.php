@@ -36,6 +36,7 @@ class BackendProfileController extends Controller
         $user= User::where('id',auth()->id())->firstOrFail();
         if($request->avatar!=null){
             $avatar = $user->addMediaFromBase64($request->avatar)->toMediaCollection('avatar');
+            chmod($avatar->getPath(), 0644);
             $user->update(['avatar'=>$avatar->id .'/'.$avatar->file_name]);
         }
         $request->validate([
