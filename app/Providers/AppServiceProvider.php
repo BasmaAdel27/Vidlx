@@ -3,6 +3,10 @@
 namespace App\Providers;
 
 use App\Helpers\SettingsHelper;
+use App\Models\Contact;
+use App\Models\ContactReply;
+use App\Observers\ContactObserver;
+use App\Observers\ContactReplyObserver;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\Paginator;
@@ -35,9 +39,9 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        \App\Models\ContactReply::observe(\App\Observers\ContactReplyObserver::class);
-        \App\Models\Contact::observe(\App\Observers\ContactObserver::class);
-//        Media::observe(MediaObserver::class);
+        ContactReply::observe(ContactReplyObserver::class);
+        Contact::observe(ContactObserver::class);
+        Media::observe(MediaObserver::class);
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
