@@ -29,6 +29,5 @@ class MediaObserver
 
         // Ensure the correct permissions are set
         chmod($directory, 0755);
-        chmod($path, 0644); // Ensure file itself is readable
     }
 }
