@@ -8,12 +8,9 @@ class MediaObserver
 {
     public function creating(Media $media)
     {
-        $directory = dirname($media->getPath());
-
-        if (!file_exists($directory)) {
-            if (!mkdir($directory, 0755, true) && !is_dir($directory)) {
-                throw new \RuntimeException(sprintf('Directory "%s" was not created', $directory));
-            }
+        $path = $media->getPath(); // Ensure media path exists after creation
+        if ($path && !file_exists(dirname($path))) {
+            mkdir(dirname($path), 0755, true);
         }
     }
 }

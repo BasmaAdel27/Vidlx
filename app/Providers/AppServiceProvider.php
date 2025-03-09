@@ -37,7 +37,7 @@ class AppServiceProvider extends ServiceProvider
 
         \App\Models\ContactReply::observe(\App\Observers\ContactReplyObserver::class);
         \App\Models\Contact::observe(\App\Observers\ContactObserver::class);
-        Media::observe(MediaObserver::class);
+//        Media::observe(MediaObserver::class);
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
