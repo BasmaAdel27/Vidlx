@@ -278,7 +278,7 @@
                             الكل
                         </a>
                     </li>
-                    @foreach($categories as $category)
+                    @foreach($mainCats as $category)
                         <li class="nav-item" role="presentation">
                             <a
                                 class="nav-link category-link"
