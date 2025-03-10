@@ -85,7 +85,7 @@ class BackendProfileController extends Controller
                 'nullable',
                 'string',
                 'min:8', // Minimum length
-                'regex:/^[a-zA-Z0-9]+$/', // Only letters and numbers
+//                'regex:/^[a-zA-Z0-9]+$/', // Only letters and numbers
                 'confirmed,'
             ]
         ], [
