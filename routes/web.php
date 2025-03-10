@@ -285,6 +285,7 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::put('/update', [BackendProfileController::class, 'update'])->name('update');
         Route::put('/update-password', [BackendProfileController::class, 'update_password'])->name('update-password');
         Route::put('/update-email', [BackendProfileController::class, 'update_email'])->name('update-email');
+        Route::put('/update-social', [BackendProfileController::class, 'update_social'])->name('update-social');
     });
 
     Route::prefix('notifications')->name('notifications.')->group(function () {
