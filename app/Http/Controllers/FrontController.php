@@ -52,10 +52,13 @@ class FrontController extends Controller
     public function searchCreator(Request $request)
     {
         $creators = User::where('blocked', false)->where('type', 'creator')
-            ->where('step', 3)
+
             ->wherehas('roles', function ($q) {
                 $q->where('name', 'creator');
-            })->wherehas('creator')->filter()->paginate(15);
+            })->wherehas('creator', function ($q) {
+                $q->where('step', 3);
+            })
+            ->filter()->paginate(15);
         $categories = Category::with('translations')->where('status', true)->get();
         $countries = Country::with('translations')->wherehas('cities')->get();
 
