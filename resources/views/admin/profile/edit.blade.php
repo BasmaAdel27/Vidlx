@@ -103,7 +103,7 @@
                                         </div>
                                         <div class="col-12 pt-3">
                                             <input type="number" name="price" required min="1" class="form-control"
-                                                   value="{{auth()->user()->creator->price . ' $'}}" accept="image/*">
+                                                   value="{{auth()->user()->creator->price}}" accept="image/*">
                                                 <?php
                                                 $value = \App\Models\Setting::where('key', 'profit_ratio')->first();
                                                 ?>
@@ -240,147 +240,147 @@
                     </form>
                 </div>
 
-{{--                @if(auth()->user()->type =='creator')--}}
-{{--                    <div class="col-12 col-lg-6 my-2">--}}
-{{--                        <form method="POST" action="{{route('admin.profile.update-social')}}">--}}
-{{--                            @csrf--}}
-{{--                            @method("PUT")--}}
-{{--                            <div class="col-12 p-0 main-box shadow">--}}
-{{--                                <div class="col-12 px-0">--}}
-{{--                                    <div class="col-12 px-3 py-3">--}}
-{{--                                        <span class="fal fa-globe"></span> مواقع التواصل الإجتماعى--}}
-{{--                                    </div>--}}
-{{--                                    <div class="col-12 divider" style="min-height: 2px;"></div>--}}
-{{--                                </div>--}}
-{{--                                <div class="col-12 p-3">--}}
-{{--                                    <div class="col-12 p-2">--}}
-{{--                                        <div class="form-icon mb-2">--}}
-{{--                                            <img--}}
-{{--                                                    src="{{asset('site/assets/images/footer/insta.svg')}}"--}}
-{{--                                                    loading="lazy"--}}
-{{--                                                    class="icon"--}}
-{{--                                                    alt=""--}}
-{{--                                            />--}}
+                @if(auth()->user()->type =='creator')
+                    <div class="col-12 col-lg-6 my-2">
+                        <form method="POST" action="{{route('admin.profile.update-social')}}">
+                            @csrf
+                            @method("PUT")
+                            <div class="col-12 p-0 main-box shadow">
+                                <div class="col-12 px-0">
+                                    <div class="col-12 px-3 py-3">
+                                        <span class="fal fa-globe"></span> مواقع التواصل الإجتماعى
+                                    </div>
+                                    <div class="col-12 divider" style="min-height: 2px;"></div>
+                                </div>
+                                <div class="col-12 p-3">
+                                    <div class="col-12 p-2">
+                                        <div class="form-icon mb-2">
+                                            <img
+                                                    src="{{asset('site/assets/images/footer/insta.svg')}}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                            />
 
-{{--                                            <input--}}
-{{--                                                    type="text"--}}
-{{--                                                    class="form-control"--}}
-{{--                                                    placeholder="أدخل الرابط"--}}
-{{--                                                    name="instagram"--}}
-{{--                                                    value="{{auth()->user()->creator?->instagram}}"--}}
-{{--                                            />--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
+                                            <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل الرابط"
+                                                    name="instagram"
+                                                    value="{{auth()->user()->creator?->instagram}}"
+                                            />
+                                        </div>
+                                    </div>
 
-{{--                                    <div class="col-12 p-2">--}}
-{{--                                        <div class="form-icon mb-2">--}}
-{{--                                            <img--}}
-{{--                                                    src="{{asset('site/assets/images/footer/tiktok.svg')}}"--}}
-{{--                                                    loading="lazy"--}}
-{{--                                                    class="icon"--}}
-{{--                                                    alt=""--}}
-{{--                                            />--}}
+                                    <div class="col-12 p-2">
+                                        <div class="form-icon mb-2">
+                                            <img
+                                                    src="{{asset('site/assets/images/footer/tiktok.svg')}}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                            />
 
-{{--                                            <input--}}
-{{--                                                    type="text"--}}
-{{--                                                    class="form-control"--}}
-{{--                                                    placeholder="أدخل الرابط"--}}
-{{--                                                    name="tiktok"--}}
-{{--                                                    value="{{auth()->user()->creator?->tiktok}}"--}}
-{{--                                            />--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
+                                            <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل الرابط"
+                                                    name="tiktok"
+                                                    value="{{auth()->user()->creator?->tiktok}}"
+                                            />
+                                        </div>
+                                    </div>
 
-{{--                                    <div class="col-12 p-2">--}}
-{{--                                        <div class="form-icon mb-2">--}}
-{{--                                            <img--}}
-{{--                                                    src="{{asset('site/assets/images/footer/facebook.svg')}}"--}}
-{{--                                                    loading="lazy"--}}
-{{--                                                    class="icon"--}}
-{{--                                                    alt=""--}}
-{{--                                            />--}}
+                                    <div class="col-12 p-2">
+                                        <div class="form-icon mb-2">
+                                            <img
+                                                    src="{{asset('site/assets/images/footer/facebook.svg')}}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                            />
 
-{{--                                            <input--}}
-{{--                                                    type="text"--}}
-{{--                                                    class="form-control"--}}
-{{--                                                    placeholder="أدخل الرابط"--}}
-{{--                                                    name="facebook"--}}
-{{--                                                    value="{{auth()->user()->creator?->facebook}}"--}}
-{{--                                            />--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
+                                            <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل الرابط"
+                                                    name="facebook"
+                                                    value="{{auth()->user()->creator?->facebook}}"
+                                            />
+                                        </div>
+                                    </div>
 
-{{--                                    <div class="col-12 p-2">--}}
-{{--                                        <div class="form-icon mb-2">--}}
-{{--                                            <img--}}
-{{--                                                    src="{{asset('site/assets/images/footer/snap.svg')}}"--}}
-{{--                                                    loading="lazy"--}}
-{{--                                                    class="icon"--}}
-{{--                                                    alt=""--}}
-{{--                                            />--}}
+                                    <div class="col-12 p-2">
+                                        <div class="form-icon mb-2">
+                                            <img
+                                                    src="{{asset('site/assets/images/footer/snap.svg')}}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                            />
 
-{{--                                            <input--}}
-{{--                                                    type="text"--}}
-{{--                                                    class="form-control"--}}
-{{--                                                    placeholder="أدخل الرابط"--}}
-{{--                                                    name="snap"--}}
-{{--                                                    value="{{auth()->user()->creator?->snapchat}}"--}}
-{{--                                            />--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
+                                            <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل الرابط"
+                                                    name="snap"
+                                                    value="{{auth()->user()->creator?->snapchat}}"
+                                            />
+                                        </div>
+                                    </div>
 
-{{--                                    <div class="col-12 p-2">--}}
-{{--                                        <div class="form-icon mb-2">--}}
-{{--                                            <img--}}
-{{--                                                    src="{{asset('site/assets/images/footer/x.svg')}}"--}}
-{{--                                                    loading="lazy"--}}
-{{--                                                    class="icon"--}}
-{{--                                                    alt=""--}}
-{{--                                            />--}}
+                                    <div class="col-12 p-2">
+                                        <div class="form-icon mb-2">
+                                            <img
+                                                    src="{{asset('site/assets/images/footer/x.svg')}}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                            />
 
-{{--                                            <input--}}
-{{--                                                    type="text"--}}
-{{--                                                    class="form-control"--}}
-{{--                                                    placeholder="أدخل الرابط"--}}
-{{--                                                    name="twitter"--}}
-{{--                                                    value="{{auth()->user()->creator?->twitter}}"--}}
-{{--                                            />--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
+                                            <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل الرابط"
+                                                    name="twitter"
+                                                    value="{{auth()->user()->creator?->twitter}}"
+                                            />
+                                        </div>
+                                    </div>
 
-{{--                                    <div class="col-12 p-2">--}}
-{{--                                        <div class="form-icon mb-2">--}}
-{{--                                            <img--}}
-{{--                                                    src="{{asset('site/assets/images/footer/linked.svg')}}"--}}
-{{--                                                    loading="lazy"--}}
-{{--                                                    class="icon"--}}
-{{--                                                    alt=""--}}
-{{--                                            />--}}
+                                    <div class="col-12 p-2">
+                                        <div class="form-icon mb-2">
+                                            <img
+                                                    src="{{asset('site/assets/images/footer/linked.svg')}}"
+                                                    loading="lazy"
+                                                    class="icon"
+                                                    alt=""
+                                            />
 
-{{--                                            <input--}}
-{{--                                                    type="text"--}}
-{{--                                                    class="form-control"--}}
-{{--                                                    placeholder="أدخل الرابط"--}}
-{{--                                                    name="linkedin"--}}
-{{--                                                    value="{{auth()->user()->creator?->linkedin}}"--}}
-{{--                                            />--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-
-
-{{--                                    <div class="col-12 p-2">--}}
-{{--                                        <div class="col-12 pt-3">--}}
-{{--                                            <button class="btn btn-primary">تعديل</button>--}}
-
-{{--                                        </div>--}}
-{{--                                    </div>--}}
+                                            <input
+                                                    type="text"
+                                                    class="form-control"
+                                                    placeholder="أدخل الرابط"
+                                                    name="linkedin"
+                                                    value="{{auth()->user()->creator?->linkedin}}"
+                                            />
+                                        </div>
+                                    </div>
 
 
-{{--                                </div>--}}
-{{--                            </div>--}}
-{{--                        </form>--}}
-{{--                    </div>--}}
-{{--                @endif--}}
+                                    <div class="col-12 p-2">
+                                        <div class="col-12 pt-3">
+                                            <button class="btn btn-primary">تعديل</button>
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                @endif
 
             </div>
         </div>

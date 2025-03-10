@@ -200,7 +200,7 @@
                                                 class="form-control"
                                                 placeholder="السعر"
                                                 id="price"
-                                                value="{{$user->creator->price.'$'}}"
+                                                value="{{$user->creator->price}}"
                                                 name="price"
                                                 min="1"
                                             />
