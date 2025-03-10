@@ -240,7 +240,7 @@
                     </form>
                 </div>
 
-                @if(auth()->user()->type == 'creator')
+                @if(auth()->user()->hasRole('creator'))
                     <div class="col-12 col-lg-6 my-2">
                         <form method="POST" action="{{route('admin.profile.update-social')}}">
                             @csrf
