@@ -171,7 +171,7 @@ return [
 //            'plugins' => 'c,r,u,d',
             'notifications' => 'c,r,u,d',
 //            'error-reports' => "c,r,u,d",
-//            'articles' => 'c,r,u,d',
+            'articles' => 'c,r,u,d',
 //            'contacts' => 'c,r,u,d',
             'faqs' => 'c,r,u,d',
 //            'menu-links' => 'c,r,u,d',
