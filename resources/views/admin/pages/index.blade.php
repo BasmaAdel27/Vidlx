@@ -11,11 +11,11 @@
                     <div class="col-12 col-lg-4 p-0">
                     </div>
                     <div class="col-12 col-lg-4 p-2 text-lg-end">
-                        {{--					@can('pages-create')--}}
-                        {{--					<a href="{{route('admin.pages.create')}}">--}}
-                        {{--					<span class="btn btn-primary"><span class="fas fa-plus"></span> إضافة جديد</span>--}}
-                        {{--					</a>--}}
-                        {{--					@endcan--}}
+                        @can('pages-create')
+                            <a href="{{route('admin.pages.create')}}">
+                                <span class="btn btn-primary"><span class="fas fa-plus"></span> إضافة جديد</span>
+                            </a>
+                        @endcan
                     </div>
                 </div>
                 <div class="col-12 divider" style="min-height: 2px;"></div>
@@ -109,7 +109,7 @@
             </div>
             <div class="col-12 p-3">
                 {{$pages->appends(request()->query())->render()}}
-		</div>
-	</div>
-</div>
+            </div>
+        </div>
+    </div>
 @endsection
