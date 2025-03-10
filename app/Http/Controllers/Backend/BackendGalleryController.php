@@ -28,7 +28,7 @@ class BackendGalleryController extends Controller
                     $query->where('title', 'LIKE', '%' . $request->q . '%');
                 });
             }
-        })->orderBy('id', 'DESC')->paginate(10);
+        })->orderBy('id', 'DESC')->paginate();
 
         return view('admin.galleries.index', compact('galleries'));
     }
