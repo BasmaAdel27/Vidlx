@@ -323,7 +323,7 @@
                                                     type="text"
                                                     class="form-control"
                                                     placeholder="أدخل الرابط"
-                                                    name="snap"
+                                                    name="snapchat"
                                                     value="{{auth()->user()->creator?->snapchat}}"
                                             />
                                         </div>
