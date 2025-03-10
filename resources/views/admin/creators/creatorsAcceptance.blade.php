@@ -5,7 +5,7 @@
         @php
             $breads = [
                 ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
-                ['url' => '#', 'title' => 'طلبات قيول صناع المحتوى', 'isactive' => true],
+                ['url' => '#', 'title' => 'طلبات قبول صناع المحتوى', 'isactive' => true],
             ];
         @endphp
 
@@ -44,7 +44,7 @@
                             <th>البريد الالكتروني</th>
                             <th>الجوال</th>
                             <th>الدولة / المدينة</th>
-                            <th>الفيديو</th>
+                            <th>فيديو التقديم</th>
                             <th>الحالة</th>
                         </tr>
                         </thead>
@@ -58,76 +58,97 @@
                                 <td>{{$creator->country->name}} / {{$creator->city->name}}</td>
                                 <td>
                                     @if($creator->getFirstMediaUrl('videos'))
-                                    <a href="{{$creator->getFirstMediaUrl('videos')}}" download>
+                                        <a href="{{$creator->getFirstMediaUrl('videos')}}" download>
                                             <span class="btn  btn-primary btn-sm font-small mx-1">
                                                 تنزيل الفيديو
                                             </span>
-                                    </a>
+                                        </a>
+                                    @else
+                                        <span class="btn  btn-danger btn-sm font-small mx-1">
+                                                لا يوجد فيديو
+                                            </span>
                                     @endif
                                 </td>
                                 <td>
                                     @if($creator->creator->step=='2')
 
-                                        <form action="{{ route('admin.creators.accept', $creator->id) }}" method="POST" style="display: inline;">
+                                        <form action="{{ route('admin.creators.accept', $creator->id) }}" method="POST"
+                                              style="display: inline;">
                                             @csrf
-                                            <button type="submit" class="btn btn-outline-success btn-sm font-small mx-1">
+                                            <button type="submit"
+                                                    class="btn btn-outline-success btn-sm font-small mx-1">
                                                 قبول
                                             </button>
                                         </form>
 
-                                        <button type="button" class="btn btn-outline-danger btn-sm font-small mx-1" data-bs-toggle="modal" data-bs-target="#rejectModal-{{ $creator->id }}">
+                                        <button type="button" class="btn btn-outline-danger btn-sm font-small mx-1"
+                                                data-bs-toggle="modal" data-bs-target="#rejectModal-{{ $creator->id }}">
                                             رفض
                                         </button>
 
                                         <!-- Rejection Modal -->
-                                        <div class="modal fade" id="rejectModal-{{ $creator->id }}" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+                                        <div class="modal fade" id="rejectModal-{{ $creator->id }}" tabindex="-1"
+                                             aria-labelledby="rejectModalLabel" aria-hidden="true">
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
-                                                    <form action="{{ route('admin.creators.reject', $creator->id) }}" method="POST">
+                                                    <form action="{{ route('admin.creators.reject', $creator->id) }}"
+                                                          method="POST">
                                                         @csrf
                                                         <div class="modal-header">
                                                             <h5 class="modal-title" id="rejectModalLabel">سبب الرفض</h5>
-                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            <button type="button" class="btn-close"
+                                                                    data-bs-dismiss="modal" aria-label="Close"></button>
                                                         </div>
                                                         <div class="modal-body">
                                                             <!-- Rejection Reason Input -->
                                                             <div class="mb-3">
                                                                 <label for="reason" class="form-label">سبب الرفض</label>
-                                                                <textarea class="form-control" id="reason" name="reason_for_reject" rows="3" required></textarea>
+                                                                <textarea class="form-control" id="reason"
+                                                                          name="reason_for_reject" rows="3"
+                                                                          required></textarea>
                                                             </div>
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <button type="button" class="btn btn-outline-success" data-bs-dismiss="modal" style="margin: 20px 20px">إغلاق</button>
-                                                            <button type="submit" class="btn btn-outline-danger" >تأكيد الرفض</button>
+                                                            <button type="button" class="btn btn-outline-success"
+                                                                    data-bs-dismiss="modal" style="margin: 20px 20px">
+                                                                إغلاق
+                                                            </button>
+                                                            <button type="submit" class="btn btn-outline-danger">تأكيد
+                                                                الرفض
+                                                            </button>
                                                         </div>
                                                     </form>
                                                 </div>
                                             </div>
                                         </div>
 
-
-
                                     @else
                                         <!-- Display Status and Rejection Reason Link -->
                                         <span>تم الرفض/</span>
-                                        <a href="#" data-bs-toggle="modal" data-bs-target="#reasonModal-{{ $creator->id }}">
+                                        <a href="#" data-bs-toggle="modal"
+                                           data-bs-target="#reasonModal-{{ $creator->id }}">
                                             <span>سبب الرفض</span>
                                         </a>
 
                                         <!-- Modal for Rejection Reason -->
-                                        <div class="modal fade" id="reasonModal-{{ $creator->id }}" tabindex="-1" aria-labelledby="reasonModalLabel-{{ $creator->id }}" aria-hidden="true">
+                                        <div class="modal fade" id="reasonModal-{{ $creator->id }}" tabindex="-1"
+                                             aria-labelledby="reasonModalLabel-{{ $creator->id }}" aria-hidden="true">
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                        <h5 class="modal-title" id="reasonModalLabel-{{ $creator->id }}">سبب الرفض</h5>
-                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        <h5 class="modal-title"
+                                                            id="reasonModalLabel-{{ $creator->id }}">سبب الرفض</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                aria-label="Close"></button>
                                                     </div>
                                                     <div class="modal-body">
                                                         <!-- Display the rejection reason if available, otherwise show a default message -->
                                                         <p>{{ $creator->creator->reason_for_reject ?? 'لم يتم تقديم سبب للرفض.' }}</p>
                                                     </div>
                                                     <div class="modal-footer">
-                                                        <button type="button" class="btn btn-outline-success" data-bs-dismiss="modal" style="margin: 20px 20px;">إغلاق</button>
+                                                        <button type="button" class="btn btn-outline-success"
+                                                                data-bs-dismiss="modal" style="margin: 20px 20px;">إغلاق
+                                                        </button>
                                                     </div>
                                                 </div>
                                             </div>
