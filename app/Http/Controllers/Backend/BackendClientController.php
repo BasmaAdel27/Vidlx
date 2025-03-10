@@ -29,7 +29,7 @@ class BackendClientController extends Controller
                 $q->where('name', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
-        })->with(['roles'])->where('type', 'client')->orderBy('id', 'DESC')->paginate();
+        })->with(['roles'])->where('type', 'client')->orderBy('id', 'DESC')->paginate(10);
 
         return view('admin.clients.index', compact('clients'));
     }

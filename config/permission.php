@@ -173,7 +173,7 @@ return [
 //            'error-reports' => "c,r,u,d",
 //            'articles' => 'c,r,u,d',
 //            'contacts' => 'c,r,u,d',
-//            'faqs' => 'c,r,u,d',
+            'faqs' => 'c,r,u,d',
 //            'menu-links' => 'c,r,u,d',
 //            'menus' => 'c,r,u,d',
             'pages' => 'c,r,u,d',
@@ -185,21 +185,21 @@ return [
             'creators' => 'c,r,u,d',
             'orders' => 'r,d',
             'countries' => 'c,r,u,d',
-            'withdrawal_requests'=>'r,d',
-            'creator_wallets'=>'r',
-            'services'=>'c,r,u,d',
-            'categories'=>'c,r,u,d',
-            'filming_locations'=>'c,r,u,d',
-            'gifts'=>'r',
-            'galleries'=>'c,r,u,d',
-            'withdraw_request_users'=>'r,d'
+            'withdrawal_requests' => 'r,d',
+            'creator_wallets' => 'r',
+            'services' => 'c,r,u,d',
+            'categories' => 'c,r,u,d',
+            'filming_locations' => 'c,r,u,d',
+            'gifts' => 'r',
+            'galleries' => 'c,r,u,d',
+            'withdraw_request_users' => 'r,d'
         ],
         'editor' => [
             'orders' => 'r,u',
         ],
         'creator' => [
             'orders' => 'r,u',
-            'gifts'=>'r,u,d'
+            'gifts' => 'r,u,d'
         ],
     ],
 

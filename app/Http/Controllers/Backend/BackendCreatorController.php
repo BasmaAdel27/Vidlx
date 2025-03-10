@@ -46,7 +46,7 @@ class BackendCreatorController extends Controller
         })->with(['roles'])
             ->whereHas('creator', function ($query) use ($request) {
                 $query->where('step', '3');
-            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
+            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
 
         return view('admin.creators.index', compact('creators'));
     }
@@ -212,7 +212,7 @@ class BackendCreatorController extends Controller
     public function withdrawal_requests(Request $request){
         $requests=WithdrawRequestUser::where('user_id',auth()->id())->with('user')
             ->Where('id', 'LIKE', '%' . $request->q . '%')
-            ->orderBy('id', 'DESC')->paginate();
+            ->orderBy('id', 'DESC')->paginate(10);
         $creator_wallet=CreatorWallet::where('user_id',auth()->id())->first();
         $countries = include database_path('init_data/country.php');
 
@@ -257,7 +257,7 @@ class BackendCreatorController extends Controller
         })->with(['roles'])
             ->whereHas('creator', function ($query) use ($request) {
                 $query->whereIn('step',['2','4']);
-            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate();
+            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
         return view('admin.creators.creatorsAcceptance',compact('creators'));
 
     }

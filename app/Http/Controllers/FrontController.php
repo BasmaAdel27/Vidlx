@@ -39,9 +39,9 @@ class FrontController extends Controller
         $galleries = Gallery::where('is_active', true)->get();
         $categories = Category::with('translations')->where('status', true)->get();
         $countries = Country::with('translations')->wherehas('cities')->get();
+        $staticPages = Page::where('home', true)->get();
 
-
-        return view('front.index', compact('services', 'creators', 'galleries', 'categories', 'countries'));
+        return view('front.index', compact('services','staticPages', 'creators', 'galleries', 'categories', 'countries'));
     }
 
 

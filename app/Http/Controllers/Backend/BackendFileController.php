@@ -25,8 +25,8 @@ class BackendFileController extends Controller
                 $q->where('id',$request->id);
             if($request->user_id!=null)
                 $q->where('user_id',$request->user_id);
-            
-        })->orderBy('id','DESC')->paginate();
+
+        })->orderBy('id','DESC')->paginate(10);
         return view('admin.files.index',compact('files'));
     }
 

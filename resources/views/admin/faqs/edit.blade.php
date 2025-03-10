@@ -5,7 +5,7 @@
         <form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.faqs.update',$faq)}}">
             @csrf
             @method("PUT")
-            <div class="col-12 col-lg-8 p-0 main-box">
+            <div class="col-12 col-lg-12 p-0 main-box">
                 <div class="col-12 px-0">
                     <div class="col-12 px-3 py-3">
                         <span class="fas fa-info-circle"></span> تعديل مقال
@@ -14,7 +14,7 @@
                 </div>
                 <div class="col-12 p-3 row">
                     <div class="col-12"></div>
-                
+
                     <div class="col-12 col-lg-12 p-2">
                         <div class="col-12">
                             السؤال
@@ -42,7 +42,7 @@
                             </select>
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
             <div class="col-12 p-3">
