@@ -325,7 +325,7 @@
                                     aria-labelledby="profile-tab"
                                 >
                                     <div class="form-group">
-                                        <label for="price">سعر الفيديو من 30 ل 60 ثانيه </label>
+                                        <label for="price">سعر الفيديو</label>
 
                                         <div class="form-icon">
                                             <input
