@@ -9,7 +9,7 @@
                     <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
                         {!! $settings['intro_message'] !!}
                     </p>
-                </div> 
+                </div>
 
                 <div class="container">
                     <div class="row">
@@ -73,7 +73,7 @@
                                         <div class="box">
                                             <div class="image-contain">
                                                 <img
-                                                    src="{{$service->getServiceImage()}}"
+                                                    src="{{$service->getServiceImage('original')}}"
                                                     loading="lazy"
                                                     alt=""
                                                 />
