@@ -41,7 +41,11 @@ class AppServiceProvider extends ServiceProvider
 
         ContactReply::observe(ContactReplyObserver::class);
         Contact::observe(ContactObserver::class);
-//        Media::observe(MediaObserver::class);
+
+        $path = storage_path();
+        if (\File::isDirectory($path)) {
+            exec("chmod -R 0755 {$path}");
+        }
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
