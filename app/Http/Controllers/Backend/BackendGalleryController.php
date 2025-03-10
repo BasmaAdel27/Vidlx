@@ -30,7 +30,7 @@ class BackendGalleryController extends Controller
             }
         })->orderBy('id', 'DESC')->paginate();
 
-        return view('admin.galleries.index', compact('galleries'));
+        return view('admin.galleries.index', ['galleries' => optional($galleries)]);
     }
 
 
