@@ -69,7 +69,7 @@ class AuthController extends Controller
     {
         $user = User::find(session('user_id'));
         if (!$user) {
-            return redirect()->route('register-type');
+            return redirect()->route('register');
         }
         return view('front.auth.verification-code', compact('user'));
     }
@@ -107,7 +107,7 @@ class AuthController extends Controller
         $filming_locations = FilmingLocation::with('translations')->where('status', true)->get();
 
         if (!$user) {
-            return redirect()->route('register-type');
+            return redirect()->route('register');
         }
         return view('front.auth.register-additional', compact('user', 'filming_locations', 'countries', 'categories'));
     }
@@ -117,7 +117,7 @@ class AuthController extends Controller
     {
         $user = User::find(session('user_id'));
         if (!$user) {
-            return redirect()->route('register-type');
+            return redirect()->route('register');
         }
         $user->otp = random_int(100000, 999999);
         $user->save();
