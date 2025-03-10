@@ -25,8 +25,8 @@
 {{--                                        إختر مدة الفيديو 30 الى 60 ث / 60 الى 90 ث / .....--}}
 {{--                                    </option>--}}
                                     <option
-                                        value="30 الى 150 ث" selected>
-                                        30 الى 150 ث
+                                        value="30 الى 60 ث" selected>
+                                        30 الى 60 ث
                                     </option>
 {{--                                    <option--}}
 {{--                                        value="60 الى 90 ث" {{ old('video_duration') == '60 الى 90 ث' ? 'selected' : '' }}>--}}

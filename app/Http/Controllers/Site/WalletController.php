@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\WithdrawRequestUserRequest;
 use App\Models\CreatorWallet;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Models\UserWallet;
 use App\Models\WithdrawRequestUser;
 use Illuminate\Http\Request;
@@ -39,8 +40,10 @@ class WalletController extends Controller
             'amount' => 'required|numeric|min:10',
         ]);
 
+        $stripe_key = Setting::where('key', 'STRIPE_KEY')->first();
+        $stripe_secret = Setting::where('key', 'STRIPE_SECRET')->first();
         try {
-            Stripe::setApiKey(env('STRIPE_SECRET'));
+            Stripe::setApiKey($stripe_key);
 
             $paymentIntent = PaymentIntent::create([
                 'amount' => $request->amount * 100, // Convert to cents
