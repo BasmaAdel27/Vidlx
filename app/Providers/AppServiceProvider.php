@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
 
         ContactReply::observe(ContactReplyObserver::class);
         Contact::observe(ContactObserver::class);
-        Media::observe(MediaObserver::class);
+//        Media::observe(MediaObserver::class);
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
