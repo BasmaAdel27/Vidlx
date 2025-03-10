@@ -44,9 +44,10 @@ class BackendCreatorController extends Controller
                     ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
         })->with(['roles'])
-            ->whereHas('creator', function ($query) use ($request) {
-                $query->where('step', '3');
-            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
+//            ->whereHas('creator', function ($query) use ($request) {
+//                $query->where('step', '3');
+//            })
+            ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
 
         return view('admin.creators.index', compact('creators'));
     }
