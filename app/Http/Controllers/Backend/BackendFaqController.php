@@ -24,7 +24,7 @@ class BackendFaqController extends Controller
                 $q->where('id',$request->id);
             if($request->q!=null)
                 $q->where('question','LIKE','%'.$request->q.'%')->orWhere('answer','LIKE','%'.$request->q.'%');
-        })->orderBy('order','ASC')->orderBy('id','DESC')->paginate(10);
+        })->paginate(10);
         return view('admin.faqs.index',compact('faqs'));
     }
 
