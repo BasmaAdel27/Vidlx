@@ -15,10 +15,12 @@ class RejectCreator extends Mailable
 
     public $name;
     public $reason;
-    public function __construct($name,$reason)
+    public $declineCreator_message;
+    public function __construct($name,$reason,$declineCreator_message)
     {
         $this->name=$name;
         $this->reason=$reason;
+        $this->declineCreator_message=$declineCreator_message;
     }
 
 

@@ -15,10 +15,12 @@ class OTPMail extends Mailable
 
    public $otp ;
     public $name;
-    public function __construct($otp,$name)
+    public $msg;
+    public function __construct($otp,$name,$msg)
     {
         $this->otp = $otp;
         $this->name = $name;
+        $this->msg =$msg;
     }
 
     /**

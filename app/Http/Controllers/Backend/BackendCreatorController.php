@@ -14,6 +14,7 @@ use App\Models\CreatorWallet;
 use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gallery\Gallery;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
 use App\Models\WithdrawRequestUser;
@@ -301,10 +302,23 @@ class BackendCreatorController extends Controller
         }
         $email=$user->email;
         $name=$user->name;
-        Mail::to($email)->send(new AcceptCreator($name));
+        $acceptCreator_message=Setting::where('key','acceptCreator_message')->first();
+        try {
+            Mail::to($email)->send(new AcceptCreator($name,$acceptCreator_message));
+
+        }catch (\Exception $exception){
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
 
         $phone= ltrim($creator->user->phone, '+');
-        WhatsappService::sendMessage($phone,'تم قبول حسابك بنجاح , مرحبا بك في vidlx');
+        try {
+            WhatsappService::sendMessage($phone,$acceptCreator_message->value);
+
+        }catch (\Exception $exception){
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
@@ -324,14 +338,25 @@ class BackendCreatorController extends Controller
         $email=$creator->user->email;
         $name=$creator->user->name;
         $reason=$creator->reason_for_reject;
-        Mail::to($email)->send(new RejectCreator($name,$reason));
+        $declineCreator_message=Setting::where('key','declineCreator_message')->first();
+        try {
+            Mail::to($email)->send(new RejectCreator($name,$reason,$declineCreator_message));
+
+        }catch (\Exception $exception){
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
 
         $phone= ltrim($creator->user->phone, '+');
         $reason = $creator->reason_for_reject;
         $login_route = route('show.login');
+        try {
+            WhatsappService::sendMessage($phone, $declineCreator_message->value . $reason );
 
-        WhatsappService::sendMessage($phone, 'تم رفض حسابك لهذا السبب: ' . $reason .
-            ' برجاء تسجيل الدخول والمحاولة مرة اخرى');
+        }catch (\Exception $exception){
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');

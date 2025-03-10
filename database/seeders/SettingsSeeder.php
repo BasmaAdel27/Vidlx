@@ -90,7 +90,18 @@ class SettingsSeeder extends Seeder
         Tortor vitae amet in quam viverra cursus arcu convallis vitae. Non senectus suspendisse feugiat etiam tempor donec elit.
          Quisque est aliquet nisl nisl felis in nam lectus."]);
 
-
+       // notifications for whatsapp and email
+        \App\Models\Setting::create(['key' => 'otp_message', 'value' => "رمز التحقق الخاص بك لمنصة vidlx هو"]);
+        \App\Models\Setting::create(['key' => 'createOrder_user', 'value' => " برجاء الانتظار حتى يتم فحص الطلب والعمل عليه من صانع المحتوى"]);
+        \App\Models\Setting::create(['key' => 'createOrder_creator', 'value' => "قام بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب"]);
+        \App\Models\Setting::create(['key' => 'acceptOrder_message', 'value' => "جاري العمل على الطلب الخاص بك من صانع المحتوى "]);
+        \App\Models\Setting::create(['key' => 'declineOrder_message', 'value' => "تم رفض الطلب المقدم لصانع المحتوى "]);
+        \App\Models\Setting::create(['key' => 'cancelOrder_message', 'value' => "تم إالغاء الطلب المقدم من "]);
+        \App\Models\Setting::create(['key' => 'deliveredOrder_message', 'value' => "تم الانتهاء من الطلب الخاص بك من صانع المحتوى "]);
+        \App\Models\Setting::create(['key' => 'editorOrder_message', 'value' => " جاري العمل على تحسين الفيديو من قبل المصمم الخاص بصانع المحتوى "]);
+        \App\Models\Setting::create(['key' => 'editVideo_message', 'value' => "تم إرسال ملاحظات لتعديل الطلب الخاص بصاحب العلامه التجاريه"]);
+        \App\Models\Setting::create(['key' => 'acceptCreator_message', 'value' => "تم قبولك كصانع محتوى بنجاح. يمكنك تسجيل الدخول الآن "]);
+        \App\Models\Setting::create(['key' => 'declineCreator_message', 'value' => "نأسف لإبلاغك بأن طلبك كصانع محتوى قد تم رفضه. نرجو منك مراجعة الأسباب أدناه"]);
         /*$settings = \App\Models\Setting::count();
         if($settings==0)
             \App\Models\Setting::create([

@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
             UsersSeeder::class,
             SettingsSeeder::class,
             PagesSeeder::class,
-////            MenusSeeder::class,
+//            MenusSeeder::class,
             PermissionsSeeder::class,
 ////            ContentSeeder::class,
             AttachSuperAdminPermissions::class,

@@ -11,10 +11,12 @@ class DeliveredOrder extends Notification
 {
     use Queueable;
     private $order;
+    protected $deliveredOrder_message;
 
-    public function __construct($order)
+    public function __construct($order,$deliveredOrder_message)
     {
         $this->order = $order;
+        $this->deliveredOrder_message = $deliveredOrder_message;
     }
 
 
@@ -31,7 +33,7 @@ class DeliveredOrder extends Notification
             'user_id' => $this->order->user->id,
             'creator_id' => $this->order->creator->id,
             'amount' => $this->order->price,
-            'message' => 'تم الانتهاء من الطلب الخاص بك من صانع المحتوى'.$this->order->creator->name. ' برجاء المتابعه '
+            'message' => $this->deliveredOrder_message->value .$this->order->creator->name
         ];
 
     }

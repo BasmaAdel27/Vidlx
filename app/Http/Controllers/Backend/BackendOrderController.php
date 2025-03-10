@@ -95,26 +95,50 @@ class BackendOrderController extends Controller
         }
         // Save the updated order
         $order->save();
-         if ($order->status == 'creating'){
-             $user=User::find($order->user->id);
-             $user->notify(new OrderAtCreator($order));
-         }
+         if ($order->status == 'creating') {
+             $createOrder_message = Setting::where('key', 'createOrder_message')->first();
+             $acceptOrder_msg = $createOrder_message->value;
+             $user = User::find($order->user->id);
+             $user->notify(new OrderAtCreator($order, $acceptOrder_msg));
+             $phone = ltrim($user->phone, '+');
+             try {
+                 WhatsappService::sendMessage($phone, $order->creator->name . $acceptOrder_msg->value);
+
+             }catch (\Exception $exception){
+                 return redirect()->back()->with('error', 'حدث خطأ ما');
+
+             }
+             }
         elseif ($order->status == 'editing'){
 
-
             $phone= ltrim($order->user->phone, '+');
-            WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب من قبل صانع المحتوى '. $order->creator->name . ' وجاري العمل على تحسينه من قبل المصمم , منصه vidlx  ');
+            $editorOrder_message=Setting::where('key','editorOrder_message')->first();
+            try {
+                WhatsappService::sendMessage($phone, $editorOrder_message->value . $order->creator->name);
+
+            }catch (\Exception $exception){
+                return redirect()->back()->with('error', 'حدث خطأ ما');
+
+            }
 
             $user=User::find($order->user->id);
-            $user->notify(new OrderAtEditor($order));
+            $user->notify(new OrderAtEditor($order,$editorOrder_message));
 
         }elseif ($order->status == 'delivered'){
 
              $phone= ltrim($order->user->phone, '+');
-             WhatsappService::sendMessage($phone,'تم الانتهاء من الطلب الخاص بك المقدم من قبل منصة vidlx برجاء المتابعه ');
+             $deliveredOrder_message=Setting::where('key','deliveredOrder_message')->first();
+
+             try {
+                 WhatsappService::sendMessage($phone,$deliveredOrder_message->value);
+
+             }catch (\Exception $exception){
+                 return redirect()->back()->with('error', 'حدث خطأ ما');
+
+             }
 
              $user=User::find($order->user->id);
-             $user->notify(new DeliveredOrder($order));
+             $user->notify(new DeliveredOrder($order,$deliveredOrder_message));
         }
         // Flash success message
         toastr()->success(__('utils/toastr.successful_process_message'));
