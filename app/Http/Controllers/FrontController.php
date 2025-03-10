@@ -29,19 +29,16 @@ class FrontController extends Controller
     {
 
         $creators = Creator::whereHas('user', function ($query) use ($request) {
-
             $query->where('blocked', false)->where('type', 'creator');
-
         })->where('step', '3')->get();
-
         $services = Service::with('translations')->where('is_active', true)->get();
-
         $galleries = Gallery::where('is_active', true)->get();
         $categories = Category::with('translations')->where('status', true)->get();
+        $mainCats = Category::where('status', true)->get();
         $countries = Country::with('translations')->wherehas('cities')->get();
+        $staticPages = Page::where('home', true)->get();
 
-
-        return view('front.index', compact('services', 'creators', 'galleries', 'categories', 'countries'));
+        return view('front.index', compact('services', 'staticPages', 'creators', 'galleries', 'categories', 'countries','mainCats'));
     }
 
 
@@ -211,7 +208,7 @@ class FrontController extends Controller
         $creators = User::whereIn('id', $favorites)->paginate(10);
         $categories = Category::with('translations')->where('status', true)->get();
         $countries = Country::with('translations')->wherehas('cities')->get();
-        return view('front.favorite', compact('creators','categories','countries'));
+        return view('front.favorite', compact('creators', 'categories', 'countries'));
     }
 
 

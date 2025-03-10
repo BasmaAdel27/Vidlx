@@ -24,7 +24,7 @@ class BackendFaqController extends Controller
                 $q->where('id',$request->id);
             if($request->q!=null)
                 $q->where('question','LIKE','%'.$request->q.'%')->orWhere('answer','LIKE','%'.$request->q.'%');
-        })->orderBy('order','ASC')->orderBy('id','DESC')->paginate(100);
+        })->paginate(10);
         return view('admin.faqs.index',compact('faqs'));
     }
 
@@ -50,7 +50,7 @@ class BackendFaqController extends Controller
            'user_id'=>auth()->user()->id,
            'question'=>$request->question,
            'answer'=>$request->answer,
-           'is_featured'=>$request->is_featured, 
+           'is_featured'=>$request->is_featured,
         ]);
         toastr()->success(__('utils/toastr.process_success_message'), __('utils/toastr.successful_process_message'));
         return redirect()->route('admin.faqs.index');
@@ -64,7 +64,7 @@ class BackendFaqController extends Controller
      */
     public function show(Faq $faq)
     {
-        
+
     }
 
     /**
@@ -90,7 +90,7 @@ class BackendFaqController extends Controller
         $faq->update([
            'question'=>$request->question,
            'answer'=>$request->answer,
-           'is_featured'=>$request->is_featured, 
+           'is_featured'=>$request->is_featured,
         ]);
         toastr()->success(__('utils/toastr.process_success_message'), __('utils/toastr.successful_process_message'));
         return redirect()->route('admin.faqs.index');

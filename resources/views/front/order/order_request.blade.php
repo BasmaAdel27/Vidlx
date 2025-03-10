@@ -21,21 +21,21 @@
 
                             <div class="form-icon select-data">
                                 <select name="video_duration" class="form-control px-2" id="">
-                                    <option value="" {{ old('video_duration') == '' ? 'selected' : '' }}>
-                                        إختر مدة الفيديو 30 الى 60 ث / 60 الى 90 ث / .....
-                                    </option>
+{{--                                    <option value="" {{ old('video_duration') == '' ? 'selected' : '' }}>--}}
+{{--                                        إختر مدة الفيديو 30 الى 60 ث / 60 الى 90 ث / .....--}}
+{{--                                    </option>--}}
                                     <option
-                                        value="30 الى 60 ث" {{ old('video_duration') == '30 الى 60 ث' ? 'selected' : '' }}>
-                                        30 الى 60 ث
+                                        value="30 الى 150 ث" selected>
+                                        30 الى 150 ث
                                     </option>
-                                    <option
-                                        value="60 الى 90 ث" {{ old('video_duration') == '60 الى 90 ث' ? 'selected' : '' }}>
-                                        60 الى 90 ث
-                                    </option>
-                                    <option
-                                        value="90 الى 120 ث" {{ old('video_duration') == '90 الى 120 ث' ? 'selected' : '' }}>
-                                        90 الى 120 ث
-                                    </option>
+{{--                                    <option--}}
+{{--                                        value="60 الى 90 ث" {{ old('video_duration') == '60 الى 90 ث' ? 'selected' : '' }}>--}}
+{{--                                        60 الى 90 ث--}}
+{{--                                    </option>--}}
+{{--                                    <option--}}
+{{--                                        value="90 الى 120 ث" {{ old('video_duration') == '90 الى 120 ث' ? 'selected' : '' }}>--}}
+{{--                                        90 الى 120 ث--}}
+{{--                                    </option>--}}
                                 </select>
                             </div>
                         </div>
@@ -49,16 +49,16 @@
 
                             <div class="form-icon select-data">
                                 <select name="video_type" class="form-control px-2" id="">
-                                    <option value="" {{ old('video_type') == '' ? 'selected' : '' }}>
-                                        إعلانى / ugc / تجربة منتج صادقه .....
+                                    <option value="" disabled selected>
+                                        اختر نوع الفيديو
                                     </option>
                                     <option value="إعلانى" {{ old('video_type') == 'إعلانى' ? 'selected' : '' }}>
                                         إعلانى
                                     </option>
                                     <option value="ugc" {{ old('video_type') == 'ugc' ? 'selected' : '' }}>ugc</option>
                                     <option
-                                        value="تجربة منتج صادقه" {{ old('video_type') == 'تجربة منتج صادقه' ? 'selected' : '' }}>
-                                        تجربة منتج صادقه
+                                        value="تجربة منتج صادقة" {{ old('video_type') == 'تجربة منتج صادقة' ? 'selected' : '' }}>
+                                        تجربة منتج صادقة
                                     </option>
                                 </select>
                             </div>

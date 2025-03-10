@@ -27,7 +27,7 @@ class UserRegisterRequest extends FormRequest
                 'required',
                 'string',
                 'min:8', // Minimum length
-                'regex:/^[a-zA-Z0-9]+$/', // Only letters and numbers
+//                'regex:/^[a-zA-Z0-9]+$/', // Only letters and numbers
             ],
         ];
         return $rules;

@@ -274,7 +274,7 @@ class AuthController extends Controller
         ]);
         if ($request->hasFile('video')) {
             $tempPath = $request->file('video')->store('temp_files');
-            $video = $user->addMedia(storage_path('app/' . $tempPath))->toMediaCollection('videos');
+            $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
             $creator->update(['video' => $video->id . '/' . $video->file_name]);
 
         }

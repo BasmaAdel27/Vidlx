@@ -325,7 +325,7 @@
                                     aria-labelledby="profile-tab"
                                 >
                                     <div class="form-group">
-                                        <label for="price">سعر الفيديو من 30 ل 60 ثانيه </label>
+                                        <label for="price">سعر الفيديو</label>
 
                                         <div class="form-icon">
                                             <input
@@ -598,7 +598,7 @@
 
                                         <ul class="list">
                                             <li>فيديو احترافى</li>
-                                            <li>جودة عاليه</li>
+                                            <li>جودة عالية</li>
                                             <li>الخلفية : غير محدد من اختيارك </li>
                                             <li>مدة الفيديو تتراوح بين 60 الى 120 ثانيه</li>
                                             <li>أبعاد الفيديو : فيديو طولي ( ستوري )</li>
@@ -609,31 +609,10 @@
                                         <div class="col-lg-6 col-12">
                                             <div class="form-group">
                                                 <label for="">فيديو إختبارى</label>
+                                                <span>  الحد الأعلى المسموح لمساحة للفيديو هي 500 ميجا</span>
 
-{{--                                                <div--}}
-{{--                                                    class="upload-box text-center"--}}
-{{--                                                    id="logo-upload-box"--}}
-{{--                                                >--}}
-{{--                                                    <input--}}
-{{--                                                        type="file"--}}
-{{--                                                        id="logo-upload"--}}
-{{--                                                        accept="video/*"--}}
-{{--                                                        hidden--}}
-{{--                                                        name="video"--}}
-{{--                                                    />--}}
-{{--                                                    <label for="logo-upload" class="upload-label">--}}
-{{--                                                        <img--}}
-{{--                                                            src="{{asset('site/assets/images/icons/upload-icon.svg')}}"--}}
-{{--                                                            alt="Upload Icon"--}}
-{{--                                                        />--}}
-{{--                                                        <p>تحميل الفيديو</p>--}}
-{{--                                                    </label>--}}
-{{--                                                </div>--}}
-
-                                                <div
-                                                    class="upload-box text-center"
-                                                    id="logo-upload-box"
-                                                >
+                                                <div class="upload-box text-center"
+                                                    id="logo-upload-box">
                                                     <input
                                                         type="file"
                                                         id="logo-upload"

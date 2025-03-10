@@ -15,7 +15,7 @@
 		<form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.users.store')}}">
 		@csrf
 
-		<div class="col-12 col-lg-8 p-0 main-box">
+		<div class="col-12 col-lg-12 p-0 main-box">
 			<div class="col-12 px-0">
 				<div class="col-12 px-3 py-3">
 				 	<span class="fas fa-info-circle"></span>	إضافة جديد

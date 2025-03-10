@@ -27,28 +27,17 @@ class BackendArticleController extends Controller
                 $q->where('id',$request->id);
             if($request->q!=null)
                 $q->where('title','LIKE','%'.$request->q.'%')->orWhere('description','LIKE','%'.$request->q.'%');
-        })->orderBy('id','DESC')->paginate();
+        })->orderBy('id','DESC')->paginate(10);
         return view('admin.articles.index',compact('articles'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function create()
     {
-        $tags = Tag::get();
-        $categories= Category::orderBy('id','DESC')->get();
-        return view('admin.articles.create',compact('categories','tags'));
+        return view('admin.articles.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(Request $request)
     {
         $request->merge([
@@ -56,8 +45,6 @@ class BackendArticleController extends Controller
         ]);
         $request->validate([
             'slug'=>"required|max:190|unique:articles,slug",
-            'category_id'=>"required|array",
-            'category_id.*'=>"required|exists:categories,id",
             'is_featured'=>"required|in:0,1",
             'title'=>"required|max:190",
             'description'=>"nullable|max:100000",
@@ -71,8 +58,7 @@ class BackendArticleController extends Controller
             "description"=>$request->description,
             "meta_description"=>$request->meta_description,
         ]);
-        $article->categories()->sync($request->category_id);
-        $article->tags()->sync($request->tag_id);
+
         \MainHelper::move_media_to_model_by_id($request->temp_file_selector,$article,"description");
         if($request->hasFile('main_image')){
             $main_image = $article->addMedia($request->main_image)->toMediaCollection('image');
@@ -82,37 +68,17 @@ class BackendArticleController extends Controller
         return redirect()->route('admin.articles.index');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Article  $article
-     * @return \Illuminate\Http\Response
-     */
+
     public function show(Article $article)
     {
-
+//
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Article  $article
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Article $article)
     {
-        $tags = Tag::get();
-        $categories= Category::orderBy('id','DESC')->get();
-        return view('admin.articles.edit',compact('article','categories','tags'));
+        return view('admin.articles.edit',compact('article'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Article  $article
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, Article $article)
     {
         $request->merge([
@@ -121,8 +87,6 @@ class BackendArticleController extends Controller
 
         $request->validate([
             'slug'=>"required|max:190|unique:articles,slug,".$article->id,
-            'category_id'=>"required|array",
-            'category_id.*'=>"required|exists:categories,id",
             'is_featured'=>"required|in:0,1",
             'title'=>"required|max:190",
             'description'=>"nullable|max:100000",
@@ -136,8 +100,7 @@ class BackendArticleController extends Controller
             "description"=>$request->description,
             "meta_description"=>$request->meta_description,
         ]);
-        $article->categories()->sync($request->category_id);
-        $article->tags()->sync($request->tag_id);
+
         \MainHelper::move_media_to_model_by_id($request->temp_file_selector,$article,"description");
         if($request->hasFile('main_image')){
             $main_image = $article->addMedia($request->main_image)->toMediaCollection('image');
@@ -147,12 +110,6 @@ class BackendArticleController extends Controller
         return redirect()->route('admin.articles.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Article  $article
-     * @return \Illuminate\Http\Response
-     */
     public function destroy(Article $article)
     {
         $article->delete();

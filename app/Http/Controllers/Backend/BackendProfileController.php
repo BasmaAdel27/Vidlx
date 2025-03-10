@@ -12,6 +12,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\File\File;
 use Hash;
+
 class BackendProfileController extends Controller
 {
 
@@ -26,6 +27,7 @@ class BackendProfileController extends Controller
     {
         return view('admin.profile.index');
     }
+
     public function edit(Request $request)
     {
         return view('admin.profile.edit');
@@ -33,25 +35,26 @@ class BackendProfileController extends Controller
 
     public function update(Request $request)
     {
-        $user= User::where('id',auth()->id())->firstOrFail();
-        if($request->avatar!=null){
+        $user = User::where('id', auth()->id())->firstOrFail();
+        if ($request->avatar != null) {
             $avatar = $user->addMediaFromBase64($request->avatar)->toMediaCollection('avatar');
-            $user->update(['avatar'=>$avatar->id .'/'.$avatar->file_name]);
+            $user->update(['avatar' => $avatar->id . '/' . $avatar->file_name]);
         }
         $request->validate([
-            'name'=>"required|min:3|max:190",
-            'bio'=>"nullable|max:10000"
+            'name' => "required|min:3|max:190",
+            'bio' => "nullable|max:10000"
         ]);
         $user->update([
-            'name'=>$request->name,
-            'bio'=>$request->bio
+            'name' => $request->name,
+            'bio' => $request->bio
         ]);
         toastr()->success('تمت العملية بنجاح');
         //emotify('info','تمت العملية بنجاح');
         return redirect()->back();
     }
 
-    public function base64ToFile($file){
+    public function base64ToFile($file)
+    {
 
         $fileData = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $file));
 
@@ -74,17 +77,15 @@ class BackendProfileController extends Controller
     }
 
 
-    public function update_password(Request $request){
+    public function update_password(Request $request)
+    {
         $request->validate([
-            'old_password'=>"required|string|min:8|max:190",
+            'old_password' => "required|string|min:8|max:190",
             'password' => [
-                'required',
+                'nullable',
                 'string',
                 'min:8', // Minimum length
-                'regex:/[A-Z]/', // At least one uppercase letter
-                'regex:/[a-z]/', // At least one lowercase letter
-                'regex:/[0-9]/', // At least one digit
-                'regex:/[@$!%*?&]/',// At least one special character
+//                'regex:/^[a-zA-Z0-9]+$/', // Only letters and numbers
                 'confirmed,'
             ]
         ], [
@@ -94,33 +95,44 @@ class BackendProfileController extends Controller
             'password.regex' => 'يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم، ورمز خاص',
             'password.confirmed' => 'تأكيد كلمة المرور غير متطابق',
         ]);
-        if(Hash::check($request->old_password, auth()->user()->password)){
+        if (Hash::check($request->old_password, auth()->user()->password)) {
             auth()->user()->update([
-                'password'=>Hash::make($request->password)
+                'password' => Hash::make($request->password)
             ]);
-            toastr()->success('تم تغيير كلمة المرور بنجاح','عملية ناجحة');
+            toastr()->success('تم تغيير كلمة المرور بنجاح', 'عملية ناجحة');
             return redirect()->back();
-        }else{
-            flash()->error('كلمة المرور الحالية التي أدخلتها غير صحيحة','عملية غير ناجحة');
+        } else {
+            flash()->error('كلمة المرور الحالية التي أدخلتها غير صحيحة', 'عملية غير ناجحة');
             return redirect()->back();
         }
     }
-    public function update_email(Request $request){
+
+    public function update_email(Request $request)
+    {
         $request->validate([
-            'old_email'=>"required|email",
-            'email'=>"required|email|confirmed|unique:users,email,".auth()->user()->id
+            'old_email' => "required|email",
+            'email' => "required|email|confirmed|unique:users,email," . auth()->user()->id
         ]);
         auth()->user()->update([
-            'email'=>$request->email
+            'email' => $request->email
         ]);
-        toastr()->success('تمت عملية تغيير البريد الالكتروني بنجاح','عملية ناجحة');
+        toastr()->success('تمت عملية تغيير البريد الالكتروني بنجاح', 'عملية ناجحة');
         return redirect()->back();
     }
 
-
-
-
-
-
+    public function update_social(Request $request)
+    {
+        $request->validate([
+            'instagram' => "nullable|url",
+            'twitter' => "nullable|url",
+            'snapchat' => "nullable|url",
+            'tiktok' => "nullable|url",
+            'linkedin' => "nullable|url",
+            'facebook' => "nullable|url",
+        ]);
+        auth()->user()->creator->update($request->all());
+        toastr()->success('تمت عملية تعديل روابط التواصل الاجتماعي بنجاح', 'عملية ناجحة');
+        return redirect()->back();
+    }
 
 }

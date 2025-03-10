@@ -45,6 +45,8 @@ use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PasswordResetController;
 use App\Http\Controllers\Site\PaymentController;
 use App\Http\Controllers\Site\WalletController;
+use App\Mail\TestMail;
+use App\Services\WhatsappService;
 use Illuminate\Support\Facades\Route;
 
 # Frontend Controllers
@@ -69,7 +71,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/register-additional', [AuthController::class, 'additionalRegister'])->name('register-additional');
     Route::post('/creator-register', [AuthController::class, 'CreatorRegister'])->name('creator-register');
     Route::post('/creator-register/updateVideo', [AuthController::class, 'updateVideo'])->name('creator.updateVideo');
-    Route::post('/edit/email/{user}',[AuthController::class, 'editEmail'])->name('edit.email');
+    Route::post('/edit/email/{user}', [AuthController::class, 'editEmail'])->name('edit.email');
 });
 Route::get('/logout-site', [AuthController::class, 'logout'])->name('logout-site');
 //reset password in site
@@ -283,6 +285,7 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::put('/update', [BackendProfileController::class, 'update'])->name('update');
         Route::put('/update-password', [BackendProfileController::class, 'update_password'])->name('update-password');
         Route::put('/update-email', [BackendProfileController::class, 'update_email'])->name('update-email');
+        Route::put('/update-social', [BackendProfileController::class, 'update_social'])->name('update-social');
     });
 
     Route::prefix('notifications')->name('notifications.')->group(function () {
@@ -324,7 +327,11 @@ Route::get('test_whatsapp', function () {
 });
 
 Route::get('test_email', function () {
-    Mail::to('m.karem456@gmail.com')->send(new \App\Mail\TestMail);
+    Mail::to('m.karem456@gmail.com')->send(new TestMail);
+});
+
+Route::get('test_whatsapp', function () {
+    WhatsappService::sendMessage('201010529966', 'مرحبا بك في منصة فيدلكس');
 });
 
 

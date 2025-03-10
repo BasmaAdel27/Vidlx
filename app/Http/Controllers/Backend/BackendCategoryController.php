@@ -29,7 +29,7 @@ class BackendCategoryController extends Controller
                     $query->where('name', 'LIKE', '%' . $request->q . '%');
                 });
             }
-        })->orderBy('id', 'DESC')->paginate();
+        })->orderBy('id', 'DESC')->paginate(10);
 
 
         return view('admin.categories.index', compact('categories'));

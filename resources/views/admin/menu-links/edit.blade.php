@@ -6,7 +6,7 @@
             @csrf
             @method("PUT")
             <input type="hidden" name="menu_id" value="{{$menuLink->menu_id}}">
-            <div class="col-12 col-lg-8 p-0 main-box">
+            <div class="col-12 col-lg-12 p-0 main-box">
                 <div class="col-12 px-0">
                     <div class="col-12 px-3 py-3">
                         <span class="fas fa-info-circle"></span> إضافة جديد
@@ -14,7 +14,7 @@
                     <div class="col-12 divider" style="min-height: 2px;"></div>
                 </div>
                 <div class="col-12 p-3 row">
-              
+
 
 
                     <div class="col-12 col-lg-6 p-2">
@@ -35,7 +35,7 @@
                         </div>
                         <div class="col-12 pt-3">
                             <select class="form-control select2-select" name="type_id" id="type_id">
-                                
+
                             </select>
                         </div>
                     </div>
@@ -63,7 +63,7 @@
                             <input type="text" name="icon" class="form-control" value="{{$menuLink->icon}}">
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
             <div class="col-12 p-3">
@@ -92,7 +92,7 @@ function updateTypeIdList() {
                 selected="selected";
             else
                 selected="";
-            
+
             $('#type_id').append($("<option value='"+response[i].id+"' data-title='"+response[i].title+"' data-url='"+response[i].url+"' "+selected+">"+response[i].title+"</option>"));
 
         }

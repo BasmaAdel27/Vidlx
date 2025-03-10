@@ -10,6 +10,7 @@ use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gift;
 use App\Models\Order;
 use App\Models\Setting;
+use App\Models\Page;
 use App\Models\User;
 use App\Models\UserWallet;
 use App\Notifications\DeclineOrder;
@@ -33,7 +34,8 @@ class CreatorController extends Controller
         $videos = $creator->user->getmedia('videos');
         $orders = Order::where('creator_id', $creator->user->id)->where('status', 'completed')->where('add_video_to_creator', true)
             ->with('media')->get();
-        return view('front.creatorProfile', compact('creator', 'categories', 'filming_locations', 'orders', 'videos'));
+        $staticPages = Page::where('home', true)->get();
+        return view('front.creatorProfile', compact('creator','staticPages', 'categories', 'filming_locations', 'orders', 'videos'));
     }
 
     public function sendGift(Request $request, Gift $gift)

@@ -50,7 +50,7 @@ class BackendOrderController extends Controller
         $status = $statusMap[$request->status] ?? Order::CANCELED;
 
 // Apply status condition and paginate the results
-        $orders = $query->where('status', $status)->latest()->paginate();
+        $orders = $query->where('status', $status)->latest()->paginate(10);
 
 
         return view('admin.orders.index', compact('orders', 'status'));
@@ -174,10 +174,10 @@ class BackendOrderController extends Controller
             })->where('status','!=','canceled');
 
         if ($user->hasRole('creator')){
-            $orders=$query->where('creator_id',$user->id)->latest()->paginate();
+            $orders=$query->where('creator_id',$user->id)->latest()->paginate(10);
         }else {
 
-            $orders = $query->where('status', 'editing')->latest()->paginate();
+            $orders = $query->where('status', 'editing')->latest()->paginate(10);
         }
         return view('admin.orders.index', compact('orders'));
 

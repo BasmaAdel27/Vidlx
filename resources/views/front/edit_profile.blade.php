@@ -9,7 +9,8 @@
 
             <div class="row">
                 <div class="col-lg-6 col-12 mx-auto">
-                    <form action="{{route('edit.profile')}}" method="post" class="form-contain" enctype="multipart/form-data">
+                    <form action="{{route('edit.profile')}}" method="post" class="form-contain"
+                          enctype="multipart/form-data">
                         @csrf
                         <div class="row">
                             <div class="col-12">
@@ -142,9 +143,12 @@
                                         <select name="gender" id="gender" class="form-control">
                                             <option value="">الجنس</option>
 
-                                            <option  value="male" {{ $user->gender == 'male' ? 'selected' : '' }}>ذكر</option>
+                                            <option value="male" {{ $user->gender == 'male' ? 'selected' : '' }}>ذكر
+                                            </option>
 
-                                            <option value="female" {{ $user->gender == 'female' ? 'selected' : '' }} >أنثى</option>
+                                            <option value="female" {{ $user->gender == 'female' ? 'selected' : '' }} >
+                                                أنثى
+                                            </option>
                                         </select>
                                     </div>
 
@@ -186,54 +190,47 @@
                                 </div>
                             </div>
                             @if($user->hasRole('creator'))
-                            <div class="col-lg-12 col-12">
-                                <div class="form-group">
-                                    <label for="Name"> سعر الفيديو </label>
+                                <div class="col-lg-12 col-12">
+                                    <div class="form-group">
+                                        <label for="Name"> سعر الفيديو $ </label>
 
-                                    <div class="form-icon">
-                                        <img
-                                            src="{{asset('site/assets/images/icons/camera.svg')}}"
-                                            loading="lazy"
-                                            class="icon"
-                                            alt=""
-                                        />
-                                        <input
-                                            type="number"
-                                            class="form-control"
-                                            placeholder="السعر"
-                                            id="price"
-                                            value="{{$user->creator->price}}"
-                                            name="price"
-                                            min="1"
-                                        />
-                                        <?php
-                                            $value=\App\Models\Setting::where('key','profit_ratio')->first();
-                                            ?>
-                                        <p style="color: red"> سوف يتم خصم قيمة {{$value->value}} %من قيمة سعر الفيديو لعمولة موقع vidlx </p>
+                                        <div class="form-icon">
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                placeholder="السعر"
+                                                id="price"
+                                                value="{{$user->creator->price}}"
+                                                name="price"
+                                                min="1"
+                                            />
+                                                <?php
+                                                $value = \App\Models\Setting::where('key', 'profit_ratio')->first();
+                                                ?>
+                                            <p style="color: red"> سوف يتم خصم قيمة {{$value->value}} % من قيمة سعر
+                                                الفيديو لعمولة موقع vidlx </p>
 
+                                        </div>
+                                        @error('price')
+                                        <small class="error">
+                                            {{$message}}
+                                        </small>
+                                        @enderror
                                     </div>
-                                    @error('price')
-                                    <small class="error">
-                                        {{$message}}
-                                    </small>
-                                    @enderror
                                 </div>
-                            </div>
                             @endif
                             <div class="col-lg-6 mx-auto mb-4">
                                 <button
                                     type="submit"
-{{--                                    data-toggle="modal"--}}
-{{--                                    data-target="#DoneModal"--}}
-                                    class="custom-btn primary-btn"
-                                >
+                                    class="custom-btn primary-btn">
                                     <span> حفظ التغييرات </span>
                                 </button>
                             </div>
                         </div>
                     </form>
 
-                    <form action="{{route('user.password.change')}}" method="post" class="form-contain" enctype="multipart/form-data">
+                    <form action="{{route('user.password.change')}}" method="post" class="form-contain"
+                          enctype="multipart/form-data">
                         @csrf
                         <div class="row">
                             <div class="col-12">
@@ -244,7 +241,7 @@
 
                             <div class="col-lg-12 col-12">
                                 <div class="form-group">
-                                    <label for="password"> كلمة المرور القديمه </label>
+                                    <label for="password"> كلمة المرور القديمة </label>
 
                                     <div class="show_hide_password">
                                         <img
@@ -379,8 +376,8 @@
                                 <button
 
                                     type="submit"
-{{--                                    data-toggle="modal"--}}
-{{--                                    data-target="#DoneModal"--}}
+                                    {{--                                    data-toggle="modal"--}}
+                                    {{--                                    data-target="#DoneModal"--}}
                                     class="custom-btn primary-btn"
                                 >
                                     <span> تغيير كلمة المرور </span>
@@ -406,7 +403,7 @@
             <div class="modal-content">
                 <div class="modal-body">
                     <div class="contain">
-                        <img src="{{asset('site/assets/images/icons/done.svg')}}" loading="lazy" alt="" />
+                        <img src="{{asset('site/assets/images/icons/done.svg')}}" loading="lazy" alt=""/>
 
                         <!-- <img src="assets/images/icons/error.svg" loading="lazy" alt="" /> -->
 
@@ -455,12 +452,12 @@
 
     </script>
     @if(session('password_changed'))
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // Trigger the modal to show after the document is fully loaded
-        $('#DoneModal').modal('show');
-    });
-    @endif
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Trigger the modal to show after the document is fully loaded
+                $('#DoneModal').modal('show');
+            });
+            @endif
 
     </script>
 @endpush

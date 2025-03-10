@@ -24,7 +24,7 @@ class BackendPageController extends Controller
                 $q->where('id',$request->id);
             if($request->q!=null)
                 $q->where('title','LIKE','%'.$request->q.'%')->orWhere('description','LIKE','%'.$request->q.'%');
-        })->orderBy('id','DESC')->paginate();
+        })->orderBy('id','DESC')->paginate(10);
         return view('admin.pages.index',compact('pages'));
     }
 
