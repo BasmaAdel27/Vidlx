@@ -99,7 +99,7 @@
                                 @if(auth()->user()->type =='creator')
                                     <div class="col-12 p-2">
                                         <div class="col-12">
-                                            سعر الفيديو
+                                            سعر الفيديو $
                                         </div>
                                         <div class="col-12 pt-3">
                                             <input type="number" name="price" required min="1" class="form-control"

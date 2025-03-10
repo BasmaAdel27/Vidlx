@@ -192,7 +192,7 @@
                             @if($user->hasRole('creator'))
                                 <div class="col-lg-12 col-12">
                                     <div class="form-group">
-                                        <label for="Name"> سعر الفيديو </label>
+                                        <label for="Name"> سعر الفيديو $ </label>
 
                                         <div class="form-icon">
                                             <input
