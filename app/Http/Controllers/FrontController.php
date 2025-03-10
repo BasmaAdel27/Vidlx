@@ -52,6 +52,7 @@ class FrontController extends Controller
     public function searchCreator(Request $request)
     {
         $creators = User::where('blocked', false)->where('type', 'creator')
+            ->where('step', '3')
             ->wherehas('roles', function ($q) {
                 $q->where('name', 'creator');
             })->wherehas('creator')->filter()->paginate(15);
