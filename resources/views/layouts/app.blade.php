@@ -84,12 +84,12 @@
                         </a>
                     </li>
                 @endif
-                <li class="nav-item">
-                    <a href="{{ route('page.show', ['slug' => 'privacy']) }}"
-                       class="nav-link {{ request()->is('page/privacy') ? 'active' : '' }}">
-                        سياسة الخصوصية
-                    </a>
-                </li>
+{{--                <li class="nav-item">--}}
+{{--                    <a href="{{ route('page.show', ['slug' => 'privacy']) }}"--}}
+{{--                       class="nav-link {{ request()->is('page/privacy') ? 'active' : '' }}">--}}
+{{--                        سياسة الخصوصية--}}
+{{--                    </a>--}}
+{{--                </li>--}}
                 <li class="nav-item">
                     <a href="https://api.whatsapp.com/send?phone={{$settings['phone']}}" class="nav-link"> الدعم
                         الفنى </a>
