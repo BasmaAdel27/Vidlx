@@ -57,10 +57,10 @@ class BackendCreatorController extends Controller
     {
         $countries = Country::whereHas('cities')->get();
         $data_countries = include database_path('init_data/country.php');
-        $filming_locations=FilmingLocation::where('status',true)->with('translations')->get();
-        $categories=Category::where('status',true)->with('translations')->get();
+        $filming_locations = FilmingLocation::where('status', true)->with('translations')->get();
+        $categories = Category::where('status', true)->with('translations')->get();
 
-        return view('admin.creators.create', compact('countries','data_countries','filming_locations','categories'));
+        return view('admin.creators.create', compact('countries', 'data_countries', 'filming_locations', 'categories'));
 
     }
 
@@ -102,7 +102,7 @@ class BackendCreatorController extends Controller
         }
 
         $creator = Creator::create([
-            'step'=>3,
+            'step' => 3,
             'user_id' => $user->id,
             'method_of_filming' => $data['method_of_filming'],
             'price' => $data['price'],
@@ -112,8 +112,8 @@ class BackendCreatorController extends Controller
             'facebook' => $data['facebook'],
             'tiktok' => $data['tiktok'],
             'linkedin' => $data['linkedin'],
-            'accept_gifts'=>$data['accept_gifts'],
-            'address'=>$data['address'],
+            'accept_gifts' => $data['accept_gifts'],
+            'address' => $data['address'],
         ]);
         $creator->filming_locations = json_encode($creatorRequest->input('filming_locations'));
         $creator->categories = json_encode($creatorRequest->input('categories'));
@@ -126,9 +126,9 @@ class BackendCreatorController extends Controller
 
     public function show(User $creator)
     {
-        $filming_locations =FilmingLocation::whereIn('id',json_decode($creator->creator->filming_locations))->get() ;
-        $categories=Category::whereIn('id',json_decode($creator->creator->categories))->get();
-        return view('admin.creators.show', compact('creator', 'filming_locations','categories'));
+        $filming_locations = FilmingLocation::whereIn('id', json_decode($creator->creator->filming_locations))->get();
+        $categories = Category::whereIn('id', json_decode($creator->creator->categories))->get();
+        return view('admin.creators.show', compact('creator', 'filming_locations', 'categories'));
 
     }
 
@@ -143,11 +143,11 @@ class BackendCreatorController extends Controller
     {
         $countries = Country::whereHas('cities')->get();
         $data_countries = include database_path('init_data/country.php');
-        $filming_locations=FilmingLocation::where('status',true)->with('translations')->get();
-        $categories=Category::where('status',true)->with('translations')->get();
+        $filming_locations = FilmingLocation::where('status', true)->with('translations')->get();
+        $categories = Category::where('status', true)->with('translations')->get();
 
 
-        return view('admin.creators.edit', compact('countries', 'data_countries','creator','filming_locations','categories'));
+        return view('admin.creators.edit', compact('countries', 'data_countries', 'creator', 'filming_locations', 'categories'));
 
     }
 
@@ -186,8 +186,8 @@ class BackendCreatorController extends Controller
             'facebook' => $data['facebook'],
             'tiktok' => $data['tiktok'],
             'linkedin' => $data['linkedin'],
-            'accept_gifts'=>$data['accept_gifts'],
-            'address'=>$data['address'],
+            'accept_gifts' => $data['accept_gifts'],
+            'address' => $data['address'],
         ]);
         $creator->creator->filming_locations = json_encode($creatorRequest->input('filming_locations'));
         $creator->creator->categories = json_encode($creatorRequest->input('categories'));
@@ -210,14 +210,15 @@ class BackendCreatorController extends Controller
         return redirect()->route('admin.creators.index');
     }
 
-    public function withdrawal_requests(Request $request){
-        $requests=WithdrawRequestUser::where('user_id',auth()->id())->with('user')
+    public function withdrawal_requests(Request $request)
+    {
+        $requests = WithdrawRequestUser::where('user_id', auth()->id())->with('user')
             ->Where('id', 'LIKE', '%' . $request->q . '%')
             ->orderBy('id', 'DESC')->paginate(10);
-        $creator_wallet=CreatorWallet::where('user_id',auth()->id())->first();
+        $creator_wallet = CreatorWallet::where('user_id', auth()->id())->first();
         $countries = include database_path('init_data/country.php');
 
-        return view('admin.creators.withdrawal_requests',compact('countries','requests','creator_wallet'));
+        return view('admin.creators.withdrawal_requests', compact('countries', 'requests', 'creator_wallet'));
 
     }
 
@@ -236,9 +237,9 @@ class BackendCreatorController extends Controller
 
     public function canceled_request($id)
     {
-        $withdrawal_request=WithdrawRequestUser::findOrFail($id);
+        $withdrawal_request = WithdrawRequestUser::findOrFail($id);
         $withdrawal_request->update([
-            'status'=>'canceled',
+            'status' => 'canceled',
         ]);
 
         toastr()->success(__('utils/toastr.successful_process_canceled'));
@@ -257,27 +258,26 @@ class BackendCreatorController extends Controller
                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
         })->with(['roles'])
             ->whereHas('creator', function ($query) use ($request) {
-                $query->whereIn('step',['2','4']);
+                $query->whereIn('step', ['2', '4']);
             })->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
-        return view('admin.creators.creatorsAcceptance',compact('creators'));
+        return view('admin.creators.creatorsAcceptance', compact('creators'));
 
     }
 
     public function acceptCreator($creator_id)
     {
-        $user=User::find($creator_id);
+        $user = User::find($creator_id);
         $user->update([
-            'blocked'=>false,
+            'blocked' => false,
         ]);
-        $creator=Creator::where('user_id',$creator_id)->first();
+        $creator = Creator::where('user_id', $creator_id)->first();
         $creator->update(['step' => '3']);
 
-        if ($creator->publish_video == true){
+        if ($creator->publish_video == true) {
             $gallery = new Gallery();
-            $gallery->is_active=true;
-            $gallery->categories=$creator->categories;
+            $gallery->is_active = true;
+            $gallery->categories = $creator->categories;
             $gallery->save();
-
             $gallery->translations()->createMany([
                 [
                     'locale' => 'en',
@@ -291,43 +291,54 @@ class BackendCreatorController extends Controller
                 ],
             ]);
             $firstVideo = $creator->user->getFirstMedia('videos');
+            if ($firstVideo) {
+                $videoPath = $firstVideo->getPath();
+                $video = $gallery->addMedia($videoPath)
+                    ->preservingOriginal()
+                    ->toMediaCollection('galleries');
 
-            $videoPath = $firstVideo->getPath();
-            $video= $gallery->addMedia($videoPath)
-                ->preservingOriginal()
-                ->toMediaCollection('galleries');
-
-            $gallery->update(['video' => $video->id . '/' . $video->file_name]);
+                $gallery->update(['video' => $video->id . '/' . $video->file_name]);
+            }
 
         }
-        $email=$user->email;
-        $name=$user->name;
-        Mail::to($email)->send(new AcceptCreator($name));
+        $email = $user->email;
+        $name = $user->name;
 
-        $phone= ltrim($creator->user->phone, '+');
-        WhatsappService::sendMessage($phone,'تم قبول حسابك بنجاح , مرحبا بك في vidlx');
+        try {
+            Mail::to($email)->send(new AcceptCreator($name));
+        } catch (\Exception $e) {
+            //
+        }
+
+        $phone = ltrim($creator->user->phone, '+');
+        try {
+            WhatsappService::sendMessage($phone, 'تم قبول حسابك بنجاح , مرحبا بك في vidlx');
+        } catch (\Exception $e) {
+            //
+        }
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
 
     }
-    public function rejectCreator(Request $request,$creator_id)
+
+    public function rejectCreator(Request $request, $creator_id)
     {
         $request->validate([
-            'reason_for_reject'=>'required|string'
+            'reason_for_reject' => 'required|string'
         ]);
-        $creator=Creator::where('user_id',$creator_id)->first();
+        $creator = Creator::where('user_id', $creator_id)->first();
         $creator->update([
             'step' => '4',
-            'reason_for_reject'=>$request->reason_for_reject,
+            'reason_for_reject' => $request->reason_for_reject,
         ]);
 
-        $email=$creator->user->email;
-        $name=$creator->user->name;
-        $reason=$creator->reason_for_reject;
-        Mail::to($email)->send(new RejectCreator($name,$reason));
+        $email = $creator->user->email;
+        $name = $creator->user->name;
+        $reason = $creator->reason_for_reject;
+        Mail::to($email)->send(new RejectCreator($name, $reason));
 
-        $phone= ltrim($creator->user->phone, '+');
+        $phone = ltrim($creator->user->phone, '+');
         $reason = $creator->reason_for_reject;
         $login_route = route('show.login');
 
@@ -341,11 +352,10 @@ class BackendCreatorController extends Controller
 
     public function hideSocialMedia(Request $request)
     {
-        $creator =Creator::find($request->id);
+        $creator = Creator::find($request->id);
         $creator->update(['hide_social_media' => $request->hide_social_media]);
         return 1;
     }
-
 
 
 }

@@ -59,13 +59,13 @@
                                 <td>
                                     @if($creator->getFirstMediaUrl('videos'))
                                         <a href="{{$creator->getFirstMediaUrl('videos')}}" download>
-                                            <span class="btn  btn-primary btn-sm font-small mx-1">
+                                            <span class="btn btn-primary btn-sm font-small mx-1">
                                                 تنزيل الفيديو
                                             </span>
                                         </a>
                                     @else
-                                        <span class="btn  btn-danger btn-sm font-small mx-1">
-                                                لا يوجد فيديو
+                                        <span class="btn btn-danger btn-sm font-small mx-1 alert-danger">
+                                                لم يتم رفع فيديو
                                             </span>
                                     @endif
                                 </td>
