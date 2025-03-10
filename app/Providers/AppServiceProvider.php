@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Helpers\SettingsHelper;
 use App\Models\Contact;
 use App\Models\ContactReply;
+use App\Models\Page;
 use App\Observers\ContactObserver;
 use App\Observers\ContactReplyObserver;
 use Illuminate\Support\ServiceProvider;
@@ -35,7 +36,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        if($this->app->environment('production')) {
+        if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
 
@@ -46,14 +47,15 @@ class AppServiceProvider extends ServiceProvider
         if (\File::isDirectory($path)) {
             exec("chmod -R 0755 {$path}");
         }
-
+        View::share('staticPages', Page::where('home', true)->get());
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
-        try{
+        try {
             $settings = (new SettingsHelper)->getAllSettings();
             \Illuminate\Support\Facades\View::share('settings', $settings);
-        }catch(\Exception $e){}
-        Collection::macro('paginate', function($perPage, $page = null, $pageName = 'page') {
+        } catch (\Exception $e) {
+        }
+        Collection::macro('paginate', function ($perPage, $page = null, $pageName = 'page') {
             $page = $page ?: LengthAwarePaginator::resolveCurrentPage($pageName);
             return new LengthAwarePaginator(
                 $this->forPage($page, $perPage), // $items
