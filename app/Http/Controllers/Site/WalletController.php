@@ -40,10 +40,10 @@ class WalletController extends Controller
             'amount' => 'required|numeric|min:10',
         ]);
 
-        $stripe_key = Setting::where('key', 'STRIPE_KEY')->first()->value ?? config('services.stripe.key');
-        $stripe_secret = Setting::where('key', 'STRIPE_SECRET')->first()->value ?? config('services.stripe.secret');
+        $stripe_key = Setting::where('key', 'STRIPE_KEY')->first() ?? config('services.stripe.key');
+        $stripe_secret = Setting::where('key', 'STRIPE_SECRET')->first() ?? config('services.stripe.secret');
         try {
-            Stripe::setApiKey($stripe_secret);
+            Stripe::setApiKey($stripe_secret->value);
 
             $paymentIntent = PaymentIntent::create([
                 'amount' => $request->amount * 100, // Convert to cents

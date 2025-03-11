@@ -14,6 +14,7 @@ use App\Models\Favorite;
 use App\Models\Gallery\Gallery;
 use App\Models\Page;
 use App\Models\Service\Service;
+use App\Models\Setting;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -38,7 +39,7 @@ class FrontController extends Controller
         $countries = Country::with('translations')->wherehas('cities')->get();
         $staticPages = Page::where('home', true)->get();
 
-        return view('front.index', compact('services', 'staticPages', 'creators', 'galleries', 'categories', 'countries','mainCats'));
+        return view('front.index', compact('services', 'staticPages', 'creators', 'galleries', 'categories', 'countries', 'mainCats'));
     }
 
 
@@ -52,7 +53,6 @@ class FrontController extends Controller
     public function searchCreator(Request $request)
     {
         $creators = User::where('blocked', false)->where('type', 'creator')
-
             ->wherehas('roles', function ($q) {
                 $q->where('name', 'creator');
             })->wherehas('creator', function ($q) {
@@ -73,7 +73,10 @@ class FrontController extends Controller
 
     public function editProfile(Request $request)
     {
+
         $user = User::find(auth()->id());
+        $max_price = Setting::where('key', 'creator_max_price')->first() ?? 0;
+        $min_price = Setting::where('key', 'creator_min_price')->first() ?? 0;
         $validator = Validator::make($request->all(), [
             'name' => "required|string|min:2",
             'phone' => "required|unique:users,phone," . $user->id,
@@ -99,11 +102,12 @@ class FrontController extends Controller
             ]);
         if ($user->hasRole('creator')) {
             $validator = Validator::make($request->all(), [
-                'price' => "required|numeric",
+                'price' => "required|numeric|between:$min_price->value,$max_price->value",
             ],
                 [
                     'price.required' => 'حقل السعر مطلوب.',
-                    'price.numeric' => 'يجب ان يكون السعر رقما'
+                    'price.numeric' => 'يجب ان يكون السعر رقما',
+                    'price.between' => 'يجب ان يكون السعر بين ' . $min_price->value . ' و ' . $max_price->value
                 ]);
         }
         if ($validator->fails()) {

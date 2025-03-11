@@ -191,6 +191,32 @@
                             </div>
                         </div>
 
+
+{{--                        creator price--}}
+
+                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                                الحد الادنى المسموح لسعر الفيديو
+                            </div>
+                            <div class="col-12 col-lg-9 px-2">
+                                <input type="number" class="form-control" placeholder="الحد الادنى المسموح لسعر الفيديو" min="1"
+                                       id="creator_min_price" name="settings[creator_min_price]" required
+                                       value="{{$settings['creator_min_price']}}">
+                            </div>
+                        </div>
+
+                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                                الحد الاقصى المسموح لسعر الفيديو
+                            </div>
+                            <div class="col-12 col-lg-9 px-2">
+                                <input type="number" class="form-control" placeholder="برجاء الحد الاقصى المسموح لسعر الفيديو" min="1"
+                                       id="cancel_duration" name="settings[creator_max_price]" required
+                                       value="{{$settings['creator_max_price']}}">
+                            </div>
+                        </div>
+
+
                         <div class="col-12 px-0 d-flex mb-3 row pb-3">
                             <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
                                 رسالة الواجهة

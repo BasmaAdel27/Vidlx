@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Intervention\Image\ImageManager;
@@ -35,21 +36,28 @@ class BackendProfileController extends Controller
 
     public function update(Request $request)
     {
+
         $user = User::where('id', auth()->id())->firstOrFail();
+        $max_price = Setting::where('key', 'creator_max_price')->first() ?? 0;
+        $min_price = Setting::where('key', 'creator_min_price')->first() ?? 0;
         if ($request->avatar != null) {
             $avatar = $user->addMediaFromBase64($request->avatar)->toMediaCollection('avatar');
             $user->update(['avatar' => $avatar->id . '/' . $avatar->file_name]);
         }
         $request->validate([
             'name' => "required|min:3|max:190",
-            'bio' => "nullable|max:10000"
+            'bio' => "nullable|max:10000",
+            'price' => "required|numeric|between:$min_price->value,$max_price->value",
         ]);
         $user->update([
             'name' => $request->name,
             'bio' => $request->bio
         ]);
+        $user->creator->update([
+            'price' => $request->price
+        ]);
         toastr()->success('تمت العملية بنجاح');
-        //emotify('info','تمت العملية بنجاح');
+
         return redirect()->back();
     }
 

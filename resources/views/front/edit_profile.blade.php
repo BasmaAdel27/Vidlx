@@ -212,6 +212,7 @@
 
                                         </div>
                                         @error('price')
+                                        <br>
                                         <small class="error">
                                             {{$message}}
                                         </small>
