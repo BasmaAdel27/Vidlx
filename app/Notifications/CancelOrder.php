@@ -11,10 +11,12 @@ class CancelOrder extends Notification
 {
     use Queueable;
     private $order;
+    protected $cancelOrder_msg;
 
-    public function __construct($order)
+    public function __construct($order,$cancelOrder_msg)
     {
         $this->order = $order;
+        $this->cancelOrder_msg = $cancelOrder_msg;
     }
 
 
@@ -31,7 +33,7 @@ class CancelOrder extends Notification
             'user_id'=>$this->order->user->id,
             'creator_id'=>$this->order->creator->id,
             'amount' => $this->order->price,
-            'message'=>'لقد قام '. $this->order->user->name . ' بإلغاء الطلب '
+            'message'=> $this->order->user->name .$this->cancelOrder_msg->value,
         ];
     }
 }

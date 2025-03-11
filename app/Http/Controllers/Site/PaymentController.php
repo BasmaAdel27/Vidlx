@@ -76,12 +76,18 @@ class PaymentController extends Controller
             }
         $creator_phone= ltrim($order->creator->phone, '+');
         $user_phone= ltrim($order->user->phone, '+');
-        WhatsappService::sendMessage($creator_phone,'لقد قام '. $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
-        WhatsappService::sendMessage($user_phone,'تم تقديم الطلب لصانع المحتوى '. $order->creator->name . ' من منصة vidlx برجاء الانتظار حتى يتم فحص الطلب والعمل عليه');
+        $createOrder_creator=Setting::where('key','createOrder_creator')->first();
+        $createOrder_user=Setting::where('key','createOrder_user')->first();
+            try {
+                WhatsappService::sendMessage($creator_phone, $createOrder_creator->value . $order->user->name  );
+                WhatsappService::sendMessage($user_phone,$createOrder_user->value . $order->creator->name );
+
+            }catch(\Exception $e) {
+                return redirect()->back()->with('error', 'حدث خطأ ما');
+            }
 
         $creator=User::find($order->creator->id);
-        $creator->notify(new CreateOrder($order));
-
+            $creator->notify(new CreateOrder($order,$createOrder_user));
             return response()->json(['success' => true]);
         }
 

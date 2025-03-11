@@ -14,6 +14,7 @@ use App\Models\CreatorWallet;
 use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gallery\Gallery;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\WithdrawalRequest;
 use App\Models\WithdrawRequestUser;
@@ -22,6 +23,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Spatie\MediaLibrary\Conversions\ImageGenerators\Video;
 
 class BackendCreatorController extends Controller
 {
@@ -303,19 +305,25 @@ class BackendCreatorController extends Controller
         }
         $email = $user->email;
         $name = $user->name;
-
+        $acceptCreator_message = Setting::where('key', 'acceptCreator_message')->first();
         try {
-            Mail::to($email)->send(new AcceptCreator($name));
-        } catch (\Exception $e) {
-            //
+            Mail::to($email)->send(new AcceptCreator($name, $acceptCreator_message));
+
+        } catch (\Exception $exception) {
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
         }
+
 
         $phone = ltrim($creator->user->phone, '+');
         try {
-            WhatsappService::sendMessage($phone, 'تم قبول حسابك بنجاح , مرحبا بك في vidlx');
-        } catch (\Exception $e) {
-            //
+            WhatsappService::sendMessage($phone, $acceptCreator_message->value);
+
+        } catch (\Exception $exception) {
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
         }
+
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
@@ -336,14 +344,24 @@ class BackendCreatorController extends Controller
         $email = $creator->user->email;
         $name = $creator->user->name;
         $reason = $creator->reason_for_reject;
-        Mail::to($email)->send(new RejectCreator($name, $reason));
+        $declineCreator_message = Setting::where('key', 'declineCreator_message')->first();
+        try {
+            Mail::to($email)->send(new RejectCreator($name, $reason, $declineCreator_message));
+
+        } catch (\Exception $exception) {
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
 
         $phone = ltrim($creator->user->phone, '+');
-        $reason = $creator->reason_for_reject;
         $login_route = route('show.login');
+        try {
+            WhatsappService::sendMessage($phone, $declineCreator_message->value . $reason);
 
-        WhatsappService::sendMessage($phone, 'تم رفض حسابك لهذا السبب: ' . $reason .
-            ' برجاء تسجيل الدخول والمحاولة مرة اخرى');
+        } catch (\Exception $exception) {
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
@@ -357,5 +375,47 @@ class BackendCreatorController extends Controller
         return 1;
     }
 
+    public function allVideos(Request $request)
+    {
+        $creators = User::where(function ($q) use ($request) {
+            if ($request->id != null)
+                $q->where('id', $request->id);
+            if ($request->q != null)
+                $q->where('name', 'LIKE', '%' . $request->q . '%');
+        })->with(['roles'])
+            ->whereHas('creator', function ($query) use ($request) {
+                $query->where('step', '3');
+            })
+            ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
 
+
+        return view('admin.creators.allVideos',compact('creators'));
+
+    }
+    public function deleteVideo($creator,$video)
+    {
+        $user=User::findorfail($creator);
+        $mediaItem = $user->getMedia('videos')->where('id', $video)->first();
+
+        if ($mediaItem) {
+            // Delete the media item from the database and storage
+            $mediaItem->delete();
+        }
+        toastr()->success(__('utils/toastr.successful_process_message'));
+
+        return redirect()->back();
+    }
+    public function deleteOrderVideo($order_video,$video)
+    {
+        $order=Order::findorfail($order_video);
+        $mediaItem = $order->getMedia('product_video')->where('id', $video)->first();
+
+        if ($mediaItem) {
+            // Delete the media item from the database and storage
+            $mediaItem->delete();
+        }
+        toastr()->success(__('utils/toastr.successful_process_message'));
+
+        return redirect()->back();
+    }
 }

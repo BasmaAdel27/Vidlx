@@ -9,6 +9,7 @@ use App\Models\Creator;
 use App\Models\FilmingLocation\FilmingLocation;
 use App\Models\Gift;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Models\Page;
 use App\Models\User;
 use App\Models\UserWallet;
@@ -95,14 +96,19 @@ class CreatorController extends Controller
         }
 
         $user = User::find($order->user->id);
-        $user->notify(new DeclineOrder($order));
 
         $phone = ltrim($user->phone, '+');
-        if (auth()->user()->hasRole('creator')) {
-            WhatsappService::sendMessage($phone, 'لقد قام ' . $order->creator->name . 'برفض طلبك المقدم من منصة vidlx');
-        } else {
-            WhatsappService::sendMessage($phone, 'لقد قام مسئول منصة vidlx برفض طلبك المقدم');
+        $declineOrder_msg=Setting::where('key', 'declineOrder_message')->first();
+        $user->notify(new DeclineOrder($order,$declineOrder_msg));
+
+        try {
+            WhatsappService::sendMessage($phone, $declineOrder_msg->value . $order->creator->name );
+
+        }catch (\Exception $exception){
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
         }
+
         return redirect()->back();
     }
 
@@ -113,10 +119,16 @@ class CreatorController extends Controller
         $order->save();
 
         $user = User::find($order->user->id);
-        $user->notify(new OrderAtCreator($order));
+        $acceptOrder_msg=Setting::where('key', 'acceptOrder_message')->first();
+        $user->notify(new OrderAtCreator($order,$acceptOrder_msg));
 
         $phone = ltrim($user->phone, '+');
-        WhatsappService::sendMessage($phone, 'جاري العمل على الطلب الخاص بك من صانع المحتوى ' . $order->creator->name . 'يرجى الانتظار');
+        try {
+            WhatsappService::sendMessage($phone,   $acceptOrder_msg->value . $order->creator->name  );
+
+        }catch (\Exception $exception){
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+        }
         return redirect()->back();
     }
 }

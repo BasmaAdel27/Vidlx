@@ -18,6 +18,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -55,11 +56,20 @@ class AuthController extends Controller
         $otp = $user->otp;
         $email = $user->email;
         $phone = ltrim($user->phone, '+');
+        $otp_message=Setting::where('key', 'otp_message')->first();
+        $msg=$otp_message->value;
+
         try {
-            Mail::to($email)->send(new OTPMail($otp, $name));
-            WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصة vidlx هو ' . $user->otp);
+            Mail::to($email)->send(new OTPMail($otp, $name, $msg));
+        }  catch (\Exception $e) {
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
+        try {
+            WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
         } catch (\Exception $e) {
-            //
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
         }
         return redirect()->route('verification-code');
     }
@@ -69,7 +79,7 @@ class AuthController extends Controller
     {
         $user = User::find(session('user_id'));
         if (!$user) {
-            return redirect()->route('register');
+            return redirect()->route('register-type');
         }
         return view('front.auth.verification-code', compact('user'));
     }
@@ -107,17 +117,17 @@ class AuthController extends Controller
         $filming_locations = FilmingLocation::with('translations')->where('status', true)->get();
 
         if (!$user) {
-            return redirect()->route('register');
+            return redirect()->route('register-type');
         }
         return view('front.auth.register-additional', compact('user', 'filming_locations', 'countries', 'categories'));
     }
 
 
-    public function ResendOtp()
+    public function resendOtp()
     {
         $user = User::find(session('user_id'));
         if (!$user) {
-            return redirect()->route('register');
+            return redirect()->route('register-type');
         }
         $user->otp = random_int(100000, 999999);
         $user->save();
@@ -125,11 +135,20 @@ class AuthController extends Controller
         $name = $user->name;
         $otp = $user->otp;
         $email = $user->email;
+        $otp_message=Setting::where('key', 'otp_message')->first();
+        $msg=$otp_message->value;
         try {
-            Mail::to($email)->send(new OTPMail($otp, $name));
-            WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصه vidlx هو ' . $user->otp);
+            Mail::to($email)->send(new OTPMail($otp, $name, $msg));
+        }catch (\Exception $e) {
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
+        try {
+
+            WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
+
         } catch (\Exception $e) {
-            //
+            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
@@ -316,11 +335,29 @@ class AuthController extends Controller
             $user->save();
 
             $name = $user->name;
+            $email=$user->email;
             $otp = $user->otp;
             Mail::to($user->email)->send(new OTPMail($otp, $name));
 
             $phone = ltrim($user->phone, '+');
-            WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصة vidlx هو ' . $user->otp);
+
+            $otp_message=Setting::where('key', 'otp_message')->first();
+            $msg=$otp_message->value;
+
+            try {
+                Mail::to($email)->send(new OTPMail($otp, $name, $msg));
+            }
+            catch (\Exception $exception){
+                return redirect()->back()->with('error', 'حدث خطأ ما');
+            }
+            try {
+
+                WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
+            }catch (\Exception $e) {
+                return redirect()->back()->with('error', 'حدث خطأ ما');
+
+            }
+
 
             return redirect()->route('verification-code');
         }

@@ -12,10 +12,12 @@ class OrderAtEditor extends Notification
     use Queueable;
 
     private $order;
+    protected $editorOrder_message;
 
-    public function __construct($order)
+    public function __construct($order,$editorOrder_message)
     {
         $this->order = $order;
+        $this->editorOrder_message = $editorOrder_message;
     }
 
 
@@ -32,7 +34,7 @@ class OrderAtEditor extends Notification
             'user_id' => $this->order->user->id,
             'creator_id' => $this->order->creator->id,
             'amount' => $this->order->price,
-            'message' => 'تم الانتهاء من الطلب من قبل صانع المحتوى '. $this->order->creator->name . ' وجاري العمل على تحسينه من قبل المصمم '
+            'message' =>$this->editorOrder_message->value . $this->order->creator->name
         ];
     }
 }

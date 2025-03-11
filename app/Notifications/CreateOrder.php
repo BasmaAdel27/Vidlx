@@ -12,10 +12,12 @@ class CreateOrder extends Notification
     use Queueable;
 
     private $order;
+    protected $createOrder_user;
 
-    public function __construct($order)
+    public function __construct($order,$createOrder_user)
     {
         $this->order = $order;
+        $this->createOrder_user = $createOrder_user;
     }
 
 
@@ -32,7 +34,7 @@ class CreateOrder extends Notification
             'user_id'=>$this->order->user->id,
             'creator_id'=>$this->order->creator->id,
             'amount' => $this->order->price,
-            'message'=>'لقد قام '. $this->order->user->name . ' بتقديم طلب خدمه برجاء متابعة الطلب '
+            'message'=>$this->createOrder_user->value. $this->order->user->name
         ];
     }
 }

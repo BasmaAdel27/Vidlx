@@ -12,10 +12,12 @@ class OrderAtCreator extends Notification
     use Queueable;
 
     private $order;
+    protected $acceptOrder_msg;
 
-    public function __construct($order)
+    public function __construct($order,$acceptOrder_msg)
     {
         $this->order = $order;
+        $this->acceptOrder_msg = $acceptOrder_msg;
     }
 
 
@@ -32,7 +34,7 @@ class OrderAtCreator extends Notification
             'user_id'=>$this->order->user->id,
             'creator_id'=>$this->order->creator->id,
             'amount' => $this->order->price,
-            'message'=>'جاري العمل على الطلب الخاص بك من صانع المحتوى'. $this->order->creator->name . ' يرجى الانتظار '
+            'message'=> $this->acceptOrder_msg->value . $this->order->creator->name,
         ];
     }
 }

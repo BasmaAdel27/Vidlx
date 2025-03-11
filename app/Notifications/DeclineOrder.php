@@ -11,10 +11,12 @@ class DeclineOrder extends Notification
 {
     use Queueable;
     private $order;
+    protected $declineOrder_msg;
 
-    public function __construct($order)
+    public function __construct($order,$declineOrder_msg)
     {
         $this->order = $order;
+        $this->declineOrder_msg = $declineOrder_msg;
     }
 
 
@@ -33,12 +35,8 @@ class DeclineOrder extends Notification
             'amount' => $this->order->price,
 
         ];
-        if (auth()->user()->hasRole('creator')) {
-        $data['message']='لقد قام '. $this->order->creator->name . ' برفض الطلب الخاص بك';
-        }else{
-            $data['message']='لقد قام مسئول منصة vidlx برفض طلبك المقدم';
+        $data['message']= $this->declineOrder_msg->value . $this->order->creator->name;
 
-        }
         return $data ;
     }
 }

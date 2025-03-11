@@ -23,7 +23,6 @@ class BackendSettingController extends Controller
     public function update(Request $request)
     {
 
-
         cache()->forget('settings');
 
         foreach($request->settings as $key => $value ){

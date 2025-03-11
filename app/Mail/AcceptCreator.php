@@ -14,9 +14,11 @@ class AcceptCreator extends Mailable
     use Queueable, SerializesModels;
 
     public $name;
-    public function __construct($name)
+    public $acceptCreator_message;
+    public function __construct($name,$acceptCreator_message)
     {
         $this->name=$name;
+        $this->acceptCreator_message=$acceptCreator_message;
     }
 
     /**

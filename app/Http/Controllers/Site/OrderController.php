@@ -105,10 +105,17 @@ class OrderController extends Controller
             ]);
         }
         $creator = User::find($order->creator->id);
-        $creator->notify(new CancelOrder($order));
+        $cancelOrder_msg=Setting::where('key','cancelOrder_message')->first();
+        $creator->notify(new CancelOrder($order,$cancelOrder_msg));
 
         $phone = ltrim($creator->phone, '+');
-        WhatsappService::sendMessage($phone, 'لقد قام ' . $order->user->name . 'بإلغاء الطلب المقدم من منصة vidlx');
+        try {
+            WhatsappService::sendMessage($phone,  $cancelOrder_msg->value . $order->user->name);
+
+        }catch (\Exception $exception){
+            return redirect()->back()->with('error', 'حدث خطأ ما');
+
+        }
         return redirect()->back();
     }
 
@@ -149,11 +156,18 @@ class OrderController extends Controller
             }
             $creator = User::find($order->creator->id);
 
-            $creator->notify(new CreateOrder($order));
             $creator_phone = ltrim($order->creator->phone, '+');
             $user_phone = ltrim($order->user->phone, '+');
-            WhatsappService::sendMessage($creator_phone, 'لقد قام ' . $order->user->name . 'بتقديم طلب خدمه منك من منصة vidlx برجاء متابعة الطلب ');
-            WhatsappService::sendMessage($user_phone, 'تم تقديم الطلب لصانع المحتوى ' . $order->creator->name . ' من منصة vidlx برجاء الانتظار حتى يتم فحص الطلب والعمل عليه');
+            $createOrder_creator=Setting::where('key','createOrder_creator')->first();
+            $createOrder_user=Setting::where('key','createOrder_user')->first();
+            try {
+                WhatsappService::sendMessage($creator_phone,$createOrder_creator->value  . $order->user->name);
+                WhatsappService::sendMessage($user_phone,$createOrder_user->value . $order->creator->name);
+
+            }catch(\Exception $e) {
+                return redirect()->back()->with('error', 'حدث خطأ ما');
+            }
+            $creator->notify(new CreateOrder($order,$createOrder_user));
 
             return redirect()->route('get.allOrders')->with('success', 'تم الدفع من خلال المحفظه بنجاح');
 
@@ -219,9 +233,17 @@ class OrderController extends Controller
                 $order->status = Order::CREATING;
                 $order->save();
                 $creator = User::find($order->creator->id);
-                $creator->notify(new ModificationVideo($order));
                 $phone = ltrim($creator->phone, '+');
-                WhatsappService::sendMessage($phone, 'لقد قام ' . $order->user->name . 'بإرسال ملاحظات لتعديل طلب ' . $order->product_name . 'الخاص به');
+                $editVideo_message=Setting::where('key','editVideo_message')->first();
+                try {
+                    WhatsappService::sendMessage($phone,   $editVideo_message->value . $order->user->name );
+
+                }catch (\Exception $e) {
+                    return redirect()->back()->with('error', 'حدث خطأ ما');
+
+                }
+                $creator->notify(new ModificationVideo($order,$editVideo_message));
+
                 return redirect()->route('get.allOrders')->with('success', 'تم إرسال التعديل بنجاح');
             } catch (\Exception $e) {
                 return redirect()->back()->with('error', 'حدث خطاء غير متوقع.');

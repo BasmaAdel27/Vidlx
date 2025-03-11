@@ -47,9 +47,10 @@
                      data-opentab="whatsapp-tab">
                     <span class="fal fa-link me-2"></span> خدمة الواتساب
                 </div>
-                {{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="pages-tab">--}}
-                {{--				<span  class="fal fa-pager me-2"></span>	نصوص--}}
-                {{--			</div>--}}
+                			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener"
+                                 data-opentab="messages-tab" style="  width: 18%;">
+                				<span  class="fal fa-pager me-2"></span>	إشعارات الواتساب و الايميل
+                			</div>
                 {{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="codes-tab">--}}
                 {{--				<span  class="fal fa-code me-2"></span>	أكواد--}}
                 {{--			</div>--}}
@@ -449,18 +450,98 @@
                     {{--	 			</div>--}}
                     {{--	 		</div>--}}
 
-                    {{--	 	<div class="col-12 row p-0 taber" id="pages-tab">--}}
+                    	 	<div class="col-12 row p-0 taber" id="messages-tab">
 
-                    {{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
-                    {{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}
-                    {{--	 				تواصل معنا--}}
-                    {{--	 			</div>--}}
-                    {{--	 			<div class="col-12 col-lg-9 px-2">--}}
-                    {{--	 				<textarea  name="settings[contact_page]" class="form-control" style="min-height: 300px">{{$settings['contact_page']}}</textarea>--}}
-                    {{--	 			</div>--}}
-                    {{--	 		</div>--}}
+                    	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار ال otp
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[otp_message]" class="form-control" style="min-height: 150px" required>{{$settings['otp_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				 إشعار تقديم الطلب(لصاحب العلامه التجاريه)
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[createOrder_user]" class="form-control" style="min-height: 150px" required>{{$settings['createOrder_user']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				 إشعار تقديم الطلب( لصانع المحتوى)
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[createOrder_creator]" class="form-control" style="min-height: 150px" required>{{$settings['createOrder_creator']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار قبول الطلب
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[acceptOrder_message]" class="form-control" style="min-height: 150px" required>{{$settings['acceptOrder_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار رفض الطلب
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[declineOrder_message]" class="form-control" style="min-height: 150px" required>{{$settings['declineOrder_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار إلغاء الطلب
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[cancelOrder_message]" class="form-control" style="min-height: 150px" required>{{$settings['cancelOrder_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار إنتهاء الطلب
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[deliveredOrder_message]" class="form-control" style="min-height: 150px" required>{{$settings['deliveredOrder_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار تعديل الفيديو
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[editVideo_message]" class="form-control" style="min-height: 150px" required>{{$settings['editVideo_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار الطلب لدى المصمم
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[editorOrder_message]" class="form-control" style="min-height: 150px" required>{{$settings['editorOrder_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار قبول صانع المحتوى
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[acceptCreator_message]" class="form-control" style="min-height: 150px" required>{{$settings['acceptCreator_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار رفض صانع المحتوى
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[declineCreator_message]" class="form-control" style="min-height: 150px" required>{{$settings['declineCreator_message']}}</textarea>
+                    	 			</div>
+                    	 		</div>
 
-                    {{--	 	</div>--}}
+                    	 	</div>
                     {{--	 	<div class="col-12 row p-0 taber" id="codes-tab">--}}
                     {{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
                     {{--	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">--}}

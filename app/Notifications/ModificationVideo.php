@@ -11,12 +11,14 @@ class ModificationVideo extends Notification
 {
     use Queueable;
     private $order;
+    protected $editVideo_message;
     /**
      * Create a new notification instance.
      */
-    public function __construct($order)
+    public function __construct($order,$editVideo_message)
     {
         $this->order=$order;
+        $this->editVideo_message=$editVideo_message;
     }
 
     /**
@@ -37,7 +39,7 @@ class ModificationVideo extends Notification
             'user_id' => $this->order->user->id,
             'creator_id' => $this->order->creator->id,
             'amount' => $this->order->price,
-            'message' =>'لقد قام '. $this->order->user->name . 'بإرسال ملاحظات لتعديل طلب '. $this->order->product_name .'الخاص به',
+            'message' =>$this->editVideo_message->value . $this->order->user->name,
 
         ];
     }
