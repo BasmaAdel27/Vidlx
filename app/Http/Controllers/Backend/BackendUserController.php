@@ -51,8 +51,7 @@ class BackendUserController extends Controller
     {
         $request->validate([
             'name' => "nullable|max:190",
-            'phone_code'=>'required',
-            'phone' => "nullable|max:190|unique:users,phone",
+            'phone' => "required|max:190|unique:users,phone",
             'bio' => "nullable|max:5000",
             'blocked' => "required|in:0,1",
             'email' => "required|unique:users,email",
@@ -60,7 +59,6 @@ class BackendUserController extends Controller
         ]);
         $user = User::create([
             "name" => $request->name,
-            "phone_code" => $request->phone_code,
             "phone" => $request->phone,
             "bio" => $request->bio,
             "type"=>'admin',
@@ -116,8 +114,7 @@ class BackendUserController extends Controller
     {
         $request->validate([
             'name' => "nullable|max:190",
-            'phone_code'=>'required',
-            'phone' => "nullable|max:190|unique:users,phone," . $user->id,
+            'phone' => "required|max:190|unique:users,phone," . $user->id,
             'bio' => "nullable|max:5000",
             'blocked' => "required|in:0,1",
             'email' => "required|unique:users,email," . $user->id,
@@ -126,7 +123,7 @@ class BackendUserController extends Controller
         $user->update([
             "name" => $request->name,
             "phone_code" => $request->phone_code,
-            "phone" => $request->phone,
+            'phone' => $request->phone,
             "bio" => $request->bio,
             "blocked" => $request->blocked,
             "email" => $request->email,
