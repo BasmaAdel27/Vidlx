@@ -10,6 +10,7 @@ use App\Models\Category\Category;
 use App\Models\Contact;
 use App\Models\Country\Country;
 use App\Models\Creator;
+use App\Models\Faq;
 use App\Models\Favorite;
 use App\Models\Gallery\Gallery;
 use App\Models\Page;
@@ -219,7 +220,11 @@ class FrontController extends Controller
         return view('front.favorite', compact('creators', 'categories', 'countries'));
     }
 
-
+    public function faqs()
+    {
+        $faqs=Faq::all();
+        return view('front.faqs', compact('faqs'));
+    }
 
 
 //    public function comment_post(Request $request)
