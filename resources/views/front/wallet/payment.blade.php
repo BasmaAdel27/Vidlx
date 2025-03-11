@@ -83,15 +83,15 @@
             <form id="payment-form">
                 @csrf
                 <div>
-                    <label for="email">Email:</label>
+                    <label for="email">البريد الالكتروني:</label>
                     <input type="email" id="email" name="email" required placeholder="Enter your email">
                 </div>
                 <div style="margin-bottom: 20px;margin-top: 10px">
-                    <label for="amount">Amount (USD):</label>
+                    <label for="amount">المبلغ (USD):</label>
                     <input type="number" id="amount" name="amount" required min="10" placeholder="Minimum $10">
                 </div>
                 <div id="card-element"></div>
-                <button id="submit">Add Now</button>
+                <button id="submit">ادفع</button>
                 <div id="error-message"></div>
             </form>
         </div>
@@ -103,7 +103,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        const stripe = Stripe('{{ env('STRIPE_KEY') }}');
+        const stripe = Stripe('{{ config('services.stripe.key') }}');
         const elements = stripe.elements();
         const card = elements.create('card', {
             style: {

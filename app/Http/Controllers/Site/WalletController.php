@@ -40,10 +40,10 @@ class WalletController extends Controller
             'amount' => 'required|numeric|min:10',
         ]);
 
-        $stripe_key = Setting::where('key', 'STRIPE_KEY')->first();
-        $stripe_secret = Setting::where('key', 'STRIPE_SECRET')->first();
+        $stripe_key = Setting::where('key', 'STRIPE_KEY')->first()->value ?? config('services.stripe.key');
+        $stripe_secret = Setting::where('key', 'STRIPE_SECRET')->first()->value ?? config('services.stripe.secret');
         try {
-            Stripe::setApiKey($stripe_key);
+            Stripe::setApiKey($stripe_secret);
 
             $paymentIntent = PaymentIntent::create([
                 'amount' => $request->amount * 100, // Convert to cents
@@ -68,7 +68,7 @@ class WalletController extends Controller
             $amount = $request->amount;
 
             if ($status !== 'succeeded') {
-                return response()->json(['error' => 'Payment not successful.'], 400);
+                return response()->json(['error' => 'حدث خطأ اثناء عملية الدفع'], 400);
             }
 
             $data = WithdrawRequestUser::create([
@@ -88,7 +88,7 @@ class WalletController extends Controller
 
             return response()->json(['success' => true]);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to update deposit status.'], 500);
+            return response()->json(['error' => 'حدث خطأ اثناء عملية الدفع'], 500);
         }
     }
 
@@ -97,7 +97,7 @@ class WalletController extends Controller
     {
         $data = $request->validated();
         $data['user_id'] = auth()->id();
-        $data['user_type']=auth()->user()->type;
+        $data['user_type'] = auth()->user()->type;
         $data['status'] = 'pending';
         if ($request->withdraw_type == 'spacerimit') {
             $data['amount'] = $request->amount1;
