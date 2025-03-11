@@ -1,6 +1,16 @@
 @extends('layouts.app')
 @section('content')
     <main>
+
+        <header>
+            <div class="message" style="background-color: var(--primary-color);">
+                <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
+                    {!! $settings['intro_message'] !!}
+                </p>
+            </div>
+        </header>
+
+
         <!-- Sub Header -->
         <section class="sub-header">
             <div class="container">
