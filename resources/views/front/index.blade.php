@@ -5,39 +5,40 @@
         @guest
 
             <header>
-                <div class="message" style="background-color: var(--primary-color);">
-                    <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
-                        {!! $settings['intro_message'] !!}
-                    </p>
-                </div>
-
+                @if($settings['intro_message'])
+                    <div class="message" style="background-color: var(--primary-color);">
+                        <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
+                            {!! $settings['intro_message'] !!}
+                        </p>
+                    </div>
+                @endif
                 <div class="container">
                     <div class="row">
                         <div class="col-lg-6 col-12">
                             <div class="contain">
                                 <h1>
-                                دع الجمهور العادي يسوّق لك 🔥
-                                <br />
+                                    دع الجمهور العادي يسوّق لك 🔥
+                                    <br/>
 
-                                <span>
+                                    <span>
                                 هل تعبت من الحملات التسويقية المكررة والإعلانات التقليدية؟
 
                                 </span>
-                                <br>
-💡 79% من العملاء يثقون في المحتوى الذي ينشئه المستخدمون أكثر من الإعلانات المدفوعة!
+                                    <br>
+                                    💡 79% من العملاء يثقون في المحتوى الذي ينشئه المستخدمون أكثر من الإعلانات المدفوعة!
                                 </h1>
 
                                 <p>
-✅ احصل على فيديوهات أصلية من أشخاص حقيقيين يروّجون لعلامتك التجارية بصدق.
-<br />
-<br />
-✅ اجعل جمهورك يتحدث عنك ويشارك قصته مع منتجك أو خدمتك.
-<br />
-<br />
-✅ ضاعف المبيعات والمصداقية من خلال استراتيجيات التسويق بالمحتوى الحقيقي (UGC).
-<br />
-<br />
-🚀 أطلق حملتك الآن ودع جمهورك يروّج لك!
+                                    ✅ احصل على فيديوهات أصلية من أشخاص حقيقيين يروّجون لعلامتك التجارية بصدق.
+                                    <br/>
+                                    <br/>
+                                    ✅ اجعل جمهورك يتحدث عنك ويشارك قصته مع منتجك أو خدمتك.
+                                    <br/>
+                                    <br/>
+                                    ✅ ضاعف المبيعات والمصداقية من خلال استراتيجيات التسويق بالمحتوى الحقيقي (UGC).
+                                    <br/>
+                                    <br/>
+                                    🚀 أطلق حملتك الآن ودع جمهورك يروّج لك!
                                 </p>
 
 
@@ -111,11 +112,13 @@
             </section>
         @else
             <header>
-                <div class="message" style="background-color: var(--primary-color);">
-                    <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
-                        {!! $settings['intro_message'] !!}
-                    </p>
-                </div>
+                @if($settings['intro_message'])
+                    <div class="message" style="background-color: var(--primary-color);">
+                        <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
+                            {!! $settings['intro_message'] !!}
+                        </p>
+                    </div>
+                @endif
             </header>
         @endguest
         <section class="influencer general-section py-0" id="search_result">
@@ -199,11 +202,11 @@
                                         </p>
 
                                             <?php
-                                                $categories = [];
-                                                if ($creator?->categories) {
-                                                    $categories = \App\Models\Category\Category::wherein('id', json_decode($creator->categories))->get();
-                                                }
-                                                ?>
+                                            $categories = [];
+                                            if ($creator?->categories) {
+                                                $categories = \App\Models\Category\Category::wherein('id', json_decode($creator->categories))->get();
+                                            }
+                                            ?>
                                         <ul class="list">
                                             @foreach($categories as $category)
                                                 <li>{{$category->name}}</li>
@@ -602,55 +605,55 @@
                             </div>
                         </div>
                     `);
-                }
+                        }
 
-                // إعادة تهيئة Swiper
-                setTimeout(function () {
-                    if (window.mySwiper) {
-                        window.mySwiper.destroy(true, true);
-                    }
-                    window.mySwiper = new Swiper(".swiper-gallery", {
-                        spaceBetween: 10,
-                        loop: true,
-                        autoplay: { delay: 5000, disableOnInteraction: false },
-                        pagination: { el: ".swiper-pagination", clickable: true },
-                        navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
-                        breakpoints: {
-                            300: {
-                                slidesPerView: 2,
+                        // إعادة تهيئة Swiper
+                        setTimeout(function () {
+                            if (window.mySwiper) {
+                                window.mySwiper.destroy(true, true);
+                            }
+                            window.mySwiper = new Swiper(".swiper-gallery", {
                                 spaceBetween: 10,
-                            },
-                            640: {
-                                slidesPerView: 2,
-                                spaceBetween: 18,
-                            },
-                            768: {
-                                slidesPerView: 2,
-                                spaceBetween: 18,
-                            },
-                            1024: {
-                                slidesPerView: 5,
-                                spaceBetween: 18,
-                            },
-                        },
-                    });
-                }, 100);
-            },
-            error: function (xhr, status, error) {
-                console.error("Error fetching category data:", error);
-            }
-        });
-    });
+                                loop: true,
+                                autoplay: {delay: 5000, disableOnInteraction: false},
+                                pagination: {el: ".swiper-pagination", clickable: true},
+                                navigation: {nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev"},
+                                breakpoints: {
+                                    300: {
+                                        slidesPerView: 2,
+                                        spaceBetween: 10,
+                                    },
+                                    640: {
+                                        slidesPerView: 2,
+                                        spaceBetween: 18,
+                                    },
+                                    768: {
+                                        slidesPerView: 2,
+                                        spaceBetween: 18,
+                                    },
+                                    1024: {
+                                        slidesPerView: 5,
+                                        spaceBetween: 18,
+                                    },
+                                },
+                            });
+                        }, 100);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error fetching category data:", error);
+                    }
+                });
+            });
 
-    // تعطيل الحقول الفارغة قبل إرسال الفورم
-    $('form').on('submit', function () {
-        $(this).find('input, select').each(function () {
-            if (!$(this).val()) {
-                $(this).prop('disabled', true);
-            }
+            // تعطيل الحقول الفارغة قبل إرسال الفورم
+            $('form').on('submit', function () {
+                $(this).find('input, select').each(function () {
+                    if (!$(this).val()) {
+                        $(this).prop('disabled', true);
+                    }
+                });
+            });
         });
-    });
-});
 
     </script>
 @endpush

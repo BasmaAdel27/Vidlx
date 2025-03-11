@@ -3,16 +3,18 @@
     <main>
 
         <header>
-            <div class="message" style="background-color: var(--primary-color);">
-                <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
-                    {!! $settings['intro_message'] !!}
-                </p>
-            </div>
+            @if($settings['intro_message'])
+                <div class="message" style="background-color: var(--primary-color);">
+                    <p style="color: #fff; font-size: 15px; font-weight: 700; text-align: center;">
+                        {!! $settings['intro_message'] !!}
+                    </p>
+                </div>
+            @endif
         </header>
 
 
         <!-- Sub Header -->
-        <section class="sub-header">
+        <section class="sub-header mt-5">
             <div class="container">
                 <h1>مدونة Vidlx</h1>
             </div>
