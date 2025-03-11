@@ -261,7 +261,9 @@ class BackendCreatorController extends Controller
         })->with(['roles'])
             ->whereHas('creator', function ($query) use ($request) {
                 $query->whereIn('step', ['2', '4']);
-            })->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
+            })
+            ->orWhereDoesntHave('creator')
+            ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
         return view('admin.creators.creatorsAcceptance', compact('creators'));
 
     }

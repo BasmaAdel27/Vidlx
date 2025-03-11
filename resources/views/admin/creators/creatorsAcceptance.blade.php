@@ -55,7 +55,7 @@
                                 <td>{{$creator->name}}</td>
                                 <td>{{$creator->email}}</td>
                                 <td>{{$creator->phone}}</td>
-                                <td>{{$creator->country->name}} / {{$creator->city->name}}</td>
+                                <td>{{$creator->country?->name}} / {{$creator->city?->name}}</td>
                                 <td>
                                     @if($creator->getFirstMediaUrl('videos'))
                                         <a href="{{$creator->getFirstMediaUrl('videos')}}" download>
@@ -70,7 +70,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if($creator->creator->step=='2')
+                                    @if($creator->creator?->step=='2')
 
                                         <form action="{{ route('admin.creators.accept', $creator->id) }}" method="POST"
                                               style="display: inline;">
@@ -121,7 +121,8 @@
                                                 </div>
                                             </div>
                                         </div>
-
+                                    @elseif(!$creator->creator)
+                                        <span class="red">لم يكتمل التسجيل</span>
                                     @else
                                         <!-- Display Status and Rejection Reason Link -->
                                         <span>تم الرفض/</span>
