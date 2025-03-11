@@ -60,20 +60,20 @@
 
 
                                     @can('articles-read')
-                                        <a href="{{route('article.show',['article'=>$article])}}">
+                                        <a href="{{route('blog.show',['id'=>$article->id])}}">
 								<span class="btn  btn-outline-primary btn-sm font-1 mx-1">
 									<span class="fas fa-search "></span> عرض
 								</span>
                                         </a>
                                     @endcan
 
-                                    @can('comments-read')
-                                        <a href="{{route('admin.article-comments.index',['article_id'=>$article->id])}}">
-								<span class="btn  btn-outline-primary btn-sm font-1 mx-1">
-									<span class="fas fa-comments "></span> التعليقات
-								</span>
-                                        </a>
-                                    @endcan
+{{--                                    @can('comments-read')--}}
+{{--                                        <a href="{{route('admin.article-comments.index',['article_id'=>$article->id])}}">--}}
+{{--								<span class="btn  btn-outline-primary btn-sm font-1 mx-1">--}}
+{{--									<span class="fas fa-comments "></span> التعليقات--}}
+{{--								</span>--}}
+{{--                                        </a>--}}
+{{--                                    @endcan--}}
 
                                     @can('articles-update')
                                         <a href="{{route('admin.articles.edit',$article)}}">

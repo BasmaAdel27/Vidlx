@@ -40,6 +40,7 @@ use App\Http\Controllers\Backend\BackendWithdrawRequestUserController;
 use App\Http\Controllers\FrontController;
 use App\Http\Controllers\FrontendProfileController;
 use App\Http\Controllers\Site\AuthController;
+use App\Http\Controllers\Site\BlogController;
 use App\Http\Controllers\Site\CreatorController;
 use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PasswordResetController;
@@ -72,7 +73,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/creator-register', [AuthController::class, 'CreatorRegister'])->name('creator-register');
     Route::post('/creator-register/updateVideo', [AuthController::class, 'updateVideo'])->name('creator.updateVideo');
     Route::post('/edit/email/{user}', [AuthController::class, 'editEmail'])->name('edit.email');
+
 });
+Route::get('/site/blogs',[BlogController::class, 'index'])->name('blog.index');
+Route::get('/site/blog/{id}',[BlogController::class, 'show'])->name('blog.show');
 Route::get('/logout-site', [AuthController::class, 'logout'])->name('logout-site');
 //reset password in site
 Route::prefix('site')->name('site.')->group(function () {
@@ -169,8 +173,8 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::get('user-roles/{user}', [BackendUserRoleController::class, 'index'])->name('users.roles.index');
         Route::put('user-roles/{user}', [BackendUserRoleController::class, 'update'])->name('users.roles.update');
         Route::resource('articles', BackendArticleController::class);
-        Route::post('article-comments/change_status', [BackendArticleCommentController::class, 'change_status'])->name('article-comments.change_status');
-        Route::resource('article-comments', BackendArticleCommentController::class);
+//        Route::post('article-comments/change_status', [BackendArticleCommentController::class, 'change_status'])->name('article-comments.change_status');
+//        Route::resource('article-comments', BackendArticleCommentController::class);
         Route::get('pages/{page}/builder', [BackendPageController::class, 'builder_edit'])->name('pages.builder-edit');
         Route::post('pages/{page}/builder', [BackendPageController::class, 'builder_update'])->name('pages.builder-update');
         Route::resource('pages', BackendPageController::class);
@@ -201,7 +205,9 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::post('/admin/creators/reject/{creator_id}', [BackendCreatorController::class, 'rejectCreator'])->name('creators.reject');
         Route::post('/admin/creators/accept/{creator_id}', [BackendCreatorController::class, 'acceptCreator'])->name('creators.accept');
         Route::post('creators/hide_socialMedia', [BackendCreatorController::class, 'hideSocialMedia'])->name('creators.hide_socialMedia');
-
+        Route::get('admin/creators/videos',[BackendCreatorController::class,'allVideos'])->name('creators.videos');
+        Route::delete('admin/creators/videos/delete/{creator}/{video}',[BackendCreatorController::class,'deleteVideo'])->name('creators.videos.delete');
+        Route::delete('admin/orders/videos/delete/{order_video}/{video}',[BackendCreatorController::class,'deleteOrderVideo'])->name('orders.videos.delete');
 
         //clients
         Route::resource('clients', BackendClientController::class);
@@ -316,8 +322,8 @@ Route::view('contact', 'front.pages.contact')->name('contact');
 //Route::get('page/{page}',[FrontController::class,'page'])->name('page.show');
 Route::get('tag/{tag}', [FrontController::class, 'tag'])->name('tag.show');
 Route::get('category/{category}', [FrontController::class, 'category'])->name('category.show');
-Route::get('article/{article}', [FrontController::class, 'article'])->name('article.show');
-Route::get('blog', [FrontController::class, 'blog'])->name('blog');
+//Route::get('article/{article}', [FrontController::class, 'article'])->name('article.show');
+//Route::get('blog', [FrontController::class, 'blog'])->name('blog');
 Route::post('contact', [FrontController::class, 'contact_post'])->name('contact-post');
 Route::post('comment', [FrontController::class, 'comment_post'])->name('comment-post');
 

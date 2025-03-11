@@ -96,9 +96,15 @@
                 </li>
 
                 <li class="nav-item">
-                        <a href="#"
+                        <a href="{{route('blog.index')}}"
                            class="nav-link">
                             المدونة
+                        </a>
+                    </li>
+                 <li class="nav-item">
+                        <a href="#"
+                           class="nav-link">
+                            الأسئله الشائعه
                         </a>
                     </li>
 
