@@ -34,24 +34,13 @@ class SettingsSeeder extends Seeder
         # Links
         \App\Models\Setting::create(['key' => 'contact_email', 'value' => "info@vidlx.com"]);
         \App\Models\Setting::create(['key' => 'phone', 'value' => "+962780776868"]);
-//        \App\Models\Setting::create(['key'=>'phone2','value'=>""]);
-//        \App\Models\Setting::create(['key'=>'whatsapp_phone','value'=>""]);
         \App\Models\Setting::create(['key' => 'facebook_link', 'value' => "https://facebook.com"]);
-//        \App\Models\Setting::create(['key'=>'telegram_link','value'=>""]);
-//        \App\Models\Setting::create(['key'=>'whatsapp_link','value'=>""]);
         \App\Models\Setting::create(['key' => 'twitter_link', 'value' => "https://x.com"]);
         \App\Models\Setting::create(['key' => 'instagram_link', 'value' => "https://instagram.com"]);
         \App\Models\Setting::create(['key' => 'snap_link', 'value' => "https://snapchat.com"]);
-//        \App\Models\Setting::create(['key'=>'youtube_link','value'=>""]);
         \App\Models\Setting::create(['key' => 'tiktok_link', 'value' => "https://tiktok.com"]);
-//        \App\Models\Setting::create(['key'=>'upwork_link','value'=>""]);
-//        \App\Models\Setting::create(['key'=>'nafezly_link','value'=>""]);
         \App\Models\Setting::create(['key' => 'linkedin_link', 'value' => "https://linkedin.com"]);
         \App\Models\Setting::create(['key' => 'qr_code', 'value' => ""]);
-//        \App\Models\Setting::create(['key'=>'github_link','value'=>""]);
-//        \App\Models\Setting::create(['key'=>'another_link1','value'=>""]);
-//        \App\Models\Setting::create(['key'=>'another_link2','value'=>""]);F
-//        \App\Models\Setting::create(['key'=>'another_link3','value'=>""]);
 
         # Pages
         \App\Models\Setting::create(['key' => 'contact_page', 'value' => ""]);
@@ -61,7 +50,6 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key' => 'header_code', 'value' => ""]);
         \App\Models\Setting::create(['key' => 'footer_code', 'value' => ""]);
         \App\Models\Setting::create(['key' => 'robots_txt', 'value' => "User-agent: *\nSitemap: " . env('APP_URL') . "/sitemap.xml\nAllow: /"]);
-
 
         #duration of permission to cancel the order
         \App\Models\Setting::create(['key' => 'duration_to_cancel', 'value' => "15"]);
@@ -102,15 +90,6 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key' => 'editVideo_message', 'value' => "تم إرسال ملاحظات لتعديل الطلب الخاص بصاحب العلامه التجاريه"]);
         \App\Models\Setting::create(['key' => 'acceptCreator_message', 'value' => "تم قبولك كصانع محتوى بنجاح. يمكنك تسجيل الدخول الآن "]);
         \App\Models\Setting::create(['key' => 'declineCreator_message', 'value' => "نأسف لإبلاغك بأن طلبك كصانع محتوى قد تم رفضه. نرجو منك مراجعة الأسباب أدناه"]);
-        /*$settings = \App\Models\Setting::count();
-        if($settings==0)
-            \App\Models\Setting::create([
-                'website_name'=>"اسم الموقع هنا",
-                'website_bio'=>"هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق",
-                'main_color'=>"#2196f3",
-                'hover_color'=>"#2196f3",
-                'contact_email'=>"admin@admin.com",
-                'robots_txt'=>"User-agent: *\nSitemap: ".env('APP_URL')."/sitemap.xml\nAllow: /",
-            ]);*/
+
     }
 }
