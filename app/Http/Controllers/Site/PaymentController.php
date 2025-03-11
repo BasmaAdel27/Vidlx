@@ -30,13 +30,16 @@ class PaymentController extends Controller
 
     public function processPayment(Request $request)
     {
+        $stripe_key = Setting::where('key', 'STRIPE_KEY')->first();
+        $stripe_secret = Setting::where('key', 'STRIPE_SECRET')->first();
+
         $request->validate([
             'price' => 'required|integer|min:1',
             'order_id' => 'required|exists:orders,id',
             'email' => 'required|email', // Validate the email
         ]);
 
-        Stripe::setApiKey(env('STRIPE_SECRET'));
+        Stripe::setApiKey($stripe_key);
         $order=Order::find($request->order_id);
         if ($order->payment_status === 'succeeded') {
             return response()->json(['error' => 'This order has already been paid.'], 400);
