@@ -75,6 +75,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/edit/email/{user}', [AuthController::class, 'editEmail'])->name('edit.email');
 
 });
+Route::get('/site/faqs',[FrontController::class, 'faqs'])->name('site.faqs');
 Route::get('/site/blogs',[BlogController::class, 'index'])->name('blog.index');
 Route::get('/site/blog/{id}',[BlogController::class, 'show'])->name('blog.show');
 Route::get('/logout-site', [AuthController::class, 'logout'])->name('logout-site');
