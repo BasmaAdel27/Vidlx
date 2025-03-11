@@ -88,6 +88,7 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key' => 'declineOrder_message', 'value' => "تم رفض الطلب المقدم لصانع المحتوى "]);
         \App\Models\Setting::create(['key' => 'cancelOrder_message', 'value' => "تم إالغاء الطلب المقدم من "]);
         \App\Models\Setting::create(['key' => 'deliveredOrder_message', 'value' => "تم الانتهاء من الطلب الخاص بك من صانع المحتوى "]);
+        \App\Models\Setting::create(['key' => 'forEditor_message', 'value' => "برجاء فحص الفيديو المقدم من صانع المحتوى والعمل عليه "]);
         \App\Models\Setting::create(['key' => 'editorOrder_message', 'value' => " جاري العمل على تحسين الفيديو من قبل المصمم الخاص بصانع المحتوى "]);
         \App\Models\Setting::create(['key' => 'editVideo_message', 'value' => "تم إرسال ملاحظات لتعديل الطلب الخاص بصاحب العلامة التجارية"]);
         \App\Models\Setting::create(['key' => 'acceptCreator_message', 'value' => "تم قبولك كصانع محتوى بنجاح. يمكنك تسجيل الدخول الآن "]);
