@@ -128,8 +128,8 @@ class BackendCreatorController extends Controller
 
     public function show(User $creator)
     {
-        $filming_locations = FilmingLocation::whereIn('id', json_decode($creator->creator->filming_locations))->get();
-        $categories = Category::whereIn('id', json_decode($creator->creator->categories))->get();
+        $filming_locations = FilmingLocation::whereIn('id', json_decode($creator->creator?->filming_locations))->get();
+        $categories = Category::whereIn('id', json_decode($creator->creator?->categories))->get();
         return view('admin.creators.show', compact('creator', 'filming_locations', 'categories'));
 
     }
