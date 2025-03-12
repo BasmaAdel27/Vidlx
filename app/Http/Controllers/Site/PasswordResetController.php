@@ -91,11 +91,18 @@ class PasswordResetController extends Controller
         $name = $user->name;
         $otp = $user->otp;
         $email = $user->email;
-        Mail::to($email)->send(new OTPMail($otp, $name));
+        $msg = 'رمز التحقق الخاص بك لمنصه vidlx هو ';
+        try {
+            Mail::to($email)->send(new OTPMail($otp, $name, $msg));
+        } catch (\Exception $e) {
+            //
+        }
         $phone = ltrim($user->phone, '+');
-
-        WhatsappService::sendMessage($phone, 'رمز التحقق الخاص بك لمنصه vidlx هو ' . $user->otp);
-
+        try {
+            WhatsappService::sendMessage($phone, $msg . $user->otp);
+        } catch (\Exception $e) {
+            //
+        }
         $errorMessage = '';
         return view('front.auth.passwords.verification_otp', compact('user', 'errorMessage'));
     }
@@ -120,10 +127,10 @@ class PasswordResetController extends Controller
                 'required',
                 'string',
                 'min:8', // Minimum length
-                'regex:/[A-Z]/', // At least one uppercase letter
-                'regex:/[a-z]/', // At least one lowercase letter
-                'regex:/[0-9]/', // At least one digit
-                'regex:/[@$!%*?&]/',// At least one special character
+//                'regex:/[A-Z]/', // At least one uppercase letter
+//                'regex:/[a-z]/', // At least one lowercase letter
+//                'regex:/[0-9]/', // At least one digit
+//                'regex:/[@$!%*?&]/',// At least one special character
                 'confirmed'
             ]
         ], [
