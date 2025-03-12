@@ -46,6 +46,7 @@
                             <th>الدولة / المدينة</th>
                             <th>فيديو التقديم</th>
                             <th>الحالة</th>
+                            <th>تحكم</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -157,7 +158,15 @@
 
                                     @endif
                                 </td>
-
+                                <td>
+                                    <form method="POST" action="{{route('admin.creators.destroy',$creator)}}"
+                                          class="d-inline-block">@csrf @method("DELETE")
+                                        <button class="btn  btn-outline-danger btn-sm font-small mx-1"
+                                                onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
+                                            <span class="fas fa-trash "></span> حذف
+                                        </button>
+                                    </form>
+                                </td>
 
                             </tr>
                         @empty
