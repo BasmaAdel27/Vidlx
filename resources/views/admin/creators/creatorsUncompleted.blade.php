@@ -5,7 +5,7 @@
         @php
             $breads = [
                 ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
-                ['url' => '#', 'title' => 'طلبات قبول صناع المحتوى', 'isactive' => true],
+                ['url' => '#', 'title' => 'طلبات غير مكتملة', 'isactive' => true],
             ];
         @endphp
 
@@ -15,7 +15,7 @@
             <div class="col-12 px-0">
                 <div class="col-12 p-0 row">
                     <div class="col-12 col-lg-4 py-3 px-3">
-                        <span class="fas fa-users"></span> طلبات قيول صناع المحتوى
+                        <span class="fas fa-users"></span> طلبات طلبات صناع المحتوى الغير مكتملة
                     </div>
                     <div class="col-12 col-lg-4 p-0">
                     </div>
