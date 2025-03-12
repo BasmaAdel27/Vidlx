@@ -91,10 +91,10 @@ $(document).ready(function () {
                 spaceBetween: 18,
             },
             768: {
-                slidesPerView: 2,
+                slidesPerView: 4,
                 spaceBetween: 18,
             },
-            1024: {
+            1300: {
                 slidesPerView: 5,
                 spaceBetween: 18,
             },
