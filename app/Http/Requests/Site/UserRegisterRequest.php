@@ -22,7 +22,7 @@ class UserRegisterRequest extends FormRequest
             'name' => ['required', 'string', 'min:2', 'max:20', 'regex:/^[a-zA-Z\s]+$/'],
             'type' => 'required',
             'phone' => "required|unique:users,phone",
-            'email' => "required|email:rfc,dns|unique:users,email",
+            'email' => "required|email|unique:users,email",
             'password' => [
                 'required',
                 'string',

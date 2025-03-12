@@ -334,7 +334,6 @@ class AuthController extends Controller
             $name = $user->name;
             $email=$user->email;
             $otp = $user->otp;
-            Mail::to($user->email)->send(new OTPMail($otp, $name));
 
             $phone = ltrim($user->phone, '+');
 
