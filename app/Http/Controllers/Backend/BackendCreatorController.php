@@ -324,22 +324,17 @@ class BackendCreatorController extends Controller
         $acceptCreator_message = Setting::where('key', 'acceptCreator_message')->first();
         try {
             Mail::to($email)->send(new AcceptCreator($name, $acceptCreator_message));
-
         } catch (\Exception $exception) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
-
+//            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
-
 
         $phone = ltrim($creator->user->phone, '+');
         try {
             WhatsappService::sendMessage($phone, $acceptCreator_message->value);
 
         } catch (\Exception $exception) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
-
+//            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
-
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
@@ -363,19 +358,16 @@ class BackendCreatorController extends Controller
         $declineCreator_message = Setting::where('key', 'declineCreator_message')->first();
         try {
             Mail::to($email)->send(new RejectCreator($name, $reason, $declineCreator_message));
-
         } catch (\Exception $exception) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
-
+//            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
 
         $phone = ltrim($creator->user->phone, '+');
         $login_route = route('show.login');
         try {
             WhatsappService::sendMessage($phone, $declineCreator_message->value . $reason);
-
         } catch (\Exception $exception) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
+//            return redirect()->back()->with('error', 'حدث خطأ ما');
 
         }
 
@@ -405,12 +397,13 @@ class BackendCreatorController extends Controller
             ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
 
 
-        return view('admin.creators.allVideos',compact('creators'));
+        return view('admin.creators.allVideos', compact('creators'));
 
     }
-    public function deleteVideo($creator,$video)
+
+    public function deleteVideo($creator, $video)
     {
-        $user=User::findorfail($creator);
+        $user = User::findorfail($creator);
         $mediaItem = $user->getMedia('videos')->where('id', $video)->first();
 
         if ($mediaItem) {
@@ -421,9 +414,10 @@ class BackendCreatorController extends Controller
 
         return redirect()->back();
     }
-    public function deleteOrderVideo($order_video,$video)
+
+    public function deleteOrderVideo($order_video, $video)
     {
-        $order=Order::findorfail($order_video);
+        $order = Order::findorfail($order_video);
         $mediaItem = $order->getMedia('product_video')->where('id', $video)->first();
 
         if ($mediaItem) {
