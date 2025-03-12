@@ -120,7 +120,7 @@
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link {{ $errors->hasAny(['email', 'amount']) ? 'active' : '' }}"id="other-tab"  data-bs-toggle="tab" data-bs-target="#other" type="button" role="tab" aria-controls="other" aria-selected="false">
-                                محفظة Spacerimit
+                                محفظة SpaceRemit
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
@@ -230,7 +230,7 @@
 
                         <!-- Other Wallet -->
                         <div class="tab-pane fade show {{($errors->hasAny(['email', 'amount']) ? 'active' : '')}}" id="other" role="tabpanel" aria-labelledby="other-tab">
-                            <form class="form-contain w-100" method="post" action="{{route('withdraw.spacerimit')}}">
+                            <form class="form-contain w-100" method="post" action="{{route('withdraw.spaceRemit')}}">
                                 @csrf
                                 <div class="form-group">
                                     <label for="">البريد الإلكترونى</label>
@@ -264,7 +264,7 @@
                                     <small class="text-danger">{{ $message }}</small>
                                     @enderror
                                 </div>
-                                <input type="hidden" name="withdraw_type" value="spacerimit">
+                                <input type="hidden" name="withdraw_type" value="spaceRemit">
                                 <button
                                     type="submit"
                                     class="btn btn-outline-success w-100 mt-3"

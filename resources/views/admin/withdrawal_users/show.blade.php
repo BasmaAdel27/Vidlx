@@ -62,7 +62,7 @@
                                 </tr>
 
                             </table>
-                            @elseif($withdrawRequestUser->withdraw_type =='spacerimit')
+                            @elseif($withdrawRequestUser->withdraw_type =='spaceRemit')
                                 <table class="table table-bordered">
                                     <tr>
                                         <th>طريقة السحب</th>

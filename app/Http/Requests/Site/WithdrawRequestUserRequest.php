@@ -29,7 +29,7 @@ class WithdrawRequestUserRequest extends FormRequest
             $rules['amount'] = "required|numeric|regex:/^\d+$/";
         }
 
-        if ($this->withdraw_type == 'spacerimit') {
+        if ($this->withdraw_type == 'spaceRemit') {
             $rules['email'] = 'required|email:rfc,dns';
             $rules['amount1'] = "required|numeric|regex:/^\d+$/";
         }

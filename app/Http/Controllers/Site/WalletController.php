@@ -99,7 +99,7 @@ class WalletController extends Controller
         $data['user_id'] = auth()->id();
         $data['user_type'] = auth()->user()->type;
         $data['status'] = 'pending';
-        if ($request->withdraw_type == 'spacerimit') {
+        if ($request->withdraw_type == 'spaceRemit') {
             $data['amount'] = $request->amount1;
             unset($data['amount1']);
         } elseif ($request->withdraw_type == 'cryptocurrencies') {

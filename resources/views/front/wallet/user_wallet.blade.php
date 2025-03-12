@@ -159,7 +159,7 @@
                                 aria-controls="profile"
                                 aria-selected="false"
                             >
-                                محفظة Spacerimit
+                                محفظة SpaceRemit
                             </a>
                         </li>
                         <li class="nav-item" role="presentation">
@@ -282,7 +282,7 @@
                             role="tabpanel"
                             aria-labelledby="profile-tab"
                         >
-                            <form class="form-contain w-100" method="post" action="{{route('withdraw.spacerimit')}}">
+                            <form class="form-contain w-100" method="post" action="{{route('withdraw.spaceRemit')}}">
                                 @csrf
                                 <div class="form-group">
                                     <label for="">البريد الإلكترونى</label>
@@ -323,7 +323,7 @@
                                     <small class="text-danger">{{ $message }}</small>
                                     @enderror
                                 </div>
-                                <input type="hidden" name="withdraw_type" value="spacerimit">
+                                <input type="hidden" name="withdraw_type" value="spaceRemit">
                                 <button
                                     type="submit"
                                     class="custom-btn primary-btn w-100 mt-3"

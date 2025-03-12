@@ -121,7 +121,7 @@ Route::middleware(['auth'])->group(function () {
     //user withdraw request
 
     Route::post('withdraw/bank-account', [WalletController::class, 'withdrawRequestUser'])->name('withdraw.bankAccount');
-    Route::post('withdraw/spacerimit', [WalletController::class, 'withdrawRequestUser'])->name('withdraw.spacerimit');
+    Route::post('withdraw/spaceRemit', [WalletController::class, 'withdrawRequestUser'])->name('withdraw.spaceRemit');
     Route::post('withdraw/cryptocurrencies', [WalletController::class, 'withdrawRequestUser'])->name('withdraw.cryptocurrencies');
 
     //pay by wallet
