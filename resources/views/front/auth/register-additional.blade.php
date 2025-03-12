@@ -837,7 +837,7 @@
         let progressText = document.getElementById('progressText');
         let progressContainer = document.getElementById('progressContainer');
         let progressMessage = document.getElementById('progressMessage');
-        let uploadButton = document.getElementById('uploadButton');
+        let uploadButton = document.getElementById('next-tab-4');
 
         // Show progress bar
         progressContainer.style.display = 'block';
