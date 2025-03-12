@@ -48,17 +48,18 @@
                         <tbody>
                         @forelse($creators as $creator)
                             @foreach($creator->getmedia('videos') as $video)
-                            <tr>
-                                <td>{{$loop->iteration}}</td>
-                                <td>{{$creator->name}}</td>
-                                <td>
-                                    <video class="card-img-top" controls style="width: 200px;height: 200px">
-                                        <source src="{{ asset($video->getUrl()) }}" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </td>
-                                <td>
-                                        <form method="POST" action="{{route('admin.creators.videos.delete',[$creator,$video])}}"
+                                <tr>
+                                    <td>{{$loop->iteration}}</td>
+                                    <td>{{$creator->name}}</td>
+                                    <td>
+                                        <video class="card-img-top" controls style="width: 200px;height: 200px">
+                                            <source src="{{ asset($video->getUrl()) }}" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </td>
+                                    <td>
+                                        <form method="POST"
+                                              action="{{route('admin.creators.videos.delete',[$creator,$video])}}"
                                               class="d-inline-block">@csrf @method("DELETE")
                                             <button class="btn  btn-outline-danger btn-sm font-small mx-1"
                                                     onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
@@ -67,10 +68,10 @@
                                         </form>
 
 
-                                </td>
-                            </tr>
+                                    </td>
+                                </tr>
                             @endforeach
-                            <?php
+                                <?php
                                 $orders_videos = \App\Models\Order::where('creator_id', $creator->id)->where('status', \App\Models\Order::COMPLETED)
                                     ->where('add_video_to_creator', true)
                                     ->with('media')->get();
@@ -79,26 +80,25 @@
                                 @foreach($order_video->getMedia('product_video') as $video)
 
                                     <tr>
-                                <td>{{$loop->iteration}}</td>
-                                <td>{{$creator->name}}</td>
-                                <td>
-                                    <video class="card-img-top" controls style="width: 200px;height: 200px">
-                                        <source src="{{ asset($video->getUrl()) }}" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </td>
-                                <td>
-                                        <form method="POST" action="{{route('admin.orders.videos.delete',[$order_video,$video])}}"
-                                              class="d-inline-block">@csrf @method("DELETE")
-                                            <button class="btn  btn-outline-danger btn-sm font-small mx-1"
-                                                    onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
-                                                <span class="fas fa-trash "></span> حذف
-                                            </button>
-                                        </form>
-
-
-                                </td>
-                            </tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{$creator->name}}</td>
+                                        <td>
+                                            <video class="card-img-top" controls style="width: 200px;height: 200px">
+                                                <source src="{{ asset($video->getUrl()) }}" type="video/mp4">
+                                                Your browser does not support the video tag.
+                                            </video>
+                                        </td>
+                                        <td>
+                                            <form method="POST"
+                                                  action="{{route('admin.orders.videos.delete',[$order_video,$video])}}"
+                                                  class="d-inline-block">@csrf @method("DELETE")
+                                                <button class="btn  btn-outline-danger btn-sm font-small mx-1"
+                                                        onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
+                                                    <span class="fas fa-trash "></span> حذف
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
                                 @endforeach
                             @endforeach
                         @empty

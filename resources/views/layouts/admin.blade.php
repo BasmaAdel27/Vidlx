@@ -272,7 +272,7 @@
                                 <span class="fal fa-users font-2"> </span>
                             </div>
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
-                                المستخدمين
+                                اصحاب العلامة التجارية
                             </div>
                         </div>
                     </a>
@@ -322,6 +322,17 @@
                             </div>
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
                                 طلبات قبول صناع المحتوى
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="{{route('admin.creators.uncompleted')}}" class="col-12 px-0">
+                        <div class="col-12 item-container px-0 d-flex ">
+                            <div style="width: 50px" class="px-3 text-center">
+                                <span class="fal fa-users font-2"> </span>
+                            </div>
+                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                                طلبات غير مكتملة صناع المحتوى
                             </div>
                         </div>
                     </a>
@@ -393,7 +404,7 @@
                                     <li><a href="{{route('admin.orders.index',['status'=>'new'])}}"
                                            style="font-size: 14px;">
                                             <span class="fal fa-plus px-2" style="width: 28px;font-size: 15px;"></span>
-                                            الطلبات الحديثه</a></li>
+                                            الطلبات الحديثة</a></li>
                                     <li><a href="{{route('admin.orders.index',['status'=>'creating'])}}"
                                            style="font-size: 14px;">
                                             <span class="fal fa-newspaper px-2"
@@ -406,19 +417,19 @@
                                     <li><a href="{{route('admin.orders.index',['status'=>'delivered'])}}"
                                            style="font-size: 14px;">
                                             <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span>
-                                            الطلبات المستلمه</a></li>
+                                            الطلبات المستلمة</a></li>
                                     <li><a href="{{route('admin.orders.index',['status'=>'completed'])}}"
                                            style="font-size: 14px;">
                                             <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span>
-                                            الطلبات المنتهيه</a></li>
+                                            الطلبات المنتهية</a></li>
                                     <li><a href="{{route('admin.orders.index',['status'=>'canceled'])}}"
                                            style="font-size: 14px;">
                                             <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span>
-                                            الطلبات الملغيه </a></li>
+                                            الطلبات الملغية </a></li>
                                     <li><a href="{{route('admin.orders.index',['status'=>'declined'])}}"
                                            style="font-size: 14px;">
                                             <span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span>
-                                            الطلبات المرفوضه </a></li>
+                                            الطلبات المرفوضة </a></li>
 
                                 </ul>
                             </div>
@@ -458,7 +469,7 @@
                                 <span class="fal fa-sack-dollar font-2"> </span>
                             </div>
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
-                                طلبات سحب الرصيد (المستخدمين)
+                                طلبات سحب الرصيد (العلامة التجارية)
                             </div>
                         </div>
                     </a>
@@ -564,96 +575,6 @@
                     </a>
                 @endcan
 
-
-
-
-
-                {{--                    <div class="col-12 px-0" style="cursor: pointer;">--}}
-                {{--                        <div class="col-12 item px-0 d-flex row " >--}}
-                {{--                            <div class="col-12 d-flex px-0 item-container">--}}
-                {{--                                <div style="width: 50px" class="px-3 text-center">--}}
-                {{--                                    <span class="fal fa-newspaper font-2"> </span>--}}
-                {{--                                </div>--}}
-                {{--                                <div style="width: calc(100% - 50px)" class="px-2 item-container-title has-sub-menu">--}}
-                {{--                                    المحتوى--}}
-                {{--                                </div>--}}
-                {{--                            </div>--}}
-                {{--                            <div class="col-12 px-0" >--}}
-                {{--                                <ul class="sub-item font-1" style="list-style:none;">--}}
-                {{--                                    @can('categories-read')--}}
-                {{--                                    <li><a href="{{route('admin.categories.index')}}" style="font-size: 16px;"><span class="fal fa-tag px-2" style="width: 28px;font-size: 15px;"></span> الأقسام</a></li>--}}
-                {{--                                    @endcan--}}
-                {{--                                    @can('articles-read')--}}
-                {{--                                    <li><a href="{{route('admin.articles.index')}}" style="font-size: 16px;"><span class="fal fa-book px-2" style="width: 28px;font-size: 15px;"></span> المقالات</a></li>--}}
-                {{--                                    @endcan--}}
-
-                {{--                                    @can('comments-read')--}}
-                {{--                                    <li><a href="{{route('admin.article-comments.index')}}" style="font-size: 16px;"><span class="fal fa-comments px-2" style="width: 28px;font-size: 15px;"></span> التعليقات--}}
-                {{--                                        @php--}}
-                {{--                                        $article_comments = \App\Models\ArticleComment::where('reviewed',0)->count();--}}
-                {{--                                        @endphp--}}
-                {{--                                        @if($article_comments)--}}
-                {{--                                        <span style="background: #d34339;border-radius: 2px;color:var(--background-1);display: inline-block;font-size: 11px;text-align: center;padding: 1px 5px;margin: 0px 8px">{{$article_comments}}</span>--}}
-
-                {{--                                        @endif--}}
-
-                {{--                                    </a></li>--}}
-                {{--                                    @endcan--}}
-
-                {{--                                    @can('announcements-read')--}}
-                {{--                                    <li><a href="{{route('admin.announcements.index')}}" style="font-size: 16px;"><span class="fal fa-bullhorn px-2" style="width: 28px;font-size: 15px;"></span> الإعلانات--}}
-                {{--                                    </a></li>--}}
-                {{--                                    @endcan--}}
-                {{--                                    @can('pages-read')--}}
-                {{--                                    <li><a href="{{route('admin.pages.index')}}" style="font-size: 16px;"><span class="fal fa-file-invoice px-2" style="width: 28px;font-size: 15px;"></span> الصفحات--}}
-                {{--                                    </a></li>--}}
-                {{--                                    @endcan--}}
-
-                {{--                                    @can('menus-read')--}}
-                {{--                                    <li><a href="{{route('admin.menus.index')}}" style="font-size: 16px;"><span class="fal fa-list px-2" style="width: 28px;font-size: 15px;"></span> القوائم--}}
-                {{--                                    </a></li>--}}
-                {{--                                    @endcan--}}
-                {{--                                    @can('faqs-read')--}}
-                {{--                                    <li><a href="{{route('admin.faqs.index')}}" style="font-size: 16px;"><span class="fal fa-question px-2" style="width: 28px;font-size: 15px;"></span> الأسئلة الشائعة--}}
-                {{--                                    </a></li>--}}
-                {{--                                    @endcan--}}
-                {{--                                    @can('redirections-read')--}}
-                {{--                                    <li><a href="{{route('admin.redirections.index')}}" style="font-size: 16px;"><span class="fal fa-directions px-2" style="width: 28px;font-size: 15px;"></span> التحويلات--}}
-                {{--                                    </a></li>--}}
-                {{--                                    @endcan--}}
-                {{--                                    @can('tags-read')--}}
-                {{--                                    <li><a href="{{route('admin.tags.index')}}" style="font-size: 16px;"><span class="fal fa-tags px-2" style="width: 28px;font-size: 15px;"></span> الوسوم--}}
-                {{--                                    </a></li>--}}
-                {{--                                    @endcan--}}
-
-
-
-                {{--                                </ul>--}}
-                {{--                            </div>--}}
-                {{--                        </div>--}}
-                {{--                    </div>--}}
-
-
-                {{--                    --}}
-                {{--                    @can('contacts-read')--}}
-                {{--                    <a href="{{route('admin.contacts.index')}}" class="col-12 px-0" >--}}
-                {{--                        <div class="col-12 item-container px-0 d-flex " >--}}
-                {{--                            <div style="width: 50px" class="px-3 text-center">--}}
-                {{--                                <span class="fal fa-phone font-2"> </span> --}}
-                {{--                            </div>--}}
-                {{--                            <div style="width: calc(100% - 50px)" class="px-2 item-container-title">--}}
-                {{--                                طلب التواصل --}}
-                {{--                            @php--}}
-                {{--                            $contacts_count = \App\Models\Contact::where('status','PENDING')->count();--}}
-                {{--                            @endphp--}}
-                {{--                            @if($contacts_count)--}}
-                {{--                            <span style="background: #d34339;border-radius: 2px;color:var(--background-1);display: inline-block;font-size: 11px;text-align: center;padding: 1px 5px;margin: 0px 8px">{{$contacts_count}}</span>--}}
-                {{--                            --}}
-                {{--                            @endif--}}
-                {{--                            </div> --}}
-                {{--                        </div>--}}
-                {{--                    </a>--}}
-                {{--                    @endcan--}}
 
 
 

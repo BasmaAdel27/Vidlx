@@ -203,6 +203,7 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::resource('creators', BackendCreatorController::class);
         Route::post('creators/change_status', [BackendCreatorController::class, 'changeStatus'])->name('creators.change_status');
         Route::get('admin/creators/Acceptance', [BackendCreatorController::class, 'creatorsAcceptance'])->name('creators.acceptance');
+        Route::get('admin/creators/uncompleted', [BackendCreatorController::class, 'creatorsUncompleted '])->name('creators.uncompleted');
         Route::post('/admin/creators/reject/{creator_id}', [BackendCreatorController::class, 'rejectCreator'])->name('creators.reject');
         Route::post('/admin/creators/accept/{creator_id}', [BackendCreatorController::class, 'acceptCreator'])->name('creators.accept');
         Route::post('creators/hide_socialMedia', [BackendCreatorController::class, 'hideSocialMedia'])->name('creators.hide_socialMedia');

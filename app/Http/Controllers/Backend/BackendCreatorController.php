@@ -262,9 +262,23 @@ class BackendCreatorController extends Controller
             ->whereHas('creator', function ($query) use ($request) {
                 $query->whereIn('step', ['2', '4']);
             })
-            ->orWhereDoesntHave('creator')
             ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
         return view('admin.creators.creatorsAcceptance', compact('creators'));
+
+    }
+
+    public function creatorsUncompleted(Request $request)
+    {
+        $creators = User::where(function ($q) use ($request) {
+            if ($request->id != null)
+                $q->where('id', $request->id);
+            if ($request->q != null)
+                $q->where('name', 'LIKE', '%' . $request->q . '%')
+                    ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
+                    ->orWhere('email', 'LIKE', '%' . $request->q . '%');
+        })->with(['roles'])->orWhereDoesntHave('creator')
+            ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
+        return view('admin.creators.creatorsUncompleted', compact('creators'));
 
     }
 
