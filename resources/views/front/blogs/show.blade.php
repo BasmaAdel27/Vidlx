@@ -13,7 +13,7 @@
         <section class="general-section single-blog large-section">
             <div class="container">
                 <div class="image-contain">
-                    <img src="{{$blog->main_image()}}" loading="lazy" alt=""/>
+                    <img src="{{$blog->main_image() ?? asset('site/assets/images/default-blog.jpg')}}" loading="lazy" alt=""/>
                 </div>
 
                 <div class="date">{{$date}}</div>

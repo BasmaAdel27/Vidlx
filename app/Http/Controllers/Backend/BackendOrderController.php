@@ -112,6 +112,23 @@ class BackendOrderController extends Controller
         elseif ($order->status == 'editing'){
 
             $phone= ltrim($order->user->phone, '+');
+            $editors = User::where('blocked', false)
+                ->whereHas('roles', function ($query) {
+                    $query->where('name', 'editor');
+                })
+                ->get();
+            $forEditor_msg=Setting::where('key','forEditor_message')->first();
+            foreach ($editors as $editor) {
+                if (!empty($editor->phone)) {
+                    try {
+                        WhatsappService::sendMessage($editor->phone, $forEditor_msg->value);
+                        sleep(1);
+                    }catch (\Exception $exception){
+                        return redirect()->back()->with('error', 'حدث خطأ ما');
+
+                    }
+                }
+            }
             $editorOrder_message=Setting::where('key','editorOrder_message')->first();
             try {
                 WhatsappService::sendMessage($phone, $editorOrder_message->value . $order->creator->name);

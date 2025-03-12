@@ -1,7 +1,28 @@
 @extends('front.auth.layouts.main')
 
 @section('title', 'التسجيل كصانع محتوى')
+@push('styles')
+    <style>
 
+        #progressBarContainer {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 25px;
+            background-color: #4CAF50;
+            text-align: center;
+            line-height: 25px;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+@endpush
 @section('content')
     <section class="login-page">
         <div class="container-fluid">
@@ -63,6 +84,11 @@
                                                 <p>تحميل الفيديو</p>
                                             </label>
                                         </div>
+                                        <div id="progressContainer" style="display: none; margin-top: 10px;">
+                                            <p id="progressMessage" style="font-weight: bold; color: #ff9800;">جاري رفع الفيديو برجاء الانتظار وعدم غلق الصفحة</p>
+                                            <progress id="uploadProgress" value="0" max="100" style="width: 100%;"></progress>
+                                            <span id="progressText">0%</span>
+                                        </div>
                                         @error('video')
                                         <small class="error">{{ $message }}</small>
                                         @enderror
@@ -77,7 +103,7 @@
                                     </div>
 
                                     <!-- Submit Button -->
-                                    <button type="submit" class="custom-btn primary-btn w-100 mb-2">
+                                    <button type="submit" class="custom-btn primary-btn w-100 mb-2" id="uploadButton">
                                         <span> إنشاء حساب </span>
                                     </button>
                                 </div>
@@ -89,3 +115,42 @@
         </div>
     </section>
 @endsection
+@push('scripts')
+    <script>
+        document.getElementById('logo-upload').addEventListener('change', function(event) {
+            let file = event.target.files[0]; // Get the selected video file
+            if (!file) return;
+
+            let reader = new FileReader();
+            let uploadProgress = document.getElementById('uploadProgress');
+            let progressText = document.getElementById('progressText');
+            let progressContainer = document.getElementById('progressContainer');
+            let progressMessage = document.getElementById('progressMessage');
+            let uploadButton = document.getElementById('uploadButton');
+
+            // Show progress bar
+            progressContainer.style.display = 'block';
+            uploadButton.disabled = true; // Disable submit button while loading
+
+            // Read file in chunks and update progress
+            reader.onprogress = function(event) {
+                if (event.lengthComputable) {
+                    let percent = Math.round((event.loaded / event.total) * 100);
+                    uploadProgress.value = percent;
+                    progressText.innerText = percent + '%';
+                }
+            };
+
+            // When file is fully loaded, enable submit button
+            reader.onloadend = function() {
+                uploadProgress.value = 100;
+                progressText.innerText = '100% - تم رفع الفيديو!';
+                progressMessage.innerText = 'تم رفع الفيديو بنجاح يمكنك الآن إكمال التسجيل';
+                uploadButton.disabled = false;
+            };
+
+            // Read file to trigger progress updates
+            reader.readAsArrayBuffer(file);
+        });
+    </script>
+@endpush

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('content')
-    >
+
     <section class="profile general-section patterns large-section">
         <div class="container">
             <div class="heading text-center">

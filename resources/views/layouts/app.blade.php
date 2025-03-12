@@ -102,7 +102,7 @@
                         </a>
                     </li>
                  <li class="nav-item">
-                        <a href="#"
+                        <a href="{{route('site.faqs')}}"
                            class="nav-link">
                             الأسئله الشائعه
                         </a>
