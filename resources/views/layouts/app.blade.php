@@ -353,7 +353,9 @@
 
                         @foreach($staticPages as $page)
                             <li>
-                                <a href="{{route('page.show',['slug'=>$page->slug])}}"> سياسة الخصوصية </a>
+                                <a href="{{route('page.show',['slug'=>$page->slug])}}">
+                                    {{ $page->title }}
+                                </a>
                             </li>
                         @endforeach
                     </ul>
