@@ -655,6 +655,12 @@
             });
         });
 
+        $(document).on('play', '.gallery-img', function () {
+        $('.gallery-img').not(this).each(function () {
+            this.pause(); // إيقاف تشغيل الفيديوهات الأخرى
+            this.currentTime = 0; // إعادة ضبط الفيديو إلى البداية
+        });
+    });
     </script>
 @endpush
 
