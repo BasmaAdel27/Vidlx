@@ -29,7 +29,7 @@ class OTPMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your OTP Code',
+            subject: 'كود التحقق الخاص بمنصة فيدلكس',
         );
     }
 

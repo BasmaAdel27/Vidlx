@@ -138,15 +138,14 @@ class AuthController extends Controller
         try {
             Mail::to($email)->send(new OTPMail($otp, $name, $msg));
         }catch (\Exception $e) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
-
+            //
         }
         try {
 
             WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
 
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
+            //
         }
         $errorMessage = '';
         return view('front.auth.verification-code', compact('user', 'errorMessage'));
@@ -352,7 +351,7 @@ class AuthController extends Controller
 
                 WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
             }catch (\Exception $e) {
-                return redirect()->back()->with('error', 'حدث خطأ ما');
+                //
 
             }
 

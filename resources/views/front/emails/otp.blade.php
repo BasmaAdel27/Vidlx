@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Your OTP Code</title>
+    <title>كود التحقق الخاص بمنصة فيدلكس</title>
 </head>
 <body>
-<p>Dear {{ $name }},</p>
+<p>السيد / {{ $name }},</p>
 <p>{{$msg}} <strong>{{ $otp }}</strong></p>
-<p>Thank you!</p>
+<p>شكرا لك!</p>
 </body>
 </html>
