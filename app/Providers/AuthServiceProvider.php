@@ -37,9 +37,9 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //$this->registerPolicies();
-        //Gate::define('show-statistics',[\App\Policies\StatisticPolicy::class,'viewAny']);
-        //Gate::define('create-notifications',[\App\Policies\AdditionalPermissionPolicy::class,'create_notifications']);
+        $this->registerPolicies();
+        Gate::define('show-statistics',[\App\Policies\StatisticPolicy::class,'viewAny']);
+        Gate::define('create-notifications',[\App\Policies\AdditionalPermissionPolicy::class,'create_notifications']);
 
     }
 }

@@ -271,45 +271,45 @@ $flat_colors = collect([
                 </div>
             </div>
         </div>
-        <div class="col-12 col-lg-4 p-2">
-            <div class="col-12 p-0 main-box">
-                <div class="col-12 px-0">
-                    <div class="col-12 px-3 py-3">
-                        المتصفحات
-                    </div>
-                    <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>
-                </div>
-                <div class="col-12 p-3">
-                    <canvas id="ChartBrowsers" style="width:100%;max-height:250px"></canvas>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-lg-4 p-2">
-            <div class="col-12 p-0 main-box">
-                <div class="col-12 px-0">
-                    <div class="col-12 px-3 py-3">
-                        انظمة التشغيل
-                    </div>
-                    <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>
-                </div>
-                <div class="col-12 p-3">
-                    <canvas id="ChartOperatingSystems" style="width:100%;max-height:250px"></canvas>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-lg-4 p-2">
-            <div class="col-12 p-0 main-box">
-                <div class="col-12 px-0">
-                    <div class="col-12 px-3 py-3">
-                        أعلى الأجهزة
-                    </div>
-                    <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>
-                </div>
-                <div class="col-12 p-3">
-                    <canvas id="ChartDevices" style="width:100%;max-height:250px"></canvas>
-                </div>
-            </div>
-        </div>
+{{--        <div class="col-12 col-lg-4 p-2">--}}
+{{--            <div class="col-12 p-0 main-box">--}}
+{{--                <div class="col-12 px-0">--}}
+{{--                    <div class="col-12 px-3 py-3">--}}
+{{--                        المتصفحات--}}
+{{--                    </div>--}}
+{{--                    <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>--}}
+{{--                </div>--}}
+{{--                <div class="col-12 p-3">--}}
+{{--                    <canvas id="ChartBrowsers" style="width:100%;max-height:250px"></canvas>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--        <div class="col-12 col-lg-4 p-2">--}}
+{{--            <div class="col-12 p-0 main-box">--}}
+{{--                <div class="col-12 px-0">--}}
+{{--                    <div class="col-12 px-3 py-3">--}}
+{{--                        انظمة التشغيل--}}
+{{--                    </div>--}}
+{{--                    <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>--}}
+{{--                </div>--}}
+{{--                <div class="col-12 p-3">--}}
+{{--                    <canvas id="ChartOperatingSystems" style="width:100%;max-height:250px"></canvas>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--        <div class="col-12 col-lg-4 p-2">--}}
+{{--            <div class="col-12 p-0 main-box">--}}
+{{--                <div class="col-12 px-0">--}}
+{{--                    <div class="col-12 px-3 py-3">--}}
+{{--                        أعلى الأجهزة--}}
+{{--                    </div>--}}
+{{--                    <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>--}}
+{{--                </div>--}}
+{{--                <div class="col-12 p-3">--}}
+{{--                    <canvas id="ChartDevices" style="width:100%;max-height:250px"></canvas>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
         @endcan
     </div>
     @section('scripts')
