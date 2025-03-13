@@ -56,12 +56,12 @@ class AuthController extends Controller
         $otp = $user->otp;
         $email = $user->email;
         $phone = ltrim($user->phone, '+');
-        $otp_message=Setting::where('key', 'otp_message')->first();
-        $msg=$otp_message->value;
+        $otp_message = Setting::where('key', 'otp_message')->first();
+        $msg = $otp_message->value;
 
         try {
             Mail::to($email)->send(new OTPMail($otp, $name, $msg));
-        }  catch (\Exception $e) {
+        } catch (\Exception $e) {
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
         try {
@@ -69,7 +69,7 @@ class AuthController extends Controller
         } catch (\Exception $e) {
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
-        return redirect()->route('verification-code');
+        return redirect()->route('verification-code', compact($user));
     }
 
 
@@ -133,11 +133,11 @@ class AuthController extends Controller
         $name = $user->name;
         $otp = $user->otp;
         $email = $user->email;
-        $otp_message=Setting::where('key', 'otp_message')->first();
-        $msg=$otp_message->value;
+        $otp_message = Setting::where('key', 'otp_message')->first();
+        $msg = $otp_message->value;
         try {
             Mail::to($email)->send(new OTPMail($otp, $name, $msg));
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             //
         }
         try {
@@ -332,29 +332,25 @@ class AuthController extends Controller
             $user->save();
 
             $name = $user->name;
-            $email=$user->email;
+            $email = $user->email;
             $otp = $user->otp;
 
             $phone = ltrim($user->phone, '+');
 
-            $otp_message=Setting::where('key', 'otp_message')->first();
-            $msg=$otp_message->value;
+            $otp_message = Setting::where('key', 'otp_message')->first();
+            $msg = $otp_message->value;
 
             try {
                 Mail::to($email)->send(new OTPMail($otp, $name, $msg));
-            }
-            catch (\Exception $exception){
-                return redirect()->back()->with('error', 'حدث خطأ ما');
+            } catch (\Exception $exception) {
+                //
             }
             try {
 
                 WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
-            }catch (\Exception $e) {
+            } catch (\Exception $e) {
                 //
-
             }
-
-
             return redirect()->route('verification-code');
         }
 

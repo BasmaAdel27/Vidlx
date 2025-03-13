@@ -6,36 +6,13 @@
         <section class="login-page">
             <div class="container-fluid">
                 <div class="row">
-                    <!-- <div class="col-lg-6 col-12 order-mobile-1 px-0">
-                        <div class="contain">
-                            <h1>
-                                مكان واحد حيث يلتقي
-                                <span> الإبداع </span>
-                                مع النجاح.
-                            </h1>
-
-                            <p>
-                                مرحباً بكم في Vidlx، المنصة الرائدة في الحصول على إعلانات UGC
-                                . نحن نقدم حلولاً مبتكرة لتعزيز علامتك التجارية من خلال محتوى
-                                إبداعي، فريد، ومؤثر من صنع مستخدميكم. تقوم منصتنا بربطكم
-                                بجمهور واسع من صناع المحتوى يساهم في ترويج منتجاتكم وخدماتكم
-                                بشكل طبيعي وموثوق. في Vidlx، نعمل على تمكينك من الوصول إلى
-                                عملاء جدد وبناء علاقات قوية مع الجمهور المستهدف سواء لمنتجك أو
-                                علامتك التجارية أو موقعك الإلكترونى. نقدم دعم كامل و مجانى
-                                لمونتاج الفيديوهات لكى تصل لجمهورك بشكل جذاب. انضموا إلى Vidlx
-                                الآن واكتشفوا كيف يمكن لإعلانات المحتوى الذي ينشئه المستخدمون
-                                أن تحوّل مسار علامتكم التجارية نحو النجاح، بطرق إبداعية،
-                                أصيلة، وعصرية.
-                            </p>
-                        </div>
-                    </div> -->
 
                     <div class="col-lg-6 col-12 order-mobile-0 px-0 mx-auto">
                         <div class="heading" style="margin-bottom: 0px !important;">
                             <h1>
                                 <span
                                     style="color: black;">لقد تم إرسال رمز التحقق إلى الواتساب و بريدك الإلكتروني  </span>
-                                <p style="color: green">{{$user?->email}}
+                                <p style="color: green">{{ $user?->email }}
                                     <button class=" btn btn-link" data-toggle="modal" data-target="#editEmailModal">
                                         تعديل البريد الالكتروني
                                     </button>
@@ -99,6 +76,14 @@
                 <div class="modal-body">
                     <form action="{{ route('edit.email', $user) }}" method="post">
                         @csrf
+
+                        <div class="mb-3">
+                            <input type="text"  class="form-control"
+                                   id="emailInput" value="{{ $user?->email }}"
+                                   style="padding: 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ced4da; width: 93%; margin: 10px auto"
+                        </div>
+
+
                         <div class="mb-3">
                             <input type="email" name="email" class="form-control"
                                    id="emailInput" value="{{ old('email') }}"
