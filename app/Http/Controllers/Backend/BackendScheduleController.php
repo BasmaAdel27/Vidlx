@@ -92,7 +92,7 @@ class BackendScheduleController extends Controller
         foreach ($rate_limits_chunks as $rate_limits_chunk) {
             RateLimit::insert($rate_limits_chunk->toArray());
         }
-        dump("rate_limits pushed " . $rate_limits ? count($rate_limits) : 0);
+        dump("rate_limits pushed " . count($rate_limits));
         cache()->forget('rate_limits');
 
 
@@ -112,7 +112,7 @@ class BackendScheduleController extends Controller
         foreach ($item_seens_chunks as $item_seens_chunk) {
             ItemSeen::insert($item_seens_chunk->toArray());
         }
-        dump("item_seens pushed " . $item_seens ? count($item_seens) : 0);
+        dump("item_seens pushed " . count($item_seens));
         cache()->forget('item_seens');
     }
 }
