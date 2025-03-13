@@ -188,6 +188,7 @@ class AuthController extends Controller
             }
             $creator = Creator::where('user_id', $user->id)->first();
             if ($user->type == 'creator' && !$creator) {
+                session(['user_id' => $user->id]);
                 return redirect()->route('register-additional');
             }
 
