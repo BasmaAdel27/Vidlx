@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Models\RateLimit;
+use App\Models\RateLimitDetail;
 use Livewire\Component;
 use Carbon\Carbon;
 class DashboardStatistics extends Component
@@ -25,7 +27,7 @@ class DashboardStatistics extends Component
             $this->days_between= abs(\Carbon::parse($this->date_from)->diffInDays($this->date_to))>31?31:abs(\Carbon::parse($this->date_from)->diffInDays($this->date_to));
         }else{
             $this->date_from = \Carbon::parse(now())->subDays(7)->format('Y-m-d');
-            $this->date_to = \Carbon::parse(now())->format('Y-m-d'); 
+            $this->date_to = \Carbon::parse(now())->format('Y-m-d');
             $this->days_between=7;
         }
 
@@ -51,10 +53,10 @@ class DashboardStatistics extends Component
             'current_visitors'=>$this->current_visitors(),
         ];
         return view('livewire.dashboard-statistics',compact('data'));
-    }  
+    }
     public function top_pages(){
-    
-        return \App\Models\RateLimitDetail::where(function($q){
+
+        return RateLimitDetail::where(function($q){
             $q->whereDate('created_at','>=',$this->date_from)->whereDate('created_at','<=',$this->date_to);
         })->where(function($q){
 
@@ -70,7 +72,7 @@ class DashboardStatistics extends Component
         })->whereNotIn('url',[route('admin.notifications.ajax'),route('manifest')])->groupBy('url')->orderBy(\DB::raw("count('url')"),'DESC')->select()->addSelect(\DB::raw("count('url') as count"))->limit(10)->get();
     }
     public function top_browsers(){
-        return \App\Models\RateLimit::where(function($q){
+        return RateLimit::where(function($q){
             if($this->url!=null)
                 $q->where('traffic_landing',$this->url);
             if($this->prev_url!=null)
@@ -83,7 +85,7 @@ class DashboardStatistics extends Component
         })->groupBy('browser')->orderBy(\DB::raw("count('browser')"),'DESC')->select()->addSelect(\DB::raw("count('browser') as count"))->limit(10)->get();
     }
     public function top_devices(){
-        return \App\Models\RateLimit::where(function($q){
+        return RateLimit::where(function($q){
             if($this->url!=null)
                 $q->where('traffic_landing',$this->url);
             if($this->prev_url!=null)
@@ -96,7 +98,7 @@ class DashboardStatistics extends Component
         })->groupBy('device')->orderBy(\DB::raw("count('device')"),'DESC')->select()->addSelect(\DB::raw("count('device') as count"))->limit(10)->get();
     }
     public function top_operating_systems(){
-        return \App\Models\RateLimit::where(function($q){
+        return RateLimit::where(function($q){
             if($this->url!=null)
                 $q->where('traffic_landing',$this->url);
             if($this->prev_url!=null)
@@ -109,14 +111,14 @@ class DashboardStatistics extends Component
         })->groupBy('operating_system')->orderBy(\DB::raw("count('operating_system')"),'DESC')->select()->addSelect(\DB::raw("count('operating_system') as count"))->limit(10)->get();
     }
     public function top_users(){
-        return \App\Models\RateLimitDetail::where(function($q){
+        return RateLimitDetail::where(function($q){
             if($this->user_id!=null)
                 $q->where('id',$this->user_id);
             $q->whereDate('created_at','>=',$this->date_from)->whereDate('created_at','<=',$this->date_to);
         })->groupBy('user_id')->orderBy(\DB::raw("count('user_id')"),'DESC')->select()->addSelect(\DB::raw("count('user_id') as count"))->with(['user'])->limit(10)->get();
     }
     public function top_ips(){
-        return \App\Models\RateLimit::where(function($q){
+        return RateLimit::where(function($q){
             if($this->url!=null)
                 $q->where('traffic_landing',$this->url);
             if($this->prev_url!=null)
@@ -139,7 +141,7 @@ class DashboardStatistics extends Component
             array_push($days,\Carbon::parse(date('d.m.Y',strtotime("-$sub  days")))->format('Y-m-d'));
         }
         for($i=0;$i<count($days);$i++){
-            array_push($week_traffics_queries, 
+            array_push($week_traffics_queries,
                 \DB::raw('(SELECT count(id) from rate_limits WHERE DATE(created_at) = "'.$days[$i].'") as total_traffics_'.str_replace('-', '_', $days[$i]))
 
              );
@@ -180,7 +182,7 @@ class DashboardStatistics extends Component
     }
     public function top_domains(){
 
-        return \App\Models\RateLimit::where(function($q){
+        return RateLimit::where(function($q){
             if($this->url!=null)
                 $q->where('traffic_landing',$this->url);
             if($this->prev_url!=null)
@@ -195,7 +197,7 @@ class DashboardStatistics extends Component
     }
     public function top_countries(){
 
-        return \App\Models\RateLimit::where(function($q){
+        return RateLimit::where(function($q){
             if($this->url!=null)
                 $q->where('traffic_landing',$this->url);
             if($this->prev_url!=null)
@@ -210,7 +212,7 @@ class DashboardStatistics extends Component
 
     }
     public function current_visitors(){
-        return \App\Models\RateLimitDetail::whereHas('rate_limit',function($q){
+        return RateLimitDetail::whereHas('rate_limit',function($q){
 
             if($this->url!=null)
                 $q->where('traffic_landing',$this->url);
@@ -220,7 +222,7 @@ class DashboardStatistics extends Component
                 $q->where('country_code',$this->country_code);
             if($this->user_id!=null)
                 $q->where('user_id',$this->user_id);
-            
+
         })->where('created_at','>',\Carbon::parse(now())->subMinutes(5)->format('Y-m-d H:i:s'))->groupBy('rate_limit_id')->distinct('rate_limit_id')->get();
     }
 

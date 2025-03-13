@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Console\Commands\CreateDatabase;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -13,7 +14,7 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        \App\Console\Commands\CreateDatabase::class
+        CreateDatabase::class
     ];
 
     /**
@@ -30,8 +31,8 @@ class Kernel extends ConsoleKernel
         $schedule->call("$schedule_controller@update_traffics_country")->name("update_traffics_country")->withoutOverlapping()->everyMinute();
         $schedule->call("$schedule_controller@update_under_attack")->name("update_under_attack")->withoutOverlapping()->everyFiveMinutes();
 
-        $schedule->call("$schedule_controller@clean_system")->daily();
         $schedule->call("$schedule_controller@push_rate_limits")->everyMinute();
+        $schedule->call("$schedule_controller@clean_system")->daily();
         // $schedule->command('inspire')->hourly();
     }
 

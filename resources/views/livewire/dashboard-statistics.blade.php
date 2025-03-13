@@ -186,6 +186,7 @@ $flat_colors = collect([
                     </div>
                     <div class="col-12 " style="min-height: 1px;background: var(--border-color);"></div>
                 </div>
+
                 <div class="col-12 p-3">
                     @foreach($data['top_pages'] as $page)
                     <div class="col-12 px-2 py-1 row">
