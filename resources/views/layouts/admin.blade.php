@@ -308,7 +308,7 @@
                                 طلبات قبول صناع المحتوى
 
                                 @if($pendingCreators > 0)
-                                    <span class="badge badge-danger">{{$pendingCreators}}</span>
+                                    <span class="badge bg-danger text-white">{{ $pendingCreators }}</span>
                                 @endif
                             </div>
                         </div>

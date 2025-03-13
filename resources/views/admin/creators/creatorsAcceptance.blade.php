@@ -121,14 +121,12 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    @elseif(!$creator->creator)
-                                        <span class="red">لم يكتمل التسجيل</span>
                                     @else
                                         <!-- Display Status and Rejection Reason Link -->
-                                        <span>تم الرفض/</span>
+                                        <span class="">تم الرفض  </span>
                                         <a href="#" data-bs-toggle="modal"
                                            data-bs-target="#reasonModal-{{ $creator->id }}">
-                                            <span>سبب الرفض</span>
+                                            <span class="btn btn-outline-danger btn-sm font-small mx-1">السبب</span>
                                         </a>
 
                                         <!-- Modal for Rejection Reason -->

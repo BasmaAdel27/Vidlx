@@ -55,9 +55,9 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         try {
             $settings = (new SettingsHelper)->getAllSettings();
-            $pendingCreators = User::whereHas('creator', function ($q) {
-                $q->where('step', 2);
-            })->count();
+            $pendingCreators = User::whereHas('creator', function ($query) {
+                $query->whereIn('step', ['2']);
+            })->where('type', 'creator')->count();
             ViewAlias::share('settings', $settings);
             View::share('pendingCreators', $pendingCreators);
         } catch (\Exception $e) {
