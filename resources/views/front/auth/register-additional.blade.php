@@ -600,7 +600,7 @@
                                         class="custom-btn primary-btn w-100 mb-2"
                                         id="next-tab-3"
                                     >
-                                        <span> إستمر </span>
+                                        <span id="final_step_here"> إستمر </span>
                                     </a>
                                 </div>
                                 </div>
