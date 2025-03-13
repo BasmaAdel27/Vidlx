@@ -76,14 +76,6 @@
                 <div class="modal-body">
                     <form action="{{ route('edit.email', $user) }}" method="post">
                         @csrf
-
-                        <div class="mb-3">
-                            <input type="text"  class="form-control"
-                                   id="emailInput" value="{{ $user?->email }}"
-                                   style="padding: 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ced4da; width: 93%; margin: 10px auto"
-                        </div>
-
-
                         <div class="mb-3">
                             <input type="email" name="email" class="form-control"
                                    id="emailInput" value="{{ old('email') }}"
