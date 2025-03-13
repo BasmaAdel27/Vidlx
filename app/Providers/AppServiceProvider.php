@@ -5,9 +5,11 @@ namespace App\Providers;
 use App\Helpers\SettingsHelper;
 use App\Models\Contact;
 use App\Models\ContactReply;
+use App\Models\Creator;
 use App\Models\Page;
 use App\Observers\ContactObserver;
 use App\Observers\ContactReplyObserver;
+use Illuminate\Support\Facades\View as ViewAlias;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\Paginator;
@@ -52,7 +54,9 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         try {
             $settings = (new SettingsHelper)->getAllSettings();
-            \Illuminate\Support\Facades\View::share('settings', $settings);
+            $pendingCreators = Creator::whereStep(2)->count();
+            ViewAlias::share('settings', $settings);
+            View::share('pendingCreators', $pendingCreators);
         } catch (\Exception $e) {
         }
         Collection::macro('paginate', function ($perPage, $page = null, $pageName = 'page') {

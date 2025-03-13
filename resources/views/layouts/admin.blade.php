@@ -306,6 +306,10 @@
                             </div>
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
                                 طلبات قبول صناع المحتوى
+
+                                @if($pendingCreators > 0)
+                                    <span class="badge badge-danger">{{$pendingCreators}}</span>
+                                @endif
                             </div>
                         </div>
                     </a>
