@@ -50,16 +50,18 @@ class AppServiceProvider extends ServiceProvider
         if (\File::isDirectory($path)) {
             exec("chmod -R 0755 {$path}");
         }
-        View::share('staticPages', Page::where('home', true)->get());
+
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
         try {
             $settings = (new SettingsHelper)->getAllSettings();
+            $staticPages = Page::where('home', true)->get();
             $pendingCreators = User::whereHas('creator', function ($q) {
                 $q->where('step', 2);
             })->count();
             ViewAlias::share('settings', $settings);
             View::share('pendingCreators', $pendingCreators);
+            View::share('staticPages', $staticPages);
         } catch (\Exception $e) {
         }
         Collection::macro('paginate', function ($perPage, $page = null, $pageName = 'page') {
