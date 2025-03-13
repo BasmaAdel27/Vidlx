@@ -29,7 +29,7 @@
                     </div>
                     <div style="width: calc(100% - 80px)" class="px-2 py-2">
                         <a class="font-1" href="{{route('admin.clients.index')}}" style="color: #212529">
-                            المستخدمين
+                            اصحاب العلامة التجارية
                             <h6 class="font-3">{{ $userCount }}</h6>
                         </a>
                     </div>
@@ -101,7 +101,7 @@
                     <div style="width: calc(100% - 80px)" class="px-2 py-2">
                         <a class="font-1" href="{{route('admin.orders.index',['status'=>'creating'])}}"
                            style="color: #212529;">
-                            الطلبات لدى صانع المحتوى
+                            طلبات لدى صناع المحتوى
                             <h6 class="font-3">{{$creatingOrders->count()}}</h6>
                         </a>
                     </div>
@@ -118,7 +118,7 @@
                     <div style="width: calc(100% - 80px)" class="px-2 py-2">
                         <a class="font-1" href="{{route('admin.orders.index',['status'=>'editing'])}}"
                            style="color: #212529;">
-                            الطلبات لدى مصممي الفيديو
+                            طلبات لدى مصممي الفيديو
                             <h6 class="font-3">{{$editingOrders->count()}}</h6>
                         </a>
                     </div>
@@ -135,7 +135,7 @@
                     <div style="width: calc(100% - 80px)" class="px-2 py-2">
                         <a class="font-1" href="{{route('admin.orders.index',['status'=>'accepted'])}}"
                            style="color: #212529;">
-                            الطلبات المستلمه
+                            الطلبات المستلمة
                             <h6 class="font-3">{{$acceptedOrders->count()}}</h6>
                         </a>
                     </div>
@@ -311,15 +311,17 @@
                         <a class="font-1" href="{{route('admin.pages.index')}}" style="color: #212529;">
                             الصفحات
                             <h6 class="font-3">{{\App\Models\Page::count()}}</h6>
-			</a>
-		</div>
-	</div>
-</div>
-@endcan
+                        </a>
+                    </div>
+                </div>
+            </div>
+        @endcan
 
-<div class="col-12 px-2 py-2">
-	<div style="height: 4px ;background: rgb(118 169 169);border-radius: 7px;transition: width .5s ease-in-out;width: 0%;" id="home-dashboard-divider"></div>
-</div>
-<livewire:dashboard-statistics />
-</div>
+        <div class="col-12 px-2 py-2">
+            <div
+                style="height: 4px ;background: rgb(118 169 169);border-radius: 7px;transition: width .5s ease-in-out;width: 0%;"
+                id="home-dashboard-divider"></div>
+        </div>
+        <livewire:dashboard-statistics/>
+    </div>
 @endsection
