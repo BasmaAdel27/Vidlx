@@ -37,8 +37,7 @@ class CreatorRegisterRequest extends FormRequest
             'tiktok'=>'nullable|url',
             'nationality'=>'required',
             'accept_gifts'=>'nullable',
-            'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
-            'bio'=>'required|string'
+            'bio'=>'required|string',
 
         ];
         return $rules;
@@ -70,11 +69,7 @@ class CreatorRegisterRequest extends FormRequest
 
             'price.required' => 'يرجى إدخال سعر الفيديو.',
             'price.numeric' => 'السعر يجب أن يكون رقماً.',
-
-            'video.required' => 'يرجى تحميل ملف الفيديو.',
-            'video.file' => 'الملف الذي تم تحميله يجب أن يكون ملف فيديو صالحاً.',
-            'video.mimes' => 'صيغة الفيديو غير مدعومة. يرجى اختيار ملف بصيغة: mp4, avi, mov, wmv, flv, mkv, webm, 3gp, أو ogg.',
-            'publish_video.required' => 'الحقل مطلوب',
+   'publish_video.required' => 'الحقل مطلوب',
 
             'instagram.url' => 'رابط إنستغرام يجب أن يكون رابطاً صحيحاً.',
             'twitter.url' => 'رابط تويتر يجب أن يكون رابطاً صحيحاً.',

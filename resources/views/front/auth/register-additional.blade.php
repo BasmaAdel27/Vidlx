@@ -124,11 +124,13 @@
                                 </a>
                             </li>
                         </ul>
-                        <form action="{{route('creator-register')}}" method="POST" id="validate-form"  enctype="multipart/form-data">
+
+                        <form  id="validate-form" method="post" action="{{route('creator-register-step1')}}">
                             @csrf
                             <div class="tab-content" id="myTabContent">
-                                <div
-                                    class="tab-pane fade show {{ $errors->isEmpty() ? 'active' : ($errors->hasAny(['nationality', 'country_id', 'city_id', 'address', 'bio', 'gender', 'birth_of_date']) ? 'active' : '') }}"                                    id="home"
+
+                            <div
+                                    class="tab-pane fade show active {{ $errors->isEmpty() ? 'active' : ($errors->hasAny(['nationality', 'country_id', 'city_id', 'address', 'bio', 'gender', 'birth_of_date']) ? 'active' : '') }}"                                    id="home"
                                     role="tabpanel"
                                     aria-labelledby="home-tab"
                                 >
@@ -142,8 +144,7 @@
                                                         <option  readonly>دولة الإقامة</option>
                                                         @foreach($countries as $country)
                                                             <option value="{{ $country->id }}"
-                                                                {{ old('country_id') == $country->id ? 'selected' : '' }}>
-                                                                {{ $country->name }}
+                                                                {{ old('country_id', $creator->user->country_id ?? '') == $country ->id ? 'selected' : '' }}>                                                                {{ $country->name }}
                                                             </option>
                                                         @endforeach
                                                     </select>
@@ -158,20 +159,21 @@
                                                 <label for="city_id"> مدينة الإقامة </label>
                                                 <div class="form-icon select-data">
                                                     <select name="city_id" id="city_id" class="form-control px-2">
-                                                        <option readonly>مدينة الإقامة</option>
-                                                        <!-- Dynamically populate cities based on the selected country -->
-                                                        <?php
-                                                            $cities=App\Models\City\City::where('country_id',old('country_id'))->get();
-                                                            ?>
-                                                        @if(old('country_id') && isset($cities))
-                                                            @foreach($cities as $city)
-                                                                <option value="{{ $city->id }}"
-                                                                    {{ old('city_id') == $city->id ? 'selected' : '' }}>
-                                                                    {{ $city->name }}
-                                                                </option>
-                                                            @endforeach
-                                                        @endif
+                                                        <option disabled selected>مدينة الإقامة</option>
+
+                                                        @php
+                                                            $selectedCountry = old('country_id', $creator->user->country_id ?? '');
+                                                            $cities = \App\Models\City\City::where('country_id', $selectedCountry)->get();
+                                                            $selectedCity = old('city_id', $creator->user->city_id ?? '');
+                                                        @endphp
+
+                                                        @foreach($cities as $city)
+                                                            <option value="{{ $city->id }}" {{ $selectedCity == $city->id ? 'selected' : '' }}>
+                                                                {{ $city->name }}
+                                                            </option>
+                                                        @endforeach
                                                     </select>
+
                                                 </div>
                                                 @error('city_id')
                                                 <small class="error">{{ $message }}</small>
@@ -189,7 +191,7 @@
                                                         class="form-control px-2"
                                                         id="nationality"
                                                         name="nationality"
-                                                        value="{{old('nationality')}}"
+                                                        value="{{old('nationality',$creator->user->nationality ?? '')}}"
                                                     />
                                                 </div>
                                                 @error('nationality')
@@ -215,7 +217,7 @@
                                                         placeholder="أدخل العنوان بالتفصيل"
                                                         id="address"
                                                         name="address"
-                                                        value="{{old('address')}}"
+                                                        value="{{old('address',$creator->address ?? '')}}"
                                                     />
                                                 </div>
 
@@ -239,7 +241,7 @@
                                                         placeholder=""
                                                         id="bio"
                                                         name="bio"
-                                                    >{{old('bio')}}</textarea>
+                                                    >{{old('bio',$creator->user->bio ?? '')}}</textarea>
                                                 </div>
 
                                                 @error('bio')
@@ -269,9 +271,9 @@
                                                     >
                                                         <option readonly>الجنس</option>
 
-                                                        <option value="male" {{old('gender') == 'male' ? 'selected' : ''}}>ذكر</option>
+                                                        <option value="male" {{old('gender' ,$creator->user->gender ?? '') == 'male' ? 'selected' : ''}}>ذكر</option>
 
-                                                        <option value="female" {{old('gender') == 'female' ? 'selected' : ''}}>أنثى</option>
+                                                        <option value="female" {{old('gender', $creator->user->gender ?? '') == 'female' ? 'selected' : ''}}>أنثى</option>
                                                     </select>
                                                 </div>
 
@@ -301,7 +303,7 @@
                                                         placeholder="تاريخ الميلاد"
                                                         id="birth_of_date"
                                                         name="birth_of_date"
-                                                        value="{{old('birth_of_date')}}"
+                                                        value="{{old('birth_of_date',$creator->user->birth_of_date ?? '')}}"
                                                         style=" padding-inline-start: 45px !important"
                                                     />
                                                 </div>
@@ -320,8 +322,8 @@
                                             name="accept_gifts"
                                             id="remain"
                                             class="radio-check"
-                                            value="1"
-                                            {{old('accept_gifts') == '1' ? 'checked' : ''}}
+                                            value="0"
+                                            {{old('accept_gifts' ,$creator->accept_gifts ?? '') == '1' ? 'checked' : ''}}
                                         />
 
                                         <label class="radio-title" for="remain">
@@ -355,7 +357,7 @@
                                                 class="form-control px-2"
                                                 placeholder="0.0"
                                                 name="price"
-                                                value="{{old('price')}}"
+                                                value="{{old('price',$creator->price ?? '')}}"
                                             />
 
                                             <span class="data"> $ </span>
@@ -381,8 +383,8 @@
                                                 <option disabled>
                                                     إختر طريقة التصوير
                                                 </option>
-                                                    <option value="mobile" {{old('method_of_filming') == 'mobile' ? 'selected' : ''}}>هاتف</option>
-                                                    <option value="camera" {{old('method_of_filming') == 'camera' ? 'selected' : ''}}>كاميرا</option>
+                                                    <option value="mobile" {{old('method_of_filming',$creator->method_of_filming ?? '') == 'mobile' ? 'selected' : ''}}>هاتف</option>
+                                                    <option value="camera" {{old('method_of_filming',$creator->method_of_filming ?? '') == 'camera' ? 'selected' : ''}}>كاميرا</option>
                                             </select>
                                         </div>
                                         @error('method_of_filming')
@@ -396,17 +398,20 @@
                                         <label for=""> أماكن التصوير </label>
 
                                         <div class="form-icon select-data">
-                                            <select name="filming_locations[]" class="form-control px-2  multi-select" id="" multiple>
-                                                <option disabled>
-                                                    إختر اماكن التصوير
-                                                </option>
-                                                @foreach($filming_locations as $filming_location)
-                                                    <option
-                                                        value="{{ $filming_location->id }}"
-                                                        {{ is_array(old('filming_locations')) && in_array($filming_location->id, old('filming_locations')) ? 'selected' : '' }}>
-                                                        {{ $filming_location->name }}
+                                                @php
+                                                    $filmingLocations = old('filming_locations', isset($creator) ? json_decode($creator->filming_locations, true) : []);
+                                                @endphp
+
+                                                <select name="filming_locations[]" class="form-control multi-select" multiple>
+                                                    <option disabled>
+                                                        إختر اماكن التصوير
                                                     </option>
-                                                @endforeach
+                                                    @foreach($filming_locations as $filming_location)
+                                                        <option value="{{ $filming_location->id }}"
+                                                            {{ is_array($filmingLocations) && in_array($filming_location->id, $filmingLocations) ? 'selected' : '' }}>
+                                                            {{ $filming_location->name }}
+                                                        </option>
+                                                    @endforeach
                                             </select>
 
                                         </div>
@@ -421,15 +426,21 @@
                                         <label for="categories"> مواضيع تفضل العمل بها </label>
 
                                         <div class="form-icon select-data">
-                                            <select name="categories[]" class="form-control px-2 multi-select" id="" multiple>
+                                            @php
+                                                $savedCategories = isset($creator) ? json_decode($creator->categories, true) : [];
+                                                $oldCategories = old('categories', $savedCategories);
+                                            @endphp
+
+                                            <select name="categories[]" class="form-control px-2 multi-select" multiple>
                                                 <option disabled>مواضيع تفضل العمل بها</option>
                                                 @foreach($categories as $category)
-                                                <option value="{{$category->id}}"
-                                                {{is_array(old('categories')) && in_array($category->id, old('categories'))? 'selected' : '' }}
-}}>
-                                                    {{$category->name}}</option>
+                                                    <option value="{{ $category->id }}"
+                                                        {{ is_array($oldCategories) && in_array($category->id, $oldCategories) ? 'selected' : '' }}>
+                                                        {{ $category->name }}
+                                                    </option>
                                                 @endforeach
                                             </select>
+
                                         </div>
                                         @error('categories')
                                         <small class="error">
@@ -470,7 +481,7 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="instagram"
-                                                value="{{old('instagram')}}"
+                                                value="{{old('instagram',$creator->instagram ?? '')}}"
                                             />
                                         </div>
                                         @error('instagram')
@@ -492,7 +503,7 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="tiktok"
-                                                value="{{old('tiktok')}}"
+                                                value="{{old('tiktok',$creator->tiktok ?? '')}}"
                                             />
                                         </div>
                                         @error('tiktok')
@@ -514,7 +525,7 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="facebook"
-                                                value="{{old('facebook')}}"
+                                                value="{{old('facebook',$creator->facebook ?? '')}}"
                                             />
                                         </div>
                                         @error('facebook')
@@ -538,7 +549,7 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="snapchat"
-                                                value="{{old('snapchat')}}"
+                                                value="{{old('snapchat',$creator->snapchat ?? '')}}"
                                             />
                                         </div>
                                         @error('snapchat')
@@ -561,7 +572,7 @@
                                                 class="form-control"
                                                 placeholder="أدخل الرابط"
                                                 name="twitter"
-                                                value="{{old('twitter')}}"
+                                                value="{{old('twitter',$creator->twitter ?? '')}}"
 
                                             />
                                         </div>
@@ -585,7 +596,7 @@
                                             class="form-control"
                                             placeholder="أدخل الرابط"
                                             name="linkedin"
-                                            value="{{old('linkedin')}}"
+                                            value="{{old('linkedin',$creator->linkedin ?? '')}}"
 
                                         />
                                     </div>
@@ -594,21 +605,22 @@
                                         {{$message}}
                                     </small>
                                     @enderror
-
-                                    <a
-                                        href="#"
-                                        class="custom-btn primary-btn w-100 mb-2"
-                                        id="next-tab-3"
-                                    >
+                                        <button type="button" id="next-tab-3" class="custom-btn primary-btn w-100 mb-2">
                                         <span id="final_step_here"> إستمر </span>
-                                    </a>
+                                        </button>
                                 </div>
                                 </div>
+                            </div>
+                        </form>
 
+                        <form  id="final-step-form" enctype="multipart/form-data" method="post" action="{{route('creator-register-step2')}}">
+                           @csrf
                                 <div
                                     class="tab-pane fade show {{ $errors->hasAny(['video']) ? 'active' : '' }}"                                    id="profile3"
                                     role="tabpanel"
                                     aria-labelledby="profile3-tab"
+                                    style="display: block;
+}"
                                 >
                                     <div class="heading">
                                         <p>
@@ -634,7 +646,7 @@
                                                 <span>  الحد الأعلى المسموح لمساحة للفيديو هي 500 ميجا</span>
 
                                                 <div class="upload-box text-center"
-                                                    id="logo-upload-box">
+                                                     id="logo-upload-box">
                                                     <input
                                                         type="file"
                                                         id="logo-upload"
@@ -663,7 +675,7 @@
                                             </div>
                                         </div>
                                     </div>
-
+                                    <input type="hidden" name="publish_video" value="0">
                                     <div class="wrapper">
                                         <input
                                             type="checkbox"
@@ -671,6 +683,8 @@
                                             id="remain"
                                             class="radio-check"
                                             value="1"
+                                            {{ old('publish_video', $creator->publish_video ?? false) ? 'checked' : '' }}
+
                                         />
 
                                         <label class="radio-title" for="remain">
@@ -687,7 +701,6 @@
                                         <span> إنشاء حساب </span>
                                     </button>
                                 </div>
-                            </div>
                         </form>
                     </div>
                 </div>
@@ -699,7 +712,45 @@
 
 @endsection
 @push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
 
+
+    $("#next-tab-3").on("click", function (event) {
+        event.preventDefault(); // Stop default behavior
+
+        let formData = new FormData($("#validate-form")[0]);
+
+        $.ajax({
+            url: $("#validate-form").attr("action"),
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+                success: function (response) {
+                    Swal.fire({
+                        title: "تم الحفظ بنجاح!",
+                        text: "تم حفظ بياناتك بنجاح، يمكنك المتابعة للخطوة التالية.",
+                        icon: "success",
+                        confirmButtonText: "متابعة",
+                    }).then((result) => {
+
+                    });
+                },
+                error: function (xhr) {
+                    // Show validation errors using SweetAlert
+                    Swal.fire({
+                        title: "خطأ!",
+                        text: "حدث خطأ أثناء الحفظ. الرجاء التحقق من البيانات والمحاولة مرة أخرى.",
+                        icon: "error",
+                        confirmButtonText: "حسناً",
+                    });
+                },
+            });
+
+    });
+
+</script>
 <script>
     // تحديد أزرار التمرير
     const nextTab1 = document.getElementById("next-tab-1");
@@ -864,7 +915,12 @@
         reader.readAsArrayBuffer(file);
     });
 </script>
+<script>
+    $(".nav-link").click(function () {
+        $(".tab-pane").removeClass("show active");
+        $($(this).attr("href")).addClass("show active");
+    });
 
+</script>
 
 @endpush
-
