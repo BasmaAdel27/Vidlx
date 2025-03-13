@@ -7,6 +7,7 @@ use App\Models\Contact;
 use App\Models\ContactReply;
 use App\Models\Creator;
 use App\Models\Page;
+use App\Models\User;
 use App\Observers\ContactObserver;
 use App\Observers\ContactReplyObserver;
 use Illuminate\Support\Facades\View as ViewAlias;
@@ -54,7 +55,9 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         try {
             $settings = (new SettingsHelper)->getAllSettings();
-            $pendingCreators = Creator::whereStep(2)->count();
+            $pendingCreators = User::whereHas('creator', function ($q) {
+                $q->where('step', 2);
+            })->count();
             ViewAlias::share('settings', $settings);
             View::share('pendingCreators', $pendingCreators);
         } catch (\Exception $e) {
