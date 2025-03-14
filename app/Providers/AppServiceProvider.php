@@ -58,6 +58,8 @@ class AppServiceProvider extends ServiceProvider
             $staticPages = Page::where('home', true)->get();
             $pendingCreators = User::whereHas('creator', function ($q) {
                 $q->where('step', 2);
+            })->whereDoesntHave('creator', function ($q) {
+                $q->where('step', 4);
             })->count();
             ViewAlias::share('settings', $settings);
             View::share('pendingCreators', $pendingCreators);

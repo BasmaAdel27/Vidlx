@@ -330,11 +330,10 @@ class AuthController extends Controller
             $user->creator->update(['video' => $video->id . '/' . $video->file_name]);
         }
         $creator = Creator::where('user_id', $user->id)->first();
-        $creator->step = '2';
-        $creator->save();
+        $creator->update([
+            'step' => 2
+        ]);
         return view('front.auth.processing-message');
-
-
     }
 
     public function editEmail(Request $request, User $user)
