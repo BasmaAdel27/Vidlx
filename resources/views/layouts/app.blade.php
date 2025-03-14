@@ -32,17 +32,17 @@
 <nav class="navbar">
     <div class="container">
         <div class="contain">
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
 
             <a href="/" class="brand-name">
                 <img
@@ -90,17 +90,17 @@
                 </li>
 
                 <li class="nav-item">
-                        <a href="{{route('blog.index')}}"
-                           class="nav-link">
-                            المدونة
-                        </a>
-                    </li>
-                 <li class="nav-item">
-                        <a href="{{route('site.faqs')}}"
-                           class="nav-link">
-                            الأسئلة الشائعة
-                        </a>
-                    </li>
+                    <a href="{{route('blog.index')}}"
+                       class="nav-link">
+                        المدونة
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('site.faqs')}}"
+                       class="nav-link">
+                        الأسئلة الشائعة
+                    </a>
+                </li>
 
                 <li class="nav-item mobile-only">
                     @guest

@@ -69,8 +69,7 @@ class AuthController extends Controller
         } catch (\Exception $e) {
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
-
-        return redirect()->route('verification-code', compact('user'));
+        return redirect()->route('verification-code');
     }
 
 
