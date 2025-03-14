@@ -32,7 +32,7 @@ class FrontController extends Controller
 
         $creators = Creator::whereHas('user', function ($query) use ($request) {
             $query->where('blocked', false)->where('type', 'creator');
-        })->where('step', '3')->get();
+        })->where('step', '3')->inRandomOrder()->get();
         $services = Service::with('translations')->where('is_active', true)->get();
         $galleries = Gallery::where('is_active', true)->get();
         $categories = Category::with('translations')->where('status', true)->get();
