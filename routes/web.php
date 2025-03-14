@@ -70,7 +70,8 @@ Route::middleware('guest')->group(function () {
     Route::get('/login-page', [AuthController::class, 'showLogin'])->name('show.login');
     Route::post('/login-site', [AuthController::class, 'login'])->name('check.login');
     Route::get('/register-additional', [AuthController::class, 'additionalRegister'])->name('register-additional');
-    Route::post('/creator-register', [AuthController::class, 'CreatorRegister'])->name('creator-register');
+    Route::post('/creator-register-step1', [AuthController::class, 'CreatorRegister'])->name('creator-register-step1');
+    Route::post('/creator-register-step2', [AuthController::class, 'uploadCreatorVideo'])->name('creator-register-step2');
     Route::post('/creator-register/updateVideo', [AuthController::class, 'updateVideo'])->name('creator.updateVideo');
     Route::post('/edit/email/{user}', [AuthController::class, 'editEmail'])->name('edit.email');
 

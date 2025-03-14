@@ -195,6 +195,13 @@ class AuthController extends Controller
             // Redirect based on creator step if user is a creator
             if ($user->type === 'creator') {
                 switch ($user->creator?->step) {
+                    case '1':
+                        $countries = Country::with('translations')->whereHas('cities')->get();
+                        $categories = Category::with('translations')->where('status', true)->get();
+                        $filming_locations = FilmingLocation::with('translations')->where('status', true)->get();
+
+                        return view('front.auth.register-additional',compact('creator','categories','filming_locations','countries'));
+
                     case '2':
                         return view('front.auth.processing-message');
                     case '4':
@@ -253,38 +260,56 @@ class AuthController extends Controller
         ]);
         $user->assignRole('creator');
         $acceptGifts = $request->has('accept_gifts');
-        $publishVideo = $request->has('publish_video');
+        $creator = Creator::updateOrCreate(
+            ['user_id' => $user->id], // Condition to find creator
+            [
+                'step' => 1, // Step is updated only on create
+                'method_of_filming' => $data['method_of_filming'],
+                'price' => $data['price'],
+                'address' => $data['address'],
+                'accept_gifts' => $acceptGifts,
+                'instagram' => $data['instagram'],
+                'twitter' => $data['twitter'],
+                'snapchat' => $data['snapchat'],
+                'linkedin' => $data['linkedin'],
+                'facebook' => $data['facebook'],
+                'tiktok' => $data['tiktok'],
+                'filming_locations' => json_encode($request->input('filming_locations')),
+                'categories' => json_encode($request->input('categories')),
+            ]
+        );
+        return response()->json([
+            'success' => true,
+            'message' => $creator->wasRecentlyCreated ? 'تم إنشاء الحساب بنجاح!' : 'تم تحديث البيانات بنجاح!'
+        ]);    }
 
-        $creator = Creator::create([
-            'step' => 2,
-            'user_id' => $user->id,
-            'method_of_filming' => $data['method_of_filming'],
-            'price' => $data['price'],
-            'address' => $data['address'],
-            'accept_gifts' => $acceptGifts,
-            'publish_video' => $publishVideo,
-            'instagram' => $data['instagram'],
-            'twitter' => $data['twitter'],
-            'snapchat' => $data['snapchat'],
-            'linkedin' => $data['linkedin'],
-            'facebook' => $data['facebook'],
-            'tiktok' => $data['tiktok'],
+    public function uploadCreatorVideo(Request $request)
+    {
+        $request->validate([
+            'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
+        ],[
+
+            'video.required' => 'يرجى تحميل ملف الفيديو.',
+            'video.file' => 'الملف الذي تم تحميله يجب أن يكون ملف فيديو صالحاً.',
+            'video.mimes' => 'صيغة الفيديو غير مدعومة. يرجى اختيار ملف بصيغة: mp4, avi, mov, wmv, flv, mkv, webm, 3gp, أو ogg.',
+
         ]);
+
+        $user = User::find(session('user_id'));
+        $creator=Creator::where('user_id', $user->id)->first();
         if ($request->hasFile('video')) {
             $tempPath = $request->file('video')->store('temp_files');
             $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
             $creator->update(['video' => $video->id . '/' . $video->file_name]);
 
         }
-
-        $creator->filming_locations = json_encode($request->input('filming_locations'));
-        $creator->categories = json_encode($request->input('categories'));
+        $publishVideo = $request->has('publish_video');
+        $creator->step = '2';
+        $creator->publish_video =$publishVideo;
         $creator->save();
-
-
         return view('front.auth.processing-message');
-    }
 
+    }
     public function updateVideo(Request $request)
     {
         $validator = Validator::make($request->all(), [

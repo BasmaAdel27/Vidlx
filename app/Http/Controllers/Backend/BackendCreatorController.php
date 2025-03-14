@@ -39,19 +39,33 @@ class BackendCreatorController extends Controller
 
     {
         $creators = User::where(function ($q) use ($request) {
-            if ($request->id != null)
+            if (!empty($request->id)) {
                 $q->where('id', $request->id);
-            if ($request->q != null)
-                $q->where('name', 'LIKE', '%' . $request->q . '%')
-                    ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
-                    ->orWhere('email', 'LIKE', '%' . $request->q . '%');
-        })->with(['roles'])
-            ->whereHas('creator', function ($query) use ($request) {
+            }
+
+            if (!empty($request->q)) {
+                $q->where(function ($subQuery) use ($request) {
+                    $subQuery->where('name', 'LIKE', '%' . $request->q . '%')
+                        ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
+                        ->orWhere('email', 'LIKE', '%' . $request->q . '%')
+                        ->orWhereHas('country.translations', function ($query) use ($request) {
+                            $query->where('name', 'LIKE', '%' . $request->q . '%');
+                        })->orWhereHas('city.translations', function ($query) use ($request) {
+                            $query->where('name', 'LIKE', '%' . $request->q . '%');
+                        });
+                });
+            }
+        })
+            ->with(['roles'])
+            ->whereHas('creator', function ($query) {
                 $query->where('step', '3');
             })
-            ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
+            ->where('type', 'creator')
+            ->orderBy('id', 'DESC')
+            ->paginate(10);
 
         return view('admin.creators.index', compact('creators'));
+
     }
 
 
@@ -269,16 +283,31 @@ class BackendCreatorController extends Controller
 
     public function creatorsUncompleted(Request $request)
     {
-        $creators = User::where(function ($q) use ($request) {
-            if ($request->id != null)
-                $q->where('id', $request->id);
-            if ($request->q != null)
-                $q->where('name', 'LIKE', '%' . $request->q . '%')
-                    ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
-                    ->orWhere('email', 'LIKE', '%' . $request->q . '%');
-        })->with(['roles'])->orWhereDoesntHave('creator')
-            ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
+        $creators = User::where('type', 'creator')
+            ->where(function ($q) use ($request) {
+                if (!empty($request->id)) {
+                    $q->where('id', $request->id);
+                }
+                if (!empty($request->q)) {
+                    $q->where(function ($subQuery) use ($request) {
+                        $subQuery->where('name', 'LIKE', '%' . $request->q . '%')
+                            ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
+                            ->orWhere('email', 'LIKE', '%' . $request->q . '%');
+                    });
+                }
+            })
+            ->where(function ($q) {
+                $q->doesntHave('creator')
+                    ->orWhereHas('creator', function ($query) {
+                        $query->where('step', '1');
+                    });
+            })
+            ->with(['roles'])
+            ->orderBy('id', 'DESC')
+            ->paginate(10);
+
         return view('admin.creators.creatorsUncompleted', compact('creators'));
+
 
     }
 

@@ -26,18 +26,6 @@ class BackendOrderController extends Controller
 
     public function index(Request $request)
     {
-        $query = Order::with(['creator', 'user'])->where('payment_status','succeeded')
-            ->when($request->q, function ($q) use ($request) {
-                $q->where(function ($subQuery) use ($request) {
-                    $subQuery->whereHas('user', function ($query) use ($request) {
-                        $query->where('name', 'LIKE', '%' . $request->q . '%');
-                    })->orWhereHas('creator', function ($query) use ($request) {
-                        $query->where('name', 'LIKE', '%' . $request->q . '%');
-                    });
-                })->orWhere('id', 'LIKE', '%' . $request->q . '%')
-                    ->orWhere('product_name', 'LIKE', '%' . $request->q . '%');
-            });
-
         $statusMap = [
             'new' => Order::NEW,
             'creating' => Order::CREATING,
@@ -45,13 +33,25 @@ class BackendOrderController extends Controller
             'delivered' => Order::DELIVERED,
             'declined' => Order::DECLINED,
             'completed' => Order::COMPLETED,
+            'canceled' => Order::CANCELED,
         ];
 
-        $status = $statusMap[$request->status] ?? Order::CANCELED;
+        $status = $statusMap[$request->status] ?? null;
+        $query = Order::where('status', $status)->with(['creator', 'user'])
+            ->where('payment_status', 'succeeded')
+            ->when($request->q, function ($q) use ($request,$status) {
+                $q->where(function ($subQuery) use ($request,$status) {
+                    $subQuery->whereHas('user', function ($query) use ($request,$status) {
+                        $query->where('name', 'LIKE', '%' . $request->q . '%');
+                    })->orWhereHas('creator', function ($query) use ($request) {
+                        $query->where('name', 'LIKE', '%' . $request->q . '%');
+                    });
+                });
+            });
 
-// Apply status condition and paginate the results
-        $orders = $query->where('status', $status)->latest()->paginate(10);
 
+        // Paginate the filtered results
+        $orders = $query->latest()->paginate(10);
 
         return view('admin.orders.index', compact('orders', 'status'));
     }

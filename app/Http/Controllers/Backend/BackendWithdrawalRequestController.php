@@ -26,15 +26,16 @@ class BackendWithdrawalRequestController extends Controller
 
         $translatedStatus = $statusTranslations[$request->q] ?? $request->q;
 
-        $requests=WithdrawRequestUser::with('user')->where('user_type','creator')
+        $requests=WithdrawRequestUser::with('user')
             ->when($request->q, function ($q) use ($request, $translatedStatus) {
                 $q->where(function ($subQuery) use ($request, $translatedStatus) {
                     $subQuery->whereHas('user', function ($query) use ($request) {
                         $query->where('name', 'LIKE', '%' . $request->q . '%');
                     });
                 })->orWhere('id', 'LIKE', '%' . $request->q . '%')
-                    ->orWhere('status', 'LIKE', '%' . $translatedStatus . '%');;
-            })
+                    ->orWhere('status', 'LIKE', '%' . $translatedStatus . '%')
+                    ->orwhere('withdraw_type','LIKE', '%' . $request->q . '%');
+            })->where('user_type','creator')
             ->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END") // Prioritize "pending" status
             ->orderBy('id', 'DESC')
             ->paginate();
