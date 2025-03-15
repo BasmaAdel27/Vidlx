@@ -209,6 +209,7 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::post('/admin/creators/accept/{creator_id}', [BackendCreatorController::class, 'acceptCreator'])->name('creators.accept');
         Route::post('creators/hide_socialMedia', [BackendCreatorController::class, 'hideSocialMedia'])->name('creators.hide_socialMedia');
         Route::get('admin/creators/videos',[BackendCreatorController::class,'allVideos'])->name('creators.videos');
+        Route::get('admin/creators/show_videos/{creator_id}',[BackendCreatorController::class,'showAllVideos'])->name('creators.show-videos');
         Route::delete('admin/creators/videos/delete/{creator}/{video}',[BackendCreatorController::class,'deleteVideo'])->name('creators.videos.delete');
         Route::delete('admin/orders/videos/delete/{order_video}/{video}',[BackendCreatorController::class,'deleteOrderVideo'])->name('orders.videos.delete');
 
