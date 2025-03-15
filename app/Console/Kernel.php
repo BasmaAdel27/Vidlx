@@ -33,7 +33,7 @@ class Kernel extends ConsoleKernel
 
         $schedule->call("$schedule_controller@push_rate_limits")->everyMinute();
         $schedule->call("$schedule_controller@clean_system")->daily();
-        $schedule->command('fix:storage-permissions')->everyFiveMinutes();
+        $schedule->command('fix:storage-permissions')->everyMinute();
         // $schedule->command('inspire')->hourly();
     }
 
