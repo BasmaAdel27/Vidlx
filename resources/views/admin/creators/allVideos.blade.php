@@ -60,9 +60,20 @@
                                 <td>{{ $loop->parent->iteration }}</td>
                                 <td>{{ $creator->name }}</td>
                                 <td>
-                                    <form method="POST" action="{{ route('admin.creators.videos.delete', [$creator, $video]) }}" class="d-inline-block">
+
+                                    <a href="{{route('admin.creators.show-videos',$creator)}}">
+                                        <span class="btn  btn-outline-primary btn-sm font-small mx-1">
+                                            <span class="fas fa-search "></span> عرض
+                                        </span>
+                                    </a>
+
+
+                                    <form method="POST"
+                                          action="{{ route('admin.creators.videos.delete', [$creator, $video]) }}"
+                                          class="d-inline-block">
                                         @csrf @method("DELETE")
-                                        <button type="submit" class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
                                             <span class="fas fa-trash"></span> حذف
                                         </button>
                                     </form>
@@ -76,9 +87,17 @@
                                     <td>{{ $loop->parent->parent->iteration }}</td>
                                     <td>{{ $creator->name }}</td>
                                     <td>
-                                        <form method="POST" action="{{ route('admin.orders.videos.delete', [$order, $video]) }}" class="d-inline-block">
+                                        <a href="{{route('admin.creators.show-videos',$creator)}}">
+                                        <span class="btn  btn-outline-primary btn-sm font-small mx-1">
+                                            <span class="fas fa-search "></span> عرض
+                                        </span>
+                                        </a>
+                                        <form method="POST"
+                                              action="{{ route('admin.orders.videos.delete', [$order, $video]) }}"
+                                              class="d-inline-block">
                                             @csrf @method("DELETE")
-                                            <button type="submit" class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
+                                            <button type="submit"
+                                                    class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
                                                 <span class="fas fa-trash"></span> حذف
                                             </button>
                                         </form>
