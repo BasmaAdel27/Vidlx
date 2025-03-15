@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\SettingsHelper;
 use App\Http\Filters\UserFilter;
 use App\Http\Requests\Site\UserRegisterRequest;
 use App\Models\Article;
@@ -39,8 +40,8 @@ class FrontController extends Controller
         $mainCats = Category::where('status', true)->get();
         $countries = Country::with('translations')->wherehas('cities')->get();
         $staticPages = Page::where('home', true)->get();
-
-        return view('front.index', compact('services', 'staticPages', 'creators', 'galleries', 'categories', 'countries', 'mainCats'));
+        $settings = (new SettingsHelper())->getAllSettings();
+        return view('front.index', compact('settings', 'services', 'staticPages', 'creators', 'galleries', 'categories', 'countries', 'mainCats'));
     }
 
 
@@ -222,7 +223,7 @@ class FrontController extends Controller
 
     public function faqs()
     {
-        $faqs=Faq::all();
+        $faqs = Faq::all();
         return view('front.faqs', compact('faqs'));
     }
 

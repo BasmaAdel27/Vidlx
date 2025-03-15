@@ -1,9 +1,6 @@
 @extends('layouts.app',['title'=>"الرئيسية"])
 @section('content')
 
-    @php
-        $settings = (new \App\Helpers\SettingsHelper())->getAllSettings();
-    @endphp
     <main>
         @guest
 
