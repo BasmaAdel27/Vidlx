@@ -415,27 +415,37 @@ class BackendCreatorController extends Controller
     public function allVideos(Request $request)
     {
         $creators = User::where(function ($q) use ($request) {
-            if ($request->id != null)
+            if ($request->id != null) {
                 $q->where('id', $request->id);
-            if ($request->q != null)
+            }
+            if ($request->q != null) {
                 $q->where('name', 'LIKE', '%' . $request->q . '%');
-        })->with(['roles'])
+            }
+        })->with(['roles', 'creator', 'media'])
             ->whereHas('creator', function ($query) use ($request) {
                 $query->where('step', '3');
             })
-            ->where('type', 'creator')->orderBy('id', 'DESC')->paginate(10);
+            ->where('type', 'creator')
+            ->orderBy('id', 'DESC')
+            ->paginate(10);
 
+        // Fetching videos for creators
+        foreach ($creators as $creator) {
+            $creator->videos = $creator->getMedia('videos');
+
+            $creator->orderVideos = \App\Models\Order::where('creator_id', $creator->id)
+                ->where('status', \App\Models\Order::COMPLETED)
+                ->where('add_video_to_creator', true)
+                ->with('media')
+                ->get()
+                ->flatMap(function ($order) {
+                    return $order->getMedia('product_video');
+                });
+        }
 
         return view('admin.creators.allVideos', compact('creators'));
-
     }
 
-    public function showAllVideos(User $creator)
-    {
-        dd($creator);
-//        $creator = User::findorfail($id);
-        return view('admin.creators.show_videos', compact('creator'));
-    }
 
     public function deleteVideo($creator, $video)
     {

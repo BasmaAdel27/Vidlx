@@ -41,75 +41,57 @@
                     <tr>
                         <th>#</th>
                         <th>اسم صانع المحتوى</th>
+                        <th>الفيديو</th>
                         <th>تحكم</th>
                     </tr>
                     </thead>
                     <tbody>
                     @foreach($creators as $creator)
-                        @php
-                            $creatorVideos = $creator->getMedia('videos');
-                            $ordersVideos = \App\Models\Order::where('creator_id', $creator->id)
-                                ->where('status', \App\Models\Order::COMPLETED)
-                                ->where('add_video_to_creator', true)
-                                ->with('media')
-                                ->get();
-                        @endphp
-
-                        @foreach($creatorVideos as $video)
+                        @foreach($creator->videos as $video)
                             <tr>
                                 <td>{{ $loop->parent->iteration }}</td>
                                 <td>{{ $creator->name }}</td>
                                 <td>
-
-                                    <a href="{{route('admin.creators.show-videos',$creator)}}">
-                                        <span class="btn  btn-outline-primary btn-sm font-small mx-1">
-                                            <span class="fas fa-search "></span> عرض
-                                        </span>
-                                    </a>
-
-
-                                    <form method="POST"
-                                          action="{{ route('admin.creators.videos.delete', [$creator, $video]) }}"
-                                          class="d-inline-block">
+                                    <video width="200" controls>
+                                        <source src="{{ $video->getUrl() }}" type="video/mp4">
+                                        متصفحك لا يدعم تشغيل الفيديو.
+                                    </video>
+                                </td>
+                                <td>
+                                    <form method="POST" action="{{ route('admin.creators.videos.delete', [$creator, $video]) }}" class="d-inline-block">
                                         @csrf @method("DELETE")
-                                        <button type="submit"
-                                                class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
                                             <span class="fas fa-trash"></span> حذف
                                         </button>
                                     </form>
                                 </td>
                             </tr>
                         @endforeach
-
-                        @foreach($ordersVideos as $order)
-                            @foreach($order->getMedia('product_video') as $video)
-                                <tr>
-                                    <td>{{ $loop->parent->parent->iteration }}</td>
-                                    <td>{{ $creator->name }}</td>
-                                    <td>
-                                        <a href="{{route('admin.creators.show-videos',$creator)}}">
-                                        <span class="btn  btn-outline-primary btn-sm font-small mx-1">
-                                            <span class="fas fa-search "></span> عرض
-                                        </span>
-                                        </a>
-                                        <form method="POST"
-                                              action="{{ route('admin.orders.videos.delete', [$order, $video]) }}"
-                                              class="d-inline-block">
-                                            @csrf @method("DELETE")
-                                            <button type="submit"
-                                                    class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
-                                                <span class="fas fa-trash"></span> حذف
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @endforeach
+                        @foreach($creator->orderVideos as $video)
+                            <tr>
+                                <td>{{ $loop->parent->iteration }}</td>
+                                <td>{{ $creator->name }}</td>
+                                <td>
+                                    <video width="200" controls>
+                                        <source src="{{ $video->getUrl() }}" type="video/mp4">
+                                        متصفحك لا يدعم تشغيل الفيديو.
+                                    </video>
+                                </td>
+                                <td>
+                                    <form method="POST" action="{{ route('admin.orders.videos.delete', [$creator, $video]) }}" class="d-inline-block">
+                                        @csrf @method("DELETE")
+                                        <button type="submit" class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
+                                            <span class="fas fa-trash"></span> حذف
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
                         @endforeach
                     @endforeach
 
                     @if($creators->isEmpty())
                         <tr>
-                            <td colspan="3" class="text-center">لا يوجد بيانات</td>
+                            <td colspan="4" class="text-center">لا يوجد بيانات</td>
                         </tr>
                     @endif
                     </tbody>
