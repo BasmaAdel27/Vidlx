@@ -49,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
 
         $path = storage_path();
         if (\File::isDirectory($path)) {
-            exec("chmod -R 0755 {$path}");
+            \File::chmod($path, 0755, true);
         }
 
         Paginator::useBootstrapFive();
