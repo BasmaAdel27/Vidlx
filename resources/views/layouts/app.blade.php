@@ -345,6 +345,9 @@
                             </li>
                         @endif
 
+                        @php
+                            $staticPages = \App\Models\Page::where('home', true)->get()
+                        @endphp
                         @foreach($staticPages as $page)
                             <li>
                                 <a href="{{route('page.show',['slug'=>$page->slug])}}">

@@ -43,27 +43,19 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        ContactReply::observe(ContactReplyObserver::class);
-        Contact::observe(ContactObserver::class);
+//        ContactReply::observe(ContactReplyObserver::class);
+//        Contact::observe(ContactObserver::class);
 
-        $path = storage_path();
-        if (\File::isDirectory($path)) {
-            exec("chmod -R 0755 {$path}");
-        }
+//        $path = storage_path();
+//        if (\File::isDirectory($path)) {
+//            exec("chmod -R 0755 {$path}");
+//        }
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
         try {
             $settings = (new SettingsHelper)->getAllSettings();
-            $staticPages = Page::where('home', true)->get();
-            $pendingCreators = User::whereHas('creator', function ($q) {
-                $q->where('step', 2);
-            })->whereDoesntHave('creator', function ($q) {
-                $q->where('step', 4);
-            })->count();
             ViewAlias::share('settings', $settings);
-            View::share('pendingCreators', $pendingCreators);
-            View::share('staticPages', $staticPages);
         } catch (\Exception $e) {
         }
         Collection::macro('paginate', function ($perPage, $page = null, $pageName = 'page') {

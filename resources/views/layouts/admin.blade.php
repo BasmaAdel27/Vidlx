@@ -304,6 +304,13 @@
                             <div style="width: 50px" class="px-3 text-center">
                                 <span class="fal fa-users font-2"> </span>
                             </div>
+                            @php
+                                $pendingCreators = \App\Models\User::whereHas('creator', function ($q) {
+                                    $q->where('step', 2);
+                                })->whereDoesntHave('creator', function ($q) {
+                                    $q->where('step', 4);
+                                })->count();
+                            @endphp
                             <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
                                 طلبات قبول صناع المحتوى
 
