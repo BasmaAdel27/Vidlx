@@ -8,7 +8,7 @@ class SettingsHelper {
         $this->settings = collect($this->settings);
     }
     public function getAllSettings(){
-        $settings = \App\Models\Setting::get();
+        $settings = Setting::get();
 
         foreach($settings as $setting){
             if(is_object(json_decode($setting->value))){
@@ -21,7 +21,7 @@ class SettingsHelper {
         $this->settings["get_website_cover"] = $this->website_cover();
         $this->settings["get_website_wide_logo"] = $this->website_wide_logo();
         $this->settings["get_website_icon"] = $this->website_icon();
-        
+
         return $this->settings;
     }
     public function website_logo(){
