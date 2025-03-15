@@ -432,6 +432,7 @@ class BackendCreatorController extends Controller
 
     public function showAllVideos(User $creator)
     {
+        dd($creator);
 //        $creator = User::findorfail($id);
         return view('admin.creators.show_videos', compact('creator'));
     }
