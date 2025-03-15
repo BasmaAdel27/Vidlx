@@ -112,7 +112,7 @@ class BackendScheduleController extends Controller
         foreach ($item_seens_chunks as $item_seens_chunk) {
             ItemSeen::insert($item_seens_chunk->toArray());
         }
-        dump("item_seens pushed " . count($item_seens));
+//        dump("item_seens pushed " . count($item_seens) ?? 0);
         cache()->forget('item_seens');
     }
 }
