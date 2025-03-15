@@ -54,8 +54,8 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
-        $settings = (new SettingsHelper)->getAllSettings();
-        ViewAlias::share('settings', $settings);
+//        $settings = (new SettingsHelper)->getAllSettings();
+//        ViewAlias::share('settings', $settings);
 
         Collection::macro('paginate', function ($perPage, $page = null, $pageName = 'page') {
             $page = $page ?: LengthAwarePaginator::resolveCurrentPage($pageName);
