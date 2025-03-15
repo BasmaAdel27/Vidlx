@@ -7,6 +7,7 @@ use App\Models\Contact;
 use App\Models\ContactReply;
 use App\Models\Creator;
 use App\Models\Page;
+use App\Models\Setting;
 use App\Models\User;
 use App\Observers\ContactObserver;
 use App\Observers\ContactReplyObserver;
@@ -53,7 +54,8 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
-        $settings = (new SettingsHelper)->getAllSettings();
+        $settings = Setting::get();
+//        $settings = (new SettingsHelper)->getAllSettings();
         ViewAlias::share('settings', $settings);
 
         Collection::macro('paginate', function ($perPage, $page = null, $pageName = 'page') {
