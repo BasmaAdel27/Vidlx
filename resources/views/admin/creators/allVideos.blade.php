@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('content')
     <div class="col-12 p-3">
-        <!-- breadcrumb -->
+        <!-- Breadcrumb -->
         @php
             $breads = [
                 ['url' => url('/admin'), 'title' => 'لوحة التحكم', 'isactive' => false],
@@ -10,111 +10,110 @@
         @endphp
 
         <x-bread-crumb :breads="$breads"></x-bread-crumb>
-        <div class="col-12 col-lg-12 p-0 main-box">
+
+        <div class="col-12 main-box p-0">
             <div class="col-12 px-0">
                 <div class="col-12 p-0 row">
                     <div class="col-12 col-lg-4 py-3 px-3">
-                        <span class="fas fa-users"></span>اعمال صناع المحتوى
+                        <span class="fas fa-users"></span> اعمال صناع المحتوى
                     </div>
-                    <div class="col-12 col-lg-4 p-0">
-                    </div>
-                    <div class="col-12 col-lg-4 p-2 text-lg-end">
+                    <div class="col-12 col-lg-8 p-2 text-lg-end">
+                        <!-- Placeholder for actions -->
                     </div>
                 </div>
                 <div class="col-12 divider" style="min-height: 2px;"></div>
             </div>
 
+            <!-- Search Bar -->
             <div class="col-12 py-2 px-2 row">
                 <div class="col-12 col-lg-4 p-2">
                     <form method="GET">
                         <input type="text" name="q" class="form-control" placeholder="بحث ... "
-                               value="{{request()->get('q')}}">
+                               value="{{ request()->get('q') }}">
                     </form>
                 </div>
             </div>
+
+            <!-- Video Table -->
             <div class="col-12 p-3" style="overflow:auto">
-                <div class="col-12 p-0">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم صانع المحتوى</th>
+                        <th>تحكم</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($creators as $creator)
+                        @php
+                            $creatorVideos = $creator->getMedia('videos');
+                            $ordersVideos = \App\Models\Order::where('creator_id', $creator->id)
+                                ->where('status', \App\Models\Order::COMPLETED)
+                                ->where('add_video_to_creator', true)
+                                ->with('media')
+                                ->get();
+                        @endphp
 
-
-                    <table class="table table-bordered  table-hover">
-                        <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>اسم صانع المحتوى</th>
-                            <th>تحكم</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @forelse($creators as $creator)
+                        @foreach($creatorVideos as $video)
                             <tr>
-                                <td>{{$loop->iteration}}</td>
-                                <td>{{$creator->name}}</td>
+                                <td>{{ $loop->parent->iteration }}</td>
+                                <td>{{ $creator->name }}</td>
                                 <td>
-
-                                    <a href="{{route('admin.creators.show-videos',$creator)}}">
-                                        <span class="btn  btn-outline-primary btn-sm font-small mx-1">
-                                            <span class="fas fa-search "></span> عرض
-                                        </span>
-                                    </a>
-
-
-                                    <form method="POST"
-                                          action="{{route('admin.creators.videos.delete',[$creator,$video])}}"
-                                          class="d-inline-block">@csrf @method("DELETE")
-                                        <button class="btn  btn-outline-danger btn-sm font-small mx-1"
-                                                onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">
-                                            <span class="fas fa-trash "></span> حذف
+                                    <form method="POST" action="{{ route('admin.creators.videos.delete', [$creator, $video]) }}" class="d-inline-block">
+                                        @csrf @method("DELETE")
+                                        <button type="submit" class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
+                                            <span class="fas fa-trash"></span> حذف
                                         </button>
                                     </form>
-
-
                                 </td>
                             </tr>
-{{--                            @foreach($creator->getmedia('videos') as $video)--}}
-{{--                                --}}
-{{--                            @endforeach--}}
-{{--                                <?php--}}
-{{--                                $orders_videos = \App\Models\Order::where('creator_id', $creator->id)->where('status', \App\Models\Order::COMPLETED)--}}
-{{--                                    ->where('add_video_to_creator', true)--}}
-{{--                                    ->with('media')->get();--}}
-{{--                                ?>--}}
-{{--                            @foreach($orders_videos as $order_video)--}}
-{{--                                @foreach($order_video->getMedia('product_video') as $video)--}}
+                        @endforeach
 
-{{--                                    <tr>--}}
-{{--                                        <td>{{$loop->iteration}}</td>--}}
-{{--                                        <td>{{$creator->name}}</td>--}}
-{{--                                        <td>--}}
-{{--                                            <video class="card-img-top" controls style="width: 200px;height: 200px">--}}
-{{--                                                <source src="{{ asset($video->getUrl()) }}" type="video/mp4">--}}
-{{--                                                Your browser does not support the video tag.--}}
-{{--                                            </video>--}}
-{{--                                        </td>--}}
-{{--                                        <td>--}}
-{{--                                            <form method="POST"--}}
-{{--                                                  action="{{route('admin.orders.videos.delete',[$order_video,$video])}}"--}}
-{{--                                                  class="d-inline-block">@csrf @method("DELETE")--}}
-{{--                                                <button class="btn  btn-outline-danger btn-sm font-small mx-1"--}}
-{{--                                                        onclick="var result = confirm('هل أنت متأكد من عملية الحذف ؟');if(result){}else{event.preventDefault()}">--}}
-{{--                                                    <span class="fas fa-trash "></span> حذف--}}
-{{--                                                </button>--}}
-{{--                                            </form>--}}
-{{--                                        </td>--}}
-{{--                                    </tr>--}}
-{{--                                @endforeach--}}
-{{--                            @endforeach--}}
-                        @empty
-                            <tr>
-                                <td colspan="8" class="text-center">لا يوجد بيانات</td>
-                            </tr>
-                        @endforelse
-                        </tbody>
-                    </table>
-                </div>
+                        @foreach($ordersVideos as $order)
+                            @foreach($order->getMedia('product_video') as $video)
+                                <tr>
+                                    <td>{{ $loop->parent->parent->iteration }}</td>
+                                    <td>{{ $creator->name }}</td>
+                                    <td>
+                                        <form method="POST" action="{{ route('admin.orders.videos.delete', [$order, $video]) }}" class="d-inline-block">
+                                            @csrf @method("DELETE")
+                                            <button type="submit" class="btn btn-outline-danger btn-sm font-small mx-1 delete-confirm">
+                                                <span class="fas fa-trash"></span> حذف
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endforeach
+                    @endforeach
+
+                    @if($creators->isEmpty())
+                        <tr>
+                            <td colspan="3" class="text-center">لا يوجد بيانات</td>
+                        </tr>
+                    @endif
+                    </tbody>
+                </table>
             </div>
+
+            <!-- Pagination -->
             <div class="col-12 p-3">
-                {{$creators->appends(request()->query())->render()}}
+                {{ $creators->appends(request()->query())->links() }}
             </div>
         </div>
     </div>
+
+    <!-- Confirmation Dialog -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.delete-confirm').forEach(button => {
+                button.addEventListener('click', function (event) {
+                    if (!confirm('هل أنت متأكد من عملية الحذف ؟')) {
+                        event.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
 @endsection
