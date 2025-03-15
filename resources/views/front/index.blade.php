@@ -1,6 +1,9 @@
 @extends('layouts.app',['title'=>"الرئيسية"])
 @section('content')
 
+    @php
+        $settings = (new \App\Helpers\SettingsHelper())->getAllSettings();
+    @endphp
     <main>
         @guest
 
@@ -656,11 +659,11 @@
         });
 
         $(document).on('play', '.gallery-img', function () {
-        $('.gallery-img').not(this).each(function () {
-            this.pause(); // إيقاف تشغيل الفيديوهات الأخرى
-            this.currentTime = 0; // إعادة ضبط الفيديو إلى البداية
+            $('.gallery-img').not(this).each(function () {
+                this.pause(); // إيقاف تشغيل الفيديوهات الأخرى
+                this.currentTime = 0; // إعادة ضبط الفيديو إلى البداية
+            });
         });
-    });
     </script>
 @endpush
 
