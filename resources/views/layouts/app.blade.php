@@ -29,9 +29,7 @@
     @stack('styles')
 </head>
 <body>
-@php
-    $settings = (new \App\Helpers\SettingsHelper())->getAllSettings();
-@endphp
+
 <nav class="navbar">
     <div class="container">
         <div class="contain">
