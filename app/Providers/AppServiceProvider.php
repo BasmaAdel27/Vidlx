@@ -3,23 +3,15 @@
 namespace App\Providers;
 
 use App\Helpers\SettingsHelper;
-use App\Models\Contact;
-use App\Models\ContactReply;
-use App\Models\Creator;
-use App\Models\Page;
-use App\Models\Setting;
-use App\Models\User;
 use App\Observers\ContactObserver;
 use App\Observers\ContactReplyObserver;
-use Illuminate\Support\Facades\View as ViewAlias;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\URL;
 use View;
-use App\Observers\MediaObserver;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Illuminate\Support\Facades\Cache;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -54,10 +46,15 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
-        $this->app->singleton('settings', function () {
-            return Setting::get();
+        $settings = Cache::rememberForever('app_settings', function () {
+            return (new SettingsHelper)->getAllSettings();
         });
-        View::share('settings', app('settings'));
+
+        View::share('settings', $settings);
+//        $this->app->singleton('settings', function () {
+//            return Setting::get();
+//        });
+//        View::share('settings', app('settings'));
 
         Collection::macro('paginate', function ($perPage, $page = null, $pageName = 'page') {
             $page = $page ?: LengthAwarePaginator::resolveCurrentPage($pageName);
