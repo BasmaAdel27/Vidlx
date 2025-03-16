@@ -200,7 +200,7 @@ class AuthController extends Controller
                         $categories = Category::with('translations')->where('status', true)->get();
                         $filming_locations = FilmingLocation::with('translations')->where('status', true)->get();
 
-                        return view('front.auth.register-additional',compact('creator','categories','filming_locations','countries'));
+                        return view('front.auth.register-additional', compact('creator', 'categories', 'filming_locations', 'countries'));
 
                     case '2':
                         return view('front.auth.processing-message');
@@ -249,7 +249,9 @@ class AuthController extends Controller
     {
         $data = $request->validated();
         $user = User::find(session('user_id'));
-
+        if (!$user) {
+            return redirect()->back()->with('error', 'حدث خطاء ما');
+        }
         $user->update([
             'country_id' => $data['country_id'],
             'city_id' => $data['city_id'],
@@ -281,13 +283,14 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => $creator->wasRecentlyCreated ? 'تم إنشاء الحساب بنجاح!' : 'تم تحديث البيانات بنجاح!'
-        ]);    }
+        ]);
+    }
 
     public function uploadCreatorVideo(Request $request)
     {
         $request->validate([
             'video' => 'required|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime,video/x-matroska,video/x-msvideo,video/x-flv,video/3gpp,video/3gpp2,video/x-ms-wmv,video/webm,video/ogg', // 100MB
-        ],[
+        ], [
 
             'video.required' => 'يرجى تحميل ملف الفيديو.',
             'video.file' => 'الملف الذي تم تحميله يجب أن يكون ملف فيديو صالحاً.',
@@ -295,21 +298,27 @@ class AuthController extends Controller
 
         ]);
 
-        $user = User::find(session('user_id'));
-        $creator=Creator::where('user_id', $user->id)->first();
-        if ($request->hasFile('video')) {
-            $tempPath = $request->file('video')->store('temp_files');
-            $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
-            $creator->update(['video' => $video->id . '/' . $video->file_name]);
-
+        try {
+            $user = User::find(session('user_id'));
+            $creator = Creator::where('user_id', $user->id)->first();
+            if ($request->hasFile('video')) {
+                $tempPath = $request->file('video')->store('temp_files');
+                $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
+                if ($video) {
+                    $creator->update(['video' => $video->id . '/' . $video->file_name]);
+                }
+            }
+            $publishVideo = $request->has('publish_video');
+            $creator->step = '2';
+            $creator->publish_video = $publishVideo;
+            $creator->save();
+        } catch (Exception $e) {
+            //
         }
-        $publishVideo = $request->has('publish_video');
-        $creator->step = '2';
-        $creator->publish_video =$publishVideo;
-        $creator->save();
         return view('front.auth.processing-message');
 
     }
+
     public function updateVideo(Request $request)
     {
         $validator = Validator::make($request->all(), [

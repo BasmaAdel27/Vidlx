@@ -147,7 +147,7 @@ class PasswordResetController extends Controller
 
         $user = User::where('email', session('email'))->first();
 
-        if (!$user->otp) {
+        if (!$user?->otp) {
             return back()->withErrors(['otp' => 'رمز التحقق غير صالح أو منتهي الصلاحية.']);
         }
 
