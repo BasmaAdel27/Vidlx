@@ -305,7 +305,7 @@ class AuthController extends Controller
             if ($request->hasFile('video')) {
                 $tempPath = $request->file('video')->store('temp_files');
                 $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
-                $creator->update([
+                $creator?->update([
                     'video' => $video->id . '/' . $video->file_name
                 ]);
             }
@@ -313,7 +313,7 @@ class AuthController extends Controller
             $creator->step = '2';
             $creator->publish_video = $publishVideo;
             $creator->save();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             //
         }
         return view('front.auth.processing-message');
