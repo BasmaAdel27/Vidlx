@@ -63,6 +63,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/register_page', [AuthController::class, 'registerType'])->name('register-type');
     Route::get('/register/user', [AuthController::class, 'showRegisterUser'])->name('register-user');
     Route::get('/register/creator', [AuthController::class, 'showRegisterCreator'])->name('register-creator');
+    Route::get('/user-register', function () {
+        return redirect()->route('show.login'); // Redirect to the registration page
+    });
     Route::post('/user-register', [AuthController::class, 'UserRegister'])->name('user.register');
     Route::get('/verification-code', [AuthController::class, 'verificationCode'])->name('verification-code');
     Route::get('/check-otp', [AuthController::class, 'checkOtp'])->name('check.otp');
@@ -72,6 +75,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/register-additional', [AuthController::class, 'additionalRegister'])->name('register-additional');
     Route::post('/creator-register-step1', [AuthController::class, 'CreatorRegister'])->name('creator-register-step1');
     Route::post('/creator-register-step2', [AuthController::class, 'uploadCreatorVideo'])->name('creator-register-step2');
+    Route::get('/creator-register-step2', function () {
+        return redirect()->route('show.login'); // Redirect to the registration page
+    });
     Route::post('/creator-register/updateVideo', [AuthController::class, 'updateVideo'])->name('creator.updateVideo');
     Route::post('/edit/email/{user}', [AuthController::class, 'editEmail'])->name('edit.email');
 

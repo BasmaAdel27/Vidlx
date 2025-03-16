@@ -45,6 +45,7 @@ class AuthController extends Controller
 
     public function UserRegister(UserRegisterRequest $request)
     {
+
         $data = collect($request->validated())->except(['password'])->toArray();
         $user = User::create($data);
         $user->update([
@@ -69,7 +70,7 @@ class AuthController extends Controller
         } catch (\Exception $e) {
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
-        return redirect()->route('verification-code');
+        return view('front.auth.verification-code',compact('user'));
     }
 
 
@@ -86,8 +87,10 @@ class AuthController extends Controller
     public function checkOtp(Request $request)
     {
         $user = User::find(session('user_id'));
-
-        if (!$user || $request->otp != $user->otp) {
+        if (!$user) {
+            return redirect()->route('show.login');
+        }
+        if ( $request->otp != $user->otp) {
             $errorMessage = 'رمز التحقق الذي تم إدخاله خاطئ، يمكنك إعادة الإرسال مرة أخرى.';
             return view('front.auth.verification-code', compact('user', 'errorMessage'));
         }
@@ -177,9 +180,12 @@ class AuthController extends Controller
 
         // Retrieve user by email
         $user = User::where('email', $request->email)->first();
+        if (!$user) {
+            return redirect()->route('show.login');
+        }
         if ($user->otp != null) {
             session(['user_id' => $user->id]);
-            return redirect()->route('verification-code', ['user' => $user]);
+            return view('front.auth.verification-code', compact('user'));
         }
         if ($user) {
             // Redirect if account is blocked
@@ -195,16 +201,16 @@ class AuthController extends Controller
             // Redirect based on creator step if user is a creator
             if ($user->type === 'creator') {
                 switch ($user->creator?->step) {
-                    case '1':
+                    case 1 :
                         $countries = Country::with('translations')->whereHas('cities')->get();
                         $categories = Category::with('translations')->where('status', true)->get();
                         $filming_locations = FilmingLocation::with('translations')->where('status', true)->get();
 
                         return view('front.auth.register-additional', compact('creator', 'categories', 'filming_locations', 'countries'));
 
-                    case '2':
+                    case 2 :
                         return view('front.auth.processing-message');
-                    case '4':
+                    case 4 :
                         session(['user_id' => $user->id]);
                         return view('front.auth.update_video');
                 }
@@ -235,7 +241,7 @@ class AuthController extends Controller
             case 'client':
                 return redirect()->route('home');
             case 'creator':
-                if ($user->creator->step === '3') {
+                if ($user->creator->step === 3 ) {
                     return redirect()->route('home');
                 }
                 break;
@@ -250,7 +256,7 @@ class AuthController extends Controller
         $data = $request->validated();
         $user = User::find(session('user_id'));
         if (!$user) {
-            return redirect()->back()->with('error', 'حدث خطاء ما');
+            return redirect()->route('show.login');
         }
         $user->update([
             'country_id' => $data['country_id'],
@@ -301,6 +307,9 @@ class AuthController extends Controller
 
         try {
             $user = User::find(session('user_id'));
+            if (!$user) {
+                return redirect()->route('show.login');
+            }
             $creator = Creator::where('user_id', $user->id)->first();
             if ($request->hasFile('video')) {
                 $tempPath = $request->file('video')->store('temp_files');
@@ -310,9 +319,10 @@ class AuthController extends Controller
                 ]);
             }
             $publishVideo = $request->has('publish_video');
-            $creator->step = '2';
-            $creator->publish_video = $publishVideo;
-            $creator->save();
+            $creator->update([
+                'step' => 2,
+           'publish_video' =>$publishVideo,
+            ]);
         } catch (\Exception $e) {
             //
         }
@@ -334,6 +344,9 @@ class AuthController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
         $user = User::find(session('user_id'));
+        if (!$user) {
+            return redirect()->route('show.login');
+        }
         if ($request->hasFile('video')) {
             $user->clearMediaCollection('videos');
             $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
@@ -361,6 +374,9 @@ class AuthController extends Controller
         }
 
         $data = $validator->validated();
+        if (!$user) {
+            return redirect()->route('show.login');
+        }
         if ($request->email !== $user->email) {
             $user->email = $data['email'];
             $user->otp = random_int(100000, 999999);
