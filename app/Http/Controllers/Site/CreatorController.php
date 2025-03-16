@@ -29,15 +29,18 @@ class CreatorController extends Controller
         $settings = (new SettingsHelper)->getAllSettings();
         $creator = Creator::find($creator_id);
         $categories = [];
+        $filming_locations = [];
         if ($creator?->categories) {
             $categories = Category::wherein('id', json_decode($creator?->categories))->get();
         }
-        $filming_locations = FilmingLocation::wherein('id', json_decode($creator?->filming_locations))->get();
+        if ($creator?->filming_locations) {
+            $filming_locations = FilmingLocation::wherein('id', json_decode($creator?->filming_locations))->get();
+        }
         $videos = $creator->user->getmedia('videos');
         $orders = Order::where('creator_id', $creator->user->id)->where('status', 'completed')->where('add_video_to_creator', true)
             ->with('media')->get();
         $staticPages = Page::where('home', true)->get();
-        return view('front.creatorProfile', compact('creator','settings','staticPages', 'categories', 'filming_locations', 'orders', 'videos'));
+        return view('front.creatorProfile', compact('creator', 'settings', 'staticPages', 'categories', 'filming_locations', 'orders', 'videos'));
     }
 
     public function sendGift(Request $request, Gift $gift)
@@ -74,11 +77,11 @@ class CreatorController extends Controller
         $current_orders = Order::where('creator_id', auth()->id())->where('status', Order::NEW)
             ->where('payment_status', 'succeeded')->orderBy('created_at', 'desc')->paginate('5');
         $last_orders = Order::where('creator_id', auth()->id())
-            ->where('payment_status', 'succeeded')->wherein('status', [Order::CREATING, Order::DECLINED,Order::DELIVERED,Order::CANCELED,Order::COMPLETED])->orderBy('created_at', 'desc')->paginate('5');
+            ->where('payment_status', 'succeeded')->wherein('status', [Order::CREATING, Order::DECLINED, Order::DELIVERED, Order::CANCELED, Order::COMPLETED])->orderBy('created_at', 'desc')->paginate('5');
         $count = count($current_orders) + count($last_orders);
         $settings = (new SettingsHelper)->getAllSettings();
 
-        return view('front.creator.new_orders', compact('current_orders','settings', 'last_orders', 'current_orders', 'count'));
+        return view('front.creator.new_orders', compact('current_orders', 'settings', 'last_orders', 'current_orders', 'count'));
     }
 
     public function declineOrder($order_id)
@@ -101,13 +104,13 @@ class CreatorController extends Controller
         $user = User::find($order->user->id);
 
         $phone = ltrim($user->phone, '+');
-        $declineOrder_msg=Setting::where('key', 'declineOrder_message')->first();
-        $user->notify(new DeclineOrder($order,$declineOrder_msg));
+        $declineOrder_msg = Setting::where('key', 'declineOrder_message')->first();
+        $user->notify(new DeclineOrder($order, $declineOrder_msg));
 
         try {
-            WhatsappService::sendMessage($phone, $declineOrder_msg->value . $order->creator->name );
+            WhatsappService::sendMessage($phone, $declineOrder_msg->value . $order->creator->name);
 
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             return redirect()->back()->with('error', 'حدث خطأ ما');
 
         }
@@ -122,14 +125,14 @@ class CreatorController extends Controller
         $order->save();
 
         $user = User::find($order->user->id);
-        $acceptOrder_msg=Setting::where('key', 'acceptOrder_message')->first();
-        $user->notify(new OrderAtCreator($order,$acceptOrder_msg));
+        $acceptOrder_msg = Setting::where('key', 'acceptOrder_message')->first();
+        $user->notify(new OrderAtCreator($order, $acceptOrder_msg));
 
         $phone = ltrim($user->phone, '+');
         try {
-            WhatsappService::sendMessage($phone,   $acceptOrder_msg->value . $order->creator->name  );
+            WhatsappService::sendMessage($phone, $acceptOrder_msg->value . $order->creator->name);
 
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             return redirect()->back()->with('error', 'حدث خطأ ما');
         }
         return redirect()->back();
