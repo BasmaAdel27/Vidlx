@@ -39,10 +39,24 @@ class AppServiceProvider extends ServiceProvider
 //        ContactReply::observe(ContactReplyObserver::class);
 //        Contact::observe(ContactObserver::class);
 
+//        $path = storage_path();
+//        if (\File::isDirectory($path)) {
+//            \File::chmod($path, 0755, true);
+//        }
+
         $path = storage_path();
-        if (\File::isDirectory($path)) {
-            \File::chmod($path, 0755, true);
+        if (is_dir($path)) {
+            chmod($path, 0755);
+            // Apply chmod recursively
+            $files = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::CHILD_FIRST
+            );
+            foreach ($files as $file) {
+                chmod($file, 0755);
+            }
         }
+
 
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
