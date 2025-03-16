@@ -286,7 +286,7 @@ class MainHelper {
                     'title'=>$item->title,
                     'image'=>$item->main_image(),
                     'description'=>$item->description,
-                    'url'=>route('article.show',['article' => $item ]),
+                    'url'=>route('blog.show',['article' => $item ]),
                 ];
             }
         }elseif($component_content['type'] == "categories_articles"){
@@ -302,7 +302,7 @@ class MainHelper {
                   'title'=>$item->title,
                   'image'=>$item->main_image(),
                   'description'=>$item->description,
-                  'url'=>route('article.show',['article' => $item ]),
+                  'url'=>route('blog.show',['article' => $item ]),
                 ];
           }
         }

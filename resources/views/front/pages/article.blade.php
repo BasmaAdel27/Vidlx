@@ -149,8 +149,8 @@ pre[class*=language-] {
             </div>
             <div class="col-12 col-lg-4 p-2 mb-4" >
               <div style="position: sticky;top: 85px;">
-                
-              
+
+
               <div class="col-12 mb-2" style="background:var(--bg-main);border-radius: 6px;">
                 <form method="GET" action="{{route('blog')}}" class="p-4">
                   <input type="text" name="q" class="form-control" placeholder="بحث ..">
@@ -163,9 +163,9 @@ pre[class*=language-] {
 
 
               <div class="col-12 p-0" style="background:var(--bg-main);border-radius: 6px;">
-                
-              
-         
+
+
+
                 <div class="col-12 p-2">
                     <div class="col-12 p-0">
                         <div class="col-12 aside-post " style="background: var(--second-background);border-radius: 5px;">
@@ -176,13 +176,13 @@ pre[class*=language-] {
                           @foreach($random_articles as $single_article)
                             <div class="col-12 p-0 d-flex row">
                                 <div style="width: 65px;padding: 3px;border-radius: 5px;overflow: hidden;">
-                                    <a href="{{route('article.show',$single_article)}}" class="px-0 d-flex">
+                                    <a href="{{route('blog.show',$single_article)}}" class="px-0 d-flex">
                                         <img src="{{$single_article->main_image('tiny')}}" style="width:55px;height:55px">
                                     </a>
                                 </div>
                                 <div class="px-2" style="width:calc(100% - 75px)">
                                     <div style="font-size:13px;font-weight: bold;" class="col-12">
-                                        <a href="{{route('article.show',$single_article)}}" class="px-0 d-flex" style="color:var(--font-color);">
+                                        <a href="{{route('blog.show',$single_article)}}" class="px-0 d-flex" style="color:var(--font-color);">
                                             {{$single_article->title}} </a>
                                     </div>
                                     <div class="col-12 mt-1 font-small" style="overflow: hidden;filter: grayscale(1);">
@@ -203,7 +203,7 @@ pre[class*=language-] {
                         </div>
                     </div>
 
- 
+
                 </div>
               </div>
               </div>
