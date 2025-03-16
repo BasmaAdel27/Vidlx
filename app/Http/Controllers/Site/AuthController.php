@@ -261,6 +261,7 @@ class AuthController extends Controller
             'bio' => $data['bio']
         ]);
         $user->assignRole('creator');
+        session(['user_id' => $user->id]);
         $acceptGifts = $request->has('accept_gifts');
         $creator = Creator::updateOrCreate(
             ['user_id' => $user->id], // Condition to find creator
@@ -304,9 +305,9 @@ class AuthController extends Controller
             if ($request->hasFile('video')) {
                 $tempPath = $request->file('video')->store('temp_files');
                 $video = $user->addMedia($request->file('video'))->toMediaCollection('videos');
-                if ($video) {
-                    $creator->update(['video' => $video->id . '/' . $video->file_name]);
-                }
+                $creator->update([
+                    'video' => $video->id . '/' . $video->file_name
+                ]);
             }
             $publishVideo = $request->has('publish_video');
             $creator->step = '2';
