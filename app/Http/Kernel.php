@@ -39,7 +39,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            \App\Http\Middleware\RateLimit::class,
+//            \App\Http\Middleware\RateLimit::class,
             \App\Http\Middleware\RedirectLinks::class,
         ],
 
@@ -57,7 +57,7 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $routeMiddleware = [
-         'cors' => \Barryvdh\Cors\Middleware\HandleCors::class,
+        'cors' => \Barryvdh\Cors\Middleware\HandleCors::class,
 
         'auth' => \App\Http\Middleware\Authenticate::class,
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
@@ -70,7 +70,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'IsAdmin' => \App\Http\Middleware\IsAdmin::class,
         'ActiveAccount' => \App\Http\Middleware\ActiveAccount::class,
-        'RateLimit'=> \App\Http\Middleware\RateLimit::class,
+//        'RateLimit'=> \App\Http\Middleware\RateLimit::class,
         //'CheckRole' => \App\Http\Middleware\CheckRole::class,
         'ExcludeRole' => \App\Http\Middleware\ExcludeRole::class,
         'Role' => \App\Http\Middleware\Role::class,
