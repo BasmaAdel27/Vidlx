@@ -74,7 +74,7 @@
                     <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('edit.email', $user) }}" method="post">
+                    <form action="{{ route('edit.email', $user ?? '') }}" method="post">
                         @csrf
                         <div class="mb-3">
                             <input type="email" name="email" class="form-control"
