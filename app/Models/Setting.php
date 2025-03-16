@@ -21,25 +21,6 @@ class Setting extends Model implements HasMedia
     protected $guarded = ['id', 'created_at', 'updated_at'];
 
 
-    protected static function boot()
-    {
-        parent::boot();
-
-        // Listen for any changes and refresh cache
-        static::saved(function () {
-            Cache::forget('app_settings');
-            Cache::rememberForever('app_settings', function () {
-                return self::all();
-            });
-        });
-
-        static::deleted(function () {
-            Cache::forget('app_settings');
-            Cache::rememberForever('app_settings', function () {
-                return self::all();
-            });
-        });
-    }
 
     public function registerMediaConversions(Media $media = null): void
     {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Site;
 
+use App\Helpers\SettingsHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\StoreOrderRequest;
 use App\Http\Resources\Site\OrderResource;
@@ -26,7 +27,8 @@ class OrderController extends Controller
     public function orderPage($creator_id)
     {
         $creator = Creator::find($creator_id);
-        return view('front.order.order_request', compact('creator'));
+        $settings = (new SettingsHelper)->getAllSettings();
+        return view('front.order.order_request', compact('creator','settings'));
     }
 
     public function storeOrder(StoreOrderRequest $request, Order $order)
@@ -84,8 +86,9 @@ class OrderController extends Controller
         $last_orders = Order::where('user_id', auth()->id())
             ->where('payment_status', 'succeeded')->wherein('status', [Order::DECLINED, Order::CANCELED, Order::COMPLETED])->orderBy('created_at', 'desc')->paginate('5');
         $count = count($current_orders) + count($last_orders);
+        $settings = (new SettingsHelper)->getAllSettings();
 
-        return view('front.order.all_orders', compact('current_orders', 'last_orders', 'current_orders', 'count'));
+        return view('front.order.all_orders', compact('current_orders','settings', 'last_orders', 'current_orders', 'count'));
 
     }
 
@@ -123,8 +126,9 @@ class OrderController extends Controller
     public function showOrder($order_id)
     {
         $order = Order::find($order_id);
+        $settings = (new SettingsHelper)->getAllSettings();
         if ($order->status == 'delivered' || $order->status == 'completed') {
-            return view('front.order.order_details', compact('order'));
+            return view('front.order.order_details', compact('order','settings'));
         }
         return redirect()->back();
     }

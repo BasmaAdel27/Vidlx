@@ -23,9 +23,6 @@ class BackendSettingController extends Controller
 
     public function update(Request $request)
     {
-
-        cache()->forget('settings');
-
         foreach($request->settings as $key => $value ){
             if(!in_array($key,['website_logo','website_wide_logo','website_icon','website_cover','qr_code'])){
                 if(is_array($value))
@@ -62,14 +59,6 @@ class BackendSettingController extends Controller
             $image = $qr_code_setting->addMedia($request['settings']['qr_code'])->toMediaCollection('qr_code');
             $qr_code_setting->update(['value'=>$image->id.'/'.$image->file_name]);
         }
-
-        // Clear cache
-        Cache::forget('app_settings');
-
-        // Reload fresh settings into cache
-        Cache::rememberForever('app_settings', function () {
-            return Setting::all();
-        });
 
         toastr()->success('تم تحديث الإعدادات بنجاح','عملية ناجحة');
         return redirect()->back();

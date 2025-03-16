@@ -15,7 +15,7 @@
                         <div class="wallet-count">
                             <div class="image-contain">
                                 <img
-                                    src="{{asset('site/assets/images/wallet/big-wallet.svg')}}"
+                                    src="{{asset('site/assetis/images/wallet/big-wallet.svg')}}"
                                     loading="lazy"
                                     alt=""
                                 />

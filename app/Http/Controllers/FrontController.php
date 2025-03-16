@@ -40,7 +40,8 @@ class FrontController extends Controller
         $mainCats = Category::where('status', true)->get();
         $countries = Country::with('translations')->wherehas('cities')->get();
         $staticPages = Page::where('home', true)->get();
-        return view('front.index', compact('services', 'staticPages', 'creators', 'galleries', 'categories', 'countries', 'mainCats'));
+        $settings = (new SettingsHelper)->getAllSettings();
+        return view('front.index', compact('settings','services', 'staticPages', 'creators', 'galleries', 'categories', 'countries', 'mainCats'));
     }
 
 

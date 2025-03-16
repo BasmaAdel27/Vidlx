@@ -181,6 +181,9 @@
         direction: ltr !important
     }
 </style>
+@php
+    $settings = (new \App\Helpers\SettingsHelper())->getAllSettings();
+@endphp
 @yield('after-body')
 <div class="col-12 justify-content-end d-flex">
     @if($errors->any())

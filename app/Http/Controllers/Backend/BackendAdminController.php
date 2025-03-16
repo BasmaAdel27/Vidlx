@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Helpers\SettingsHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Creator;
 use App\Models\CreatorWallet;
@@ -43,7 +44,10 @@ class BackendAdminController extends Controller
                 ->with('media')
                 ->get();
 
-            return view('admin.index', compact('userCount', 'creatorCount',
+
+            $settings = (new SettingsHelper())->getAllSettings();
+
+            return view('admin.index', compact('settings','userCount', 'creatorCount',
                 'notificationCount', 'newOrders', 'creatingOrders', 'creatorWallet','creatorNewOrders',
                 'editingOrders', 'acceptedOrders', 'canceledOrders', 'creatorOrders', 'withdrawalRequests','orders'));
         }

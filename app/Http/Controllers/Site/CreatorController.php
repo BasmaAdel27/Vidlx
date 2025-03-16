@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Site;
 
+use App\Helpers\SettingsHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\StoreOrderRequest;
 use App\Models\Category\Category;
@@ -25,6 +26,7 @@ class CreatorController extends Controller
 {
     public function show($creator_id)
     {
+        $settings = (new SettingsHelper)->getAllSettings();
         $creator = Creator::find($creator_id);
         $categories = [];
         if ($creator?->categories) {
@@ -35,7 +37,7 @@ class CreatorController extends Controller
         $orders = Order::where('creator_id', $creator->user->id)->where('status', 'completed')->where('add_video_to_creator', true)
             ->with('media')->get();
         $staticPages = Page::where('home', true)->get();
-        return view('front.creatorProfile', compact('creator','staticPages', 'categories', 'filming_locations', 'orders', 'videos'));
+        return view('front.creatorProfile', compact('creator','settings','staticPages', 'categories', 'filming_locations', 'orders', 'videos'));
     }
 
     public function sendGift(Request $request, Gift $gift)
@@ -74,8 +76,9 @@ class CreatorController extends Controller
         $last_orders = Order::where('creator_id', auth()->id())
             ->where('payment_status', 'succeeded')->wherein('status', [Order::CREATING, Order::DECLINED,Order::DELIVERED,Order::CANCELED,Order::COMPLETED])->orderBy('created_at', 'desc')->paginate('5');
         $count = count($current_orders) + count($last_orders);
+        $settings = (new SettingsHelper)->getAllSettings();
 
-        return view('front.creator.new_orders', compact('current_orders', 'last_orders', 'current_orders', 'count'));
+        return view('front.creator.new_orders', compact('current_orders','settings', 'last_orders', 'current_orders', 'count'));
     }
 
     public function declineOrder($order_id)

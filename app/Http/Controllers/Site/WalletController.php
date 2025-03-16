@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Site;
 
+use App\Helpers\SettingsHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\WithdrawRequestUserRequest;
 use App\Models\CreatorWallet;
@@ -20,8 +21,9 @@ class WalletController extends Controller
         $wallet = UserWallet::where('user_id', auth()->id())->first();
         $withdraw_requests = WithdrawRequestUser::where('user_id', auth()->id())->paginate(10);
         $countries = include database_path('init_data/country.php');
+        $settings = (new SettingsHelper)->getAllSettings();
 
-        return view('front.wallet.user_wallet', compact('countries', 'wallet', 'withdraw_requests'));
+        return view('front.wallet.user_wallet', compact('countries','settings', 'wallet', 'withdraw_requests'));
 
     }
 
