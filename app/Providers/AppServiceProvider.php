@@ -55,7 +55,7 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
         $this->app->singleton('settings', function () {
-            return (new SettingsHelper)->getAllSettings();
+            return Setting::get();
         });
         View::share('settings', app('settings'));
 
