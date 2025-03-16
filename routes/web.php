@@ -344,5 +344,7 @@ Route::get('test_whatsapp', function () {
     WhatsappService::sendMessage('201010529966', 'مرحبا بك في منصة فيدلكس');
 });
 
-
-
+Route::get('/clear-cache', function () {
+    Artisan::call('optimize:clear');
+    return "Cache cleared successfully!";
+});
