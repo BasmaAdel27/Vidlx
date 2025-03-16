@@ -34,7 +34,7 @@
             $unreadNotifications=auth()->user()->unreadNotifications()->count();
         @endphp
     @endif
-    @if($settings['dashboard_dark_mode']=="1")
+{{--    @if($settings['dashboard_dark_mode']=="1")--}}
         <style type="text/css">
 
             html {
