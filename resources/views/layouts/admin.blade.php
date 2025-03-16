@@ -35,140 +35,140 @@
         @endphp
     @endif
 {{--    @if($settings['dashboard_dark_mode']=="1")--}}
-        <style type="text/css">
+{{--        <style type="text/css">--}}
 
-            html {
+{{--            html {--}}
 
-                --background-0: #131923;
-                --background-1: #1c222b;
-                --background-aside: #11233b;
-                --background-active-link: #141e2e;
-                --background-form-control-focus: #161d26;
+{{--                --background-0: #131923;--}}
+{{--                --background-1: #1c222b;--}}
+{{--                --background-aside: #11233b;--}}
+{{--                --background-active-link: #141e2e;--}}
+{{--                --background-form-control-focus: #161d26;--}}
 
-                --color-1: #fff;
-                --color-2: #f1f1f1;
-                --border-color: #282b2f;
-                --bs-table-hover-color: #f7f7f7 !important;
-            }
+{{--                --color-1: #fff;--}}
+{{--                --color-2: #f1f1f1;--}}
+{{--                --border-color: #282b2f;--}}
+{{--                --bs-table-hover-color: #f7f7f7 !important;--}}
+{{--            }--}}
 
-            .select2-dropdown, .select2-container--default .select2-selection--multiple, .select2-container--default .select2-selection--multiple .select2-selection__choice {
-                background-color: var(--background-0) !important;
-            }
+{{--            .select2-dropdown, .select2-container--default .select2-selection--multiple, .select2-container--default .select2-selection--multiple .select2-selection__choice {--}}
+{{--                background-color: var(--background-0) !important;--}}
+{{--            }--}}
 
-            td, th {
-                border-color: var(--border-color) !important;
-            }
+{{--            td, th {--}}
+{{--                border-color: var(--border-color) !important;--}}
+{{--            }--}}
 
-            .aside {
-                background: #171f2a !important;
-            }
+{{--            .aside {--}}
+{{--                background: #171f2a !important;--}}
+{{--            }--}}
 
-            .aside * {
-                color: var(--color-1) !important;
-            }
+{{--            .aside * {--}}
+{{--                color: var(--color-1) !important;--}}
+{{--            }--}}
 
-            .aside .item-container.active {
-                background: #192230 !important;
-                box-shadow: 0px 12px 17px #101d30 !important;
-                border-bottom: unset !important;
-            }
+{{--            .aside .item-container.active {--}}
+{{--                background: #192230 !important;--}}
+{{--                box-shadow: 0px 12px 17px #101d30 !important;--}}
+{{--                border-bottom: unset !important;--}}
+{{--            }--}}
 
-            .aside .item-container.active * {
-                color: #38b59c !important;
-            }
+{{--            .aside .item-container.active * {--}}
+{{--                color: #38b59c !important;--}}
+{{--            }--}}
 
-            .sub-item.active a.active *, .sub-item.active a.active {
-                color: #38b59c !important;
-            }
+{{--            .sub-item.active a.active *, .sub-item.active a.active {--}}
+{{--                color: #38b59c !important;--}}
+{{--            }--}}
 
-            #home-dashboard-divider {
-                background: #0194fe !important;
-            }
+{{--            #home-dashboard-divider {--}}
+{{--                background: #0194fe !important;--}}
+{{--            }--}}
 
-            body {
-                color: var(--color-1) !important;
-                background: #131923 !important;
-            }
+{{--            body {--}}
+{{--                color: var(--color-1) !important;--}}
+{{--                background: #131923 !important;--}}
+{{--            }--}}
 
-            .main-box-wedit {
-                box-shadow: unset;
-                border-radius: 10px 25px 10px 25px;
-                background: #1c222b !important;
-            }
+{{--            .main-box-wedit {--}}
+{{--                box-shadow: unset;--}}
+{{--                border-radius: 10px 25px 10px 25px;--}}
+{{--                background: #1c222b !important;--}}
+{{--            }--}}
 
-            .main-box {
-                background: #1c222b !important;
-                box-shadow: unset !important;
-            }
+{{--            .main-box {--}}
+{{--                background: #1c222b !important;--}}
+{{--                box-shadow: unset !important;--}}
+{{--            }--}}
 
-            .btn {
-                color: var(--color-2) !important;
-            }
+{{--            .btn {--}}
+{{--                color: var(--color-2) !important;--}}
+{{--            }--}}
 
-            table {
-                color: var(--color-2) !important;
-                border-color: var(--border-color) !important;
-            }
+{{--            table {--}}
+{{--                color: var(--color-2) !important;--}}
+{{--                border-color: var(--border-color) !important;--}}
+{{--            }--}}
 
-            thead th {
-                border-color: var(--border-color) !important;
-            }
+{{--            thead th {--}}
+{{--                border-color: var(--border-color) !important;--}}
+{{--            }--}}
 
-            .table-hover > tbody > tr:hover {
+{{--            .table-hover > tbody > tr:hover {--}}
 
-            }
+{{--            }--}}
 
-            *, .dropdown-item {
-                color: var(--color-1);
-            }
+{{--            *, .dropdown-item {--}}
+{{--                color: var(--color-1);--}}
+{{--            }--}}
 
-            .dropdown-menu {
-                background-color: var(--background-1) !important;
-            }
+{{--            .dropdown-menu {--}}
+{{--                background-color: var(--background-1) !important;--}}
+{{--            }--}}
 
-            .dropdown-item:focus, .dropdown-item:hover {
-                color: var(--color-1);
-                background-color: var(--background-2) !important;
-            }
+{{--            .dropdown-item:focus, .dropdown-item:hover {--}}
+{{--                color: var(--color-1);--}}
+{{--                background-color: var(--background-2) !important;--}}
+{{--            }--}}
 
-            *[class*='border-'] {
-                border-color: var(--border-color) !important;
-            }
+{{--            *[class*='border-'] {--}}
+{{--                border-color: var(--border-color) !important;--}}
+{{--            }--}}
 
-            hr {
-                background: var(--border-color);
-            }
+{{--            hr {--}}
+{{--                background: var(--border-color);--}}
+{{--            }--}}
 
-            .form-control {
-                background: rgb(39 38 37 / 20%);
-                border-color: #8c6934;
-            }
+{{--            .form-control {--}}
+{{--                background: rgb(39 38 37 / 20%);--}}
+{{--                border-color: #8c6934;--}}
+{{--            }--}}
 
-            .form-control {
-                background: var(--background-1);
-                border-color: var(--border-color);
-            }
+{{--            .form-control {--}}
+{{--                background: var(--background-1);--}}
+{{--                border-color: var(--border-color);--}}
+{{--            }--}}
 
-            .form-control:focus {
-                box-shadow: unset !important;
-                border: 1px solid #ff9800 !important;
-                background: #0e0d0c !important;
-            }
+{{--            .form-control:focus {--}}
+{{--                box-shadow: unset !important;--}}
+{{--                border: 1px solid #ff9800 !important;--}}
+{{--                background: #0e0d0c !important;--}}
+{{--            }--}}
 
-            /*.form-control:focus {
-                box-shadow: unset!important;
-                border: 1px solid var(--border-color)!important;
-                background: var(--background-form-control-focus)!important;
-            }*/
-            .form-control, .form-control:focus {
-                color: var(--color-1);
-            }
+{{--            /*.form-control:focus {--}}
+{{--                box-shadow: unset!important;--}}
+{{--                border: 1px solid var(--border-color)!important;--}}
+{{--                background: var(--background-form-control-focus)!important;--}}
+{{--            }*/--}}
+{{--            .form-control, .form-control:focus {--}}
+{{--                color: var(--color-1);--}}
+{{--            }--}}
 
-            .settings-tab-opener.active, .settings-tab-opener {
-                box-shadow: unset !important;
-            }
-        </style>
-    @endif
+{{--            .settings-tab-opener.active, .settings-tab-opener {--}}
+{{--                box-shadow: unset !important;--}}
+{{--            }--}}
+{{--        </style>--}}
+{{--    @endif--}}
 </head>
 
 <body style="background: #eef4f5" class="dash">
