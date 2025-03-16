@@ -10,14 +10,36 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\Image\Manipulations;
 use Spatie\Image\Enums\Fit;
+use Illuminate\Support\Facades\Cache;
+
 
 class Setting extends Model implements HasMedia
 {
     use HasFactory;
     use InteractsWithMedia;
 
-    protected $guarded = ['id','created_at','updated_at'];
+    protected $guarded = ['id', 'created_at', 'updated_at'];
 
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Listen for any changes and refresh cache
+        static::saved(function () {
+            Cache::forget('app_settings');
+            Cache::rememberForever('app_settings', function () {
+                return self::all();
+            });
+        });
+
+        static::deleted(function () {
+            Cache::forget('app_settings');
+            Cache::rememberForever('app_settings', function () {
+                return self::all();
+            });
+        });
+    }
 
     public function registerMediaConversions(Media $media = null): void
     {

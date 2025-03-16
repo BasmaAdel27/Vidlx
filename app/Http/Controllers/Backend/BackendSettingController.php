@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 class BackendSettingController extends Controller
 {
 
@@ -62,6 +63,13 @@ class BackendSettingController extends Controller
             $qr_code_setting->update(['value'=>$image->id.'/'.$image->file_name]);
         }
 
+        // Clear cache
+        Cache::forget('app_settings');
+
+        // Reload fresh settings into cache
+        Cache::rememberForever('app_settings', function () {
+            return Setting::all();
+        });
 
         toastr()->success('تم تحديث الإعدادات بنجاح','عملية ناجحة');
         return redirect()->back();
