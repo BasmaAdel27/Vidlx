@@ -221,6 +221,8 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
 
         //clients
         Route::resource('clients', BackendClientController::class);
+        Route::post('/clients/{client}/change-type', [BackendClientController::class, 'changeType'])
+            ->name('admin.clients.changeType');
 
         //countries
         Route::resource('countries', BackendCountryController::class);

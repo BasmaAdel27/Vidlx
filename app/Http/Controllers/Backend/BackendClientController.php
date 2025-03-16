@@ -20,9 +20,10 @@ class BackendClientController extends Controller
         $this->middleware('can:users-update', ['only' => ['edit', 'update']]);
         $this->middleware('can:users-delete', ['only' => ['delete']]);
     }
+
     public function index(Request $request)
     {
-        $clients= User::where(function ($q) use ($request) {
+        $clients = User::where(function ($q) use ($request) {
             if ($request->id != null)
                 $q->where('id', $request->id);
             if ($request->q != null)
@@ -43,13 +44,13 @@ class BackendClientController extends Controller
     }
 
 
-    public function store(ClientRequest $clientRequest,User $client)
+    public function store(ClientRequest $clientRequest, User $client)
     {
-        $data=$clientRequest->validated();
+        $data = $clientRequest->validated();
         $client->fill(Arr::except($data, ['password']));
-        $client->password=bcrypt($data['password']);
-        $client->email_verified_at= Carbon::now();
-         $client->created_at= Carbon::now();
+        $client->password = bcrypt($data['password']);
+        $client->email_verified_at = Carbon::now();
+        $client->created_at = Carbon::now();
         $client->save();
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.clients.index');
@@ -57,18 +58,18 @@ class BackendClientController extends Controller
     }
 
 
-    public function edit( User $client)
+    public function edit(User $client)
     {
 
-        return view('admin.clients.edit',compact('client'));
+        return view('admin.clients.edit', compact('client'));
     }
 
 
     public function update(ClientRequest $clientRequest, User $client)
     {
-        $data=$clientRequest->validated();
+        $data = $clientRequest->validated();
         $client->fill(Arr::except($data, ['password']));
-        $client->password=bcrypt($data['password']);
+        $client->password = bcrypt($data['password']);
 
         $client->save();
         toastr()->success(__('utils/toastr.successful_process_message'));
@@ -79,6 +80,15 @@ class BackendClientController extends Controller
     public function destroy(User $client)
     {
         $client->delete();
+        toastr()->success(__('utils/toastr.successful_process_message'));
+        return redirect()->route('admin.clients.index');
+    }
+
+    public function changeType(User $client)
+    {
+        $client->update([
+            'type' => 'creator'
+        ]);
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.clients.index');
     }

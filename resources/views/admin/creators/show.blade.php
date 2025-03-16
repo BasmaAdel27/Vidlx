@@ -153,7 +153,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>الحاله</th>
+                                    <th>الحالة</th>
                                     <td>
                                         @if($creator->blocked)
                                             غير مفعل

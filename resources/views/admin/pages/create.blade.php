@@ -78,7 +78,7 @@
 {{--                    </div>--}}
                     <div class="col-12 p-2">
                         <div class="col-12">
-                            الحاله
+                            الحالة
                         </div>
                         <div class="col-12 pt-3">
                             <select class="form-control" name="home">

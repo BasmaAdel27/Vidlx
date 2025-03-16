@@ -152,7 +152,7 @@ $breads = array_filter($breads, fn($bread) => $bread !== null);
                                     <td>{{ $order->note }}</td>
                                 </tr>
                                 <tr>
-                                    <th> الحاله</th>
+                                    <th> الحالة</th>
                                     <td>{{ __('lang.'.$order->status) }}</td>
                                 </tr>
                                 @if(in_array($order->status,['delivered','completed']))

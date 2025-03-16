@@ -49,7 +49,7 @@
                             <th>الاسم</th>
                             <th>البريد الالكتروني</th>
                             <th>الجوال</th>
-                            <th>الحاله</th>
+                            <th>الحالة</th>
                             <th>تحكم</th>
                         </tr>
                         </thead>
@@ -82,6 +82,14 @@
                                                 <span class="fas fa-wrench "></span> تعديل
                                             </span>
                                         </a>
+
+                                        <form method="POST" action="{{ route('admin.clients.changeType', $client) }}" class="d-inline-block">
+                                            @csrf
+                                            <button type="submit" class="btn btn-outline-info btn-sm font-small mx-1"
+                                                    onclick="if(!confirm('هل أنت متأكد من عملية التعديل ؟')) event.preventDefault();">
+                                                <span class="fas fa-user"></span> تعديل
+                                            </button>
+                                        </form>
 
                                     @endcan
 
