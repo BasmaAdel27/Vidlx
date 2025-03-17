@@ -117,7 +117,7 @@
                 </div>
             </div>
             <div class="col-12 p-3">
-                {{$clients->appends(request()->query())->render()}}
+                {{$clients->appends(request()->query())->links()}}
             </div>
         </div>
     </div>
