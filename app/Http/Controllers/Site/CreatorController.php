@@ -111,7 +111,8 @@ class CreatorController extends Controller
             WhatsappService::sendMessage($phone, $declineOrder_msg->value . $order->creator->name);
 
         } catch (\Exception $exception) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
+            //
+//            return redirect()->back()->with('error', 'حدث خطأ ما');
 
         }
 
@@ -133,7 +134,8 @@ class CreatorController extends Controller
             WhatsappService::sendMessage($phone, $acceptOrder_msg->value . $order->creator->name);
 
         } catch (\Exception $exception) {
-            return redirect()->back()->with('error', 'حدث خطأ ما');
+            //
+//            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
         return redirect()->back();
     }

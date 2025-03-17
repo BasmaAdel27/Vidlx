@@ -116,7 +116,7 @@ class OrderController extends Controller
             WhatsappService::sendMessage($phone,  $cancelOrder_msg->value . $order->user->name);
 
         }catch (\Exception $exception){
-            return redirect()->back()->with('error', 'حدث خطأ ما');
+//            return redirect()->back()->with('error', 'حدث خطأ ما');
 
         }
         return redirect()->back();
@@ -169,7 +169,8 @@ class OrderController extends Controller
                 WhatsappService::sendMessage($user_phone,$createOrder_user->value . $order->creator->name);
 
             }catch(\Exception $e) {
-                return redirect()->back()->with('error', 'حدث خطأ ما');
+                //
+//                return redirect()->back()->with('error', 'حدث خطأ ما');
             }
             $creator->notify(new CreateOrder($order,$createOrder_user));
 
@@ -243,8 +244,8 @@ class OrderController extends Controller
                     WhatsappService::sendMessage($phone,   $editVideo_message->value . $order->user->name );
 
                 }catch (\Exception $e) {
-                    return redirect()->back()->with('error', 'حدث خطأ ما');
-
+//                    return redirect()->back()->with('error', 'حدث خطأ ما');
+//
                 }
                 $creator->notify(new ModificationVideo($order,$editVideo_message));
 

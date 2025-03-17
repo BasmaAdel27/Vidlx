@@ -39,9 +39,9 @@ class BackendOrderController extends Controller
         $status = $statusMap[$request->status] ?? null;
         $query = Order::where('status', $status)->with(['creator', 'user'])
             ->where('payment_status', 'succeeded')
-            ->when($request->q, function ($q) use ($request,$status) {
-                $q->where(function ($subQuery) use ($request,$status) {
-                    $subQuery->whereHas('user', function ($query) use ($request,$status) {
+            ->when($request->q, function ($q) use ($request, $status) {
+                $q->where(function ($subQuery) use ($request, $status) {
+                    $subQuery->whereHas('user', function ($query) use ($request, $status) {
                         $query->where('name', 'LIKE', '%' . $request->q . '%');
                     })->orWhereHas('creator', function ($query) use ($request) {
                         $query->where('name', 'LIKE', '%' . $request->q . '%');
@@ -61,12 +61,12 @@ class BackendOrderController extends Controller
     {
         $status = $request->status;
         $product_images = $order->getMedia('product_file');
-        return view('admin.orders.show', compact('status', 'order','product_images'));
+        return view('admin.orders.show', compact('status', 'order', 'product_images'));
     }
 
     public function edit(Order $order)
     {
-         return view('admin.orders.edit',compact('order'));
+        return view('admin.orders.edit', compact('order'));
     }
 
     public function update(Request $request, Order $order)
@@ -77,7 +77,7 @@ class BackendOrderController extends Controller
 
         $order->status = $request->status;
 
-        if ( $request->status === 'editing' || $request->status === 'delivered') {
+        if ($request->status === 'editing' || $request->status === 'delivered') {
             $request->validate([
                 'product_video' => 'required|file|mimes:mp4,avi,mov,wmv,flv,mkv,webm,3gp,ogg',
             ]);
@@ -95,67 +95,67 @@ class BackendOrderController extends Controller
         }
         // Save the updated order
         $order->save();
-         if ($order->status == 'creating') {
-             $createOrder_message = Setting::where('key', 'createOrder_message')->first();
-             $acceptOrder_msg = $createOrder_message->value;
-             $user = User::find($order->user->id);
-             $user->notify(new OrderAtCreator($order, $acceptOrder_msg));
-             $phone = ltrim($user->phone, '+');
-             try {
-                 WhatsappService::sendMessage($phone, $order->creator->name . $acceptOrder_msg->value);
+        if ($order->status == 'creating') {
+            $createOrder_message = Setting::where('key', 'createOrder_message')->first();
+            $acceptOrder_msg = $createOrder_message->value;
+            $user = User::find($order->user->id);
+            $user->notify(new OrderAtCreator($order, $acceptOrder_msg));
+            $phone = ltrim($user->phone, '+');
+            try {
+                WhatsappService::sendMessage($phone, $order->creator->name . $acceptOrder_msg->value);
 
-             }catch (\Exception $exception){
-                 return redirect()->back()->with('error', 'حدث خطأ ما');
+            } catch (\Exception $exception) {
+                //
+//                return redirect()->back()->with('error', 'حدث خطأ ما');
 
-             }
-             }
-        elseif ($order->status == 'editing'){
+            }
+        } elseif ($order->status == 'editing') {
 
-            $phone= ltrim($order->user->phone, '+');
+            $phone = ltrim($order->user->phone, '+');
             $editors = User::where('blocked', false)
                 ->whereHas('roles', function ($query) {
                     $query->where('name', 'editor');
                 })
                 ->get();
-            $forEditor_msg=Setting::where('key','forEditor_message')->first();
+            $forEditor_msg = Setting::where('key', 'forEditor_message')->first();
             foreach ($editors as $editor) {
                 if (!empty($editor->phone)) {
                     try {
                         WhatsappService::sendMessage($editor->phone, $forEditor_msg->value);
-                        sleep(1);
-                    }catch (\Exception $exception){
-                        return redirect()->back()->with('error', 'حدث خطأ ما');
-
+                    } catch (\Exception $exception) {
+                            //
                     }
                 }
             }
-            $editorOrder_message=Setting::where('key','editorOrder_message')->first();
+            $editorOrder_message = Setting::where('key', 'editorOrder_message')->first();
             try {
                 WhatsappService::sendMessage($phone, $editorOrder_message->value . $order->creator->name);
 
-            }catch (\Exception $exception){
-                return redirect()->back()->with('error', 'حدث خطأ ما');
+            } catch (\Exception $exception) {
+                //
+//                return redirect()->back()->with('error', 'حدث خطأ ما');
 
             }
 
-            $user=User::find($order->user->id);
-            $user->notify(new OrderAtEditor($order,$editorOrder_message));
+            $user = User::find($order->user->id);
+            $user->notify(new OrderAtEditor($order, $editorOrder_message));
 
-        }elseif ($order->status == 'delivered'){
+        } elseif ($order->status == 'delivered') {
 
-             $phone= ltrim($order->user->phone, '+');
-             $deliveredOrder_message=Setting::where('key','deliveredOrder_message')->first();
+            $phone = ltrim($order->user->phone, '+');
+            $deliveredOrder_message = Setting::where('key', 'deliveredOrder_message')->first();
 
-             try {
-                 WhatsappService::sendMessage($phone,$deliveredOrder_message->value);
+            try {
+                WhatsappService::sendMessage($phone, $deliveredOrder_message->value);
 
-             }catch (\Exception $exception){
-                 return redirect()->back()->with('error', 'حدث خطأ ما');
+            } catch (\Exception $exception) {
+                //
+//                return redirect()->back()->with('error', 'حدث خطأ ما');
 
-             }
+            }
 
-             $user=User::find($order->user->id);
-             $user->notify(new DeliveredOrder($order,$deliveredOrder_message));
+            $user = User::find($order->user->id);
+            $user->notify(new DeliveredOrder($order, $deliveredOrder_message));
         }
         // Flash success message
         toastr()->success(__('utils/toastr.successful_process_message'));
@@ -173,12 +173,12 @@ class BackendOrderController extends Controller
     }
 
 
-
     //creators and editors orders
 
-    public function orders(Request $request){
-        $user=auth()->user();
-        $query=Order::with(['creator', 'user','editor'])->where('payment_status','succeeded')
+    public function orders(Request $request)
+    {
+        $user = auth()->user();
+        $query = Order::with(['creator', 'user', 'editor'])->where('payment_status', 'succeeded')
             ->when($request->q, function ($q) use ($request) {
                 $q->where(function ($subQuery) use ($request) {
                     $subQuery->whereHas('user', function ($query) use ($request) {
@@ -187,20 +187,18 @@ class BackendOrderController extends Controller
                         $query->where('name', 'LIKE', '%' . $request->q . '%');
                     });
                 })->orWhere('id', 'LIKE', '%' . $request->q . '%')
-                  ->orWhere('product_name', 'LIKE', '%' . $request->q . '%');
-            })->where('status','!=','canceled');
+                    ->orWhere('product_name', 'LIKE', '%' . $request->q . '%');
+            })->where('status', '!=', 'canceled');
 
-        if ($user->hasRole('creator')){
-            $orders=$query->where('creator_id',$user->id)->latest()->paginate(10);
-        }else {
+        if ($user->hasRole('creator')) {
+            $orders = $query->where('creator_id', $user->id)->latest()->paginate(10);
+        } else {
 
             $orders = $query->where('status', 'editing')->latest()->paginate(10);
         }
         return view('admin.orders.index', compact('orders'));
 
     }
-
-
 
 
 }
