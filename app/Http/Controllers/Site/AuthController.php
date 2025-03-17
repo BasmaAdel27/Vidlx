@@ -70,7 +70,7 @@ class AuthController extends Controller
         } catch (\Exception $e) {
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
-        return view('front.auth.verification-code',compact('user'));
+        return view('front.auth.verification-code', compact('user'));
     }
 
 
@@ -90,7 +90,7 @@ class AuthController extends Controller
         if (!$user) {
             return redirect()->route('show.login');
         }
-        if ( $request->otp != $user->otp) {
+        if ($request->otp != $user->otp) {
             $errorMessage = 'رمز التحقق الذي تم إدخاله خاطئ، يمكنك إعادة الإرسال مرة أخرى.';
             return view('front.auth.verification-code', compact('user', 'errorMessage'));
         }
@@ -241,7 +241,7 @@ class AuthController extends Controller
             case 'client':
                 return redirect()->route('home');
             case 'creator':
-                if ($user->creator->step === 3 ) {
+                if ($user->creator->step === 3) {
                     return redirect()->route('home');
                 }
                 break;
@@ -319,9 +319,9 @@ class AuthController extends Controller
                 ]);
             }
             $publishVideo = $request->has('publish_video');
-            $creator->update([
+            $creator?->update([
                 'step' => 2,
-           'publish_video' =>$publishVideo,
+                'publish_video' => $publishVideo,
             ]);
         } catch (\Exception $e) {
             //
