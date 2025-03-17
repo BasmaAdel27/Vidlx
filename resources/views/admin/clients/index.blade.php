@@ -87,7 +87,7 @@
                                             @csrf
                                             <button class="btn  btn-outline-warning btn-sm font-small mx-1"
                                                     onclick="var result = confirm('هل أنت متأكد من عملية التحويل ؟');if(result){}else{event.preventDefault()}">
-                                                <span class="fas fa-trash "></span> تحويل لصانع محتوى
+                                                <span class="fas fa-user "></span> تحويل لصانع محتوى
                                             </button>
                                         </form>
 
