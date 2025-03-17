@@ -85,9 +85,9 @@
 
                                         <form method="POST" action="{{ route('admin.clients.changeType', $client) }}" class="d-inline-block">
                                             @csrf
-                                            <button type="submit" class="btn btn-outline-info btn-sm font-small mx-1"
-                                                    onclick="if(!confirm('هل أنت متأكد من عملية التعديل ؟')) event.preventDefault();">
-                                                <span class="fas fa-user"></span> تعديل
+                                            <button class="btn  btn-outline-warning btn-sm font-small mx-1"
+                                                    onclick="var result = confirm('هل أنت متأكد من عملية التحويل ؟');if(result){}else{event.preventDefault()}">
+                                                <span class="fas fa-trash "></span> تحويل لصانع محتوى
                                             </button>
                                         </form>
 
