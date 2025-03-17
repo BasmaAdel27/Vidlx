@@ -40,12 +40,12 @@ class CreatorRequest extends FormRequest
 
         ];
         if (!$this->isMethod('PUT')) {
-            $rules['email']="required|unique:users,email";
+            $rules['email']="required|email:rfc,dns|unique:users,email";
             $rules['avatar'] = 'nullable|image|max:10000';
             $rules['password'] = 'required|min:8|max:25';
             $rules['phone'] = 'required|unique:users,phone';
         }else{
-            $rules['email']="required|unique:users,email,".$this->creator?->id;
+            $rules['email']="required|email:rfc,dns|unique:users,email,".$this->creator?->id;
             $rules['avatar'] = 'nullable|image|max:10000';
             $rules['password'] = 'nullable|min:8|max:25';
             $rules['phone'] = "required|unique:users,phone,".$this->creator?->id;

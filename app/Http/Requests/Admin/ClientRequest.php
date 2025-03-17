@@ -22,11 +22,11 @@ class ClientRequest extends FormRequest
             'blocked' => 'required|in:0,1',
         ];
         if (!$this->isMethod('PUT')) {
-            $rules['email'] = "required|unique:users,email";
+            $rules['email'] = "required|email:rfc,dns|unique:users,email";
             $rules['password'] = 'required|min:8|max:25';
             $rules['phone'] = "required|unique:users,phone";;
         } else {
-            $rules['email'] = "required|unique:users,email," . $this->client?->id;
+            $rules['email'] = "required|email:rfc,dns|unique:users,email," . $this->client?->id;
             $rules['password'] = 'nullable|min:8|max:25';
             $rules['phone'] = "nullable|max:190|unique:users,phone," . $this->client->id;;
 
