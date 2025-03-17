@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Helpers\SettingsHelper;
 use App\Observers\ContactObserver;
 use App\Observers\ContactReplyObserver;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\Paginator;
