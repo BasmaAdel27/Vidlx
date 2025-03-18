@@ -24,26 +24,26 @@
                 <div class="col-12 divider" style="min-height: 2px;"></div>
             </div>
 
-            <div class="col-12 py-2 px-2 row">
-                <div class="col-12 col-lg-3 p-2">
+            <div class="col-12 py-3 px-3 row justify-content-center">
+                <div class="col-12 col-lg-3 p-3 bg-light rounded shadow-sm">
                     <form method="GET">
-                        <input type="text" name="q" class="form-control m-2" placeholder="بحث ... "
-                               value="{{request()->get('q')}}">
+                        <!-- Search Input -->
+                        <input type="text" name="q" class="form-control mb-3" placeholder="بحث ... "
+                               value="{{ request()->get('q') }}">
 
-                        <select class="form-control shadow-sm m-2" name="step">
+                        <!-- Select Dropdown -->
+                        <select class="form-control mb-3" name="step">
                             <option disabled selected>الحالة</option>
-                            <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار
-                            </option>
+                            <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار</option>
                             <option value="4" {{ request()->get('step') == 4 ? 'selected' : '' }}>مرفوض</option>
                         </select>
 
                         <!-- Search Button -->
-                        <div>
-                            <button type="submit" class="btn btn-success px-4 shadow-sm">بحث</button>
-                        </div>
+                        <button type="submit" class="btn btn-success w-100 shadow-sm">بحث</button>
                     </form>
                 </div>
             </div>
+
             <div class="col-12 p-3" style="overflow:auto">
                 <div class="col-12 p-0">
 
