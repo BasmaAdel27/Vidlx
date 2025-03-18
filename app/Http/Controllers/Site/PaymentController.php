@@ -84,7 +84,8 @@ class PaymentController extends Controller
                 WhatsappService::sendMessage($user_phone, $createOrder_user->value . $order->creator->name);
 
             } catch (\Exception $e) {
-                return redirect()->back()->with('error', 'حدث خطأ ما');
+                //
+//                return redirect()->back()->with('error', 'حدث خطأ ما');
             }
 
             $creator = User::find($order->creator->id);
