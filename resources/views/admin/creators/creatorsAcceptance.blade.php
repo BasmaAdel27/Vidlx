@@ -30,7 +30,7 @@
                         <input type="text" name="q" class="form-control" placeholder="بحث ... "
                                value="{{request()->get('q')}}">
 
-                        <div>
+                        <div class="form-control">
                             <select class="form-control shadow-sm" name="step">
                                 <option disabled selected>الحالة</option>
                                 <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار
