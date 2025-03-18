@@ -1,5 +1,16 @@
 @extends('layouts.admin')
 @section('content')
+
+    <style>
+        .custom-form .form-control {
+            margin-right: 10px; /* Add spacing between elements */
+        }
+
+        .custom-form .btn {
+            white-space: nowrap; /* Prevent button text from wrapping */
+        }
+    </style>
+
     <div class="col-12 p-3">
         <!-- breadcrumb -->
         @php
@@ -26,9 +37,10 @@
 
             <div class="col-12 py-2 px-2 row align-items-center">
                 <div class="col-12 p-2 d-flex gap-2">
-                    <form method="GET" class="d-flex flex-grow-1 gap-2">
+                    <form method="GET" class="d-flex flex-grow-1 gap-2 custom-form">
                         <!-- Search Input -->
-                        <input type="text" name="q" class="form-control" placeholder="بحث ..." value="{{ request()->get('q') }}">
+                        <input type="text" name="q" class="form-control" placeholder="بحث ..."
+                               value="{{ request()->get('q') }}">
 
                         <!-- Select Dropdown -->
                         <select class="form-control" name="step">
