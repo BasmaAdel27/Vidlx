@@ -25,12 +25,12 @@
             </div>
 
             <div class="col-12 py-2 px-2 row">
-                <div class="col-12 col-lg-6 p-2">
+                <div class="col-12 col-lg-3 p-2">
                     <form method="GET">
-                        <input type="text" name="q" class="form-control" placeholder="بحث ... "
+                        <input type="text" name="q" class="form-control m-2" placeholder="بحث ... "
                                value="{{request()->get('q')}}">
 
-                        <select class="form-control shadow-sm" name="step">
+                        <select class="form-control shadow-sm m-2" name="step">
                             <option disabled selected>الحالة</option>
                             <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار
                             </option>
