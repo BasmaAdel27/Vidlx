@@ -66,7 +66,7 @@ class AuthController extends Controller
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
         try {
-            WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
+            WhatsappService::sendMessage($phone, $otp_message->value . ' ' . $user->otp);
         } catch (\Exception $e) {
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
@@ -145,7 +145,7 @@ class AuthController extends Controller
         }
         try {
 
-            WhatsappService::sendMessage($phone, $otp_message->value . $user->otp);
+            WhatsappService::sendMessage($phone, $otp_message->value . ' ' . $user->otp);
 
         } catch (\Exception $e) {
             //
