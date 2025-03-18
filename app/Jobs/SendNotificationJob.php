@@ -14,13 +14,14 @@ use Illuminate\Support\Facades\Mail;
 
 class SendNotificationJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue,Queueable , SerializesModels ;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     protected $user;
     protected $subject;
     protected $description;
     protected $notificationType;
-    public function __construct(User $user,$subject,$description,$notificationType)
+
+    public function __construct(User $user, $subject, $description, $notificationType)
     {
         $this->user = $user;
         $this->subject = $subject;
@@ -33,14 +34,19 @@ class SendNotificationJob implements ShouldQueue
      */
     public function handle()
     {
-        if ($this->notificationType == 'email' || $this->notificationType == 'all') {
-            $this->sendEmailNotification();
-        }
-
-        if ($this->notificationType == 'whatsapp' || $this->notificationType == 'all') {
-            $this->sendWhatsAppNotification();
-        }
+        match ($this->notificationType) {
+            'email' => $this->sendEmailNotification(),
+            'whatsapp' => $this->sendWhatsAppNotification(),
+            default => $this->executeDefaultNotifications(),
+        };
     }
+
+    private function executeDefaultNotifications()
+    {
+        $this->sendEmailNotification();
+        $this->sendWhatsAppNotification();
+    }
+
 
     private function sendEmailNotification()
     {
@@ -50,6 +56,7 @@ class SendNotificationJob implements ShouldQueue
             //
         }
     }
+
     private function sendWhatsAppNotification()
     {
         $phone = ltrim($this?->user?->phone, '+');
