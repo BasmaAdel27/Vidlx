@@ -340,10 +340,6 @@ Route::post('contact', [FrontController::class, 'contact_post'])->name('contact-
 Route::post('comment', [FrontController::class, 'comment_post'])->name('comment-post');
 
 
-Route::get('test_whatsapp', function () {
-    \App\Services\WhatsappService::sendMessage('48516023096', 'test from karem');
-});
-
 Route::get('test_email', function () {
     Mail::to('m.karem456@gmail.com')->send(new TestMail);
 });
