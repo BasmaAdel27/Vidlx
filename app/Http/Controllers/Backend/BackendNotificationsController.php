@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\SendNotificationJob;
+use App\Models\User;
 use Illuminate\Http\Request;
 use App\View\Components\Notifications as NotificationComponent;
 class BackendNotificationsController extends Controller
@@ -82,6 +84,88 @@ class BackendNotificationsController extends Controller
         toastr()->success('تم إرسال التنبيه بنجاح');
         return redirect()->route('admin.notifications.index',['user_id'=>$request->user_id]);
 
+    }
+
+
+    public function addNotification()
+    {
+        return view('admin.notifications.addNotification');
+
+    }
+
+    public function getCreators()
+    {
+        $creators = User::where('type', 'creator')->select('id', 'name')->get();
+        return response()->json(['creators' => $creators]);
+    }
+    public function getClients()
+    {
+        $clients = User::where('type', 'client')->select('id', 'name')->get();
+        return response()->json(['clients' => $clients]);
+    }
+    public function storeNotification(Request $request)
+    {
+        $request->validate([
+            'notification_type' => 'required',
+            'send_to' => 'required',
+            'description' => 'required',
+            'subject' => 'nullable|string',
+        ]);
+
+        $users = $this->getRecipients($request->send_to, $request);
+
+        if ($users->isEmpty()) {
+            return back()->with('error', 'لم يتم العثور على مستلمين.');
+        }
+
+        // Dispatch a job for each user
+        foreach ($users as $user) {
+            SendNotificationJob::dispatch($user, $request->subject, $request->description, $request->notification_type);
+        }
+
+        return back()->with('success', 'تم إرسال الإشعار بنجاح!');
+    }
+
+    private function getRecipients($sendTo, $request)
+    {
+        switch ($sendTo) {
+            case 'creators':
+                return User::where('type', 'creator')->get();
+            case 'clients':
+                return User::where('type', 'client')->get();
+            case 'all':
+                return User::where('type','!=','admin')->get();
+             case 'rejects':
+                return User::where('type','creator')->whereHas('creator',function ($q){
+                    $q->where('step', 4);
+                })->get();
+            case 'done':
+                $data = User::where('type', '!=', 'admin')
+                    ->whereHas('orders', function ($q) use ($request) {
+                        $q->where('status', 'completed')
+                            ->whereBetween('created_at', [$request->from_date, $request->to_date]);
+                    })
+                    ->orWhereHas('createdOrders', function ($q) use ($request) {
+                        $q->where('status', 'completed')
+                            ->whereBetween('created_at', [$request->from_date, $request->to_date]);
+                    })
+                    ->get();
+
+                return $data;
+            case 'no_orders':
+                return User::where('type', '!=', 'admin')
+                    ->whereDoesntHave('orders')
+                    ->whereDoesntHave('createdOrders')
+                    ->whereBetween('created_at', [$request->from_date, $request->to_date])
+                    ->get();
+
+            case 'creator':
+                return User::where('id', $request->creator_id)->get();
+            case 'client':
+                return User::where('id', $request->client_id)->get();
+            default:
+                return collect();
+        }
     }
 
 }

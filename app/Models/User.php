@@ -71,6 +71,10 @@ class User extends Authenticatable implements HasMedia
 
     protected $filter = UserFilter::class;
 
+    public function createdOrders()
+    {
+        return $this->hasMany(Order::class, 'creator_id');
+    }
     function calculateAge($birthDate)
     {
         $birthDate = Carbon::parse($birthDate);
