@@ -346,7 +346,7 @@ Route::post('comment', [FrontController::class, 'comment_post'])->name('comment-
 
 
 Route::get('test_email', function () {
-    Mail::to('mohamd.karem@outlook.com')->send(new TestMail);
+    Mail::to('m.karem456@gmail.com')->send(new TestMail);
 });
 
 Route::get('test_whatsapp', function () {
