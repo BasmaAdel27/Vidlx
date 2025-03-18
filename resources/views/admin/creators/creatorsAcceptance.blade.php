@@ -25,7 +25,7 @@
             </div>
 
             <div class="col-12 py-3 px-3 row justify-content-center">
-                <div class="col-12 col-lg-3 p-3 bg-light rounded shadow-sm">
+                <div class="col-12 col-lg-12 p-3 bg-light rounded shadow-sm">
                     <form method="GET">
                         <!-- Search Input -->
                         <input type="text" name="q" class="form-control mb-3" placeholder="بحث ... "
