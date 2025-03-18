@@ -1,16 +1,5 @@
 @extends('layouts.admin')
 @section('content')
-
-    <style>
-        .custom-form .form-control {
-            margin-right: 10px; /* Add spacing between elements */
-        }
-
-        .custom-form .btn {
-            white-space: nowrap; /* Prevent button text from wrapping */
-        }
-    </style>
-
     <div class="col-12 p-3">
         <!-- breadcrumb -->
         @php
@@ -35,20 +24,17 @@
                 <div class="col-12 divider" style="min-height: 2px;"></div>
             </div>
 
-            <div class="col-12 py-3 px-3 row align-items-center">
-                <div class="col-12 p-3">
-                    <form method="GET" class="d-flex flex-wrap gap-2 align-items-center custom-form">
-                        <!-- Search Input -->
-                        <div class="flex-grow-1">
-                            <input type="text" name="q" class="form-control shadow-sm" placeholder="بحث ..."
-                                   value="{{ request()->get('q') }}">
-                        </div>
+            <div class="col-12 py-2 px-2 row">
+                <div class="col-12 col-lg-4 p-2">
+                    <form method="GET" class="d-flex flex-wrap gap-2">
+                    <input type="text" name="q" class="form-control" placeholder="بحث ... "
+                               value="{{request()->get('q')}}">
 
-                        <!-- Select Dropdown -->
                         <div>
                             <select class="form-control shadow-sm" name="step">
                                 <option disabled selected>الحالة</option>
-                                <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار</option>
+                                <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار
+                                </option>
                                 <option value="4" {{ request()->get('step') == 4 ? 'selected' : '' }}>مرفوض</option>
                             </select>
                         </div>
@@ -60,7 +46,6 @@
                     </form>
                 </div>
             </div>
-
             <div class="col-12 p-3" style="overflow:auto">
                 <div class="col-12 p-0">
 
