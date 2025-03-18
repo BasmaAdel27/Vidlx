@@ -127,7 +127,6 @@ class BackendNotificationsController extends Controller
         if ($users->isEmpty()) {
             return back()->with('error', 'لم يتم العثور على مستلمين.');
         }
-
         // Dispatch a job for each user
         foreach ($users as $user) {
             SendNotificationJob::dispatch($user, $request->subject, $request->description, $request->notification_type);
