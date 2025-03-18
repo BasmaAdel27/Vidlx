@@ -44,12 +44,19 @@ class SendNotificationJob implements ShouldQueue
 
     private function sendEmailNotification()
     {
-        Mail::to($this->user->email)->send(new NotificationMail($this->subject, $this->description));
+        try {
+            Mail::to($this?->user->email)->send(new NotificationMail($this->subject, $this->description));
+        } catch (\Exception $e) {
+            //
+        }
     }
     private function sendWhatsAppNotification()
     {
-        $phone = ltrim($this->user->phone, '+');
-        WhatsappService::sendMessage($phone, $this->description);
-
+        $phone = ltrim($this?->user?->phone, '+');
+        try {
+            WhatsappService::sendMessage($phone, $this->description);
+        } catch (\Exception $e) {
+            //
+        }
     }
 }

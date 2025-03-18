@@ -42,16 +42,16 @@ class ItemSeenInsertJob implements ShouldQueue
 
 
         $item_seen = cache()->remember('item_seen_'.\MainHelper::slug($this->model_id).\MainHelper::slug($classNameString).$this->data['ip'],60*60*24,function()use($data,$model_id,$classNameString,$item_seens){
-            array_push($item_seens,[
-                'type_id'=>$this->model_id,
-                'type'=>$classNameString,
-                'ip'=>$this->data['ip'],
-                'prev_link'=>$this->data['prev_link'],
-                'agent_name'=>$this->data['agent_name'],
-                'browser'=>$this->data['browser'],
-                'device'=>$this->data['device'],
-                'operating_system'=>$this->data['operating_system']
-            ]);
+            $item_seens[] = [
+                'type_id' => $this->model_id,
+                'type' => $classNameString,
+                'ip' => $this->data['ip'],
+                'prev_link' => $this->data['prev_link'],
+                'agent_name' => $this->data['agent_name'],
+                'browser' => $this->data['browser'],
+                'device' => $this->data['device'],
+                'operating_system' => $this->data['operating_system']
+            ];
             cache()->put('item_seens',$item_seens);
             $className = $this->model_name;
             $className::where('id',$this->model_id)->increment('views');
