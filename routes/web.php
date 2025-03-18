@@ -82,9 +82,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/edit/email/{user}', [AuthController::class, 'editEmail'])->name('edit.email');
 
 });
-Route::get('/site/faqs',[FrontController::class, 'faqs'])->name('site.faqs');
-Route::get('/site/blogs',[BlogController::class, 'index'])->name('blog.index');
-Route::get('/site/blog/{id}',[BlogController::class, 'show'])->name('blog.show');
+Route::get('/site/faqs', [FrontController::class, 'faqs'])->name('site.faqs');
+Route::get('/site/blogs', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/site/blog/{id}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/logout-site', [AuthController::class, 'logout'])->name('logout-site');
 //reset password in site
 Route::prefix('site')->name('site.')->group(function () {
@@ -214,10 +214,10 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::post('/admin/creators/reject/{creator_id}', [BackendCreatorController::class, 'rejectCreator'])->name('creators.reject');
         Route::post('/admin/creators/accept/{creator_id}', [BackendCreatorController::class, 'acceptCreator'])->name('creators.accept');
         Route::post('creators/hide_socialMedia', [BackendCreatorController::class, 'hideSocialMedia'])->name('creators.hide_socialMedia');
-        Route::get('admin/creators/videos',[BackendCreatorController::class,'allVideos'])->name('creators.videos');
-        Route::get('admin/creators/show_videos/{creator_id}',[BackendCreatorController::class,'showAllVideos'])->name('creators.show-videos');
-        Route::delete('admin/creators/videos/delete/{creator}/{video}',[BackendCreatorController::class,'deleteVideo'])->name('creators.videos.delete');
-        Route::delete('admin/orders/videos/delete/{order_video}/{video}',[BackendCreatorController::class,'deleteOrderVideo'])->name('orders.videos.delete');
+        Route::get('admin/creators/videos', [BackendCreatorController::class, 'allVideos'])->name('creators.videos');
+        Route::get('admin/creators/show_videos/{creator_id}', [BackendCreatorController::class, 'showAllVideos'])->name('creators.show-videos');
+        Route::delete('admin/creators/videos/delete/{creator}/{video}', [BackendCreatorController::class, 'deleteVideo'])->name('creators.videos.delete');
+        Route::delete('admin/orders/videos/delete/{order_video}/{video}', [BackendCreatorController::class, 'deleteOrderVideo'])->name('orders.videos.delete');
 
         //clients
         Route::resource('clients', BackendClientController::class);
