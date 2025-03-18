@@ -28,12 +28,12 @@ class Kernel extends ConsoleKernel
 
         $schedule_controller = "\App\Http\Controllers\Backend\BackendScheduleController";
 
-        $schedule->call("$schedule_controller@update_traffics_country")->name("update_traffics_country")->withoutOverlapping()->everyMinute();
-        $schedule->call("$schedule_controller@update_under_attack")->name("update_under_attack")->withoutOverlapping()->everyFiveMinutes();
+//        $schedule->call("$schedule_controller@update_traffics_country")->name("update_traffics_country")->withoutOverlapping()->everyMinute();
+//        $schedule->call("$schedule_controller@update_under_attack")->name("update_under_attack")->withoutOverlapping()->everyFiveMinutes();
 
-        $schedule->call("$schedule_controller@push_rate_limits")->everyMinute();
+//        $schedule->call("$schedule_controller@push_rate_limits")->everyMinute();
         $schedule->call("$schedule_controller@clean_system")->daily();
-        $schedule->command('fix:storage-permissions')->everyMinute();
+//        $schedule->command('fix:storage-permissions')->everyMinute();
         // $schedule->command('inspire')->hourly();
     }
 
