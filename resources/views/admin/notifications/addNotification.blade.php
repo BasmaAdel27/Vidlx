@@ -105,7 +105,7 @@
                                 محتوى الإشعار
                             </div>
                             <div class="col-12 pt-3">
-                                <textarea name="description" class="form-control" style="min-height:150px"
+                                <textarea name="description" class="form-control editor" style="min-height:150px"
                                           required>{{old('description')}}</textarea>
                             </div>
                         </div>

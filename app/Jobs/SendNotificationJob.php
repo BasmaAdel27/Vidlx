@@ -61,7 +61,7 @@ class SendNotificationJob implements ShouldQueue
     {
         $phone = ltrim($this?->user?->phone, '+');
         try {
-            WhatsappService::sendMessage($phone, $this->description);
+            WhatsappService::sendMessage($phone, strip_tags($this->description));
         } catch (\Exception $e) {
             //
         }
