@@ -272,6 +272,10 @@ class BackendCreatorController extends Controller
                 $q->where('name', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('phone', 'LIKE', '%' . $request->q . '%')
                     ->orWhere('email', 'LIKE', '%' . $request->q . '%');
+            if ($request->step != null)
+                $q->whereHas('creator', function ($query) use ($request) {
+                    $query->where('step', $request->step);
+                });
         })->with(['roles'])
             ->whereHas('creator', function ($query) use ($request) {
                 $query->whereIn('step', ['2', '4']);

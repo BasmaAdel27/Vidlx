@@ -31,6 +31,15 @@
                                value="{{request()->get('q')}}">
                     </form>
                 </div>
+                <div class="col-12 col-lg-4 p-2">
+                    <form method="GET">
+                        <select class="form-control" name="step">
+                            <option disabled selected>الحالة</option>
+                            <option value="2">قيد الانتظار</option>
+                            <option value="4">مرفوض</option>
+                        </select>
+                    </form>
+                </div>
             </div>
             <div class="col-12 p-3" style="overflow:auto">
                 <div class="col-12 p-0">
