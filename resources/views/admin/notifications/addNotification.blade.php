@@ -2,9 +2,10 @@
 @section('content')
     <div class="col-12 p-3">
         <div class="col-12 col-lg-12 p-0 ">
-            <form id="validate-form" class="row" enctype="multipart/form-data" method="POST" action="{{route('admin.notifications.storeNotification')}}">
+            <form id="validate-form" class="row" enctype="multipart/form-data" method="POST"
+                  action="{{route('admin.notifications.storeNotification')}}">
                 @csrf
-{{--                <input type="hidden" name="user_id" value="{{request()->get('user_id')}}">--}}
+                {{--                <input type="hidden" name="user_id" value="{{request()->get('user_id')}}">--}}
                 <div class="col-12 col-12 p-0 main-box">
                     <div class="col-12 px-0">
                         <div class="col-12 px-3 py-3">
@@ -19,29 +20,47 @@
                                 نوع الإشعار
                             </div>
                             <div class="col-12 pt-3">
-                                <select class="form-control" name="notification_type"  id="notification_type" required>
-                                    <option>اختر من فضلك</option>
-                                    <option @if(old('notification_type')=="whatsapp") selected @endif value="whatsapp">واتس اب</option>
-                                    <option @if(old('notification_type')=="email") selected @endif value="email"> بريد إلكتروني</option>
-                                    <option @if(old('notification_type')=="all") selected @endif value="all"> الكل</option>
+                                <select class="form-control" name="notification_type" id="notification_type" required>
+                                    <option disabled selected>اختر من فضلك</option>
+                                    <option @if(old('notification_type')=="whatsapp") selected @endif value="whatsapp">
+                                        واتس اب
+                                    </option>
+                                    <option @if(old('notification_type')=="email") selected @endif value="email"> بريد
+                                        إلكتروني
+                                    </option>
+                                    <option @if(old('notification_type')=="all") selected @endif value="all"> الكل
+                                    </option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-12 col-lg-6 p-2">
                             <div class="col-12">
-                               ارسال الى ..
+                                ارسال الى ..
                             </div>
                             <div class="col-12 pt-3">
                                 <select class="form-control" name="send_to" id="send_to" required>
                                     <option>اختر من فضلك</option>
-                                    <option @if(old('send_to')=="creators") selected @endif value="creators">صناع المحتوى</option>
-                                    <option @if(old('send_to')=="clients") selected @endif value="clients"> اصحاب العلامه التجاريه</option>
-                                    <option @if(old('send_to')=="all") selected @endif value="all"> الكل </option>
-                                    <option @if(old('send_to')=="rejects") selected @endif value="rejects"> صناع المحتوى المرفوضيين</option>
-                                    <option @if(old('send_to')=="done") selected @endif value="done"> منفذي الخدمات</option>
-                                    <option @if(old('send_to')=="no_orders") selected @endif value="no_orders"> لم ينفذ خدمات</option>
-                                    <option @if(old('send_to')=="creator") selected @endif value="creator"> صانع محتوى معين</option>
-                                    <option @if(old('send_to')=="client") selected @endif value="client">صاحب علامه تجاريه معين</option>
+                                    <option @if(old('send_to')=="creators") selected @endif value="creators">صناع
+                                        المحتوى
+                                    </option>
+                                    <option @if(old('send_to')=="clients") selected @endif value="clients"> اصحاب
+                                        العلامه التجاريه
+                                    </option>
+                                    <option @if(old('send_to')=="all") selected @endif value="all"> الكل</option>
+                                    <option @if(old('send_to')=="rejects") selected @endif value="rejects"> صناع المحتوى
+                                        المرفوضيين
+                                    </option>
+                                    <option @if(old('send_to')=="done") selected @endif value="done"> منفذي الخدمات
+                                    </option>
+                                    <option @if(old('send_to')=="no_orders") selected @endif value="no_orders"> لم ينفذ
+                                        خدمات
+                                    </option>
+                                    <option @if(old('send_to')=="creator") selected @endif value="creator"> صانع محتوى
+                                        معين
+                                    </option>
+                                    <option @if(old('send_to')=="client") selected @endif value="client">صاحب علامه
+                                        تجاريه معين
+                                    </option>
                                 </select>
                             </div>
                         </div>
@@ -76,7 +95,8 @@
                                 عنوان الإشعار
                             </div>
                             <div class="col-12 pt-3">
-                                <input type="text" class="form-control" name="subject" placeholder="أدخل عنوان الإشعار" value="{{ old('subject') }}">
+                                <input type="text" class="form-control" name="subject" placeholder="أدخل عنوان الإشعار"
+                                       value="{{ old('subject') }}">
                             </div>
                         </div>
 
@@ -85,17 +105,18 @@
                                 محتوى الإشعار
                             </div>
                             <div class="col-12 pt-3">
-                                <textarea name="description" class="form-control" style="min-height:150px" required>{{old('description')}}</textarea>
+                                <textarea name="description" class="form-control" style="min-height:150px"
+                                          required>{{old('description')}}</textarea>
                             </div>
                         </div>
-{{--                        <div class="col-12 p-2">--}}
-{{--                            <div class="col-12">--}}
-{{--                                مرفقات--}}
-{{--                            </div>--}}
-{{--                            <div class="col-12 pt-3">--}}
-{{--                                <input type="file" name="files[]" multiple class="form-control">--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
+                        {{--                        <div class="col-12 p-2">--}}
+                        {{--                            <div class="col-12">--}}
+                        {{--                                مرفقات--}}
+                        {{--                            </div>--}}
+                        {{--                            <div class="col-12 pt-3">--}}
+                        {{--                                <input type="file" name="files[]" multiple class="form-control">--}}
+                        {{--                            </div>--}}
+                        {{--                        </div>--}}
                     </div>
                 </div>
                 <div class="col-12 p-3">
