@@ -38,13 +38,13 @@
                                 ارسال الى ..
                             </div>
                             <div class="col-12 pt-3">
-                                <select class="form-control" name="send_to" id="send_to" required>
+                                <select class="form-control select2-select" name="send_to" id="send_to" required>
                                     <option>اختر من فضلك</option>
                                     <option @if(old('send_to')=="creators") selected @endif value="creators">صناع
                                         المحتوى
                                     </option>
                                     <option @if(old('send_to')=="clients") selected @endif value="clients"> اصحاب
-                                        العلامه التجاريه
+                                        العلامة التجارية
                                     </option>
                                     <option @if(old('send_to')=="all") selected @endif value="all"> الكل</option>
                                     <option @if(old('send_to')=="rejects") selected @endif value="rejects"> صناع المحتوى
@@ -58,8 +58,8 @@
                                     <option @if(old('send_to')=="creator") selected @endif value="creator"> صانع محتوى
                                         معين
                                     </option>
-                                    <option @if(old('send_to')=="client") selected @endif value="client">صاحب علامه
-                                        تجاريه معين
+                                    <option @if(old('send_to')=="client") selected @endif value="client">صاحب علامة
+                                        تجارية معين
                                     </option>
                                 </select>
                             </div>
@@ -81,13 +81,13 @@
 
 
                         <div class="col-12 pt-3" id="creator_select_wrapper" style="display: none;">
-                            <select class="form-control" name="creator_id" id="creator_select">
+                            <select class="form-control select2-select" name="creator_id" id="creator_select">
                                 <option value="">اختر صانع المحتوى</option>
                             </select>
                         </div>
                         <div class="col-12 pt-3" id="client_select_wrapper" style="display: none;">
-                            <select class="form-control" name="client_id" id="client_select">
-                                <option value="">اختر صاحب علامه تجاريه</option>
+                            <select class="form-control select2-select" name="client_id" id="client_select">
+                                <option value="">اختر صاحب علامة تجارية</option>
                             </select>
                         </div>
                         <div class="col-12 col-lg-6 p-2" id="subject_field" style="display: none;">
@@ -173,7 +173,7 @@
                         type: "GET",
                         success: function (response) {
                             $("#creator_select").empty(); // Clear existing options
-                            $("#creator_select").append('<option value="">اختر صانع المحتوى</option>');
+                            $("#creator_select").append('<option disabled selected>اختر صانع المحتوى</option>');
 
                             // Loop through creators and add them as options
                             $.each(response.creators, function (key, creator) {
@@ -203,7 +203,7 @@
                         type: "GET",
                         success: function (response) {
                             $("#client_select").empty(); // Clear existing options
-                            $("#client_select").append('<option value="">اختر صاحب علامه تجاريه</option>');
+                            $("#client_select").append('<option disabled selected>اختر صاحب علامة تجارية</option>');
 
                             // Loop through creators and add them as options
                             $.each(response.clients, function (key, client) {
