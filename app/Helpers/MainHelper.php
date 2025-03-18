@@ -1,5 +1,6 @@
 <?php
 namespace App\Helpers;
+use App\Jobs\RateLimitInsertJob;
 use App\Models\MenuLink;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Notification;
@@ -149,7 +150,7 @@ class MainHelper {
             'device'=>\UserSystemInfoHelper::get_device(),
             'operating_system'=>\UserSystemInfoHelper::get_os()
         ];
-       \App\Jobs\RateLimitInsertJob::dispatch($data);
+       RateLimitInsertJob::dispatch($data);
     }
 
     public static function focus_urls($string)
