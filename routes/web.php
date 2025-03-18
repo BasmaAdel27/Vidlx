@@ -306,13 +306,18 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::put('/update-social', [BackendProfileController::class, 'update_social'])->name('update-social');
     });
 
-    Route::prefix('notifications')->name('notifications.')->group(function () {
+    Route::prefix('notifications')->name('notifications.')->group(callback: function () {
         Route::get('/', [BackendNotificationsController::class, 'index'])->name('index');
         Route::get('/ajax', [BackendNotificationsController::class, 'ajax'])->name('ajax');
         Route::post('/see', [BackendNotificationsController::class, 'see'])->name('see');
         Route::get('/create', [BackendNotificationsController::class, 'create'])->name('create');
         Route::post('/create', [BackendNotificationsController::class, 'store'])->name('store');
+        Route::get('/addNotification', [BackendNotificationsController::class, 'addNotification'])->name('addNotification');
+        Route::post('/storeNotification', [BackendNotificationsController::class, 'storeNotification'])->name('storeNotification');
+
     });
+    Route::get('/admin/getCreators', [BackendNotificationsController::class, 'getCreators'])->name('getCreators');
+    Route::get('/admin/getClients', [BackendNotificationsController::class, 'getClients'])->name('getClients');
 
 });
 

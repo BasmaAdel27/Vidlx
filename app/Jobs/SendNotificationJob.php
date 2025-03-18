@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Mail\NotificationMail;
+use App\Models\User;
+use App\Services\WhatsappService;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Mail;
+
+class SendNotificationJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue,Queueable , SerializesModels ;
+
+    protected $user;
+    protected $subject;
+    protected $description;
+    protected $notificationType;
+    public function __construct(User $user,$subject,$description,$notificationType)
+    {
+        $this->user = $user;
+        $this->subject = $subject;
+        $this->description = $description;
+        $this->notificationType = $notificationType;
+    }
+
+    /**
+     * Execute the job.
+     */
+    public function handle()
+    {
+        if ($this->notificationType == 'email' || $this->notificationType == 'all') {
+            $this->sendEmailNotification();
+        }
+
+        if ($this->notificationType == 'whatsapp' || $this->notificationType == 'all') {
+            $this->sendWhatsAppNotification();
+        }
+    }
+
+    private function sendEmailNotification()
+    {
+        Mail::to($this->user->email)->send(new NotificationMail($this->subject, $this->description));
+    }
+    private function sendWhatsAppNotification()
+    {
+        $phone = ltrim($this->user->phone, '+');
+        WhatsappService::sendMessage($phone, $this->description);
+
+    }
+}
