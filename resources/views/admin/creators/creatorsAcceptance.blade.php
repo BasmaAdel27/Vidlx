@@ -24,21 +24,21 @@
                 <div class="col-12 divider" style="min-height: 2px;"></div>
             </div>
 
-            <div class="col-12 py-2 px-2 row">
-                <div class="col-12 col-lg-4 p-2">
-                    <form method="GET">
-                        <input type="text" name="q" class="form-control" placeholder="بحث ... "
-                               value="{{request()->get('q')}}">
-                    </form>
-                </div>
-                <div class="col-12 col-lg-4 p-2">
-                    <form method="GET">
+            <div class="col-12 py-2 px-2 row align-items-center">
+                <div class="col-12 p-2 d-flex gap-2">
+                    <form method="GET" class="d-flex flex-grow-1 gap-2">
+                        <!-- Search Input -->
+                        <input type="text" name="q" class="form-control" placeholder="بحث ..." value="{{ request()->get('q') }}">
+
+                        <!-- Select Dropdown -->
                         <select class="form-control" name="step">
                             <option disabled selected>الحالة</option>
-                            <option value="2">قيد الانتظار</option>
-                            <option value="4">مرفوض</option>
+                            <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار</option>
+                            <option value="4" {{ request()->get('step') == 4 ? 'selected' : '' }}>مرفوض</option>
                         </select>
-                        <button class="btn btn-success" id="submitEvaluation">بحث</button>
+
+                        <!-- Search Button -->
+                        <button type="submit" class="btn btn-success">بحث</button>
                     </form>
                 </div>
             </div>
