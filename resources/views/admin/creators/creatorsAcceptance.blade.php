@@ -35,25 +35,32 @@
                 <div class="col-12 divider" style="min-height: 2px;"></div>
             </div>
 
-            <div class="col-12 py-2 px-2 row align-items-center">
-                <div class="col-12 p-2 d-flex gap-2">
-                    <form method="GET" class="d-flex flex-grow-1 gap-2 custom-form">
+            <div class="col-12 py-3 px-3 row align-items-center">
+                <div class="col-12 p-3">
+                    <form method="GET" class="d-flex flex-wrap gap-2 align-items-center custom-form">
                         <!-- Search Input -->
-                        <input type="text" name="q" class="form-control" placeholder="بحث ..."
-                               value="{{ request()->get('q') }}">
+                        <div class="flex-grow-1">
+                            <input type="text" name="q" class="form-control shadow-sm" placeholder="بحث ..."
+                                   value="{{ request()->get('q') }}">
+                        </div>
 
                         <!-- Select Dropdown -->
-                        <select class="form-control" name="step">
-                            <option disabled selected>الحالة</option>
-                            <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار</option>
-                            <option value="4" {{ request()->get('step') == 4 ? 'selected' : '' }}>مرفوض</option>
-                        </select>
+                        <div>
+                            <select class="form-control shadow-sm" name="step">
+                                <option disabled selected>الحالة</option>
+                                <option value="2" {{ request()->get('step') == 2 ? 'selected' : '' }}>قيد الانتظار</option>
+                                <option value="4" {{ request()->get('step') == 4 ? 'selected' : '' }}>مرفوض</option>
+                            </select>
+                        </div>
 
                         <!-- Search Button -->
-                        <button type="submit" class="btn btn-success">بحث</button>
+                        <div>
+                            <button type="submit" class="btn btn-success px-4 shadow-sm">بحث</button>
+                        </div>
                     </form>
                 </div>
             </div>
+
             <div class="col-12 p-3" style="overflow:auto">
                 <div class="col-12 p-0">
 
