@@ -52,10 +52,11 @@
                                 <td>{{ $loop->parent->iteration }}</td>
                                 <td>{{ $creator->name }}</td>
                                 <td>
-                                    <video width="200" controls>
-                                        <source src="{{ $video->getUrl() }}" type="video/mp4">
-                                        متصفحك لا يدعم تشغيل الفيديو.
-                                    </video>
+                                    <a href="{{$video->getUrl()}}" download>
+                                            <span class="btn btn-primary btn-sm font-small mx-1">
+                                                تنزيل الفيديو
+                                            </span>
+                                    </a>
                                 </td>
                                 <td>
                                     <form method="POST"
