@@ -38,6 +38,7 @@
                             <option value="2">قيد الانتظار</option>
                             <option value="4">مرفوض</option>
                         </select>
+                        <button class="btn btn-success" id="submitEvaluation">بحث</button>
                     </form>
                 </div>
             </div>
