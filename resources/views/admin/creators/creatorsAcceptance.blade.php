@@ -25,7 +25,7 @@
             </div>
 
             <div class="col-12 py-2 px-2 row">
-                <div class="col-12 col-lg-12 p-2">
+                <div class="col-12 col-lg-6 p-2">
                     <form method="GET" class="d-flex flex-wrap gap-2">
                         <input type="text" name="q" class="form-control" placeholder="بحث ... "
                                value="{{request()->get('q')}}">
