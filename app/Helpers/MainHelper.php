@@ -150,7 +150,7 @@ class MainHelper {
             'device'=>\UserSystemInfoHelper::get_device(),
             'operating_system'=>\UserSystemInfoHelper::get_os()
         ];
-       RateLimitInsertJob::dispatch($data);
+//       RateLimitInsertJob::dispatch($data);
     }
 
     public static function focus_urls($string)

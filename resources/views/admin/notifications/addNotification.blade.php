@@ -105,22 +105,15 @@
                                 محتوى الإشعار
                             </div>
                             <div class="col-12 pt-3">
-                                <textarea name="description" class="form-control" style="min-height:150px"
-                                          required>{{old('description')}}</textarea>
+                                <textarea name="description" class="form-control editor" style="min-height:150px">
+                                    {{old('description')}}
+                                </textarea>
                             </div>
                         </div>
-                        {{--                        <div class="col-12 p-2">--}}
-                        {{--                            <div class="col-12">--}}
-                        {{--                                مرفقات--}}
-                        {{--                            </div>--}}
-                        {{--                            <div class="col-12 pt-3">--}}
-                        {{--                                <input type="file" name="files[]" multiple class="form-control">--}}
-                        {{--                            </div>--}}
-                        {{--                        </div>--}}
                     </div>
                 </div>
                 <div class="col-12 p-3">
-                    <button class="btn btn-success" id="submitEvaluation">حفظ</button>
+                    <button class="btn btn-success" id="submitEvaluation">ارسال</button>
                 </div>
             </form>
         </div>

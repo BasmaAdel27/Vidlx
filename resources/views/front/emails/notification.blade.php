@@ -5,6 +5,6 @@
     <title>{{ $subject }}</title>
 </head>
 <body>
-<p>{{ $description }}</p>
+<p>{!! $description !!}</p>
 </body>
 </html>
