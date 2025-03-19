@@ -183,6 +183,8 @@
 </style>
 @php
     $settings = (new \App\Helpers\SettingsHelper())->getAllSettings();
+    $creatorsVideosCount=\App\Models\Creator::where('step', 3)->where('publish_video',true)->where('creator_video_editing',false)->count();
+
 @endphp
 @yield('after-body')
 <div class="col-12 justify-content-end d-flex">
@@ -349,6 +351,22 @@
                     </a>
                 @endcan
                 @endhasanyrole
+                @hasrole('editor')
+                <a href="{{route('admin.creatorsVideos')}}" class="col-12 px-0">
+                    <div class="col-12 item-container px-0 d-flex ">
+                        <div style="width: 50px" class="px-3 text-center">
+                            <span class="fal fa-list font-2"> </span>
+                        </div>
+                        <div style="width: calc(100% - 50px)" class="px-2 item-container-title">
+                            أعمال صناع المحتوى المقبولين
+                            @if($creatorsVideosCount > 0)
+                                <span class="badge bg-danger text-white">{{ $creatorsVideosCount }}</span>
+                            @endif
+                        </div>
+                    </div>
+                </a>
+
+                @endhasrole
                 @hasrole('creator')
                 <a href="{{route('admin.videos.index')}}" class="col-12 px-0">
                     <div class="col-12 item-container px-0 d-flex ">

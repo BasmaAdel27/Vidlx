@@ -218,29 +218,33 @@
 
                             <div class="swiper swiper-header">
                                 <div class="swiper-wrapper">
-                                    @foreach($videos as $video)
-                                        @if($video)
+                                    @isset($videos)
+                                        @forelse($videos as $video)
                                             <div class="swiper-slide">
                                                 <div class="icon-img">
-                                                    <video loading="lazy"
-                                                           class="gallery-img"
-                                                           alt="" controls>
-                                                        <source
-                                                            src="{{ $video->getUrl() }}" type="video/mp4"
-                                                        >
+                                                    <video loading="lazy" class="gallery-img" controls>
+                                                        <source src="{{ $video->getUrl() }}" type="video/mp4">
                                                         Your browser does not support the video tag.
                                                     </video>
                                                 </div>
                                             </div>
-                                        @else
+                                        @empty
                                             <div class="swiper-slide">
                                                 <div class="icon-img">
                                                     لا يوجد اعمال حاليا
                                                 </div>
                                             </div>
-                                        @endif
-                                    @endforeach
-                                    @if($orders->isNotEmpty())
+                                        @endforelse
+                                    @else
+                                        <div class="swiper-slide">
+                                            <div class="icon-img">
+                                                لا يوجد اعمال حاليا
+                                            </div>
+                                        </div>
+                                    @endisset
+
+
+                                @if($orders->isNotEmpty())
                                         @foreach($orders as $order)
                                             @if($order->status == 'completed')
                                                 @if($order->hasMedia('product_video'))
