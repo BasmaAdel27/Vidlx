@@ -12,7 +12,7 @@ class ArtisanCommandController extends Controller
     private $allowedCommands = [
         'optimize:clear',
         'queue:work',
-//        'migrate'
+        'migrate'
     ];
 
     public function runCommand(Request $request)
