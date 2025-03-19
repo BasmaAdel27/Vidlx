@@ -9,14 +9,14 @@
                         <div class="profile-data">
                             <div class="image-contain">
                                 <img
-                                    src="{{$creator->user->getUserAvatar()}}"
+                                    src="{{$creator?->user?->getUserAvatar()}}"
                                     loading="lazy"
                                     alt=""
                                 />
                             </div>
 
                             <div class="data">
-                                <h2>{{$creator->user->name}}</h2>
+                                <h2>{{$creator?->user?->name}}</h2>
 
                                 <br class="mobile-none">
                                 <ul class="list mobile-none">
@@ -58,8 +58,8 @@
                                     {{--                                    @endif--}}
                                 @endif
                                 @if(auth()->user()->hasRole('creator'))
-                                    @if(auth()->id() == $creator->user->id)
-                                        <a href="{{ route('show.profile',$creator->user->id) }}"
+                                    @if(auth()->id() == $creator?->user->id)
+                                        <a href="{{ route('show.profile',$creator?->user->id) }}"
                                            class="custom-btn dark-btn small-btn">
                                             <span> تعديل الملف الشخصي </span>
                                         </a>
@@ -67,7 +67,7 @@
                                 @endif
                             @endguest
 
-                            <div class="tag {{ $creator->isFavorite($creator->user->id) ? 'active-tag' : '' }}">
+                            <div class="tag {{ $creator->isFavorite($creator?->user->id) ? 'active-tag' : '' }}">
                                 <img src="{{ asset('site/assets/images/icons/tag.svg') }}"
                                      class="tag-img"
                                      loading="lazy" alt=""/>
@@ -179,7 +179,7 @@
                                 <span> السيرة الذاتية: </span>
 
                                 <p>
-                                    {{$creator->user->bio}}
+                                    {{$creator?->user->bio}}
                                 </p>
                             </div>
 
@@ -187,11 +187,11 @@
                                 <span> بيانات إضافية: </span>
 
                                 <ul class="list">
-                                    <li>{{$creator->user->country->name}} / {{$creator->user->city->name}}</li>
+                                    <li>{{$creator?->user->country->name}} / {{$creator?->user->city->name}}</li>
 
-                                    <li>{{$creator->user->calculateAge($creator->user->birth_of_date)}} سنه</li>
+                                    <li>{{$creator?->user->calculateAge($creator?->user->birth_of_date)}} سنه</li>
 
-                                    <li>{{__('lang.'.$creator->user->gender)}}</li>
+                                    <li>{{__('lang.'.$creator?->user->gender)}}</li>
                                 </ul>
                             </div>
 
@@ -244,7 +244,7 @@
                                     @endisset
 
 
-                                @if($orders->isNotEmpty())
+                                    @if($orders->isNotEmpty())
                                         @foreach($orders as $order)
                                             @if($order->status == 'completed')
                                                 @if($order->hasMedia('product_video'))
@@ -322,7 +322,7 @@
 
                         <form class="form-contain mt-3" action="{{route('send.gift')}}" method="post">
                             @csrf
-                            <input type="hidden" value="{{$creator->user->id}}" name="user_id">
+                            <input type="hidden" value="{{$creator?->user->id}}" name="user_id">
 
                             <div class="form-group">
                                 <label for=""> تفاصيل الهدية </label>
