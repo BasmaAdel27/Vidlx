@@ -324,34 +324,7 @@ class BackendCreatorController extends Controller
         $creator = Creator::where('user_id', $creator_id)->first();
         $creator->update(['step' => '3']);
 
-        if ($creator->publish_video == true) {
-            $gallery = new Gallery();
-            $gallery->is_active = true;
-            $gallery->categories = $creator->categories;
-            $gallery->save();
-            $gallery->translations()->createMany([
-                [
-                    'locale' => 'en',
-                    'title' => 'Sample Gallery EN',
-                    'description' => 'This is a sample gallery description in English.',
-                ],
-                [
-                    'locale' => 'ar',
-                    'title' => 'معرض عينة AR',
-                    'description' => 'هذا هو وصف معرض العينة باللغة العربية.',
-                ],
-            ]);
-            $firstVideo = $creator->user->getFirstMedia('videos');
-            if ($firstVideo) {
-                $videoPath = $firstVideo->getPath();
-                $video = $gallery->addMedia($videoPath)
-                    ->preservingOriginal()
-                    ->toMediaCollection('galleries');
-
-                $gallery->update(['video' => $video->id . '/' . $video->file_name]);
-            }
-
-        }
+//
         $email = $user->email;
         $name = $user->name;
         $acceptCreator_message = Setting::where('key', 'acceptCreator_message')->first();
@@ -406,7 +379,6 @@ class BackendCreatorController extends Controller
 
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->route('admin.creators.acceptance');
-
     }
 
     public function hideSocialMedia(Request $request)
@@ -435,8 +407,11 @@ class BackendCreatorController extends Controller
 
         // Fetching videos for creators
         foreach ($creators as $creator) {
-            $creator->videos = $creator->getMedia('videos');
-
+            if ($creator->creator_video_editing == true) {
+                $creator->videos = $creator->getMedia('videos');
+            }else{
+                $creator->videos=null;
+            }
             $creator->orderVideos = \App\Models\Order::where('creator_id', $creator->id)
                 ->where('status', \App\Models\Order::COMPLETED)
                 ->where('add_video_to_creator', true)

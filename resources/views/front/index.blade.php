@@ -311,6 +311,7 @@
                             <div class="swiper swiper-gallery">
                                 <div class="swiper-wrapper" id="gallery">
                                     @foreach($galleries as $gallery)
+
                                         <div class="swiper-slide">
                                             <div class="gallery-box">
                                                 <video class="gallery-img" controls>

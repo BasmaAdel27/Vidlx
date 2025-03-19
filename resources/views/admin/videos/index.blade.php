@@ -53,6 +53,7 @@
         <!-- Loop through orders and display videos -->
             <div class="row">
                 <!-- Videos -->
+                @isset($videos)
                 @foreach($videos as $video)
                     <div class="col-md-4 p-2">
                         <div class="card" style="width: 18rem;">
@@ -77,7 +78,7 @@
                         </div>
                     </div>
                 @endforeach
-
+                @endisset
                 <!-- Orders -->
                 @foreach($orders as $order)
                     @foreach($order->getMedia('product_video') as $video)

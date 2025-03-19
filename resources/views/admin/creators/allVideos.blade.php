@@ -47,6 +47,7 @@
                     </thead>
                     <tbody>
                     @foreach($creators as $creator)
+                        @isset($creator->videos)
                         @foreach($creator->videos as $video)
                             <tr>
                                 <td>{{ $loop->parent->iteration }}</td>
@@ -71,6 +72,7 @@
                                 </td>
                             </tr>
                         @endforeach
+                        @endisset
                         @foreach($creator->orderVideos as $video)
                             <tr>
                                 <td>{{ $loop->parent->iteration }}</td>

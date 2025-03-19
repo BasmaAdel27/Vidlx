@@ -269,7 +269,6 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         });
         Route::middleware(['Role:creator'])->group(function () {
             Route::resource('videos', BackendVideoController::class);
-
             Route::get('creator/withdrawal_requests', [BackendCreatorController::class, 'withdrawal_requests'])->name('creator.withdrawal_requests');
             Route::post('withdrawal_balance', [BackendCreatorController::class, 'withdrawal_balance'])->name('creator.withdrawal_balance');
             Route::post('withdrawal_request/canceled/{id}', [BackendCreatorController::class, 'canceled_request'])->name('creator.canceled_request');
@@ -277,7 +276,10 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
             Route::post('/admin/gifts/accept/{gift_id}', [BackendGiftController::class, 'acceptGift'])->name('gifts.accept');
 
         });
-
+        Route::middleware(['Role:editor'])->group(function () {
+            Route::get('/creatorsVideos',[BackendVideoController::class, 'creatorsVideos'])->name('creatorsVideos');
+            Route::put('/creatorVideo/update/{user_id}',[BackendVideoController::class, 'creatorVideoUpdate'])->name('creatorVideo.update');
+        });
         //withdraw requests from users
         Route::get('withdrawal_requests_users', [BackendWithdrawRequestUserController::class, 'index'])->name('withdrawal_requests_users.index');
         Route::get('withdrawal_requests_users/{id}', [BackendWithdrawRequestUserController::class, 'show'])->name('withdrawal_requests_users.show');
