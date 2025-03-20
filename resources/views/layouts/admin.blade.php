@@ -184,7 +184,7 @@
 @php
     $settings = (new \App\Helpers\SettingsHelper())->getAllSettings();
     $creatorsVideosCount=\App\Models\Creator::where('step', 3)->where('publish_video',true)->where('creator_video_editing',false)->count();
-
+    $modifications_orders=\App\Models\Order::where('status','modify')->where('modification_note','!=',null)->count();
 @endphp
 @yield('after-body')
 <div class="col-12 justify-content-end d-flex">
@@ -416,6 +416,16 @@
                             <div class="col-12 px-0">
                                 <ul class="sub-item font-1" style="list-style:none;">
 
+                                    <li><a href="{{route('admin.modify_orders')}}"
+                                           style="font-size: 14px;">
+                                            <span class="fal fa-plus px-2" style="width: 28px;font-size: 15px;"></span>
+                                            طلبات التعديل
+                                            @if($modifications_orders > 0)
+                                                <span class="badge bg-danger text-white">{{ $modifications_orders }}</span>
+                                            @endif
+                                        </a>
+
+                                    </li>
                                     <li><a href="{{route('admin.orders.index',['status'=>'new'])}}"
                                            style="font-size: 14px;">
                                             <span class="fal fa-plus px-2" style="width: 28px;font-size: 15px;"></span>

@@ -544,6 +544,14 @@
                     	 		</div>
                                 <div class="col-12 px-0 d-flex mb-3 row pb-3">
                     	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                    	 				إشعار رفض تعديل الفيديو
+                    	 			</div>
+                    	 			<div class="col-12 col-lg-9 px-2">
+                    	 				<textarea  name="settings[refused_modification]" class="form-control" style="min-height: 150px" required>{{$settings['refused_modification']}}</textarea>
+                    	 			</div>
+                    	 		</div>
+                                <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                    	 			<div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
                     	 				إشعار الطلب لدى المصمم
                     	 			</div>
                     	 			<div class="col-12 col-lg-9 px-2">
