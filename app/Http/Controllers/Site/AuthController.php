@@ -47,6 +47,9 @@ class AuthController extends Controller
     {
 
         $data = collect($request->validated())->except(['password'])->toArray();
+        if (isset($data['phone'])) {
+            $data['phone'] = str_replace(' ', '', $data['phone']);
+        }
         $user = User::create($data);
         $user->update([
             'password' => bcrypt($request->password),
