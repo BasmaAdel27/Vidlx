@@ -147,7 +147,7 @@ class AuthController extends Controller
             //
         }
         try {
-            WhatsappService::sendMessage($phone, $otp_message->value . ' ' . $user->otp);
+            WhatsappService::sendMessage($phone, $msg . ' ' . $user->otp);
 
         } catch (\Exception $e) {
             //

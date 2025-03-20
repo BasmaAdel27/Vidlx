@@ -66,7 +66,7 @@
                                 <td>{{$loop->iteration}}</td>
                                 <td>{{$creator->name}}</td>
                                 <td>{{$creator->email}}</td>
-                                <td>{{$creator->phone}}</td>
+                                <td>{{ str_replace(' ','',$creator->phone) }}</td>
                                 <td>{{$creator->country?->name}} / {{$creator->city?->name}}</td>
                                 <td>
                                     @if($creator->getFirstMediaUrl('videos'))
