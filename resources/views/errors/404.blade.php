@@ -14,17 +14,13 @@
                     <div class="col-lg-7 col-12 mb-3">
                         <div class="contain">
                 <span class="sub-title">
-                  يبدو أننا نواجه بعض المشاكل!
+                  الصفحة المطلوبة غير موجودة!
                 </span>
 
                             <h1>
-                                لا تقلق يعمل فريقنا على حلها بأقرب وقت.
+                                يبدو ان الصفحة المطلوبة غير موجودة او الرابط غير صحيح
                             </h1>
 
-                            <p class="desc">
-                                تظهر هذه الصفحة بشكل مؤقت في حال وجود تحسينات او تطويرات او خلال حل مشاكل في واجهة
-                                المستخدم
-                            </p>
 
                             <div class="button-contain">
                                 <a href="{{ route('home') }}" class="custom-btn primary-btn">
