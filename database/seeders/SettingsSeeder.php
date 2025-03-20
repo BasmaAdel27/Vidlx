@@ -95,5 +95,10 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key' => 'declineCreator_message', 'value' => "نأسف لإبلاغك بأن طلبك كصانع محتوى قد تم رفضه. نرجو منك مراجعة الأسباب أدناه"]);
         \App\Models\Setting::create(['key' => 'refused_modification', 'value' => "نأسف لإبلاغك بأن تعديل الطلب الخاص بك قد تم رفضه."]);
 
+
+        #commissions
+        \App\Models\Setting::create(['key' => 'bankTransfer_min', 'value' => "100"]);
+        \App\Models\Setting::create(['key' => 'usdt_min', 'value' => "10"]);
+
     }
 }

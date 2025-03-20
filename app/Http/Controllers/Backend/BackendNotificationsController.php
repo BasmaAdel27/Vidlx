@@ -141,7 +141,11 @@ class BackendNotificationsController extends Controller
     {
         switch ($sendTo) {
             case 'creators':
-                return User::where('type', 'creator')->get();
+                return User::where('type', 'creator')->hasRole('creator')->get();
+            case 'uncompleted_creators':
+                return User::where('type','creator')->whereHas('creator',function ($q){
+                   $q->where('step',1) ;
+                })->orDoesntHave('creator')->get();
             case 'clients':
                 return User::where('type', 'client')->get();
             case 'all':
@@ -171,7 +175,7 @@ class BackendNotificationsController extends Controller
                     ->get();
 
             case 'creator':
-                return User::where('id', $request->creator_id)->get();
+                return User::where('id', $request->creator_id)->hasRole('creator')->get();
             case 'client':
                 return User::where('id', $request->client_id)->get();
             default:

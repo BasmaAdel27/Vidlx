@@ -43,6 +43,9 @@
                                     <option @if(old('send_to')=="creators") selected @endif value="creators">صناع
                                         المحتوى
                                     </option>
+                                    <option @if(old('send_to')=="uncompleted_creators") selected @endif value="uncompleted_creators">صناع
+                                        المحتوى (غير مكتمل تسجيلهم)
+                                    </option>
                                     <option @if(old('send_to')=="clients") selected @endif value="clients"> اصحاب
                                         العلامة التجارية
                                     </option>

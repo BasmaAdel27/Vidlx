@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Helpers\SettingsHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CreatorRequest;
 use App\Mail\AcceptCreator;
@@ -233,8 +234,10 @@ class BackendCreatorController extends Controller
             ->orderBy('id', 'DESC')->paginate(10);
         $creator_wallet = CreatorWallet::where('user_id', auth()->id())->first();
         $countries = include database_path('init_data/country.php');
+        $settings = (new SettingsHelper())->getAllSettings();
 
-        return view('admin.creators.withdrawal_requests', compact('countries', 'requests', 'creator_wallet'));
+
+        return view('admin.creators.withdrawal_requests', compact('countries', 'requests', 'creator_wallet','settings'));
 
     }
 

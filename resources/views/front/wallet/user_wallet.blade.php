@@ -136,6 +136,7 @@
                     <h1 class="small-heading">طريقة السحب</h1>
 
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        @if($wallet->amount >= $settings['bankTransfer_min'])
                         <li class="nav-item" role="presentation">
                             <a
                                 class="nav-link {{ $errors->isEmpty() ? 'active' : ($errors->hasAny(['country', 'account_name', 'account_number', 'swift', 'amount']) ? 'active' : '') }}"
@@ -149,6 +150,7 @@
                                 حساب بنكى
                             </a>
                         </li>
+                        @endif
                         <li class="nav-item" role="presentation">
                             <a
                                 class="nav-link {{ $errors->hasAny(['email', 'amount']) ? 'active' : '' }}"
@@ -162,6 +164,7 @@
                                 محفظة SpaceRemit
                             </a>
                         </li>
+                        @if($wallet->amount >= $settings['usdt_min'])
                         <li class="nav-item" role="presentation">
                             <a
                                 class="nav-link {{ $errors->hasAny(['network', 'wallet_name', 'amount']) ? 'active' : '' }}"
@@ -175,9 +178,11 @@
                                 محفظة عملات رقمية
                             </a>
                         </li>
+                         @endif
                     </ul>
 
                     <div class="tab-content" id="myTabContent">
+                        @if($wallet->amount >= $settings['bankTransfer_min'])
                         <div
                             class="tab-pane fade  {{ $errors->isEmpty() ? 'show active' : ($errors->hasAny(['country', 'account_name', 'account_number', 'swift', 'amount']) ? 'show active' : '') }}"
                             id="home"
@@ -275,9 +280,10 @@
                                 </button>
                             </form>
                         </div>
+                        @endif
 
                         <div
-                            class="tab-pane fade show {{($errors->hasAny(['email', 'amount']) ? 'active' : '')}}"
+                            class="tab-pane fade show active {{($errors->hasAny(['email', 'amount']) ? 'active' : '')}}"
                             id="profile"
                             role="tabpanel"
                             aria-labelledby="profile-tab"
@@ -332,7 +338,7 @@
                                 </button>
                             </form>
                         </div>
-
+                        @if($wallet->amount >= $settings['usdt_min'])
                         <div
                             class="tab-pane fade {{$errors->hasAny(['network', 'wallet_title', 'amount'] ? 'active' : '')}}"
                             id="profile2"
@@ -393,6 +399,7 @@
                                 </button>
                             </form>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>

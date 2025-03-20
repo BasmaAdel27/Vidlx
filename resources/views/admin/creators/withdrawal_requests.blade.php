@@ -112,28 +112,33 @@
                 <div class="modal-body">
                     <!-- Tabs -->
                     <ul class="nav nav-tabs" id="withdrawTab" role="tablist">
+                        @if($creator_wallet->amount >= $settings['bankTransfer_min'])
                         <li class="nav-item" role="presentation">
                             <button class="nav-link  {{ $errors->isEmpty() ? 'active' : ($errors->hasAny(['country', 'account_name', 'account_number', 'swift', 'amount']) ? 'active' : '') }}"
                                     id="bank-tab" data-bs-toggle="tab" data-bs-target="#bank" type="button" role="tab" aria-controls="bank" aria-selected="true">
                                 حساب بنكي
                             </button>
                         </li>
+                        @endif
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link {{ $errors->hasAny(['email', 'amount']) ? 'active' : '' }}"id="other-tab"  data-bs-toggle="tab" data-bs-target="#other" type="button" role="tab" aria-controls="other" aria-selected="false">
+                            <button class="nav-link {{ $creator_wallet->amount < $settings['bankTransfer_min'] ? 'active' : ($errors->hasAny(['email', 'amount']) ? 'active' : '' )}}"id="other-tab"  data-bs-toggle="tab" data-bs-target="#other" type="button" role="tab" aria-controls="other" aria-selected="false">
                                 محفظة SpaceRemit
                             </button>
                         </li>
-                        <li class="nav-item" role="presentation">
+                        @if($creator_wallet->amount >= $settings['usdt_min'])
+                         <li class="nav-item" role="presentation">
                             <button class="nav-link {{ $errors->hasAny(['network', 'wallet_name', 'amount']) ? 'active' : '' }}" id="crypto-tab" data-bs-toggle="tab" data-bs-target="#crypto" type="button" role="tab" aria-controls="crypto" aria-selected="false">
                                 محفظة العملات الرقمية
                             </button>
                         </li>
+                        @endif
 
                     </ul>
 
                     <!-- Tab Content -->
                     <div class="tab-content" id="withdrawTabContent">
                         <!-- Bank Account -->
+                        @if($creator_wallet->amount >= $settings['bankTransfer_min'])
                         <div class="tab-pane fade  {{ $errors->isEmpty() ? 'show active' : ($errors->hasAny(['country', 'account_name', 'account_number', 'swift', 'amount']) ? 'show active' : '') }}" id="bank" role="tabpanel" aria-labelledby="bank-tab">
                             <form class="form-contain w-100" method="post" action="{{ route('withdraw.bankAccount') }}" id="withdraw-form">
                                 @csrf
@@ -225,11 +230,11 @@
                                 </button>
                             </form>
                         </div>
-
+                        @endif
 
 
                         <!-- Other Wallet -->
-                        <div class="tab-pane fade show {{($errors->hasAny(['email', 'amount']) ? 'active' : '')}}" id="other" role="tabpanel" aria-labelledby="other-tab">
+                        <div class="tab-pane fade show active {{($errors->hasAny(['email', 'amount']) ? 'active' : '')}}" id="other" role="tabpanel" aria-labelledby="other-tab">
                             <form class="form-contain w-100" method="post" action="{{route('withdraw.spaceRemit')}}">
                                 @csrf
                                 <div class="form-group">
@@ -275,6 +280,7 @@
                         </div>
 
                         <!-- Digital Wallet -->
+                        @if($creator_wallet->amount >= $settings['usdt_min'])
                         <div class="tab-pane fade {{$errors->hasAny(['network', 'wallet_title', 'amount'] ? 'active' : '')}}" id="crypto" role="tabpanel" aria-labelledby="crypto-tab">
                             <form class="form-contain w-100" method="post"  action="{{route('withdraw.cryptocurrencies')}}">
                                 @csrf
@@ -329,6 +335,7 @@
                                 </button>
                             </form>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>

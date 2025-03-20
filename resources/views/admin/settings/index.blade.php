@@ -47,13 +47,14 @@
                      data-opentab="whatsapp-tab">
                     <span class="fal fa-link me-2"></span> خدمة الواتساب
                 </div>
-                			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener"
-                                 data-opentab="messages-tab" style="  width: 18%;">
-                				<span  class="fal fa-pager me-2"></span>	إشعارات الواتساب و الايميل
-                			</div>
-                {{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="codes-tab">--}}
-                {{--				<span  class="fal fa-code me-2"></span>	أكواد--}}
-                {{--			</div>--}}
+               <div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener"
+                     data-opentab="messages-tab" style="  width: 18%;">
+                	<span  class="fal fa-pager me-2"></span>	إشعارات الواتساب و الايميل
+                </div>
+                <div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener"
+                     data-opentab="minMax-tab"  style="  width: 18%;">
+                	<span  class="fal fa-code me-2"></span>	الحد الادنى والاقصى
+                </div>
                 {{--			<div class="d-flex justify-content-center align-items-center p-0 settings-tab-opener" data-opentab="others-tab">--}}
                 {{--				<span  class="fal fa-cogs me-2"></span>	اخرى--}}
                 {{--			</div>--}}
@@ -191,30 +192,6 @@
                             </div>
                         </div>
 
-
-{{--                        creator price--}}
-
-                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
-                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-                                الحد الادنى المسموح لسعر الفيديو
-                            </div>
-                            <div class="col-12 col-lg-9 px-2">
-                                <input type="number" class="form-control" placeholder="الحد الادنى المسموح لسعر الفيديو" min="1"
-                                       id="creator_min_price" name="settings[creator_min_price]" required
-                                       value="{{$settings['creator_min_price']}}">
-                            </div>
-                        </div>
-
-                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
-                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
-                                الحد الاقصى المسموح لسعر الفيديو
-                            </div>
-                            <div class="col-12 col-lg-9 px-2">
-                                <input type="number" class="form-control" placeholder="برجاء الحد الاقصى المسموح لسعر الفيديو" min="1"
-                                       id="cancel_duration" name="settings[creator_max_price]" required
-                                       value="{{$settings['creator_max_price']}}">
-                            </div>
-                        </div>
 
 
                         <div class="col-12 px-0 d-flex mb-3 row pb-3">
@@ -437,6 +414,49 @@
                         </div>
 
                     </div>
+                    <div class="col-12 row p-0 taber" id="minMax-tab">
+                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                               الحد الادنى للسحب (تحويل البنكي)
+                            </div>
+                            <div class="col-12 col-lg-9 px-2">
+                                <input type="number" min="0" name="settings[bankTransfer_min]"
+                                          class="form-control" value="{{$settings['bankTransfer_min']}}">
+                            </div>
+
+                        </div>
+                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                                الحد الادنى للسحب(عملات رقميه)
+                            </div>
+                            <div class="col-12 col-lg-9 px-2">
+                                <input type="number" min="0" name="settings[usdt_min]"
+                                          class="form-control" value="{{$settings['usdt_min']}}">
+                            </div>
+                        </div>
+                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                                الحد الادنى المسموح لسعر الفيديو
+                            </div>
+                            <div class="col-12 col-lg-9 px-2">
+                                <input type="number" class="form-control" placeholder="الحد الادنى المسموح لسعر الفيديو" min="1"
+                                       id="creator_min_price" name="settings[creator_min_price]" required
+                                       value="{{$settings['creator_min_price']}}">
+                            </div>
+                        </div>
+
+                        <div class="col-12 px-0 d-flex mb-3 row pb-3">
+                            <div class="col-12 col-lg-3 px-2 text-lg-end pt-1 pb-3 pb-lg-0">
+                                الحد الاقصى المسموح لسعر الفيديو
+                            </div>
+                            <div class="col-12 col-lg-9 px-2">
+                                <input type="number" class="form-control" placeholder="برجاء الحد الاقصى المسموح لسعر الفيديو" min="1"
+                                       id="cancel_duration" name="settings[creator_max_price]" required
+                                       value="{{$settings['creator_max_price']}}">
+                            </div>
+                        </div>
+                    </div>
+
 
 
                     {{--	 		<div class="col-12 px-0 d-flex mb-3 row pb-3">--}}
@@ -483,7 +503,7 @@
                     	 				إشعار ال otp
                     	 			</div>
                     	 			<div class="col-12 col-lg-9 px-2">
-                    	 				<textarea  name="settings[otp_message]" class="form-control" style="min-height: 150px" required>{{$settings['otp_message']}}</textarea>
+                    	 				<textarea  name="settings[otp_message]" class="form-control" style="min-height: 150px" required>{{$settings['otp_message']}}</input>
                     	 			</div>
                     	 		</div>
                                 <div class="col-12 px-0 d-flex mb-3 row pb-3">
