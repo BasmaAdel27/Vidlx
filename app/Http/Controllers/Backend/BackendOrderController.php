@@ -100,7 +100,7 @@ class BackendOrderController extends Controller
             $acceptOrder_msg = $createOrder_message->value;
             $user = User::find($order->user->id);
             $user->notify(new OrderAtCreator($order, $acceptOrder_msg));
-            $phone = ltrim($user->phone, '+');
+            $phone = str_replace(' ', '', ltrim($user->phone, '+'));
             try {
                 WhatsappService::sendMessage($phone, $order->creator->name . $acceptOrder_msg->value);
 
