@@ -244,6 +244,9 @@ class BackendOrderController extends Controller
         $order->save();
         $user_phone=str_replace(' ', '', ltrim($order->user->phone, '+'));
         $refused_modification=Setting::where('key','refused_modification')->first();
+        $deliveredOrder_message=$refused_modification;
+        $user=User::where('id',$order->user_id)->first();
+        $user->notify(new DeliveredOrder($order,$deliveredOrder_message));
         try {
             WhatsappService::sendMessage($user_phone, $refused_modification);
 
