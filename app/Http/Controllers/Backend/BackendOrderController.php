@@ -221,7 +221,7 @@ class BackendOrderController extends Controller
     public function accept_modifyOrder($order_id)
     {
         $order = Order::findorfail($order_id);
-        $order->status = 'creating';
+        $order->status = Order::CREATING;
         $order->save();
         $creator = User::where('id', $order->creator_id)->first();
         $user_phone = str_replace(' ', '', ltrim($order->user->phone, '+'));;
@@ -244,8 +244,11 @@ class BackendOrderController extends Controller
         $order = Order::findorfail($order_id);
         $order->status = Order::COMPLETED;
         $order->save();
-        $user_phone = str_replace(' ', '', ltrim($order->user->phone, '+'));
-        $refused_modification = Setting::where('key', 'refused_modification')->first();
+        $user_phone=str_replace(' ', '', ltrim($order->user->phone, '+'));
+        $refused_modification=Setting::where('key','refused_modification')->first();
+        $deliveredOrder_message=$refused_modification;
+        $user=User::where('id',$order->user_id)->first();
+        $user->notify(new DeliveredOrder($order,$deliveredOrder_message));
         try {
             WhatsappService::sendMessage($user_phone, $refused_modification);
 
