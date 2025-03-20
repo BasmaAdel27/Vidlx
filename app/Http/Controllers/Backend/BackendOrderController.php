@@ -221,7 +221,7 @@ class BackendOrderController extends Controller
     public function accept_modifyOrder($order_id)
     {
         $order = Order::findorfail($order_id);
-        $order->status = 'creating';
+        $order->status = Order::CREATING;
         $order->save();
         $creator = User::where('id', $order->creator_id)->first();
         $user_phone = str_replace(' ', '', ltrim($order->user->phone, '+'));;
