@@ -409,8 +409,8 @@ class BackendCreatorController extends Controller
         foreach ($creators as $creator) {
             if ($creator->creator_video_editing == true) {
                 $creator->videos = $creator->getMedia('videos');
-            }else{
-                $creator->videos=null;
+            } else {
+                $creator->videos = null;
             }
             $creator->orderVideos = \App\Models\Order::where('creator_id', $creator->id)
                 ->where('status', \App\Models\Order::COMPLETED)
@@ -451,6 +451,16 @@ class BackendCreatorController extends Controller
         }
         toastr()->success(__('utils/toastr.successful_process_message'));
 
+        return redirect()->back();
+    }
+
+
+    public function changeStep(User $creator)
+    {
+        $creator->creator->update([
+            'step' => 3
+        ]);
+        toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->back();
     }
 }
