@@ -75,8 +75,8 @@ class PaymentController extends Controller
             foreach ($unpaid_orders as $unpaid_order) {
                 $unpaid_order->delete();
             }
-            $creator_phone = ltrim($order->creator->phone, '+');
-            $user_phone = ltrim($order->user->phone, '+');
+            $creator_phone = str_replace(' ','',ltrim($order->creator->phone, '+'));
+            $user_phone = str_replace(' ','',ltrim($order->user->phone, '+'));
             $createOrder_creator = Setting::where('key', 'createOrder_creator')->first();
             $createOrder_user = Setting::where('key', 'createOrder_user')->first();
             try {

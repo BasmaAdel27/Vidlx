@@ -41,7 +41,7 @@ class BackendGiftController extends Controller
             'status'=>'accepted',
         ]);
 
-        $phone= ltrim($gift->user->phone, '+');
+        $phone= str_replace(' ','',ltrim($gift->user->phone, '+'));
         WhatsappService::sendMessage($phone,'لقد قام '. $gift->creator->name. ' بقبول الهديه التي قمت بإرسالها من خلال منصة vidlx , عنوان صانع المحتوى هو '. $gift->creator->creator->address);
 
         toastr()->success(__('utils/toastr.successful_process_message'));
@@ -54,7 +54,7 @@ class BackendGiftController extends Controller
         $gift->update([
             'status'=>'rejected',
         ]);
-        $phone= ltrim($gift->user->phone, '+');
+        $phone= str_replace(' ','',ltrim($gift->user->phone, '+'));
         WhatsappService::sendMessage($phone,'لقد قام '. $gift->creator->name. ' برفض الهديه التي قمت بإرسالها من خلال منصة vidlx ');
 
         toastr()->success(__('utils/toastr.successful_process_message'));

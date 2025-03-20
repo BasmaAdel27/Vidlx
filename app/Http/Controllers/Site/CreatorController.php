@@ -66,7 +66,7 @@ class CreatorController extends Controller
         $gift->user_id = auth()->id();
         $gift->save();
 
-        $phone = ltrim($gift->creator->phone, '+');
+        $phone = str_replace(' ', '', ltrim($gift->creator->phone, '+'));
         WhatsappService::sendMessage($phone, 'لقد تم إرسال هدية لك من ' . $gift->user->name . ' من خلال منصة vidlx ');
 
         $creator = User::find($gift->creator->id);

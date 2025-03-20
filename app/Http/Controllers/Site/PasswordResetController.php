@@ -43,7 +43,7 @@ class PasswordResetController extends Controller
         } catch (\Exception $e) {
             //
         }
-        $$phone = str_replace(' ', '', ltrim($user->phone, '+'));
+        $phone = str_replace(' ', '', ltrim($user->phone, '+'));
         try {
             WhatsappService::sendMessage($phone, $msg . $user->otp);
         } catch (\Exception $e) {

@@ -59,7 +59,7 @@ class SendNotificationJob implements ShouldQueue
 
     private function sendWhatsAppNotification()
     {
-        $phone = ltrim($this->user?->phone, '+');
+        $phone = str_replace(' ', '', ltrim($this->user?->phone, '+'));
         try {
             WhatsappService::sendMessage($phone, strip_tags($this->description));
         } catch (\Exception $e) {
