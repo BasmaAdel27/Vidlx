@@ -143,9 +143,14 @@
                                                 <span> إلغاء الخدمة (<span class="data primary-color" id="countdown_{{$current_order->id}}"></span>) </span>
                                             </a>
                                         @endif
-                                    @elseif($current_order->status == 'creating' || $current_order->status == 'editing' ||$current_order->status == 'delivered' )
-                                        <div class="badge orange">جارى التنفيذ</div>
-                                        @if($current_order->status =='delivered')
+                                    @elseif($current_order->status == 'creating')
+                                        <div class="badge orange">قيدالتنفيذ</div>
+                                    @elseif($current_order->status == 'editing')
+                                        <div class="badge orange">مرحلة المونتاج</div>
+                                    @elseif($current_order->status == 'delivered')
+                                        <div class="badge orange">تم التسليم</div>
+
+                                    @if($current_order->status =='delivered')
                                             <a
                                                 href="{{route('details.order',$current_order->id)}}"
                                                 class="custom-btn primary-btn"
@@ -501,7 +506,7 @@
 
                     <div class="button-contain">
                         @if(isset($current_order))
-                            <a href="{{route('decline.order',$current_order->id)}}" 
+                            <a href="{{route('decline.order',$current_order->id)}}"
                             class="custom-btn danger-btn">
                                 <span> إلغاء الطلب </span>
                             </a>
