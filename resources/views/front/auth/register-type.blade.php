@@ -42,7 +42,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-lg-6 col-12 mb-3">
+                            <div class="col-lg-6 col-12 mb-3 order-mobile-1">
                                 <div class="type-box">
                                     <div class="image-contain">
                                         <img
@@ -74,7 +74,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-lg-6 col-12 mb-3">
+                            <div class="col-lg-6 col-12 mb-3 order-mobile-0">
                                 <div class="type-box">
                                     <div class="image-contain">
                                         <img
