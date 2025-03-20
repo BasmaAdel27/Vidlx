@@ -283,7 +283,7 @@
 
                                     <div class="form-icon select-data">
                                         <select name="network" class="form-control px-2" id="">
-                                            <option value="RT50">RT50</option>
+                                            <option value="RT20">RT20</option>
                                         </select>
                                     </div>
                                 </div>
