@@ -124,7 +124,7 @@ class BackendOrderController extends Controller
                     try {
                         WhatsappService::sendMessage($editor->phone, $forEditor_msg->value);
                     } catch (\Exception $exception) {
-                            //
+                        //
                     }
                 }
             }
@@ -143,7 +143,7 @@ class BackendOrderController extends Controller
 
         } elseif ($order->status == 'delivered') {
 
-            $phone = str_replace(' ','',ltrim($order->user->phone, '+'));
+            $phone = str_replace(' ', '', ltrim($order->user->phone, '+'));
             $deliveredOrder_message = Setting::where('key', 'deliveredOrder_message')->first();
 
             try {
@@ -203,8 +203,8 @@ class BackendOrderController extends Controller
 
     public function modifyOrder(Request $request)
     {
-        $orders=Order::where('status','modify')->where('modification_note','!=',null)
-                ->with(['creator', 'user'])
+        $orders = Order::where('status', 'modify')->where('modification_note', '!=', null)
+            ->with(['creator', 'user'])
             ->where('payment_status', 'succeeded')
             ->when($request->q, function ($q) use ($request) {
                 $q->where(function ($subQuery) use ($request) {
@@ -220,27 +220,29 @@ class BackendOrderController extends Controller
 
     public function accept_modifyOrder($order_id)
     {
-        $order=Order::findorfail($order_id);
-        $order->status='creating';
+        $order = Order::findorfail($order_id);
+        $order->status = 'creating';
         $order->save();
-        $creator=User::where('id', $order->creator_id)->first();
-        $user_phone=str_replace(' ', '', ltrim($order->user->phone, '+'));;
-        $creator_phone=str_replace(' ', '', ltrim($order->creator->phone, '+'));
-        $editVideo_message=Setting::where('key','editVideo_message')->first();
-        $creator->notify(new ModificationVideo($order,$editVideo_message));
+        $creator = User::where('id', $order->creator_id)->first();
+        $user_phone = str_replace(' ', '', ltrim($order->user->phone, '+'));;
+        $creator_phone = str_replace(' ', '', ltrim($order->creator->phone, '+'));
+        $editVideo_message = Setting::where('key', 'editVideo_message')->first();
+        $creator->notify(new ModificationVideo($order, $editVideo_message));
 
         try {
             WhatsappService::sendMessage($user_phone, 'تم قبول طلب التعديل الخاص بك وجاري العمل عليه');
             WhatsappService::sendMessage($creator_phone, $editVideo_message->value . $order->user->name);
 
-        }catch (\Exception $exception){}
+        } catch (\Exception $exception) {
+        }
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->back();
     }
+
     public function decline_modifyOrder($order_id)
     {
-        $order=Order::findorfail($order_id);
-        $order->status='completed';
+        $order = Order::findorfail($order_id);
+        $order->status = Order::COMPLETED;
         $order->save();
         $user_phone=str_replace(' ', '', ltrim($order->user->phone, '+'));
         $refused_modification=Setting::where('key','refused_modification')->first();
@@ -250,7 +252,8 @@ class BackendOrderController extends Controller
         try {
             WhatsappService::sendMessage($user_phone, $refused_modification);
 
-        }catch (\Exception $exception){}
+        } catch (\Exception $exception) {
+        }
         toastr()->success(__('utils/toastr.successful_process_message'));
         return redirect()->back();
     }
