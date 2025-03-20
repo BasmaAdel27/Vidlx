@@ -93,6 +93,7 @@ class SettingsSeeder extends Seeder
         \App\Models\Setting::create(['key' => 'editVideo_message', 'value' => "تم إرسال ملاحظات لتعديل الطلب الخاص بصاحب العلامة التجارية"]);
         \App\Models\Setting::create(['key' => 'acceptCreator_message', 'value' => "تم قبولك كصانع محتوى بنجاح. يمكنك تسجيل الدخول الآن "]);
         \App\Models\Setting::create(['key' => 'declineCreator_message', 'value' => "نأسف لإبلاغك بأن طلبك كصانع محتوى قد تم رفضه. نرجو منك مراجعة الأسباب أدناه"]);
+        \App\Models\Setting::create(['key' => 'refused_modification', 'value' => "نأسف لإبلاغك بأن تعديل الطلب الخاص بك قد تم رفضه."]);
 
     }
 }

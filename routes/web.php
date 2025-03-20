@@ -253,6 +253,9 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         //orders
         Route::middleware(['ExcludeRole:creator|editor'])->group(function () {
             Route::resource('orders', BackendOrderController::class)->except(['create', 'store', 'update', 'show']);
+            Route::get('modify_orders',[BackendOrderController::class, 'modifyOrder'])->name('modify_orders');
+            Route::get('accept_modifyOrder/{order_id}',[BackendOrderController::class, 'accept_modifyOrder'])->name('accept_modifyOrder');
+            Route::get('decline_modifyOrder/{order_id}',[BackendOrderController::class, 'decline_modifyOrder'])->name('decline_modifyOrder');
         });
         Route::get('admin/orders/show/{order}', [BackendOrderController::class, 'show'])->name('orders.show');
         //gifts

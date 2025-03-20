@@ -235,7 +235,7 @@ class OrderController extends Controller
         if ($order) {
             try {
                 $order->modification_note = $request->modification_note;
-                $order->status = Order::CREATING;
+                $order->status = Order::MODIFY;
                 $order->save();
                 $creator = User::find($order->creator->id);
                 $phone = str_replace(' ','',ltrim($creator->phone, '+'));

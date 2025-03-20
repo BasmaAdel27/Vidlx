@@ -23,8 +23,9 @@ class Order extends Model implements HasMedia
     const CANCELED = 'canceled';
     const ACCEPTED = 'accepted';
     const COMPLETED = 'completed';
+    const MODIFY = 'modify';
     const STATUSES = [self::DECLINED, self::NEW, self::ACCEPTED
-        , self::CREATING, self::EDITING, self::DELIVERED, self::CANCELED ,self::COMPLETED];
+        , self::CREATING, self::EDITING, self::DELIVERED, self::CANCELED ,self::COMPLETED ,self::MODIFY];
 
 
     const ANNOUNCEMENT = 'announcement';

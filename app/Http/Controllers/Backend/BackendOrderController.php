@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\Setting;
 use App\Models\User;
 use App\Notifications\DeliveredOrder;
+use App\Notifications\ModificationVideo;
 use App\Notifications\OrderAtCreator;
 use App\Notifications\OrderAtEditor;
 use App\Services\WhatsappService;
@@ -200,5 +201,54 @@ class BackendOrderController extends Controller
 
     }
 
+    public function modifyOrder(Request $request)
+    {
+        $orders=Order::where('status','modify')->where('modification_note','!=',null)
+                ->with(['creator', 'user'])
+            ->where('payment_status', 'succeeded')
+            ->when($request->q, function ($q) use ($request) {
+                $q->where(function ($subQuery) use ($request) {
+                    $subQuery->whereHas('user', function ($query) use ($request) {
+                        $query->where('name', 'LIKE', '%' . $request->q . '%');
+                    })->orWhereHas('creator', function ($query) use ($request) {
+                        $query->where('name', 'LIKE', '%' . $request->q . '%');
+                    });
+                });
+            })->latest()->paginate(10);
+        return view('admin.orders.modify_orders', compact('orders'));
+    }
 
+    public function accept_modifyOrder($order_id)
+    {
+        $order=Order::findorfail($order_id);
+        $order->status='creating';
+        $order->save();
+        $creator=User::where('id', $order->creator_id)->first();
+        $user_phone=str_replace(' ', '', ltrim($order->user->phone, '+'));;
+        $creator_phone=str_replace(' ', '', ltrim($order->creator->phone, '+'));
+        $editVideo_message=Setting::where('key','editVideo_message')->first();
+        $creator->notify(new ModificationVideo($order,$editVideo_message));
+
+        try {
+            WhatsappService::sendMessage($user_phone, 'تم قبول طلب التعديل الخاص بك وجاري العمل عليه');
+            WhatsappService::sendMessage($creator_phone, $editVideo_message->value . $order->user->name);
+
+        }catch (\Exception $exception){}
+        toastr()->success(__('utils/toastr.successful_process_message'));
+        return redirect()->back();
+    }
+    public function decline_modifyOrder($order_id)
+    {
+        $order=Order::findorfail($order_id);
+        $order->status='completed';
+        $order->save();
+        $user_phone=str_replace(' ', '', ltrim($order->user->phone, '+'));
+        $refused_modification=Setting::where('key','refused_modification')->first();
+        try {
+            WhatsappService::sendMessage($user_phone, $refused_modification);
+
+        }catch (\Exception $exception){}
+        toastr()->success(__('utils/toastr.successful_process_message'));
+        return redirect()->back();
+    }
 }

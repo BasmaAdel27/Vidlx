@@ -41,9 +41,9 @@ return [
 
     //order status
     'new' => 'قيد الانتظار',
-    'creating' => 'جاري التنفيذ',
-    'editing' => 'جاري التعديل',
-    'delivered' => 'تم الانتهاء',
+    'creating' => 'قيد التنفيذ',
+    'editing' => 'مرحلة المونتاج',
+    'delivered' => 'تم التسليم',
 
 
     'landscape' => 'عرضي',
