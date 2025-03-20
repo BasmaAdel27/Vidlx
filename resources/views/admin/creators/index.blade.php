@@ -59,8 +59,8 @@
                             <tr>
                                 <td>{{$loop->iteration}}</td>
                                 <td>{{$creator->name}}</td>
-                                <td>{{$creator->phone}}</td>
-                                <td>{{$creator->country->name}} / {{$creator->city->name}}</td>
+                                <td>{{ str_replace(' ','',$creator->phone) }}</td>
+                                <td>{{$creator->country->name}} - {{$creator->city->name}}</td>
                                 <td>
                                     @if($creator)
                                         <div class="form-switch">

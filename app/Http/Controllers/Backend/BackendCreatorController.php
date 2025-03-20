@@ -334,7 +334,7 @@ class BackendCreatorController extends Controller
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
 
-        $phone = ltrim($creator->user->phone, '+');
+        $phone = str_replace(' ', '', ltrim($creator->user->phone, '+'));
         try {
             WhatsappService::sendMessage($phone, $acceptCreator_message->value);
 
@@ -368,7 +368,7 @@ class BackendCreatorController extends Controller
 //            return redirect()->back()->with('error', 'حدث خطأ ما');
         }
 
-        $phone = ltrim($creator->user->phone, '+');
+        $phone = str_replace(' ', '', ltrim($creator->user->phone, '+'));
         $login_route = route('show.login');
         try {
             WhatsappService::sendMessage($phone, $declineCreator_message->value . $reason);

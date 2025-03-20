@@ -47,6 +47,9 @@ class AuthController extends Controller
     {
 
         $data = collect($request->validated())->except(['password'])->toArray();
+        if (isset($data['phone'])) {
+            $data['phone'] = str_replace(' ', '', $data['phone']);
+        }
         $user = User::create($data);
         $user->update([
             'password' => bcrypt($request->password),
@@ -56,7 +59,7 @@ class AuthController extends Controller
         $name = $user->name;
         $otp = $user->otp;
         $email = $user->email;
-        $phone = ltrim($user->phone, '+');
+        $phone = str_replace(' ', '', ltrim($user->phone, '+'));
         $otp_message = Setting::where('key', 'otp_message')->first();
         $msg = $otp_message->value;
 
@@ -132,7 +135,7 @@ class AuthController extends Controller
         }
         $user->otp = random_int(100000, 999999);
         $user->save();
-        $phone = ltrim($user->phone, '+');
+        $phone = str_replace(' ', '', ltrim($user->phone, '+'));
         $name = $user->name;
         $otp = $user->otp;
         $email = $user->email;
@@ -144,8 +147,7 @@ class AuthController extends Controller
             //
         }
         try {
-
-            WhatsappService::sendMessage($phone, $otp_message->value . ' ' . $user->otp);
+            WhatsappService::sendMessage($phone, $msg . ' ' . $user->otp);
 
         } catch (\Exception $e) {
             //
@@ -386,7 +388,7 @@ class AuthController extends Controller
             $email = $user->email;
             $otp = $user->otp;
 
-            $phone = ltrim($user->phone, '+');
+            $phone = str_replace(' ', '', ltrim($user->phone, '+'));
 
             $otp_message = Setting::where('key', 'otp_message')->first();
             $msg = $otp_message->value;

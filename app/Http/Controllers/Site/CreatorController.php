@@ -66,7 +66,7 @@ class CreatorController extends Controller
         $gift->user_id = auth()->id();
         $gift->save();
 
-        $phone = ltrim($gift->creator->phone, '+');
+        $phone = str_replace(' ', '', ltrim($gift->creator->phone, '+'));
         WhatsappService::sendMessage($phone, 'لقد تم إرسال هدية لك من ' . $gift->user->name . ' من خلال منصة vidlx ');
 
         $creator = User::find($gift->creator->id);
@@ -107,7 +107,7 @@ class CreatorController extends Controller
 
         $user = User::find($order->user->id);
 
-        $phone = ltrim($user->phone, '+');
+        $phone = str_replace(' ', '', ltrim($user->phone, '+'));
         $declineOrder_msg = Setting::where('key', 'declineOrder_message')->first();
         $user->notify(new DeclineOrder($order, $declineOrder_msg));
 
@@ -133,7 +133,7 @@ class CreatorController extends Controller
         $acceptOrder_msg = Setting::where('key', 'acceptOrder_message')->first();
         $user->notify(new OrderAtCreator($order, $acceptOrder_msg));
 
-        $phone = ltrim($user->phone, '+');
+        $phone = str_replace(' ', '', ltrim($user->phone, '+'));
         try {
             WhatsappService::sendMessage($phone, $acceptOrder_msg->value . $order->creator->name);
 

@@ -2,7 +2,9 @@
 @section('content')
 <div class="col-12 p-0 pt-6 bg-light">
 
-
+    @php
+        $settings = (new \App\Helpers\SettingsHelper())->getAllSettings();
+    @endphp
 
     <section class="section-frame overflow-hidden">
       <div class="wrapper bg-soft-primary">
@@ -27,7 +29,7 @@
               <div class="container py-14 py-md-16">
                 <div class="row">
                   <div class="col-xl-8 mx-auto">
-                     
+
                     {{-- <div class="col-12 py-4">
                         {!!$settings['contact_page']!!}
                     </div> --}}
@@ -44,7 +46,7 @@
                               <div class="form-floating mb-4">
                                 <input id="form_name" type="text" name="name" class="form-control" placeholder="محمد" required>
                                 <label for="form_name">الاسم بالكامل *</label>
-                               
+
                               </div>
                             </div>
                             <!-- /column -->
@@ -59,7 +61,7 @@
                               <div class="form-floating mb-4">
                                 <input id="form_email" type="email" name="email" class="form-control" placeholder="ahmed@gmail.com" required>
                                 <label for="form_email">البريد *</label>
-                               
+
                               </div>
                             </div>
 
@@ -67,7 +69,7 @@
                               <div class="form-floating mb-4">
                                 <textarea id="form_message" name="message" class="form-control" placeholder="محتوى رسالتك" style="height: 150px" required></textarea>
                                 <label for="form_message">رسالتك *</label>
-                               
+
                               </div>
                             </div>
 
@@ -130,7 +132,7 @@
             </section>
 
 
- 
+
 </div>
 @endsection
 @section('scripts')
@@ -141,7 +143,7 @@ grecaptcha.ready(function() {
     event.preventDefault();
     grecaptcha.execute('{{ env("RECAPTCHA_SITE_KEY") }}', {action: 'contact'}).then(function(token) {
         console.log(token);
-       document.getElementById("recaptcha").value= token; 
+       document.getElementById("recaptcha").value= token;
        document.getElementById('contact-form').submit();
     });
   }, false);

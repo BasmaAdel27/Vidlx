@@ -1,25 +1,49 @@
 @extends('layouts.app')
 @section('content')
-<div style="min-height: 95vh; 
-    overflow-x: hidden;" class="col-12">
-	<div class="container  mt-5 pt-5 pt-md-0 mt-md-0" style="">
-		<div class="row col-12 pt-6 px-0" style="padding-top: 20px;">
-			<div class="row col-12 align-items-center" style="min-height: 80vh;margin: 0% 0px;">
-				<div class="row align-items-center py-5 main-nafez-box-styles" style=";border-radius: 12px">
-					<div class="col text-center py-5">
-						<span class="fal fa-exclamation-triangle font-12 pb-4" style="color: var(--bg-color-4)"></span>
-						<h4 class="text-center">حدث خطأ أثناء معالجة طلبك</h4>
-					
-						<h6 class="text-center">لا تقلق . يعمل فريقنا على حل المشكلة في الوقت الحالي <br> يمكنك اعادة تحديث الصفحة</h6>
-										<div class="col-12 text-center px-2" dir="ltr" style="padding-top: 8px;">
-						<a href="{{url()->current()}}" class="d-inline-block ">
-						<span class="btn btn-primary cairo px-5" style=" padding: 5px 10px 9px;cursor: pointer;border:none;border-radius: 90px;">  تحديث الصفحة </span>
-						</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+
+    <main>
+        <section class="not-found general-section large-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-5 col-12 mb-3">
+                        <div class="image-contain">
+                            <img src="{{ asset('site/assets/images/404.svg') }}" loading="lazy" alt=""/>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 col-12 mb-3">
+                        <div class="contain">
+                <span class="sub-title">
+                  يبدو أننا نواجه بعض المشاكل!
+                </span>
+
+                            <h1>
+                                لا تقلق يعمل فريقنا على حلها بأقرب وقت.
+                            </h1>
+
+                            <p class="desc">
+                                تظهر هذه الصفحة بشكل مؤقت في حال وجود تحسينات او تطويرات او خلال حل مشاكل في واجهة
+                                المستخدم
+                            </p>
+
+                            <div class="button-contain">
+                                <a href="{{ route('home') }}" class="custom-btn primary-btn">
+                    <span>
+                      العودة للرئيسية
+                    </span>
+                                </a>
+
+                                {{--                                <a href="/" class="custom-btn dark-btn">--}}
+                                {{--                    <span>--}}
+                                {{--                      العودة للرئيسية--}}
+                                {{--                    </span>--}}
+                                {{--                                </a>--}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
 @endsection

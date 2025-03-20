@@ -111,7 +111,7 @@ class OrderController extends Controller
         $cancelOrder_msg=Setting::where('key','cancelOrder_message')->first();
         $creator->notify(new CancelOrder($order,$cancelOrder_msg));
 
-        $phone = ltrim($creator->phone, '+');
+        $phone = str_replace(' ','',ltrim($creator->phone, '+'));
         try {
             WhatsappService::sendMessage($phone,  $cancelOrder_msg->value . $order->user->name);
 
@@ -160,8 +160,8 @@ class OrderController extends Controller
             }
             $creator = User::find($order->creator->id);
 
-            $creator_phone = ltrim($order->creator->phone, '+');
-            $user_phone = ltrim($order->user->phone, '+');
+            $creator_phone = str_replace(' ','',ltrim($order->creator->phone, '+'));
+            $user_phone = str_replace(' ','',ltrim($order->user->phone, '+'));
             $createOrder_creator=Setting::where('key','createOrder_creator')->first();
             $createOrder_user=Setting::where('key','createOrder_user')->first();
             try {
@@ -238,7 +238,7 @@ class OrderController extends Controller
                 $order->status = Order::CREATING;
                 $order->save();
                 $creator = User::find($order->creator->id);
-                $phone = ltrim($creator->phone, '+');
+                $phone = str_replace(' ','',ltrim($creator->phone, '+'));
                 $editVideo_message=Setting::where('key','editVideo_message')->first();
                 try {
                     WhatsappService::sendMessage($phone,   $editVideo_message->value . $order->user->name );

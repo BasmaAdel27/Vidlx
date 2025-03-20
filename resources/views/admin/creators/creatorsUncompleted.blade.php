@@ -53,7 +53,7 @@
                                 <td>{{$loop->iteration}}</td>
                                 <td>{{$creator->name}}</td>
                                 <td>{{$creator->email}}</td>
-                                <td>{{$creator->phone}}</td>
+                                <td>{{ str_replace(' ','',$creator->phone) }}</td>
                                 <td>
                                     <form method="POST" action="{{route('admin.creators.destroy',$creator)}}"
                                           class="d-inline-block">@csrf @method("DELETE")

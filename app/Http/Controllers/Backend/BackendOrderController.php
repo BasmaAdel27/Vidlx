@@ -100,7 +100,7 @@ class BackendOrderController extends Controller
             $acceptOrder_msg = $createOrder_message->value;
             $user = User::find($order->user->id);
             $user->notify(new OrderAtCreator($order, $acceptOrder_msg));
-            $phone = ltrim($user->phone, '+');
+            $phone = str_replace(' ', '', ltrim($user->phone, '+'));
             try {
                 WhatsappService::sendMessage($phone, $order->creator->name . $acceptOrder_msg->value);
 
@@ -111,7 +111,7 @@ class BackendOrderController extends Controller
             }
         } elseif ($order->status == 'editing') {
 
-            $phone = ltrim($order->user->phone, '+');
+            $phone = str_replace(' ', '', ltrim($order->user->phone, '+'));
             $editors = User::where('blocked', false)
                 ->whereHas('roles', function ($query) {
                     $query->where('name', 'editor');
@@ -142,7 +142,7 @@ class BackendOrderController extends Controller
 
         } elseif ($order->status == 'delivered') {
 
-            $phone = ltrim($order->user->phone, '+');
+            $phone = str_replace(' ','',ltrim($order->user->phone, '+'));
             $deliveredOrder_message = Setting::where('key', 'deliveredOrder_message')->first();
 
             try {
