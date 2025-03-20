@@ -4206,6 +4206,11 @@ footer .contain .qr-contain img {
 .login-page .form-contain .custom-btn {
   margin-top: 20px !important;
 }
+@media (max-width: 992px) {
+  .login-page .heading-data {
+    margin-bottom: 20px !important;
+  }
+}
 .login-page .type-box {
   width: 100%;
   padding: 20px;
@@ -4218,8 +4223,15 @@ footer .contain .qr-contain img {
 }
 @media (max-width: 992px) {
   .login-page .type-box {
-    justify-content: center;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    align-content: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 10px;
+    padding: 12px;
+    align-items: flex-start;
+    align-content: flex-start;
   }
 }
 .login-page .type-box .image-contain {
@@ -4227,6 +4239,13 @@ footer .contain .qr-contain img {
   height: 300px;
   border-radius: 16px;
   overflow: hidden;
+}
+@media (max-width: 992px) {
+  .login-page .type-box .image-contain {
+    width: 88px;
+    height: 88px;
+    border-radius: 10px;
+  }
 }
 .login-page .type-box .image-contain img {
   width: 100%;
@@ -4240,11 +4259,22 @@ footer .contain .qr-contain img {
   width: 100%;
   padding-top: 16px;
 }
+@media (max-width: 992px) {
+  .login-page .type-box .type-contain {
+    width: calc(100% - 98px);
+    padding: 0px;
+  }
+}
 .login-page .type-box .type-contain h2 {
   color: var(--secondary-color);
   font-size: 20px;
   font-weight: 900;
   margin: 0px;
+}
+@media (max-width: 992px) {
+  .login-page .type-box .type-contain h2 {
+    font-size: 16px;
+  }
 }
 .login-page .type-box .type-contain p {
   color: #3f3f3f;
@@ -4252,8 +4282,24 @@ footer .contain .qr-contain img {
   font-weight: 500;
   margin: 20px 0px;
 }
+@media (max-width: 992px) {
+  .login-page .type-box .type-contain p {
+    font-size: 12px;
+    margin: 10px 0px;
+  }
+}
 .login-page .type-box .type-contain .custom-btn {
   width: 100%;
+  margin: 0px !important;
+}
+@media (max-width: 992px) {
+  .login-page .type-box .type-contain .custom-btn {
+    height: 40px;
+  }
+  .login-page .type-box .type-contain .custom-btn span {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+  }
 }
 .login-page .type-box:hover {
   transform: translateY(-10px);
@@ -4640,7 +4686,7 @@ footer .contain .qr-contain img {
   width: -moz-fit-content;
   width: fit-content;
   padding: 12px;
-  background-color: #EBF1FF;
+  background-color: #ebf1ff;
   color: var(--primary-color);
   font-size: 12px;
   font-weight: 700;
@@ -4744,7 +4790,7 @@ footer .contain .qr-contain img {
   width: -moz-fit-content;
   width: fit-content;
   padding: 12px;
-  background-color: #EBF1FF;
+  background-color: #ebf1ff;
   color: var(--primary-color);
   font-size: 12px;
   font-weight: 700;
@@ -4798,7 +4844,7 @@ footer .contain .qr-contain img {
 .faq .card {
   padding: 20px;
   border-radius: 12px;
-  border: 1px solid #DCE2FF !important;
+  border: 1px solid #dce2ff !important;
   background-color: transparent;
   margin-bottom: 24px;
 }
@@ -4858,7 +4904,7 @@ html[dir=ltr] .faq .card .card-header .btn::after {
   padding: 12px 0px 0px;
 }
 .faq .card .card-body p {
-  color: #3F3F3F;
+  color: #3f3f3f;
   font-size: 15px;
   font-weight: 500;
   margin: 0px;
@@ -4866,6 +4912,75 @@ html[dir=ltr] .faq .card .card-header .btn::after {
 @media (max-width: 992px) {
   .faq .card .card-body p {
     font-size: 13px;
+  }
+}
+
+.not-found .image-contain {
+  width: 100%;
+  height: 410px;
+  animation: translateY 1s linear infinite alternate;
+}
+@media (max-width: 992px) {
+  .not-found .image-contain {
+    height: 280px;
+  }
+}
+.not-found .image-contain img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center;
+     object-position: center;
+}
+.not-found .contain {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.not-found .contain .sub-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #3f3f3f;
+}
+@media (max-width: 992px) {
+  .not-found .contain .sub-title {
+    font-size: 14px;
+  }
+}
+.not-found .contain h1 {
+  font-size: 60px;
+  font-weight: 900;
+  color: var(--primary-color);
+  margin: 32px 0px 45px;
+}
+@media (max-width: 992px) {
+  .not-found .contain h1 {
+    font-size: 20px;
+    margin: 16px 0px 20px;
+  }
+}
+.not-found .contain .desc {
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 45px;
+  color: #666b6e;
+}
+@media (max-width: 992px) {
+  .not-found .contain .desc {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+}
+.not-found .contain .button-contain {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 992px) {
+  .not-found .contain .button-contain .custom-btn {
+    width: calc(50% - 10px);
   }
 }
 

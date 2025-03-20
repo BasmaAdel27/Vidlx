@@ -33,7 +33,7 @@
 
                 <div class="col-lg-6 col-12 order-mobile-0 px-0 mx-auto">
                     <div class="form-contain">
-                        <div class="heading">
+                        <div class="heading heading-data">
                             <h1>
                                 إنشاء
 
