@@ -218,7 +218,8 @@ Route::prefix('admin')->middleware(['auth', 'IsAdmin', 'ActiveAccount'])->name('
         Route::get('admin/creators/show_videos/{creator_id}', [BackendCreatorController::class, 'showAllVideos'])->name('creators.show-videos');
         Route::delete('admin/creators/videos/delete/{creator}/{video}', [BackendCreatorController::class, 'deleteVideo'])->name('creators.videos.delete');
         Route::delete('admin/orders/videos/delete/{order_video}/{video}', [BackendCreatorController::class, 'deleteOrderVideo'])->name('orders.videos.delete');
-
+        Route::post('/creators/{creator}/change-step', [BackendCreatorController::class, 'changeStep'])
+            ->name('creators.changeStep');
         //clients
         Route::resource('clients', BackendClientController::class);
         Route::post('/clients/{client}/change-type', [BackendClientController::class, 'changeType'])

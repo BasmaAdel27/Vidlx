@@ -182,6 +182,7 @@ class AuthController extends Controller
 
         // Retrieve user by email
         $user = User::where('email', $request->email)->first();
+        session(['user_id' => $user->id]);
         if (!$user) {
             return redirect()->route('show.login');
         }

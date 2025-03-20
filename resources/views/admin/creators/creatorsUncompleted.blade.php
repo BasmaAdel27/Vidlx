@@ -55,6 +55,15 @@
                                 <td>{{$creator->email}}</td>
                                 <td>{{ str_replace(' ','',$creator->phone) }}</td>
                                 <td>
+
+                                    <form method="POST" action="{{ route('admin.creators.changeStep', $creator) }}" class="d-inline-block">
+                                        @csrf
+                                        <button class="btn  btn-outline-success btn-sm font-small mx-1"
+                                                onclick="var result = confirm('هل أنت متأكد من عملية التحويل ؟');if(result){}else{event.preventDefault()}">
+                                            <span class="fas fa-user "></span> تحويل لصانع محتوى
+                                        </button>
+                                    </form>
+
                                     <form method="POST" action="{{route('admin.creators.destroy',$creator)}}"
                                           class="d-inline-block">@csrf @method("DELETE")
                                         <button class="btn  btn-outline-danger btn-sm font-small mx-1"

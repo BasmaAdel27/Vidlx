@@ -67,7 +67,7 @@
                                 @endif
                             @endguest
 
-                            <div class="tag {{ $creator->isFavorite($creator?->user->id) ? 'active-tag' : '' }}">
+                            <div class="tag {{ $creator?->isFavorite($creator?->user->id) ? 'active-tag' : '' }}">
                                 <img src="{{ asset('site/assets/images/icons/tag.svg') }}"
                                      class="tag-img"
                                      loading="lazy" alt=""/>
