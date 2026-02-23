@@ -203,4 +203,5 @@ toastr.success('We do have the Kapua suite available.', 'Turtle Bay Resort', {ti
 ```
 
 ### License
-The Laravel framework is open-sourced software licensed under the MIT license.
+The Laravel framework is open-sourced software licensed under the MIT license.#   v i d l x  
+ 
